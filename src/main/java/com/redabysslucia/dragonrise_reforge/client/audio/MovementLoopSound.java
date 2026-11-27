@@ -1,0 +1,86 @@
+package com.redabysslucia.dragonrise_reforge.client.audio;
+
+import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType;
+import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
+import com.atsuishio.superbwarfare.init.ModSounds;
+import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+
+/**
+ * 行走系循环音：履带用 SBW 的 {@code track_vehicle_step}，轮式用 {@code wheel_vehicle_step}。
+ *
+ * <p>音量跟车速（静止淡出，物理正确），但**实例常驻 + 平滑**，不会因为一帧速度为 0 就 stop/重建。
+ * 静音超过 5 秒才真正停止。
+ */
+public class MovementLoopSound extends AbstractTickableSoundInstance {
+
+    private static final float BASE_VOLUME = 0.9f;
+    private static final float VOLUME_LERP = 0.18f;
+    private static final float MIN_VOLUME = 0.002f;
+
+    private final VehicleEntity vehicle;
+    private float volumeNow = MIN_VOLUME;
+    private float targetVolume;
+
+    public MovementLoopSound(VehicleEntity vehicle) {
+        super(resolveSound(vehicle), SoundSource.AMBIENT, vehicle.level().getRandom());
+        this.vehicle = vehicle;
+        this.looping = true;
+        this.delay = 0;
+        this.attenuation = Attenuation.LINEAR;
+        this.volume = MIN_VOLUME;
+        this.pitch = 1f;
+        this.x = vehicle.getX();
+        this.y = vehicle.getY();
+        this.z = vehicle.getZ();
+    }
+
+    private static SoundEvent resolveSound(VehicleEntity vehicle) {
+        EngineType type = vehicle.computed().getEngineType();
+        if (type == EngineType.TRACK) {
+            return ModSounds.TRACK_VEHICLE_STEP.get();
+        }
+        // 轮式必须用「轮滚」事件，不能用 dragonrise_reforge:wheel_loop1
+        // （后者是轮式载具的引擎音，两层同播会拍频）
+        return ModSounds.WHEEL_VEHICLE_STEP.get();
+    }
+
+    @Override
+    public boolean canStartSilent() {
+        return true;
+    }
+
+    @Override
+    public void tick() {
+        if (this.vehicle.isRemoved() || this.vehicle.level() == null) {
+            this.stop();
+            return;
+        }
+
+        VehicleRpm rpm = VehicleRpm.of(this.vehicle);
+        boolean inBudget = VehicleAudioManager.isInBudget(this.vehicle.getId());
+        this.targetVolume = inBudget ? BASE_VOLUME * rpm.movementGain() : 0f;
+        this.volumeNow = Mth.lerp(VOLUME_LERP, this.volumeNow, this.targetVolume);
+
+        if (this.volumeNow < MIN_VOLUME) {
+            this.volumeNow = MIN_VOLUME;
+        }
+
+        this.volume = this.volumeNow;
+        this.pitch = rpm.movementPitch();
+
+        this.x = this.vehicle.getX();
+        this.y = this.vehicle.getY();
+        this.z = this.vehicle.getZ();
+    }
+
+    public void stopNow() {
+        this.stop();
+    }
+
+    public float volumeNow() {
+        return this.volumeNow;
+    }
+}

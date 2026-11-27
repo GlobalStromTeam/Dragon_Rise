@@ -369,6 +369,20 @@
   },
   "HUDColor": "0x00ff66",
   "EngineType": "Track",
+  "EngineAudio": {
+    "idle_rpm": 1000,
+    "max_rpm": 3000,
+    "forward_gears": 6,
+    "reverse_gears": 1,
+    "pitch_idle": 0.7,
+    "pitch_max": 1.2,
+    "throttle_rpm_boost": 300,
+    "shift_down_rpm": 1500,
+    "shift_down_rpm_step": 225,
+    "steer_droop": 0.35,
+    "steer_speed_floor": 0.25,
+    "sound": "dragonrise_reforge:tank_engine_high"
+  },
   "EngineInfo": {
     "Buoyancy": 0,
     "EnergyCostRate": 128,

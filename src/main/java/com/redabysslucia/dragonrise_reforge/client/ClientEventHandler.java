@@ -76,6 +76,7 @@ public class ClientEventHandler {
         event.registerReloadListener(ItemModelReloadListener.INSTANCE);
         event.registerReloadListener(ProjectileModelReloadListener.INSTANCE);
         event.registerReloadListener(BlockModelReloadListener.INSTANCE);
+        event.registerReloadListener(new com.redabysslucia.dragonrise_reforge.client.audio.VehicleAudioSpecLoader());
         Dragonrise_reforge.LOGGER.info("Dragonrise SBM model reload listeners registered");
     }
 }
