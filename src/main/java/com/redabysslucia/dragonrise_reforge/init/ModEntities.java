@@ -156,6 +156,7 @@ import com.redabysslucia.dragonrise_reforge.entities.M270Entity;
 
 
 import com.redabysslucia.dragonrise_reforge.entities.Flarakpz1Entity;
+import com.redabysslucia.dragonrise_reforge.entities.SbcEntity;
 
 
 import com.redabysslucia.dragonrise_reforge.entities.Leopard2a4Entity;
@@ -1344,6 +1345,12 @@ public class ModEntities {
                     .fireImmune()
                     .sized(4.0f, 2.9f)
     );
+
+    public static final RegistryObject<EntityType<SbcEntity>> SBC = register("sbc",
+            EntityType.Builder.of(SbcEntity::new, MobCategory.MISC)
+                    .setTrackingRange(128)
+                    .setUpdateInterval(2)
+                    .sized(1.9f, 1.6f));
 
     public static final RegistryObject<EntityType<Flarakpz1Entity>> FLARAKPZ1 = register("flarakpz1",
             EntityType.Builder.of(Flarakpz1Entity::new, MobCategory.MISC)

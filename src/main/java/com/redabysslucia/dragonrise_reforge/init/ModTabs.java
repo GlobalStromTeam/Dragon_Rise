@@ -151,6 +151,7 @@ public class ModTabs {
                         output.accept(ContainerBlockItem.createInstance(ModEntities.LEOPARD2A4.get()));
                         //德国 防空
                         output.accept(ContainerBlockItem.createInstance(ModEntities.FLARAKPZ1.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.SBC.get()));
 
                         //英国 坦克
                         output.accept(ContainerBlockItem.createInstance(ModEntities.CHALLENGER_DS.get()));

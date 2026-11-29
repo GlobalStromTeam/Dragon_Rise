@@ -134,6 +134,7 @@ import com.redabysslucia.dragonrise_reforge.client.renderer.ammo.MissileShellRen
 import com.redabysslucia.dragonrise_reforge.client.renderer.ammo.NukerBombRenderer;
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.atmg.HJ8Renderer;
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.atmg.R9M133Renderer;
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.SbcRenderer;
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.hmg.DSHKRenderer;
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.hmg.M2Renderer;
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.hmg.qjz89Renderer;
@@ -332,6 +333,7 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.M113.get(), M113Renderer::new);
                 event.registerEntityRenderer(ModEntities.LEOPARD2A4.get(), Leopard2a4Renderer::new);
                 event.registerEntityRenderer(ModEntities.FLARAKPZ1.get(), Flarakpz1Renderer::new);
+                event.registerEntityRenderer(ModEntities.SBC.get(), SbcRenderer::new);
                 event.registerEntityRenderer(ModEntities.M270.get(), M270Renderer::new);
                 event.registerEntityRenderer(ModEntities.M1A1HC.get(), M1a1hcRenderer::new);
                 event.registerEntityRenderer(ModEntities.DARKBEAR.get(), DarkbearRenderer::new);

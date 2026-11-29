@@ -1,0 +1,25 @@
+{
+  "ID": "dragonrise_reforge:sbc",
+  "MaxHealth": 100,
+  "MaxEnergy": 1000000,
+  "Type": "Car",
+  "EngineType": "Wheel",
+  "EngineInfo": {
+    "Buoyancy": 0,
+    "WheelRotSpeed": 1.3,
+    "SteeringSpeed": 0.065
+  },
+  "EngineSound": "superbwarfare:truck_engine",
+  "OBB": [
+    {"Part": "Collision", "Position": [0, 0.78, 0.03], "Size": [0.91, 0.78, 1.7]},
+    {"Part": "WheelLeft", "Position": [0.7, 0.375, 1.34], "Size": [0.24, 0.36, 0.36]},
+    {"Part": "WheelRight", "Position": [-0.7, 0.375, 1.34], "Size": [0.24, 0.36, 0.36]},
+    {"Part": "WheelLeft", "Position": [0.7, 0.375, -1.22], "Size": [0.24, 0.36, 0.36]},
+    {"Part": "WheelRight", "Position": [-0.7, 0.375, -1.22], "Size": [0.24, 0.36, 0.36]}
+  ],
+  "TerrainCompat": [[0.7, 0, 1.34], [-0.7, 0, 1.34], [0.7, 0, -1.22], [-0.7, 0, -1.22]],
+  "Seats": [
+    {"Transform": "Vehicle", "Position": [0, 0.68, 0.64], "RotateWithVehicle": true}
+  ],
+  "ThirdPersonCameraPos": [0, 0.8, 3.5]
+}
