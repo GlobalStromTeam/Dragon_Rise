@@ -1,0 +1,95 @@
+package com.redabysslucia.dragonrise_reforge.config;
+
+import net.minecraftforge.common.ForgeConfigSpec;
+import org.apache.commons.lang3.tuple.Pair;
+
+/**
+ * 模组配置：客户端一份、服务端一份。
+ *
+ * <p><b>客户端</b>（{@code config/dragonrise_reforge-client.toml}）：玩家自己决定要不要开"载具操作高级模式"。
+ * Forge 会自动在「Mod 列表 → Dragon Rise → Config」里生成这一项的开关界面，不需要自己写 Screen。
+ *
+ * <p><b>服务端</b>（{@code <世界>/serverconfig/dragonrise_reforge-server.toml}）：
+ * 管理员可以强制所有人开或关。优先级：
+ * <pre>
+ *   服务端 FORCE_ON  → 强制开（客户端配置被忽略）
+ *   服务端 FORCE_OFF → 强制关（客户端配置被忽略）
+ *   服务端 AUTO      → 听客户端配置（默认）
+ * </pre>
+ */
+public final class DragonriseConfig {
+
+    private DragonriseConfig() {
+    }
+
+    /** 服务端对高级模式的态度。 */
+    public enum AdvancedModePolicy {
+        /** 由玩家自己的客户端配置决定 */
+        AUTO,
+        /** 强制开启高级模式，客户端无法关闭 */
+        FORCE_ON,
+        /** 强制开启进阶模式（换挡更严、会磨损发动机），客户端无法关闭 */
+        FORCE_HARDCORE,
+        /** 强制关闭，客户端无法开启 */
+        FORCE_OFF
+    }
+
+    // ------------------------------------------------------------------ 客户端
+
+    public static final class Client {
+        /** 是否启用载具操作高级模式（手动换挡） */
+        public final ForgeConfigSpec.BooleanValue advancedDriving;
+        /** 是否启用进阶模式（更严的手动换挡 + 发动机磨损） */
+        public final ForgeConfigSpec.BooleanValue hardcoreDriving;
+
+        private Client(ForgeConfigSpec.Builder builder) {
+            builder.comment(
+                    "客户端配置",
+                    "高级模式：前进需要手动操作档位，Shift 升档、Ctrl 降档；",
+                    "开启后会覆盖 SBW 原版的 Ctrl 加力与 sbw_addition 的 Shift 慢速模式。"
+            ).push("driving");
+            this.advancedDriving = builder
+                    .comment("启用载具操作高级模式（手动换挡）")
+                    .define("advancedDriving", false);
+            this.hardcoreDriving = builder
+                    .comment("启用进阶模式（需要先开启高级模式）：熄火线更高、拖挡更狠，",
+                            "熄火与非最大挡位长时间高转都会磨损发动机部位")
+                    .define("hardcoreDriving", false);
+            builder.pop();
+        }
+    }
+
+    // ------------------------------------------------------------------ 服务端
+
+    public static final class Server {
+        /** 高级模式策略 */
+        public final ForgeConfigSpec.EnumValue<AdvancedModePolicy> advancedModePolicy;
+
+        private Server(ForgeConfigSpec.Builder builder) {
+            builder.comment(
+                    "服务端配置",
+                    "advancedModePolicy = AUTO / FORCE_ON / FORCE_OFF",
+                    "FORCE_ON / FORCE_OFF 会覆盖所有玩家自己的客户端设置。"
+            ).push("driving");
+            this.advancedModePolicy = builder
+                    .comment("高级模式策略：AUTO 听客户端，FORCE_ON 强制开，FORCE_OFF 强制关")
+                    .defineEnum("advancedModePolicy", AdvancedModePolicy.AUTO);
+            builder.pop();
+        }
+    }
+
+    public static final ForgeConfigSpec CLIENT_SPEC;
+    public static final Client CLIENT;
+    public static final ForgeConfigSpec SERVER_SPEC;
+    public static final Server SERVER;
+
+    static {
+        Pair<Client, ForgeConfigSpec> client = new ForgeConfigSpec.Builder().configure(Client::new);
+        CLIENT = client.getLeft();
+        CLIENT_SPEC = client.getRight();
+
+        Pair<Server, ForgeConfigSpec> server = new ForgeConfigSpec.Builder().configure(Server::new);
+        SERVER = server.getLeft();
+        SERVER_SPEC = server.getRight();
+    }
+}

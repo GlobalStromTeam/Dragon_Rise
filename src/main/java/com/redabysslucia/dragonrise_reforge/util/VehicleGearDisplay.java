@@ -63,6 +63,16 @@ public final class VehicleGearDisplay {
         int target = VehiclePowertrain.gearKey(vehicle);
         State state = STATE.computeIfAbsent(vehicle, key -> new State());
 
+        // 0) 高级模式手动挂到 N：直接显示 N，不做任何过渡
+        if (AdvancedDriving.manualSlot(vehicle) == AdvancedDriving.SLOT_NEUTRAL) {
+            state.display = NEUTRAL;
+            state.pending = NEUTRAL;
+            state.candidateTicks = 0;
+            state.timer = 0;
+            state.hold = 0;
+            return "N";
+        }
+
         // 1) 停住 → 空挡
         if (kmh < STANDSTILL_KMH && throttle < IDLE_THROTTLE) {
             state.display = NEUTRAL;

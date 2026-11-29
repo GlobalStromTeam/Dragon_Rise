@@ -1,0 +1,142 @@
+package com.redabysslucia.dragonrise_reforge.util;
+
+import com.redabysslucia.dragonrise_reforge.client.audio.VehicleAudioSpec;
+import com.redabysslucia.dragonrise_reforge.client.audio.VehicleAudioSpecLoader;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
+
+import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * 齿比表：转速 = k × 车速 × 齿比。
+ *
+ * <p>这是从 MachineMax 抄过来的核心模型 —— 转速不再是"人造的挡内进度曲线"，而是齿比的直接结果：
+ * <ul>
+ *   <li>升挡 → 齿比变小 → 同车速转速按比值下降（天然落差）；</li>
+ *   <li>降挡 → 齿比变大 → 转速被拉高（天然补油）；</li>
+ *   <li>每个挡的顶速 = 红线转速 / (k × 该挡齿比)（天然限速）。</li>
+ * </ul>
+ *
+ * <p>齿比来源优先级：
+ * <ol>
+ *   <li>载具 JSON 的 {@code EngineAudio.ratios}（可选 {@code final_ratio}）；</li>
+ *   <li>按 {@link VehicleAudioSpec#forwardGears()} 自动生成等比齿比，末挡对齐该车顶速。</li>
+ * </ol>
+ * 等比兜底默认 {@link #DEFAULT_STEP} = 1.35（相邻挡掉转 26%）。
+ */
+public final class VehicleGearRatio {
+
+    /** 兜底等比间隔：1.35 → 升挡掉转 26% */
+    public static final float DEFAULT_STEP = 1.35f;
+    /** 齿比上限/下限，防止 JSON 写坏 */
+    private static final float MIN_RATIO = 0.2f;
+    private static final float MAX_RATIO = 50f;
+
+    private static final Map<ResourceLocation, float[]> CACHE = new HashMap<>();
+
+    private VehicleGearRatio() {
+    }
+
+    /**
+     * 该车的齿比数组（下标 0 = 1 挡，越往后越小）。
+     * 长度恒等于 {@code spec.forwardGears()}。
+     */
+    public static float[] of(VehicleEntity vehicle) {
+        ResourceLocation id = EntityType.getKey(vehicle.getType());
+        float[] ratios = fromJson(id);
+        if (ratios != null) {
+            return ratios;
+        }
+        return fallback(VehiclePowertrain.specFor(vehicle));
+    }
+
+    private static float[] fromJson(ResourceLocation id) {
+        return VehicleAudioSpecLoader.ratios(id);
+    }
+
+    /** 等比兜底：末挡 = 1.0，往前每挡 ×1.35。 */
+    public static float[] fallback(VehicleAudioSpec spec) {
+        int gears = Math.max(1, spec.forwardGears());
+        float[] ratios = new float[gears];
+        float value = 1f;
+        for (int i = gears - 1; i >= 0; i--) {
+            ratios[i] = value;
+            value *= DEFAULT_STEP;
+        }
+        return ratios;
+    }
+
+    /**
+     * 标定系数 k：让末挡在整车顶速时正好压到红线。
+     * <pre>k = maxRpm / (topKmh × ratios[last])</pre>
+     */
+    public static float k(VehicleEntity vehicle) {
+        VehicleAudioSpec spec = VehiclePowertrain.specFor(vehicle);
+        float[] ratios = of(vehicle);
+        float top = (float) Math.max(1.0, VehiclePowertrain.topKmh(vehicle));
+        float last = Math.max(MIN_RATIO, Math.min(MAX_RATIO, ratios[ratios.length - 1]));
+        return spec.maxRpm() / (top * last);
+    }
+
+    /** 第 {@code gear} 挡的顶速（km/h）：红线转速对应的车速。 */
+    public static double topSpeedOf(VehicleEntity vehicle, int gear) {
+        VehicleAudioSpec spec = VehiclePowertrain.specFor(vehicle);
+        float[] ratios = of(vehicle);
+        int index = Math.max(0, Math.min(ratios.length - 1, gear));
+        float k = k(vehicle);
+        if (k <= 0f) {
+            return 1.0;
+        }
+        return spec.maxRpm() / (k * Math.max(MIN_RATIO, ratios[index]));
+    }
+
+    /**
+     * 在该车速下应该挂几挡（自动挡用）：**从最低挡往上**找第一个能容下车速的挡。
+     *
+     * <p>必须是低→高。反过来（高→低）会得到相反的结果：车速 0 时所有挡都"容得下"，
+     * 从最高挡开始找就会直接返回最高挡 —— 上车默认挂到 5/6 挡、然后一降挡转速被拉高，
+     * 全是这个符号写反造成的。
+     */
+    public static int gearForSpeed(VehicleEntity vehicle, double absKmh) {
+        float[] ratios = of(vehicle);
+        for (int i = 0; i < ratios.length; i++) {
+            if (absKmh <= topSpeedOf(vehicle, i)) {
+                return i;
+            }
+        }
+        return ratios.length - 1;
+    }
+
+    /** 当前挡位对应的转速（不含怠速/油门修正，钳在 [怠速, 红线]）。 */
+    public static float rpmAt(VehicleEntity vehicle, double absKmh, int gear) {
+        VehicleAudioSpec spec = VehiclePowertrain.specFor(vehicle);
+        return Math.max(spec.idleRpm(), Math.min(spec.maxRpm(), rpmRaw(vehicle, absKmh, gear)));
+    }
+
+    /**
+     * 纯齿比转速：{@code k × 车速 × 齿比}，**不**做怠速托底。
+     * 拖挡判定就靠它 —— 挂高挡跑低速时它会远低于怠速，说明发动机被负载拽住了。
+     */
+    public static float rpmRaw(VehicleEntity vehicle, double absKmh, int gear) {
+        VehicleAudioSpec spec = VehiclePowertrain.specFor(vehicle);
+        float[] ratios = of(vehicle);
+        int index = Math.max(0, Math.min(ratios.length - 1, gear));
+        float ratio = Math.max(MIN_RATIO, Math.min(MAX_RATIO, ratios[index]));
+        return Math.min(spec.maxRpm(), k(vehicle) * (float) absKmh * ratio);
+    }
+
+    /** 该挡的限速系数：顶速 / 整车顶速（1 挡最小，末挡 = 1）。 */
+    public static float speedFactorOf(VehicleEntity vehicle, int gear) {
+        float[] ratios = of(vehicle);
+        int index = Math.max(0, Math.min(ratios.length - 1, gear));
+        float last = ratios[ratios.length - 1];
+        return Math.max(0.05f, Math.min(1f, last / Math.max(MIN_RATIO, ratios[index])));
+    }
+
+    public static void clear() {
+        CACHE.clear();
+    }
+}

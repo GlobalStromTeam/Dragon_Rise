@@ -48,6 +48,29 @@ public final class VehiclePowertrain {
         return tracked ? VehicleAudioSpec.TRACK : VehicleAudioSpec.WHEEL;
     }
 
+    /**
+     * 载具数据里的 {@code EngineInfo.Increment}：油门每 tick 的增量，越大加速越"猛"。
+     * 转速的上升速度按它缩放（以默认值 0.02 为 1.0 倍）。
+     */
+    public static float increment(VehicleEntity vehicle) {
+        EngineInfo info = vehicle.getEngineInfo();
+        float inc = info == null ? DEFAULT_INCREMENT : info.getIncrement();
+        return inc > 0f ? inc : DEFAULT_INCREMENT;
+    }
+
+    /** SBW 的 {@code EngineInfo.Increment} 默认值 */
+    public static final float DEFAULT_INCREMENT = 0.02f;
+
+    /** 低于怠速的这个比例就算熄火（普通 0.45、进阶 0.65） */
+    public static final float STALL_RATIO = 0.45f;
+    /** 进阶模式的熄火线：怠速的 65%，比普通模式高一截，动辄就灭 */
+    public static final float STALL_RATIO_HARDCORE = 0.65f;
+
+    /** 当前模式下的熄火线比例。 */
+    public static float stallRatio() {
+        return AdvancedDriving.isHardcore() ? STALL_RATIO_HARDCORE : STALL_RATIO;
+    }
+
     /** 载具数据里的 {@code EngineInfo.MaxForwardSpeedRate}（格/tick）——整条曲线的速度基准。 */
     public static float maxForwardSpeedRate(VehicleEntity vehicle) {
         EngineInfo info = vehicle.getEngineInfo();
@@ -75,6 +98,15 @@ public final class VehiclePowertrain {
      * 用「1.5 km/h」作静止阈值，与音效层的判定保持一致。
      */
     public static boolean isReverse(VehicleEntity vehicle) {
+        // 高级模式：挂到 R 槽位就是倒挡，挂前进挡/N 就不是
+        int slot = AdvancedDriving.manualSlot(vehicle);
+        if (slot == AdvancedDriving.SLOT_REVERSE) {
+            return true;
+        }
+        if (slot >= 0 || slot == AdvancedDriving.SLOT_NEUTRAL) {
+            return false;
+        }
+
         double kmh = signedMps(vehicle) * 3.6;
         if (Math.abs(kmh) >= 1.5) {
             return kmh < 0;
@@ -100,11 +132,21 @@ public final class VehiclePowertrain {
      * 同一车速下挡位低 → {@link #instantRpm} 算出来的转速就高，形成"爬坡降挡拉高转"。
      */
     public static int instantGear(VehicleEntity vehicle) {
-        VehicleAudioSpec spec = specFor(vehicle);
+        // 高级模式：手动槽位优先。N(-1) 与 R(-2) 都按 0 挡算，转速另由 instantRpm 处理
+        int slot = AdvancedDriving.manualSlot(vehicle);
+        if (slot >= 0) {
+            return slot;
+        }
+        if (slot == AdvancedDriving.SLOT_NEUTRAL || slot == AdvancedDriving.SLOT_REVERSE) {
+            return 0;
+        }
+
         double mps = signedMps(vehicle);
         float absKmh = (float) Math.abs(mps * 3.6);
         boolean reverse = isReverse(vehicle);
-        int gear = spec.gearFor(absKmh, topKmh(vehicle), reverse);
+
+        // 齿比模型：自动挡位 = 当前车速还没超过其顶速的最高挡
+        int gear = VehicleGearRatio.gearForSpeed(vehicle, absKmh);
         if (!reverse) {
             int drop = VehicleAudioSpec.climbDownShift(slope(vehicle));
             gear = Math.max(0, gear - drop);
@@ -124,11 +166,141 @@ public final class VehiclePowertrain {
     /** 由当前状态直接算出的转速（不等插值），已包含爬坡降挡带来的高转。 */
     public static float instantRpm(VehicleEntity vehicle) {
         VehicleAudioSpec spec = specFor(vehicle);
+
+        // 空挡：只有油门在拉转速（怠速 + 油门偏置），车速不参与
+        if (AdvancedDriving.manualSlot(vehicle) == AdvancedDriving.SLOT_NEUTRAL) {
+            // 空挡轰油：怠速 → 红线，全行程
+            float idle = spec.idleRpm();
+            return Math.min(spec.maxRpm(),
+                    idle + Math.abs(vehicle.getPower()) * (spec.maxRpm() - idle));
+        }
+
         double mps = signedMps(vehicle);
         float absKmh = (float) Math.abs(mps * 3.6);
-        boolean reverse = isReverse(vehicle);
+        float throttle = Math.abs(vehicle.getPower());
+
+        // 静止 + 没给油：发动机空载怠速。挂再高的挡也不会被拖死，
+        // 只有踩下油门、负载真正压上来才会拖挡熄火。
+        if (absKmh < 1.5f && throttle < 0.05f) {
+            return spec.idleRpm();
+        }
+
         int gear = instantGear(vehicle);
-        return spec.rpmFor(absKmh, topKmh(vehicle), gear, reverse, Math.abs(vehicle.getPower()));
+        int gears = Math.max(1, spec.forwardGears());
+        float gearNorm = gears <= 1 ? 0f : (float) Math.max(0, gear) / (gears - 1);
+        float idle = spec.idleRpm();
+
+        // 纯齿比转速：挂高挡跑低速时会远低于怠速（比如 6 挡 3 km/h 只有 260 转）
+        float ratioRpm = VehicleGearRatio.rpmRaw(vehicle, absKmh, gear);
+
+        // 怠速托底按挡位平方衰减：1 挡 1000 转完全托住（起步靠离合滑摩），
+        // 2 挡 640、3 挡 360、4 挡 160、5/6 挡几乎为 0 —— 高挡低速直接被拽到怠速以下
+        // 进阶模式用三次方，托底掉得更快 —— 同样挂 3 挡，普通模式还算能走，进阶模式已经拖死
+        float lugFactor = AdvancedDriving.isHardcore()
+                ? (1f - gearNorm) * (1f - gearNorm) * (1f - gearNorm)
+                : (1f - gearNorm) * (1f - gearNorm);
+        float floor = idle * lugFactor;
+
+        // 油门只能小幅帮忙（滑摩），高挡救不回来
+        float throttleHelp = throttle * spec.throttleRpmBoost() * lugFactor * 0.5f;
+
+        return Math.min(spec.maxRpm(), Math.max(ratioRpm, floor) + throttleHelp);
+    }
+
+    /**
+     * 挡位限速系数：第 i 挡的最高车速 = 顶速 × (i+1)/前进挡数。
+     * 与 {@code gearFor} 的分段完全一致，所以自动挡下它不会限制任何东西（车速本来就落在那一段里），
+     * 但手动挂低挡时会把车速按死在该挡上限。
+     */
+    public static float gearSpeedFactor(VehicleEntity vehicle) {
+        VehicleAudioSpec spec = specFor(vehicle);
+        int gears = Math.max(1, spec.forwardGears());
+
+        // 空挡：踩油门也不推车（0 系数 → 速度目标 0）
+        if (AdvancedDriving.manualSlot(vehicle) == AdvancedDriving.SLOT_NEUTRAL) {
+            return 0f;
+        }
+        if (isReverse(vehicle)) {
+            return (1.2f) / gears;
+        }
+        int gear = Math.max(0, Math.min(gears - 1, instantGear(vehicle)));
+        // 齿比模型：该挡顶速 / 整车顶速。留 12% 余量让车速能越过分界，自动挡才不会卡在挡顶。
+        return Math.min(1f, VehicleGearRatio.speedFactorOf(vehicle, gear) * 1.12f);
+    }
+
+    /** 当前挡位内的车速进度（0 = 刚到落点，1 = 到该挡顶）。 */
+    public static double gearProgress(VehicleEntity vehicle) {
+        double kmh = Math.abs(signedMps(vehicle) * 3.6);
+        int gear = Math.max(0, instantGear(vehicle));
+
+        double top = VehicleGearRatio.topSpeedOf(vehicle, gear);
+        double bottom = gear <= 0 ? 0.0 : VehicleGearRatio.topSpeedOf(vehicle, gear - 1);
+        double p = (kmh - bottom) / Math.max(1.0e-3, top - bottom);
+        return Math.max(0.0, Math.min(1.0, p));
+    }
+
+    /**
+     * 扭矩系数 —— **挂错挡的惩罚就靠它**。
+     *
+     * <pre>
+     *   torque = 0.15 + 0.85 × 挡内车速进度 + (1 - 挡位归一化) × 0.50
+     * </pre>
+     *
+     * 三项分别代表：
+     * <ul>
+     *   <li><b>基础负载</b> 0.15：挂上挡就有最低推力；</li>
+     *   <li><b>车速进度</b>：车速没起来就是"拖挡"，越接近挡顶越有劲；</li>
+     *   <li><b>低挡补偿</b>：1 挡 +0.50 保证起步有力，6 挡 +0 挂高挡起步必肉。</li>
+     * </ul>
+     * 所以从 1 挡直接跳到 5 挡时，车速远在该挡落点之下 → 进度 ≈ 0 → 扭矩只剩 0.25 左右，
+     * 车几乎推不动，必须降回匹配的挡位才有劲。
+     */
+    public static float torqueFactor(VehicleEntity vehicle) {
+        VehicleAudioSpec spec = specFor(vehicle);
+        int gears = Math.max(1, spec.forwardGears());
+        int gear = Math.max(0, Math.min(gears - 1, instantGear(vehicle)));
+        float gearNorm = gears <= 1 ? 0f : (float) gear / (gears - 1);
+
+        // 用「当前挡下的实际转速」衡量负载，而不是车速进度：
+        // 进度模型有个致命死锁 —— 在挡位分界前一点升挡，新挡的进度算出来是 0，
+        // 扭矩掉到最低，目标车速低于当前车速，车就永远卡在那个速度上不去。
+        // 转速模型没有这个问题：只要转速没低到怠速，扭矩就还在，车会慢慢爬出这个挡。
+        float rpmNorm = (instantRpm(vehicle) - spec.idleRpm())
+                / Math.max(1f, spec.maxRpm() - spec.idleRpm());
+        rpmNorm = Math.max(0f, Math.min(1f, rpmNorm));
+
+        // 低挡补偿用三次方：1 挡 +0.55，2 挡 +0.28，3 挡 +0.14……6 挡 +0
+        double lowGearBonus = Math.pow(1.0 - gearNorm, 3.0) * 0.55;
+
+        float value = (float) (0.10 + 0.90 * Math.sqrt(rpmNorm) + lowGearBonus);
+        return Math.max(0.10f, Math.min(1f, value));
+    }
+
+    /**
+     * 是否熄火：手动挡、挂着前进挡、转速被拖到熄火线以下。
+     *
+     * <p>纯函数（只看同步量），两端算出来一致 —— 客户端用它静音，服务端用它切掉推力，
+     * 否则会出现"引擎已经死了、车还在自己往前爬"。
+     */
+    public static boolean isStalled(VehicleEntity vehicle) {
+        int slot = AdvancedDriving.manualSlot(vehicle);
+        if (slot < 0) {
+            return false;   // 自动挡由 controller 选挡，不会进熄火区间
+        }
+        VehicleAudioSpec spec = specFor(vehicle);
+        return instantRpm(vehicle) < spec.idleRpm() * stallRatio();
+    }
+
+    /** 动力总成对 SBW「最大前进速率」的总缩放：挡位限速 × 扭矩系数。 */
+    public static float drivetrainFactor(VehicleEntity vehicle) {
+        EngineType type = vehicle.computed().getEngineType();
+        if (type != EngineType.TRACK && type != EngineType.WHEEL) {
+            return 1f;
+        }
+        if (isStalled(vehicle)) {
+            return 0f;   // 熄火：一点推力都不给，车只能滑行甚至停住
+        }
+        return gearSpeedFactor(vehicle) * torqueFactor(vehicle);
     }
 
     /** 转速决定的转向速度倍率（怠速 ~ 红线）；非地面载具恒为 1。 */

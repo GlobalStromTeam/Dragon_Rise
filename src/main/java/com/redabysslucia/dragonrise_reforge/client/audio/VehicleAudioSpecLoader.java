@@ -51,6 +51,8 @@ public final class VehicleAudioSpecLoader extends SimpleJsonResourceReloadListen
     private static final String LOG_TAG = "[DR-AUDIO]";
 
     private static final Map<ResourceLocation, VehicleAudioSpec> SPECS = new ConcurrentHashMap<>();
+    /** 齿比表（可选，长度 = 前进挡数；缺省按 forward_gears 生成等比） */
+    private static final Map<ResourceLocation, float[]> RATIOS = new ConcurrentHashMap<>();
     private static volatile int revision;
     private static volatile int customCount;
 
@@ -71,6 +73,7 @@ public final class VehicleAudioSpecLoader extends SimpleJsonResourceReloadListen
     protected void apply(Map<ResourceLocation, JsonElement> data, ResourceManager resourceManager,
                          ProfilerFiller profiler) {
         Map<ResourceLocation, VehicleAudioSpec> parsed = new HashMap<>();
+        Map<ResourceLocation, float[]> parsedRatios = new HashMap<>();
         int invalid = 0;
 
         for (Map.Entry<ResourceLocation, JsonElement> entry : data.entrySet()) {
@@ -86,7 +89,12 @@ public final class VehicleAudioSpecLoader extends SimpleJsonResourceReloadListen
 
             ResourceLocation id = vehicleId(json, entry.getKey());
             try {
-                parsed.put(id, parse(json, block));
+                VehicleAudioSpec spec = parse(json, block);
+                parsed.put(id, spec);
+                float[] ratios = parseRatios(block, spec.forwardGears());
+                if (ratios != null) {
+                    parsedRatios.put(id, ratios);
+                }
             } catch (RuntimeException ex) {
                 invalid++;
                 LOGGER.warn("{} 载具 {} 的 EngineAudio 配置无效，回退该传动类型的默认参数：{}",
@@ -96,6 +104,8 @@ public final class VehicleAudioSpecLoader extends SimpleJsonResourceReloadListen
 
         SPECS.clear();
         SPECS.putAll(parsed);
+        RATIOS.clear();
+        RATIOS.putAll(parsedRatios);
         customCount = parsed.size();
         revision++;
 
@@ -112,6 +122,11 @@ public final class VehicleAudioSpecLoader extends SimpleJsonResourceReloadListen
         return vehicleId == null ? null : SPECS.get(vehicleId);
     }
 
+    /** 载具自定义齿比（JSON 的 {@code EngineAudio.ratios}）；没写返回 {@code null}。 */
+    public static float[] ratios(ResourceLocation vehicleId) {
+        return vehicleId == null ? null : RATIOS.get(vehicleId);
+    }
+
     public static int revision() {
         return revision;
     }
@@ -122,8 +137,36 @@ public final class VehicleAudioSpecLoader extends SimpleJsonResourceReloadListen
 
     public static void clear() {
         SPECS.clear();
+        RATIOS.clear();
         customCount = 0;
         revision++;
+    }
+
+    /**
+     * 解析 {@code ratios} 数组：只取前 {@code forwardGears} 个正数，长度不足或非法返回 {@code null}
+     * （让调用方走等比兜底）。
+     */
+    private static float[] parseRatios(JsonObject block, int forwardGears) {
+        JsonElement element = getAny(block, "ratios", "Ratios", "gear_ratios", "GearRatios");
+        if (element == null || !element.isJsonArray()) {
+            return null;
+        }
+        int gears = Math.max(1, forwardGears);
+        float[] raw = new float[element.getAsJsonArray().size()];
+        int count = 0;
+        for (JsonElement item : element.getAsJsonArray()) {
+            if (item != null && item.isJsonPrimitive() && item.getAsJsonPrimitive().isNumber()) {
+                float value = Math.abs(item.getAsFloat());
+                if (Float.isFinite(value) && value > 0.05f) {
+                    raw[count++] = value;
+                }
+            }
+        }
+        if (count < gears) {
+            LOGGER.warn("{} EngineAudio.ratios 只有 {} 个有效值，少于前进挡数 {}，改用等比兜底", LOG_TAG, count, gears);
+            return null;
+        }
+        return java.util.Arrays.copyOf(raw, gears);
     }
 
     // ------------------------------------------------------------------ 解析

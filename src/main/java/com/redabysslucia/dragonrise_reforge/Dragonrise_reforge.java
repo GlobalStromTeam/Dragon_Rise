@@ -40,6 +40,20 @@ public class Dragonrise_reforge {
         ModParticleTypes.REGISTRY.register(bus);
         DragonVehicleDeployer.register(bus);
 
+        // 配置：客户端（玩家自己开高级模式）+ 服务端（管理员强制策略）
+        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(
+                net.minecraftforge.fml.config.ModConfig.Type.CLIENT,
+                com.redabysslucia.dragonrise_reforge.config.DragonriseConfig.CLIENT_SPEC);
+        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(
+                net.minecraftforge.fml.config.ModConfig.Type.SERVER,
+                com.redabysslucia.dragonrise_reforge.config.DragonriseConfig.SERVER_SPEC);
+
+        // 配置界面：Forge 不会自动生成，必须自己注册工厂，否则 Mod 列表里的"配置"按钮是灰的
+        net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(
+                net.minecraftforge.client.ConfigScreenHandler.ConfigScreenFactory.class,
+                () -> new net.minecraftforge.client.ConfigScreenHandler.ConfigScreenFactory(
+                        (mc, parent) -> new com.redabysslucia.dragonrise_reforge.client.DragonriseConfigScreen(parent)));
+
         bus.addListener(this::commonSetup);
         bus.addListener(this::setupClient);
 

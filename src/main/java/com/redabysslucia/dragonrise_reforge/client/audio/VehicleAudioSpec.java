@@ -53,7 +53,19 @@ public record VehicleAudioSpec(
         String sound) {
 
     /** {@code MaxForwardSpeedRate}（格/tick）→ km/h：20 tick/s × 3.6，再乘 0.85 的实际达成率 */
-    public static final double RATE_TO_KMH = 20.0 * 3.6 * 0.85;
+    /**
+     * 把 {@code MaxForwardSpeedRate}（格/tick）换算成实际稳态车速（km/h）。
+     *
+     * <p>系数来自 SBW 源码 {@code VehicleEngineUtils.trackEngine}（wheelEngine 同）：
+     * <pre>
+     *   每 tick: deltaMovement += view * 0.15 * targetSpeed * power
+     *   地面摩擦: deltaMovement *= f0,  f0 = 0.54 + 0.25 * |v̂ · view|
+     * </pre>
+     * 稳态解 {@code v = 0.15 * f0 / (1 - f0) * targetSpeed * power}；
+     * 正中直行时 f0 = 0.79 → 系数 **0.5643**。
+     * （旧值用的 0.85 是早期估的，会让转速表只到 2000 —— 车其实跑不到那么快。）
+     */
+    public static final double RATE_TO_KMH = 20.0 * 3.6 * 0.5643;
     /** 没有 EngineInfo 时的兜底顶速（km/h） */
     public static final double FALLBACK_TOP_KMH = 52.0;
 
@@ -91,12 +103,12 @@ public record VehicleAudioSpec(
 
     /** 履带默认：1000~3000 转，6 前 1 倒，0.7~1.2 音高，音效 tank_engine_high */
     public static final VehicleAudioSpec TRACK = new VehicleAudioSpec(
-            1000f, 3000f, 6, 1, 0.7f, 1.2f, 300f, 1500f, 225f, 0.35f, 0.25f,
+            1000f, 3000f, 6, 1, 0.7f, 1.2f, 600f, 1500f, 225f, 0.35f, 0.25f,
             "dragonrise_reforge:tank_engine_high");
 
     /** 轮式默认：800~7000 转，5 前 1 倒，音高锚点同上；音效统一用 3057 这条循环 */
     public static final VehicleAudioSpec WHEEL = new VehicleAudioSpec(
-            800f, 7000f, 5, 1, 0.7f, 1.2f, 300f, 1500f, 225f, 0.30f, 0.30f,
+            800f, 7000f, 5, 1, 0.7f, 1.2f, 600f, 1500f, 225f, 0.30f, 0.30f,
             "dragonrise_reforge:wheel_engine_3057");
 
     public VehicleAudioSpec {
@@ -145,7 +157,15 @@ public record VehicleAudioSpec(
         return Math.max(0, Math.min(this.forwardGears - 1, gear));
     }
 
-    /** 车速 + 挡位 + 油门 → 转速。 */
+    /**
+     * 车速 + 挡位 + 油门 → 转速。
+     *
+     * <pre>
+     *   scale = max(车速进度, 油门)        // 任一拉满就到顶
+     *   rpm   = 落点 + (红线 - 落点) × scale
+     * </pre>
+     * 油门踩死时任何挡位都能拉到红线（1 挡原地也能到 3000），不再被"这挡的车速进度"卡住。
+     */
     public float rpmFor(double absKmh, double topKmh, int gear, boolean reverse, float power) {
         double span = Math.max(0.5, gearSpan(topKmh));
         double gearBottom = reverse ? 0.0 : span * Math.max(0, gear);
@@ -154,9 +174,14 @@ public record VehicleAudioSpec(
         double lower = shiftDownRpmFor(gear, reverse);
 
         double progress = clamp((absKmh - gearBottom) / Math.max(1.0e-3, gearTop - gearBottom), 0.0, 1.0);
-        double fromSpeed = lower + (this.maxRpm - lower) * progress;
-        double fromThrottle = this.idleRpm + Math.max(0f, Math.min(1.2f, power)) * this.throttleRpmBoost;
-        return (float) clamp(Math.max(fromSpeed, fromThrottle), this.idleRpm, this.maxRpm);
+        double throttle = clamp(Math.max(0f, Math.min(1.2f, power)), 0.0, 1.0);
+
+        // 油门踩满 → 任何挡位都能拉到红线，不受"这挡的车速进度"限制。
+        // 取两者最大值而不是加权：加权会让 1 挡原地地板油永远停在 (落点 + 45% 区间)。
+        double scale = Math.max(progress, throttle);
+
+        double rpm = lower + (this.maxRpm - lower) * scale;
+        return (float) clamp(rpm, this.idleRpm, this.maxRpm);
     }
 
     /**

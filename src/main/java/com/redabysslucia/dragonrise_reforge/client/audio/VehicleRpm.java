@@ -39,8 +39,14 @@ public final class VehicleRpm {
 
     /** 参与推进的最大距离（格），更远听不到也就不必算 */
     private static final double MAX_TRACK_DISTANCE_SQR = 96.0 * 96.0;
-    /** 转速插值系数（每 tick） */
-    private static final float RPM_LERP = 0.12f;
+    /** 转速上升插值：1 挡最猛（0.45），最高挡最稳（0.18），按挡位线性过渡 */
+    private static final float RPM_LERP_UP_LOW = 0.45f;
+    private static final float RPM_LERP_UP_HIGH = 0.18f;
+    /** 以上系数还要乘「载具 Increment / 默认 Increment」的缩放，并夹在这个区间里 */
+    private static final float RPM_LERP_UP_MIN = 0.05f;
+    private static final float RPM_LERP_UP_MAX = 0.85f;
+    /** 转速回落的插值系数（每 tick）：松油门掉得慢，像真车有惯性 */
+    private static final float RPM_LERP_DOWN = 0.10f;
     /** 换挡瞬间的插值系数：让音高干脆地砸到落点再爬（0.35 太黏，2~3 tick 内到位） */
     private static final float RPM_LERP_SHIFT = 0.45f;
     /** 进空挡（换挡过渡 / 静止）时掉到怠速的插值系数：0.4 s 内要掉到怠速附近，得快 */
@@ -79,6 +85,10 @@ public final class VehicleRpm {
     private String gearLabel = "N";
     /** 刚出空挡的剩余 tick（用快速爬升的插值系数） */
     private int recoverTicks;
+    /** 载具 EngineInfo.Increment 相对默认值(0.02)的倍数，用来缩放转速上升速度 */
+    private float incrementScale = 1f;
+    /** 熄火：转速被拖到熄火线以下，发动机停转（无状态，每 tick 重算） */
+    private boolean stalled;
     private boolean reverse;
     private float volume = DEFAULT_VOLUME;
     /** 音量基准（载具配置的 EngineSoundVolume），诊断用 */
@@ -134,6 +144,9 @@ public final class VehicleRpm {
         boolean tracked = type == EngineType.TRACK;
 
         this.power = Mth.clamp(vehicle.getPower(), -1.2f, 1.2f);
+        // 转速上升速度跟载具数据里的 Increment 走：加速猛的车，转速也爬得猛
+        this.incrementScale = Mth.clamp(
+                VehiclePowertrain.increment(vehicle) / VehiclePowertrain.DEFAULT_INCREMENT, 0.35f, 3.0f);
         double mps = VehiclePowertrain.signedMps(vehicle);
         this.signedKmh = (float) (mps * 3.6);
         float absKmh = Math.abs(this.signedKmh);
@@ -177,9 +190,20 @@ public final class VehicleRpm {
             target = this.spec.idleRpm()
                     + Math.abs(this.power) * this.spec.throttleRpmBoost();
         } else {
-            target = this.spec.rpmFor(absKmh, this.topKmh, this.gear, this.reverse, Math.abs(this.power));
-            // 转向负载：满舵把怠速以上的转速压掉 steerDroop（默认 35%）
-            target = this.spec.applySteerLoad(target, this.steer);
+            // 必须跟 HUD / 物理用同一个函数：齿比模型 + 拖挡托底都在 instantRpm 里，
+            // 这里再走旧的 rpmFor 就会出现"物理已经熄火、声音还在 3000 转"。
+            target = VehiclePowertrain.instantRpm(vehicle);
+            if (target > 0f) {
+                // 转向负载：满舵把怠速以上的转速压掉 steerDroop（默认 35%）
+                target = this.spec.applySteerLoad(target, this.steer);
+            }
+        }
+
+        // ── 熄火判定：无状态，与服务端同一套条件 ──
+        // 只要还挂在"拖不动"的挡上就立刻熄火；一降回合适的挡，转速目标立刻恢复 → 自动重新点火。
+        this.stalled = VehiclePowertrain.isStalled(vehicle);
+        if (this.stalled) {
+            target = 0f;
         }
 
         boolean shifted = this.gear != previousGear || this.reverse != previousReverse;
@@ -192,11 +216,23 @@ public final class VehicleRpm {
         } else if (this.recoverTicks > 0) {
             lerp = RPM_LERP_RECOVER;
         } else {
-            lerp = shifted ? RPM_LERP_SHIFT : RPM_LERP;
+            // 非对称插值：往上冲得快（且挡位越低越快），往下掉得慢
+            if (shifted) {
+                lerp = RPM_LERP_SHIFT;
+            } else if (target > this.rpm) {
+                lerp = lerpUpForGear(this.gear);
+            } else {
+                lerp = RPM_LERP_DOWN;
+            }
         }
 
         this.rpmO = this.rpm;
-        this.rpm = Mth.lerp(lerp, this.rpm, target);
+        if (this.stalled) {
+            // 灭车：转速当拍归零，不再走 lerp —— 熄火就该是"瞬间停转"，不是慢慢滑下去
+            this.rpm = 0f;
+        } else {
+            this.rpm = Mth.lerp(lerp, this.rpm, target);
+        }
 
         // 音量基准必须用「静态」的 EngineInfo.EngineSoundVolume，
         // 不能用 VehicleEntity#getEngineSoundVolume()：它对 Track 返回
@@ -205,7 +241,8 @@ public final class VehicleRpm {
         // 音量会被乘成 0.03 × 0.73 ≈ 0.02，等于静音。
         float base = staticVolume(vehicle);
         this.volumeBase = base;
-        this.volume = Math.min(1f, base * (0.85f + 0.15f * Mth.clamp(Math.abs(this.power), 0f, 1f))
+        this.volume = this.stalled ? 0f
+                : Math.min(1f, base * (0.85f + 0.15f * Mth.clamp(Math.abs(this.power), 0f, 1f))
                 * (1f + STEER_VOLUME_GAIN * this.steer));
 
         this.sound = resolveSound(vehicle, tracked);
@@ -279,6 +316,22 @@ public final class VehicleRpm {
     }
 
     /** 转向强度 0~1（0 = 直行，1 = 满舵），诊断用。 */
+    /**
+     * 低挡转速上冲系数：1 挡 0.45、最高挡 0.18，
+     * 再乘上载具自己的 {@code EngineInfo.Increment} 缩放（0.02 为 1.0 倍）。
+     */
+    private float lerpUpForGear(int gear) {
+        int gears = Math.max(1, this.spec.forwardGears());
+        float gearNorm = Mth.clamp((float) Math.max(0, gear) / Math.max(1, gears - 1), 0f, 1f);
+        float base = RPM_LERP_UP_LOW - (RPM_LERP_UP_LOW - RPM_LERP_UP_HIGH) * gearNorm;
+        return Mth.clamp(base * this.incrementScale, RPM_LERP_UP_MIN, RPM_LERP_UP_MAX);
+    }
+
+    /** 是否处于熄火状态（转速 0、静音）。 */
+    public boolean isStalled() {
+        return this.stalled;
+    }
+
     public float steer() {
         return this.steer;
     }

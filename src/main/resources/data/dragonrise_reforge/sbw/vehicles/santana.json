@@ -56,6 +56,10 @@
     }
   ],
   "EngineType": "Wheel",
+  "EngineAudio": {
+    "sound": "dragonrise_reforge:wheel_engine_3057",
+    "ratios": [3.45, 2.70, 2.03, 1.45, 1.05]
+  },
   "EngineInfo": {
     "Buoyancy": 0,
     "EnergyCostRate": 64,
@@ -63,7 +67,7 @@
     "WheelDifferential": -0.3,
     "MaxForwardSpeedRate": 1.55,
     "MaxBackwardSpeedRate": 0.35,
-    "Increment": 0.015,
+    "Increment": 0.008,
     "Decrement": 0.1,
     "SteeringSpeed": 0.13,
     "EngineSoundVolume": 0.6

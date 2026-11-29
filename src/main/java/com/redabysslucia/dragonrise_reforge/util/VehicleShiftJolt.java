@@ -73,6 +73,8 @@ public final class VehicleShiftJolt {
                 tick(vehicle);
                 // 滑行兜底：和顿挫共用一次实体遍历
                 VehicleCoast.tick(vehicle);
+                // 进阶模式的发动机磨损（普通模式内部直接 return）
+                EngineWear.tickOne(vehicle);
             }
         }
     }

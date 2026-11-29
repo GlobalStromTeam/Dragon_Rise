@@ -47,8 +47,7 @@ public final class VehicleAudioManager {
     private static final Map<Integer, MovementLoopSound> MOVEMENT = new HashMap<>();
     /** 每辆车上一个 tick 的物理挡位 key，用来触发换挡咔哒 */
     private static final Map<Integer, Integer> LAST_GEAR_KEY = new HashMap<>();
-    /** 本地玩家上一 tick 坐的载具 id，用来触发上车启动音 */
-    private static int lastRiddenVehicleId = Integer.MIN_VALUE;
+
     private static final Set<Integer> BUDGET = new HashSet<>();
     private static int budgetCooldown;
     private static int diagCooldown = DIAG_INTERVAL_TICKS;
@@ -69,7 +68,13 @@ public final class VehicleAudioManager {
         ensure(vehicle);
     }
 
-    /** 无状态发声判定：玩家在车内 / 有乘客 / 给油 / 还在滑行，任一成立即响。 */
+    /**
+     * 无状态发声判定：只有"有人在车上"或"油门还在给"才响。
+     *
+     * <p>**故意不看车速**：无人载具被撞、被推、溜坡时照样会有 {@code DeltaMovement}，
+     * 但它没有在烧油，不该有发动机声——之前就是靠"速度 > 0.02"这条把静止的无人车也点燃了。
+     * 玩家自己在车里松油门滑行的情况由第一条（骑乘）覆盖，不会漏掉。
+     */
     public static boolean shouldBeHeard(VehicleEntity vehicle) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null && mc.player.getVehicle() == vehicle) {
@@ -78,10 +83,7 @@ public final class VehicleAudioManager {
         if (!vehicle.getPassengers().isEmpty()) {
             return true;
         }
-        if (Math.abs(vehicle.getPower()) > 0.01f) {
-            return true;
-        }
-        return vehicle.getDeltaMovement().horizontalDistance() > MOVING_EPSILON;
+        return Math.abs(vehicle.getPower()) > 0.01f;
     }
 
     public static boolean isInBudget(int entityId) {
@@ -93,8 +95,6 @@ public final class VehicleAudioManager {
             clear();
             return;
         }
-
-        tickMountEdge(mc);
 
         ENGINES.entrySet().removeIf(entry -> entry.getValue().isStopped());
         MOVEMENT.entrySet().removeIf(entry -> entry.getValue().isStopped());
@@ -126,29 +126,6 @@ public final class VehicleAudioManager {
         MOVEMENT.clear();
         LAST_GEAR_KEY.clear();
         BUDGET.clear();
-        lastRiddenVehicleId = Integer.MIN_VALUE;
-    }
-
-    /**
-     * 本地玩家坐上一辆地面载具的那一 tick，播一次引擎启动音。
-     * 用「坐骑 id 变化」判定，比 SBW 的引擎启动边沿更贴近"上车"这个动作。
-     */
-    private static void tickMountEdge(Minecraft mc) {
-        int riddenId = Integer.MIN_VALUE;
-        if (mc.player != null && mc.player.getVehicle() instanceof VehicleEntity vehicle
-                && isGroundVehicle(vehicle)) {
-            riddenId = vehicle.getId();
-        }
-        if (riddenId == lastRiddenVehicleId) {
-            return;
-        }
-        lastRiddenVehicleId = riddenId;
-        if (riddenId == Integer.MIN_VALUE) {
-            return;
-        }
-        if (mc.level.getEntity(riddenId) instanceof VehicleEntity vehicle) {
-            playOneShot(vehicle, "vehicle_engine_start", 0.9f, 1.0f);
-        }
     }
 
     /** 换挡咔哒：物理挡位一变就播一次，事件里配了 3 个 sample，游戏自己随机挑一个。 */
@@ -227,6 +204,7 @@ public final class VehicleAudioManager {
         int id = vehicle.getId();
         EngineLoopSound engine = ENGINES.get(id);
         if (engine != null && !engine.isStopped()) return;
+
         if (!shouldBeHeard(vehicle)) return;
 
         SoundEvent event = VehicleRpm.of(vehicle).sound();

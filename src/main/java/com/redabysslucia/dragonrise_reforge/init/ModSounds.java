@@ -81,6 +81,7 @@ public class ModSounds {
         "m1a2_fire_1p",
         "m1a2_fire_3p",
         "m1a2_fire_3p_far",
+        "engine_damage",
         "gas_turbine_engine",
         "gearbox_shift",
         "m1a2_reload",

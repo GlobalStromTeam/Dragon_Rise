@@ -1562,10 +1562,16 @@ HUD 显示 N 的这 0.6 s 里，音效这边也把转速拉回怠速（`VehicleR
 
 新增一辆燃气轮机：复制上面两行到它的 JSON，或者在 `VehicleAudioSpecLoader` 文档里挑别的键一起覆盖。
 
-#### 上车启动音
+#### 上车启动音（已移除）
 
-本地玩家的坐骑 id 一变（坐上地面载具的那一 tick），播一次 `vehicle_engine_start`。
-判定在 `VehicleAudioManager#tickMountEdge`，用 `VehicleOneShotSound` 播——定位、线性衰减、播完自动回收。
+> **已按反馈去掉**：`tickMountEdge`、`STARTING_UNTIL` 窗口、「启动音播完再起怠速」的时序全部删除，
+> 上车即进入引擎循环音（回到 11.12 之前的行为）。
+>
+> 资源还留着，方便以后反悔：`vehicle_engine_start.ogg`、`sounds.json` 的 `vehicle_engine_start` 条目、
+> `ModSounds` 的注册。要恢复只需在 `VehicleAudioManager#tick` 里重新加一段「坐骑 id 变化 → playOneShot」；
+> 要彻底删掉（连资源和事件），说一声即可。
+>
+> 下面保留原始设计记录，仅供回溯。
 
 #### 履带滚动
 
@@ -1584,4 +1590,108 @@ WHEEL_MOVEMENT_LAYER_ENABLED = false    // 轮式：仍关（轮胎压地声按�
 `VehicleAudioManager#tickShiftSound` 每 tick 比对物理挡位 key，变化就播一次 `gearbox_shift`。
 "随机三选一"交给 MC 的 `sounds.json`：一个事件里配 3 个 `sounds` 条目，播放时游戏自己随机挑；
 代码只负责播事件，不用写随机逻辑。音量 0.55、音高 0.92~1.08 再加一点随机。
+
+
+### 11.18 发声判定：无人车被推不该响
+
+`VehicleAudioManager#shouldBeHeard` 原来有第四条"车速 > 0.02 也算在动"：
+
+```java
+return vehicle.getDeltaMovement().horizontalDistance() > MOVING_EPSILON;   // ← 已删除
+```
+
+结果是**无人载具被撞、被推、溜坡时也会冒出引擎声**——它有 `DeltaMovement`，但并没有在烧油。
+
+现在只保留三条：
+
+| 条件 | 场景 |
+|---|---|
+| 玩家骑在这辆车上 | 自己开着，怠速/滑行都要响 |
+| `!getPassengers().isEmpty()` | 有人在车上，同理会响 |
+| `|getPower()| > 0.01` | 没人但有油门残留（刚下车、引擎余转） |
+
+被推着走的无人车 `POWER == 0` → 返回 false → 已有的循环音按 0.25 的 lerp 淡出，
+下次 `ensureEngineLayer` 也不会再建实例。
+
+`MOVING_EPSILON` 仍保留，因为履带/轮式的**行走层**还在用它判断"车在不在动"
+（履带被动滚动确实该有滚动声，那是另一回事）。
+
+
+### 11.19 载具操作高级模式（手动换挡）
+
+#### 配置
+
+| 端 | 文件 | 键 | 默认 |
+|---|---|---|---|
+| 客户端 | `config/dragonrise_reforge-client.toml` | `driving.advancedDriving` | `false` |
+| 服务端 | `<世界>/serverconfig/dragonrise_reforge-server.toml` | `driving.advancedModePolicy` | `AUTO` |
+
+**Forge 1.20.1 不会自动生成配置界面** —— 只注册 `ForgeConfigSpec` 的话，Mod 列表里的「配置」按钮是**灰的**。
+必须自己注册工厂：
+
+```java
+ModLoadingContext.get().registerExtensionPoint(
+    ConfigScreenHandler.ConfigScreenFactory.class,
+    () -> new ConfigScreenHandler.ConfigScreenFactory(
+            (mc, parent) -> new DragonriseConfigScreen(parent)));
+```
+
+界面是手写的 [DragonriseConfigScreen](src/main/java/com/redabysslucia/dragonrise_reforge/client/DragonriseConfigScreen.java)：
+
+| 元素 | 行为 |
+|---|---|
+| 「载具操作高级模式」按钮 | 点击切换，立即写入 `client.toml`；服务器 FORCE_ON/OFF 时按钮置灰 |
+| 「服务器策略」文字 | 只读，显示 `AUTO / FORCE_ON / FORCE_OFF` 与当前是否生效 |
+| 「完成」 | 返回父界面 |
+
+服务端策略优先级：
+
+```
+FORCE_ON   → 强制开启（客户端配置被忽略）
+FORCE_OFF  → 强制关闭（客户端配置被忽略）
+AUTO       → 听客户端 advancedDriving（默认）
+```
+
+`ModConfig.Type.SERVER` 会被 Forge 自动同步到客户端，所以客户端也能正确显示"被服务器强制"的状态。
+
+#### 高级模式
+
+| 键 | 功能 |
+|---|---|
+| **Shift** | 升一挡 |
+| **Ctrl** | 降一挡 |
+
+开启后前进不再自动换挡（`VehiclePowertrain.instantGear` 优先读手动挡位），倒车仍走自动（倒挡只有一个）。
+手动挡位会立刻影响：音效转速/音高、HUD 挡位、换挡顿挫、转向速度倍率 —— 这些都是读同一个 `instantGear`。
+
+#### 覆盖原版按键
+
+SBW 的输入位（`VehicleEntity#processInput`）：
+
+| bit | 字段 | 原用途 |
+|---:|---|---|
+| 32 | `downInputDown` | **sbw_addition 的慢速模式**（`SlowDriveBridge.apply` 读它，速度 × 0.5） |
+| 256 | `sprintInputDown` | **SBW 原版 Ctrl 加力** |
+
+`mixin/VehicleMovementMessageAdvancedMixin` 在客户端构造 `VehicleMovementMessage` 时把这两个位清掉：
+
+```java
+keys & ~256 & ~32
+```
+
+服务端收到的掩码里就没有加力和慢速了，Shift/Ctrl 完全归高级模式使用。
+
+#### 同步
+
+```
+客户端按键 → AdvancedDriving.applyShift()
+           → 本地 MAP 立即生效
+           → ManualGearMessage(entityId, gear) → 服务端
+           → 服务端 MAP（只接受"自己坐着的那辆车"的报告）
+```
+
+两端都从 `AdvancedDriving.manualGear(vehicle)` 读，所以服务端的换挡顿挫和客户端的音效不会错位。
+
+**端侧隔离**：`AdvancedDriving` 是纯逻辑类（零 `net.minecraft.client.*`），会被服务端的
+`VehiclePowertrain` 调用；按键读取、掩码过滤都放在 `client/AdvancedDrivingClient`。
 
