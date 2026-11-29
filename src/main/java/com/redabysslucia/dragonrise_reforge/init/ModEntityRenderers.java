@@ -1,5 +1,13 @@
 package com.redabysslucia.dragonrise_reforge.init;
 
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.Sba60k2Renderer;
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.Leopard2a7Renderer;
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.KamazTyphoonRenderer;
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.Kozak5Renderer;
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.Ch53ERenderer;
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.SantanaRenderer;
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.Bm13nRenderer;
+
 import com.atsuishio.superbwarfare.client.renderer.entity.GeoVehicleRenderer;
 import com.atsuishio.superbwarfare.client.renderer.projectile.BasicProjectileRenderer;
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.Ef2000Renderer;
@@ -174,6 +182,13 @@ import com.redabysslucia.dragonrise_reforge.client.renderer.ammo.IedRenderer;
 public class ModEntityRenderers {
         @SubscribeEvent
         public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+                event.registerEntityRenderer(ModEntities.SANTANA.get(), SantanaRenderer::new);
+                event.registerEntityRenderer(ModEntities.BM13N.get(), Bm13nRenderer::new);
+                event.registerEntityRenderer(ModEntities.LEOPARD2A7.get(), Leopard2a7Renderer::new);
+                event.registerEntityRenderer(ModEntities.CH53E.get(), Ch53ERenderer::new);
+                event.registerEntityRenderer(ModEntities.KOZAK5.get(), Kozak5Renderer::new);
+                event.registerEntityRenderer(ModEntities.KAMAZ_TYPHOON.get(), KamazTyphoonRenderer::new);
+                event.registerEntityRenderer(ModEntities.SBA60K2.get(), Sba60k2Renderer::new);
                 event.registerEntityRenderer(ModEntities.SU25.get(), GeoVehicleRenderer::new);
                 event.registerEntityRenderer(ModEntities.MIRAGE2000.get(), GeoVehicleRenderer::new);
                 event.registerEntityRenderer(ModEntities.FAB500.get(), BasicProjectileRenderer::new);

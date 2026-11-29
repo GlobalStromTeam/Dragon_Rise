@@ -10,6 +10,9 @@ import net.minecraftforge.registries.RegistryObject;
 public class ModSounds {
     public static final DeferredRegister<SoundEvent> REGISTRY = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, Dragonrise_reforge.MODID);
 
+    public static final RegistryObject<SoundEvent> SANTANA_LOOP = REGISTRY.register("santana_loop", () ->
+            SoundEvent.createVariableRangeEvent(new ResourceLocation(Dragonrise_reforge.MODID, "santana_loop")));
+
     public static final java.util.List<RegistryObject<SoundEvent>> UNIFORM_GEAR_WALK = registerMovementSounds("uniform_gear_walk");
     public static final java.util.List<RegistryObject<SoundEvent>> UNIFORM_GEAR_SPRINT = registerMovementSounds("uniform_gear_sprint");
     /** 落地冲击：独立两条采样（BodyFallDown_1/2），不参与行走/疾跑的变体轮转。 */

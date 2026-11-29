@@ -28,6 +28,7 @@ public class ModNetwork {
         playToClient(com.redabysslucia.dragonrise_reforge.network.message.RemoteSeatSyncMessage.class, com.redabysslucia.dragonrise_reforge.network.message.RemoteSeatSyncMessage::encode, com.redabysslucia.dragonrise_reforge.network.message.RemoteSeatSyncMessage::decode, com.redabysslucia.dragonrise_reforge.network.message.RemoteSeatSyncMessage::handle);
         playToClient(com.redabysslucia.dragonrise_reforge.network.message.MissileLaunchStateMessage.class, com.redabysslucia.dragonrise_reforge.network.message.MissileLaunchStateMessage::encode, com.redabysslucia.dragonrise_reforge.network.message.MissileLaunchStateMessage::decode, com.redabysslucia.dragonrise_reforge.network.message.MissileLaunchStateMessage::handle);
         playToServer(EngineControlPacket.class, EngineControlPacket::encode, EngineControlPacket::decode, EngineControlPacket::handle);
+        playToServer(com.redabysslucia.dragonrise_reforge.network.message.SantanaLightMessage.class, com.redabysslucia.dragonrise_reforge.network.message.SantanaLightMessage::encode, com.redabysslucia.dragonrise_reforge.network.message.SantanaLightMessage::decode, com.redabysslucia.dragonrise_reforge.network.message.SantanaLightMessage::handle);
     }
 
     public static <T> void playToClient(Class<T> messageType, BiConsumer<T, FriendlyByteBuf> encoder, Function<FriendlyByteBuf, T> decoder, BiConsumer<T, Supplier<NetworkEvent.Context>> messageConsumer) {

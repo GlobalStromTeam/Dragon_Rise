@@ -1,5 +1,13 @@
 package com.redabysslucia.dragonrise_reforge.init;
 
+import com.redabysslucia.dragonrise_reforge.entities.SantanaEntity;
+import com.redabysslucia.dragonrise_reforge.entities.Bm13nEntity;
+import com.redabysslucia.dragonrise_reforge.entities.Leopard2a7Entity;
+import com.redabysslucia.dragonrise_reforge.entities.Ch53EEntity;
+import com.redabysslucia.dragonrise_reforge.entities.Kozak5Entity;
+import com.redabysslucia.dragonrise_reforge.entities.KamazTyphoonEntity;
+import com.redabysslucia.dragonrise_reforge.entities.Sba60k2Entity;
+
 import com.atsuishio.superbwarfare.entity.projectile.Mk82Entity;
 import com.redabysslucia.dragonrise_reforge.entities.FixedWingJetEntity;
 import com.redabysslucia.dragonrise_reforge.entities.Ef2000Entity;
@@ -222,6 +230,63 @@ import com.redabysslucia.dragonrise_reforge.entities.IedEntity;
 public class ModEntities {
 
     public static final DeferredRegister<EntityType<?>> REGISTRY = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, Dragonrise_reforge.MODID);
+
+    public static final RegistryObject<EntityType<SantanaEntity>> SANTANA = register("santana",
+            EntityType.Builder.of(SantanaEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512)
+                    .setUpdateInterval(2)
+                    .fireImmune()
+                    .sized(4.0f, 2.9f)
+    );
+
+    public static final RegistryObject<EntityType<Bm13nEntity>> BM13N = register("bm13n",
+            EntityType.Builder.of(Bm13nEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512)
+                    .setUpdateInterval(2)
+                    .fireImmune()
+                    .sized(4.0f, 2.9f)
+    );
+
+    public static final RegistryObject<EntityType<Leopard2a7Entity>> LEOPARD2A7 = register("leopard2a7",
+            EntityType.Builder.<Leopard2a7Entity>of(Leopard2a7Entity::new, MobCategory.MISC)
+                    .setTrackingRange(512)
+                    .setUpdateInterval(2)
+                    .fireImmune()
+                    // 车体 4.37×3.38 格（A4 是 4.27×3.08 → 4.0×2.9 的比例套过来）
+                    .sized(4.1f, 3.2f));
+
+    public static final RegistryObject<EntityType<Ch53EEntity>> CH53E = register("ch53e",
+            EntityType.Builder.of(Ch53EEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512)
+                    .setUpdateInterval(2)
+                    .fireImmune()
+                    .sized(5.6f, 3.6f)
+    );
+
+    public static final RegistryObject<EntityType<Kozak5Entity>> KOZAK5 = register("kozak5",
+            EntityType.Builder.of(Kozak5Entity::new, MobCategory.MISC)
+                    .setTrackingRange(512)
+                    .setUpdateInterval(2)
+                    .fireImmune()
+                    .sized(4.0f, 2.9f)
+    );
+
+    public static final RegistryObject<EntityType<KamazTyphoonEntity>> KAMAZ_TYPHOON = register("kamaz_typhoon",
+            EntityType.Builder.of(KamazTyphoonEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512)
+                    .setUpdateInterval(2)
+                    .fireImmune()
+                    .sized(4.0f, 2.9f)
+    );
+
+    public static final RegistryObject<EntityType<Sba60k2Entity>> SBA60K2 = register("sba60k2",
+            EntityType.Builder.of(Sba60k2Entity::new, MobCategory.MISC)
+                    .setTrackingRange(512)
+                    .setUpdateInterval(2)
+                    .fireImmune()
+                    .sized(4.0f, 2.9f)
+    );
+
 
     public static final RegistryObject<EntityType<IedEntity>> IED = register("ied",
             EntityType.Builder.<IedEntity>of(IedEntity::new, MobCategory.MISC)
