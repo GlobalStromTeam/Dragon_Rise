@@ -43,6 +43,14 @@ public final class VehicleRpm {
     private static final float RPM_LERP = 0.12f;
     /** 换挡瞬间的插值系数：让音高干脆地砸到落点再爬（0.35 太黏，2~3 tick 内到位） */
     private static final float RPM_LERP_SHIFT = 0.45f;
+    /** 进空挡（换挡过渡 / 静止）时掉到怠速的插值系数：0.4 s 内要掉到怠速附近，得快 */
+    private static final float RPM_LERP_NEUTRAL = 0.35f;
+    /** 出空挡后爬回目标转速的插值系数（比常规快，别让加速听起来拖泥带水） */
+    private static final float RPM_LERP_RECOVER = 0.25f;
+    /** 出空挡后保持"快速爬升"的 tick 数 */
+    private static final int RECOVER_TICKS = 8;
+    /** 空挡转速地板的开关：false 时 N 挡沿用物理挡位转速（只剩 HUD 显示 N） */
+    private static final boolean NEUTRAL_IDLE_DIP = true;
     /** 满舵判定：车体每 tick 偏航多少度算"打满方向"（坦克原地转约 1~2°/tick，取 1.2 让中等转向就近满舵） */
     private static final float STEER_FULL_DEG_PER_TICK = 1.2f;
     /** 转向强度的平滑系数（每 tick） */
@@ -69,6 +77,8 @@ public final class VehicleRpm {
     private int gear;
     /** HUD 显示用的挡位文字（可能是 N） */
     private String gearLabel = "N";
+    /** 刚出空挡的剩余 tick（用快速爬升的插值系数） */
+    private int recoverTicks;
     private boolean reverse;
     private float volume = DEFAULT_VOLUME;
     /** 音量基准（载具配置的 EngineSoundVolume），诊断用 */
@@ -148,11 +158,42 @@ public final class VehicleRpm {
         float steerTarget = Mth.clamp(deltaYaw / steerNorm, 0f, 1f);
         this.steer = Mth.lerp(STEER_SMOOTH, this.steer, steerTarget);
 
-        float target = this.spec.rpmFor(absKmh, this.topKmh, this.gear, this.reverse, Math.abs(this.power));
-        // 转向负载：满舵把怠速以上的转速压掉 steerDroop（默认 35%）
-        target = this.spec.applySteerLoad(target, this.steer);
+        // 空挡分两种，音效表现完全不同：
+        //   升挡 N（泄压）：转速掉到怠速再爬 —— 真车换挡的"呜—"
+        //   降挡 N（换挡的一瞬）：只显示 N，转速照常被低挡拉高
+        boolean neutralLabel = "N".equals(this.gearLabel);
+        boolean idleDip = NEUTRAL_IDLE_DIP && neutralLabel
+                && VehicleGearDisplay.isUpshiftNeutral(vehicle);
+
+        if (idleDip) {
+            this.recoverTicks = RECOVER_TICKS;
+        } else if (this.recoverTicks > 0) {
+            this.recoverTicks--;
+        }
+
+        float target;
+        if (idleDip) {
+            // 空挡转速 = 怠速 + 油门能抬起的那部分（踩油门会有轻微空转声）
+            target = this.spec.idleRpm()
+                    + Math.abs(this.power) * this.spec.throttleRpmBoost();
+        } else {
+            target = this.spec.rpmFor(absKmh, this.topKmh, this.gear, this.reverse, Math.abs(this.power));
+            // 转向负载：满舵把怠速以上的转速压掉 steerDroop（默认 35%）
+            target = this.spec.applySteerLoad(target, this.steer);
+        }
+
         boolean shifted = this.gear != previousGear || this.reverse != previousReverse;
-        float lerp = shifted ? RPM_LERP_SHIFT : RPM_LERP;
+        float lerp;
+        if (idleDip) {
+            lerp = RPM_LERP_NEUTRAL;
+        } else if (neutralLabel) {
+            // 降挡的 N：转速要"轰"上来，用换挡的快速插值，别慢慢爬
+            lerp = RPM_LERP_SHIFT;
+        } else if (this.recoverTicks > 0) {
+            lerp = RPM_LERP_RECOVER;
+        } else {
+            lerp = shifted ? RPM_LERP_SHIFT : RPM_LERP;
+        }
 
         this.rpmO = this.rpm;
         this.rpm = Mth.lerp(lerp, this.rpm, target);

@@ -5,6 +5,7 @@ import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.redabysslucia.dragonrise_reforge.client.audio.VehicleAudioSpec;
 import com.redabysslucia.dragonrise_reforge.client.audio.VehicleAudioSpecLoader;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.phys.Vec3;
 
@@ -27,11 +28,24 @@ public final class VehiclePowertrain {
     private VehiclePowertrain() {
     }
 
-    /** 该车生效的 {@link VehicleAudioSpec}：载具 JSON 的 {@code EngineAudio} 覆盖 → 传动类型默认值。 */
+    /**
+     * 该车生效的 {@link VehicleAudioSpec}，优先级：
+     * <ol>
+     *   <li>载具 JSON 的 {@code EngineAudio} 块（可只写 {@code sound}，其余沿用传动类型默认）；</li>
+     *   <li>传动类型默认值（Track / Wheel）。</li>
+     * </ol>
+     *
+     * <p>燃气轮机、特殊车型一律走第 1 条：在载具 JSON 里写
+     * {@code "EngineAudio": { "sound": "dragonrise_reforge:gas_turbine_engine" }} 即可，
+     * 代码里不维护任何车型名单。
+     */
     public static VehicleAudioSpec specFor(VehicleEntity vehicle) {
-        boolean tracked = vehicle.computed().getEngineType() == EngineType.TRACK;
         VehicleAudioSpec custom = VehicleAudioSpecLoader.find(EntityType.getKey(vehicle.getType()));
-        return custom != null ? custom : (tracked ? VehicleAudioSpec.TRACK : VehicleAudioSpec.WHEEL);
+        if (custom != null) {
+            return custom;
+        }
+        boolean tracked = vehicle.computed().getEngineType() == EngineType.TRACK;
+        return tracked ? VehicleAudioSpec.TRACK : VehicleAudioSpec.WHEEL;
     }
 
     /** 载具数据里的 {@code EngineInfo.MaxForwardSpeedRate}（格/tick）——整条曲线的速度基准。 */

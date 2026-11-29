@@ -3,9 +3,12 @@ package com.redabysslucia.dragonrise_reforge.client.audio;
 import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
+import com.redabysslucia.dragonrise_reforge.util.VehiclePowertrain;
 import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -35,13 +38,17 @@ public final class VehicleAudioManager {
     private static final double MOVING_EPSILON = 0.02;
 
     /**
-     * 行走层总开关（履带滚滚 / 轮胎压地）。
-     * 当前整体关闭：两种载具都只保留引擎层，行走声不再叠加。
+     * 行走层开关：履带开启（用自备素材 track_roll），轮式仍然关闭（轮胎压地声按要求去掉）。
      */
-    private static final boolean MOVEMENT_LAYER_ENABLED = false;
+    private static final boolean TRACK_MOVEMENT_LAYER_ENABLED = true;
+    private static final boolean WHEEL_MOVEMENT_LAYER_ENABLED = false;
 
     private static final Map<Integer, EngineLoopSound> ENGINES = new HashMap<>();
     private static final Map<Integer, MovementLoopSound> MOVEMENT = new HashMap<>();
+    /** 每辆车上一个 tick 的物理挡位 key，用来触发换挡咔哒 */
+    private static final Map<Integer, Integer> LAST_GEAR_KEY = new HashMap<>();
+    /** 本地玩家上一 tick 坐的载具 id，用来触发上车启动音 */
+    private static int lastRiddenVehicleId = Integer.MIN_VALUE;
     private static final Set<Integer> BUDGET = new HashSet<>();
     private static int budgetCooldown;
     private static int diagCooldown = DIAG_INTERVAL_TICKS;
@@ -87,6 +94,8 @@ public final class VehicleAudioManager {
             return;
         }
 
+        tickMountEdge(mc);
+
         ENGINES.entrySet().removeIf(entry -> entry.getValue().isStopped());
         MOVEMENT.entrySet().removeIf(entry -> entry.getValue().isStopped());
 
@@ -98,6 +107,7 @@ public final class VehicleAudioManager {
         for (Integer id : BUDGET) {
             if (mc.level.getEntity(id) instanceof VehicleEntity vehicle) {
                 ensure(vehicle);
+                tickShiftSound(vehicle);
             }
         }
 
@@ -114,7 +124,55 @@ public final class VehicleAudioManager {
         MOVEMENT.values().forEach(MovementLoopSound::stopNow);
         ENGINES.clear();
         MOVEMENT.clear();
+        LAST_GEAR_KEY.clear();
         BUDGET.clear();
+        lastRiddenVehicleId = Integer.MIN_VALUE;
+    }
+
+    /**
+     * 本地玩家坐上一辆地面载具的那一 tick，播一次引擎启动音。
+     * 用「坐骑 id 变化」判定，比 SBW 的引擎启动边沿更贴近"上车"这个动作。
+     */
+    private static void tickMountEdge(Minecraft mc) {
+        int riddenId = Integer.MIN_VALUE;
+        if (mc.player != null && mc.player.getVehicle() instanceof VehicleEntity vehicle
+                && isGroundVehicle(vehicle)) {
+            riddenId = vehicle.getId();
+        }
+        if (riddenId == lastRiddenVehicleId) {
+            return;
+        }
+        lastRiddenVehicleId = riddenId;
+        if (riddenId == Integer.MIN_VALUE) {
+            return;
+        }
+        if (mc.level.getEntity(riddenId) instanceof VehicleEntity vehicle) {
+            playOneShot(vehicle, "vehicle_engine_start", 0.9f, 1.0f);
+        }
+    }
+
+    /** 换挡咔哒：物理挡位一变就播一次，事件里配了 3 个 sample，游戏自己随机挑一个。 */
+    private static void tickShiftSound(VehicleEntity vehicle) {
+        int id = vehicle.getId();
+        int gearKey = VehiclePowertrain.gearKey(vehicle);
+        Integer previous = LAST_GEAR_KEY.put(id, gearKey);
+        if (previous == null || previous == gearKey) {
+            return;
+        }
+        playOneShot(vehicle, "gearbox_shift", 0.55f, 0.92f + vehicle.level().getRandom().nextFloat() * 0.16f);
+    }
+
+    private static void playOneShot(VehicleEntity vehicle, String eventPath, float volume, float pitch) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) {
+            return;
+        }
+        var event = ForgeRegistries.SOUND_EVENTS.getValue(
+                new ResourceLocation("dragonrise_reforge", eventPath));
+        if (event == null) {
+            return;
+        }
+        mc.getSoundManager().play(new VehicleOneShotSound(vehicle, event, volume, pitch));
     }
 
     private static void pruneOutOfBudget() {
@@ -188,7 +246,10 @@ public final class VehicleAudioManager {
     private static void ensureMovementLayer(Minecraft mc, VehicleEntity vehicle) {
         int id = vehicle.getId();
 
-        if (!MOVEMENT_LAYER_ENABLED) {
+        boolean enabled = vehicle.computed().getEngineType() == EngineType.TRACK
+                ? TRACK_MOVEMENT_LAYER_ENABLED
+                : WHEEL_MOVEMENT_LAYER_ENABLED;
+        if (!enabled) {
             MovementLoopSound disabled = MOVEMENT.remove(id);
             if (disabled != null) {
                 disabled.stopNow();

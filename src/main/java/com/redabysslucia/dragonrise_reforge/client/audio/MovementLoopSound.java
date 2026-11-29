@@ -5,8 +5,10 @@ import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.atsuishio.superbwarfare.init.ModSounds;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * 行走系循环音：履带用 SBW 的 {@code track_vehicle_step}，轮式用 {@code wheel_vehicle_step}。
@@ -40,7 +42,10 @@ public class MovementLoopSound extends AbstractTickableSoundInstance {
     private static SoundEvent resolveSound(VehicleEntity vehicle) {
         EngineType type = vehicle.computed().getEngineType();
         if (type == EngineType.TRACK) {
-            return ModSounds.TRACK_VEHICLE_STEP.get();
+            // 履带滚动改用自备素材；事件缺失时退回 SBW 的 track_vehicle_step
+            SoundEvent own = ForgeRegistries.SOUND_EVENTS.getValue(
+                    new ResourceLocation("dragonrise_reforge", "track_roll"));
+            return own != null ? own : ModSounds.TRACK_VEHICLE_STEP.get();
         }
         // 轮式必须用「轮滚」事件，不能用 dragonrise_reforge:wheel_loop1
         // （后者是轮式载具的引擎音，两层同播会拍频）

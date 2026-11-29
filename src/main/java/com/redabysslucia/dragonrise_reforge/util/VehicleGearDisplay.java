@@ -17,7 +17,8 @@ import java.util.WeakHashMap;
  *
  * <p>这里在**显示层**加一台小状态机：
  * <ul>
- *   <li>目标挡位一变 → 立刻显示 <b>N</b>，持续 {@value #NEUTRAL_TICKS} tick（0.4 s，与升挡顿挫同长）；</li>
+ *   <li><b>升挡</b>：确认 {@value #CONFIRM_TICKS} tick 后显示 <b>N</b>，持续 {@value #NEUTRAL_TICKS} tick；</li>
+ *   <li><b>降挡</b>：确认后直接切到低挡，<b>不走 N</b>——降挡要的是转速被拉高，不是空挡掉转；</li>
  *   <li>N 期间目标挡继续变化只更新"待挂挡位"，不会重新计时，所以数字不会闪；</li>
  *   <li>计时结束挂到最新的目标挡；</li>
  *   <li>车停住（车速 < 1.5 km/h 且没给油）→ 直接显示 N。</li>
@@ -27,8 +28,16 @@ import java.util.WeakHashMap;
  */
 public final class VehicleGearDisplay {
 
-    /** N 挡停留 tick 数：8 tick = 0.4 s，与升挡顿挫的时长对齐 */
-    private static final int NEUTRAL_TICKS = 8;
+    /** N 挡停留 tick 数：12 tick = 0.6 s，必须**长于**升挡顿挫（0.4 s），否则顿挫还没结束就挂上挡了 */
+    private static final int NEUTRAL_TICKS = 12;
+    /** 目标挡要连续确认几 tick 才认（过滤单 tick 抖动） */
+    private static final int CONFIRM_TICKS = 2;
+    /** 升挡挂挡后的"压制期"：顿挫掉 16% 车速会把挡位弹回上一挡，压制住它，避免再来一次 N */
+    private static final int HOLD_TICKS = 30;
+    /** 降挡后的短压制期：降挡顿挫只有 5%，不需要压很久；太长会让 HUD 数字跟不上减速 */
+    private static final int DOWNSHIFT_HOLD_TICKS = 8;
+    /** 降挡也过一下 N，但只 4 tick（0.2 s）——它是"换挡的一瞬"，不是升挡那种泄压 */
+    private static final int DOWNSHIFT_NEUTRAL_TICKS = 4;
     /** 静止判定（km/h） */
     private static final double STANDSTILL_KMH = 1.5;
     /** 静止挂 N 的油门上限（踩油门就显示 1 挡，准备起步） */
@@ -58,32 +67,67 @@ public final class VehicleGearDisplay {
         if (kmh < STANDSTILL_KMH && throttle < IDLE_THROTTLE) {
             state.display = NEUTRAL;
             state.pending = NEUTRAL;
+            state.candidateTicks = 0;
             state.timer = 0;
-            state.lastTarget = target;
+            state.hold = 0;
             return "N";
         }
 
-        // 2) 目标挡位变化 → 进 N，开始计时（计时期间只更新待挂挡位）
-        if (state.initialized && target != state.lastTarget) {
-            if (state.timer <= 0) {
-                state.timer = NEUTRAL_TICKS;
-                state.display = NEUTRAL;
+        // 2) 目标挡变化 → 连续确认 CONFIRM_TICKS 才认，然后进 N
+        if (target != state.display && state.display != NEUTRAL) {
+            if (target == state.candidate) {
+                state.candidateTicks++;
+            } else {
+                state.candidate = target;
+                state.candidateTicks = 1;
             }
-            state.pending = target;
-        }
-        state.initialized = true;
-        state.lastTarget = target;
 
-        // 3) 计时结束挂上最新目标挡
+            boolean downshift = target < state.display;
+            // 降挡请求在压制期内直接丢掉：换挡顿挫会掉 16% 车速，很容易把挡位弹回上一挡，
+            // 不压制就会变成"升挡 → N → 掉速回上一挡 → N → 再升挡 → N"，来回跳好几次 N。
+            boolean downshiftBlocked = downshift && state.hold > 0;
+            boolean confirmed = state.timer <= 0 && state.candidateTicks >= CONFIRM_TICKS;
+
+            if (!downshiftBlocked && confirmed) {
+                // 两个方向都要过 N，但含义不同：
+                //   升挡 N = 泄压：转速掉到怠速再爬（0.6 s）
+                //   降挡 N = 换挡的一瞬：只 0.2 s，转速照常被拉高（isUpshiftNeutral 为 false）
+                state.display = NEUTRAL;
+                state.pending = target;
+                state.upshiftNeutral = !downshift;
+                state.timer = downshift ? DOWNSHIFT_NEUTRAL_TICKS : NEUTRAL_TICKS;
+                state.candidateTicks = 0;
+            }
+        } else {
+            state.candidateTicks = 0;
+        }
+
+        // 3) N 期间一直跟随最新目标；计时结束挂上它，并进入压制期
         if (state.timer > 0) {
+            state.pending = target;
             if (--state.timer == 0) {
                 state.display = state.pending;
+                state.hold = state.upshiftNeutral ? HOLD_TICKS : DOWNSHIFT_HOLD_TICKS;
             }
         } else if (state.display == NEUTRAL) {
             state.display = target;
         }
 
+        if (state.hold > 0) {
+            state.hold--;
+        }
+
         return label(vehicle, state.display);
+    }
+
+    /**
+     * 当前这个 N 是不是"升挡泄压"的 N。
+     * {@code true}  → 音效可以把转速掉到怠速（升挡）
+     * {@code false} → 只是显示 N，转速照常按物理挡位算（降挡，要拉高）
+     */
+    public static boolean isUpshiftNeutral(VehicleEntity vehicle) {
+        State state = STATE.get(vehicle);
+        return state != null && state.display == NEUTRAL && state.upshiftNeutral;
     }
 
     /** 把内部 key 转成挡位文字：{@code key >= 0} 前进挡，{@code key < 0} 倒挡（-1 → R1）。 */
@@ -98,10 +142,14 @@ public final class VehicleGearDisplay {
     }
 
     private static final class State {
-        private boolean initialized;
-        private int lastTarget = Integer.MAX_VALUE;
         private int display = NEUTRAL;
         private int pending = NEUTRAL;
+        private int candidate = NEUTRAL;
+        private int candidateTicks;
         private int timer;
+        /** 挂挡后的压制期：期间忽略降挡 */
+        private int hold;
+        /** 当前 N 是否是升挡泄压（true = 可以掉到怠速） */
+        private boolean upshiftNeutral;
     }
 }
