@@ -87,10 +87,12 @@ public final class VehicleGearRatio {
         float[] ratios = of(vehicle);
         int index = Math.max(0, Math.min(ratios.length - 1, gear));
         float k = k(vehicle);
-        if (k <= 0f) {
+        if (!Float.isFinite(k) || k <= 0f) {
             return 1.0;
         }
-        return spec.maxRpm() / (k * Math.max(MIN_RATIO, ratios[index]));
+        float value = spec.maxRpm() / (k * Math.max(MIN_RATIO, ratios[index]));
+        // 算出来不是有限值就按"挡位表坏了"处理，返回 1 km/h 让上层退化成 1 挡
+        return Float.isFinite(value) && value > 0f ? value : 1.0;
     }
 
     /**
@@ -101,6 +103,12 @@ public final class VehicleGearRatio {
      * 全是这个符号写反造成的。
      */
     public static int gearForSpeed(VehicleEntity vehicle, double absKmh) {
+        // 低速保护：车速没起来就一定是 1 挡。
+        // 不带这一条时，只要 topSpeedOf() 因为任何原因返回 NaN（NaN 参与比较恒为 false），
+        // 循环就会一路跳过所有挡位、直接落到最高挡 —— 表现就是"1 挡低速突然跳到 5 挡"。
+        if (!(absKmh > 2.0)) {
+            return 0;
+        }
         float[] ratios = of(vehicle);
         for (int i = 0; i < ratios.length; i++) {
             if (absKmh <= topSpeedOf(vehicle, i)) {

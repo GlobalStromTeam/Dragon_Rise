@@ -3,6 +3,7 @@ package com.redabysslucia.dragonrise_reforge.util;
 import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineInfo;
 import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
+import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
 import com.redabysslucia.dragonrise_reforge.client.audio.VehicleAudioSpec;
 import com.redabysslucia.dragonrise_reforge.client.audio.VehicleAudioSpecLoader;
 import net.minecraft.resources.ResourceLocation;
@@ -150,6 +151,17 @@ public final class VehiclePowertrain {
         if (!reverse) {
             int drop = VehicleAudioSpec.climbDownShift(slope(vehicle));
             gear = Math.max(0, gear - drop);
+        }
+
+        // 诊断：低速却挂到高挡，把当时用到的量打出来（仅服务端，20 tick 一次）
+        if (gear >= 2 && absKmh < 8.0 && !vehicle.level().isClientSide() && vehicle.tickCount % 20 == 0) {
+            Dragonrise_reforge.LOGGER.info(
+                    "[DR-GEAR] id={} kmh={} gear={} top0={} top1={} top2={} ratio0={}",
+                    vehicle.getId(), String.format("%.1f", absKmh), gear + 1,
+                    String.format("%.1f", VehicleGearRatio.topSpeedOf(vehicle, 0)),
+                    String.format("%.1f", VehicleGearRatio.topSpeedOf(vehicle, 1)),
+                    String.format("%.1f", VehicleGearRatio.topSpeedOf(vehicle, 2)),
+                    String.format("%.2f", VehicleGearRatio.of(vehicle)[0]));
         }
         return gear;
     }
