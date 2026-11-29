@@ -92,34 +92,12 @@
         "Simulate3PPos": [6,1]
       }
     },
-    {
-      "HidePassenger": true,
-      "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [0,0.5,-2.5],
-      "CameraPos": {"UseFixedCameraPos": true, "Transform": "Vehicle", "Position": [-2.050962, 1.9375, -1.4375], "ZoomPosition": [-2.050962, 1.9375, -1.4375], "Direction": "Default"}
-    , "CanRotateHead": true, "RotateWithVehicle": true, "Orientation": 90, "MinPitch": -30, "MaxPitch": 30, "MinYaw": -30, "MaxYaw": 30},
-    {
-      "HidePassenger": true,
-      "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [0,0.5,-2.5],
-      "CameraPos": {"UseFixedCameraPos": true, "Transform": "Vehicle", "Position": [2.050962, 1.9375, -1.4375], "ZoomPosition": [2.050962, 1.9375, -1.4375], "Direction": "Default"}
-    , "CanRotateHead": true, "RotateWithVehicle": true, "Orientation": -90, "MinPitch": -30, "MaxPitch": 30, "MinYaw": -30, "MaxYaw": 30},
-    {
-      "HidePassenger": true,
-      "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [0,0.5,-2.5],
-      "CameraPos": {"UseFixedCameraPos": true, "Transform": "Vehicle", "Position": [-2.050962, 1.9375, -2.75], "ZoomPosition": [-2.050962, 1.9375, -2.75], "Direction": "Default"}
-    , "CanRotateHead": true, "RotateWithVehicle": true, "Orientation": 90, "MinPitch": -30, "MaxPitch": 30, "MinYaw": -30, "MaxYaw": 30},
-    {
-      "HidePassenger": true,
-      "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [0,0.5,-2.5],
-      "CameraPos": {"UseFixedCameraPos": true, "Transform": "Vehicle", "Position": [2.050962, 1.9375, -2.75], "ZoomPosition": [2.050962, 1.9375, -2.75], "Direction": "Default"}
-    , "CanRotateHead": true, "RotateWithVehicle": true, "Orientation": -90, "MinPitch": -30, "MaxPitch": 30, "MinYaw": -30, "MaxYaw": 30}
+    {"HidePassenger": true, "BanHand": true, "Transform": "Vehicle", "Position": [0, 0.5, -2.5], "CameraPos": {"UseFixedCameraPos": true, "Transform": "Vehicle", "Position": [-2.050962, 1.9375, -1.4375], "ZoomPosition": [-2.050962, 1.9375, -1.4375], "Direction": "Default"}, "Orientation": 90, "CanRotateHead": true, "RotateWithVehicle": true, "MinPitch": -30, "MaxPitch": 30, "MinYaw": -30, "MaxYaw": 30},
+    {"HidePassenger": true, "BanHand": true, "Transform": "Vehicle", "Position": [0, 0.5, -2.5], "CameraPos": {"UseFixedCameraPos": true, "Transform": "Vehicle", "Position": [2.050962, 1.9375, -1.4375], "ZoomPosition": [2.050962, 1.9375, -1.4375], "Direction": "Default"}, "Orientation": -90, "CanRotateHead": true, "RotateWithVehicle": true, "MinPitch": -30, "MaxPitch": 30, "MinYaw": -30, "MaxYaw": 30},
+    {"HidePassenger": true, "BanHand": true, "Transform": "Vehicle", "Position": [0, 0.5, -2.5], "CameraPos": {"UseFixedCameraPos": true, "Transform": "Vehicle", "Position": [-2.050962, 1.9375, -2.75], "ZoomPosition": [-2.050962, 1.9375, -2.75], "Direction": "Default"}, "Orientation": 90, "CanRotateHead": true, "RotateWithVehicle": true, "MinPitch": -30, "MaxPitch": 30, "MinYaw": -30, "MaxYaw": 30},
+    {"HidePassenger": true, "BanHand": true, "Transform": "Vehicle", "Position": [0, 0.5, -2.5], "CameraPos": {"UseFixedCameraPos": true, "Transform": "Vehicle", "Position": [2.050962, 1.9375, -2.75], "ZoomPosition": [2.050962, 1.9375, -2.75], "Direction": "Default"}, "Orientation": -90, "CanRotateHead": true, "RotateWithVehicle": true, "MinPitch": -30, "MaxPitch": 30, "MinYaw": -30, "MaxYaw": 30},
+    {"HidePassenger": true, "BanHand": true, "Transform": "Vehicle", "Position": [0, 0.5, -2.5], "CameraPos": {"UseFixedCameraPos": true, "Transform": "Vehicle", "Position": [-2.050962, 1.9375, -1.4375], "ZoomPosition": [-2.050962, 1.9375, -1.4375], "Direction": "Default"}, "Orientation": 90, "CanRotateHead": true, "RotateWithVehicle": true, "MinPitch": -30, "MaxPitch": 30, "MinYaw": -30, "MaxYaw": 30},
+    {"HidePassenger": true, "BanHand": true, "Transform": "Vehicle", "Position": [0, 0.5, -2.5], "CameraPos": {"UseFixedCameraPos": true, "Transform": "Vehicle", "Position": [2.050962, 1.9375, -1.4375], "ZoomPosition": [2.050962, 1.9375, -1.4375], "Direction": "Default"}, "Orientation": -90, "CanRotateHead": true, "RotateWithVehicle": true, "MinPitch": -30, "MaxPitch": 30, "MinYaw": -30, "MaxYaw": 30}
   ],
   "Weapons": {
     "Cannon": {
@@ -155,19 +133,8 @@
       "SoundRadius": 24,
       "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_25mm_ap.png",
       "AmmoType": [
-        "superbwarfare:small_shell_ap",
-        {
-          "Ammo": "superbwarfare:small_shell_he",
-          "Override": {
-            "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_25mm_he.png",
-            "Velocity": 36.6667,
-            "Gravity": 0.05,
-            "Damage": 15,
-            "ExplosionDamage": 18,
-            "ExplosionRadius": 5,
-            "Name": "weapon.superbwarfare.25mm_cannon_he"
-          }
-        }
+        {"Ammo":"superbwarfare:small_shell_ap","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_25mm_ap.png","Override":{"Name":"dragonrise_reforge:25mm_m791_apds","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_25mm_ap.png"}},
+        {"Ammo":"superbwarfare:small_shell_he","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_25mm_he.png","Velocity":36.6667,"Gravity":0.05,"Damage":15,"ExplosionDamage":18,"ExplosionRadius":5,"Name":"weapon.superbwarfare.25mm_cannon_he"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_25mm_he.png"}
       ],
       "Magazine": 300,
       "EmptyReloadTime": 200,
@@ -190,7 +157,7 @@
       "DefaultFireMode": "Auto",
       "AvailableFireModes": "Auto",
       "Spread": 0.25,
-      "CrosshairColor": "0x66FF00",
+      "CrosshairColor": "0x00ff66",
       "Projectile": "superbwarfare:projectile",
       "DefaultZoom": 3,
       "RPM": 650,
@@ -215,7 +182,7 @@
           "Barrel"
         ]
       },
-      "Crosshair": "@VehicleUsApc",
+      "Crosshair": "@VehicleCommonGun",
       "Name": "dragonrise_reforge:m240",
       "SoundInfo": {
         "Fire1P": "dragonrise_reforge:m240_fire_1p",
@@ -239,7 +206,7 @@
       "HeatPerShoot": 0.5,
       "Spread": 0.5,
       "RPM": 40,
-      "CrosshairColor": "0x66FF00",
+      "CrosshairColor": "0xFFC700",
       "Name": "dragonrise_reforge:tow",
       "Projectile": "superbwarfare:wire_guide_missile",
       "Magazine": 2,
@@ -274,23 +241,13 @@
       "SoundRadius": 12,
       "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/missile_tow.png",
       "AmmoType": [
-        "superbwarfare:medium_anti_ground_missile",
-        {
-          "Ammo": "superbwarfare:medium_anti_ground_missile",
-          "Override": {
-            "Projectile": "dragonrise_reforge:anti_top_wire_guide_missile",
-            "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_tow_top.png",
-            "Name": "dragonrise_reforge:tow_top_attack",
-            "Crosshair": "@VehicleCommonMissile",
-            "CrosshairColor": "0x66FF00",
-            "ShootDelayTime": 30
-          }
-        }
+        {"Ammo":"superbwarfare:medium_anti_ground_missile","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/missile_tow.png","Override":{"Name":"dragonrise_reforge:tow","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/missile_tow.png"}},
+        {"Ammo":"superbwarfare:medium_anti_ground_missile","Override":{"Projectile":"dragonrise_reforge:anti_top_wire_guide_missile","Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_tow_top.png","Name":"dragonrise_reforge:tow_top_attack","Crosshair":"@VehicleCommonMissile","CrosshairColor":"0x66FF00","ShootDelayTime":30},"Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_tow_top.png"}
       ],
       "ShootDelayTime": 30
     }
   },
-  "HUDColor": "0x66FF00",
+  "HUDColor": "0xFFC700",
   "EngineType": "Track",
   "EngineInfo": {
     "Buoyancy": 0.052,

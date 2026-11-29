@@ -194,22 +194,9 @@
                                    "Name":  "dragonrise_reforge:3UBM22",
                                    "Gravity":  0.05,
                                    "AmmoType":  [
-                                                    "superbwarfare:large_shell_ap",
-                                                    {
-                                                        "Ammo":  "superbwarfare:large_shell_he",
-                                                        "Override":  {
-                                                                         "Icon":  "superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png",
-                                                                         "IsArmorPiercingProjectile":  false,
-                                                                         "IsHighExplosiveProjectile":  true,
-                                                                         "Velocity":  33.3333,
-                                                                         "Gravity":  0.05,
-                                                                         "Damage":  250,
-                                                                         "ExplosionDamage":  60,
-                                                                         "ExplosionRadius":  4,
-                                                                         "Name":  "dragonrise_reforge:OR-281U"
-                                                                     }
-                                                    }
-                                                ],
+                                     {"Ammo":"superbwarfare:large_shell_ap","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png","Override":{"Name":"dragonrise_reforge:3UBM22","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png"}},
+                                     {"Ammo":"superbwarfare:large_shell_he","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png","IsArmorPiercingProjectile":false,"IsHighExplosiveProjectile":true,"Velocity":33.3333,"Gravity":0.05,"Damage":250,"ExplosionDamage":60,"ExplosionRadius":4,"Name":"dragonrise_reforge:OR-281U"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png"}
+                                   ],
                                    "SeekWeaponInfo":  {
                                                           "SeekDirection":  "Barrel",
                                                           "SeekRange":  384,

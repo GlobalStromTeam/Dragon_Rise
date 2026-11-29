@@ -18,7 +18,13 @@
 						{"origin": [-100, 0, -600], "size": [200, 168, 1200], "uv": [-1301, -1198]},
 						{"origin": [-225.5, 169, -1120.5], "size": [451, 36, 2241], "uv": [0, 0]}
 					]
-				}
+				},
+				{"name":"turret","parent":"bb_main","pivot":[-0.1248,30.56,-3.68]},
+				{"name":"barrel","parent":"turret","pivot":[-0.1248,36.32,-23.93]},
+				{"name":"passengerWeaponStationYaw","parent":"turret","pivot":[-16.9998,45.76,11.968]},
+				{"name":"passengerWeaponStationPitch","parent":"passengerWeaponStationYaw","pivot":[-17.7998,54.36,11.68]},
+				{"name":"flare_test_machine_gun_0","parent":"barrel","pivot":[6.2752,38.72,-37.53]},
+				{"name":"flare_test_passenger_machine_gun_0","parent":"passengerWeaponStationPitch","pivot":[-17.7998,54.2,-17.12]}
 			]
 		}
 	]

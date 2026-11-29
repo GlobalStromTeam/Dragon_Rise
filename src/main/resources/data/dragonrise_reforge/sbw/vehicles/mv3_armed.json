@@ -242,53 +242,7 @@
     "EngineSoundVolume": 1.0
   },
   "Weapons": {
-    "Cannon": {
-      "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/gun_12_7mm.png",
-      "DefaultFireMode": "Auto",
-      "AvailableFireModes": "Auto",
-      "Spread": 0.25,
-      "CrosshairColor": "0x66FF00",
-      "Projectile": "superbwarfare:projectile",
-      "DefaultZoom": 3,
-      "RPM": 600,
-      "Damage": 40,
-      "BypassesArmor": 0.2,
-      "Magazine": 50,
-      "EmptyReloadTime": 80,
-      "Velocity": 16.6667,
-      "Gravity": 0.05,
-      "RecoilTime": 20,
-      "RecoilForce": 0,
-      "HeatPerShoot": 3.75,
-      "NaturalCooldown": 1,
-      "ShootAnimationTime": 1,
-      "AmmoType": "@HeavyAmmo",
-      "ShootPos": {
-        "UseFixedCameraPos": true,
-        "Position": [0.00064375,0.06838125,1.25930625],
-        "Transform": "Barrel",
-        "Positions": [[0.001031, 0.064876, 1.157165]],
-        "Directions": [
-          "Barrel"
-        ]
-      },
-      "Name": "dragonrise_reforge:QJZ89",
-      "SoundInfo": {
-        "Fire1P": "dragonrise_reforge:qjc88_fire_1p",
-        "Fire3P": "dragonrise_reforge:qjc88_fire_3p",
-        "Fire3PFar": "dragonrise_reforge:qjc88_fire_3p_far",
-        "Fire3PVeryFar": "dragonrise_reforge:qjc88_fire_3p_very_far",
-        "Change": "dragonrise_reforge:change_weapon",
-        "VehicleReload": "dragonrise_reforge:hmg_reload_5s",
-        "VehicleReload3p": "minecraft:intentionally_empty",
-        "VehicleReloadSoundTime": 0,
-        "CancellableSounds": [
-          "dragonrise_reforge:hmg_reload_5s"
-        ]
-      },
-      "SoundRadius": 16,
-      "Crosshair": "@VehicleCommonGun"
-    }
+    "Cannon": {"Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/gun_12_7mm.png", "DefaultFireMode": "Auto", "AvailableFireModes": "Auto", "Spread": 0.25, "CrosshairColor": "0x00ff66", "Projectile": "superbwarfare:projectile", "DefaultZoom": 3, "RPM": 600, "Damage": 40, "BypassesArmor": 0.2, "Magazine": 50, "EmptyReloadTime": 80, "Velocity": 16.6667, "Gravity": 0.05, "RecoilTime": 20, "RecoilForce": 0, "HeatPerShoot": 3.75, "NaturalCooldown": 1, "ShootAnimationTime": 1, "AmmoType": "@HeavyAmmo", "ShootPos": {"UseFixedCameraPos": true, "Position": [0.00064375, 0.06838125, 1.25930625], "Transform": "Barrel", "Positions": [[0.001031, 0.064876, 1.157165]], "Directions": ["Barrel"]}, "Name": "dragonrise_reforge:QJZ89", "SoundInfo": {"Fire1P": "dragonrise_reforge:qjc88_fire_1p", "Fire3P": "dragonrise_reforge:qjc88_fire_3p", "Fire3PFar": "dragonrise_reforge:qjc88_fire_3p_far", "Fire3PVeryFar": "dragonrise_reforge:qjc88_fire_3p_very_far", "Change": "dragonrise_reforge:change_weapon", "VehicleReload": "dragonrise_reforge:hmg_reload_5s", "VehicleReload3p": "minecraft:intentionally_empty", "VehicleReloadSoundTime": 0, "CancellableSounds": ["dragonrise_reforge:hmg_reload_5s"]}, "SoundRadius": 16}
   },
   "DamageModifiers": [
     "minecraft:arrow * 0.1",

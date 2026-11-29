@@ -202,21 +202,9 @@
                                    "CrosshairColor":  "0x00ff66",
                                    "Name":  "dragonrise_reforge:M829A1",
                                    "AmmoType":  [
-                                                    "superbwarfare:large_shell_ap",
-                                                    {
-                                                        "Ammo":  "superbwarfare:large_shell_he",
-                                                        "Override":  {
-                                                                         "Icon":  "superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png",
-                                                                         "IsArmorPiercingProjectile":  false,
-                                                                         "IsHighExplosiveProjectile":  true,
-                                                                         "Velocity":  24.4,
-                                                                         "Damage":  250,
-                                                                         "ExplosionDamage":  120,
-                                                                         "ExplosionRadius":  10,
-                                                                         "Name":  "dragonrise_reforge:M908"
-                                                                     }
-                                                    }
-                                                ],
+                                     {"Ammo":"superbwarfare:large_shell_ap","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png","Override":{"Name":"dragonrise_reforge:M829A1","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png"}},
+                                     {"Ammo":"superbwarfare:large_shell_he","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png","IsArmorPiercingProjectile":false,"IsHighExplosiveProjectile":true,"Velocity":24.4,"Damage":250,"ExplosionDamage":120,"ExplosionRadius":10,"Name":"dragonrise_reforge:M908"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png"}
+                                   ],
                                    "SoundInfo":  {
                                                      "Fire1P":  "superbwarfare:m_1a_2_fire_1p",
                                                      "Fire3P":  "superbwarfare:m_1a_2_fire_3p",
@@ -307,39 +295,10 @@
                                       "SoundRadius":  24,
                                       "Icon":  "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_ap.png",
                                       "AmmoType":  [
-                                                       "superbwarfare:small_shell_ap",
-                                                       {
-                                                           "Ammo":  "superbwarfare:small_shell_he",
-                                                           "Override":  {
-                                                                            "Icon":  "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_he.png",
-                                                                            "Velocity":  32,
-                                                                            "Gravity":  0.05,
-                                                                            "Damage":  15,
-                                                                            "ExplosionDamage":  18,
-                                                                            "ExplosionRadius":  5,
-                                                                            "Name":  "dragonrise_reforge:30mm_mk258_he"
-                                                                        }
-                                                       },
-                                                       {
-                                                           "Ammo":  "superbwarfare:small_shell_gs",
-                                                           "Override":  {
-                                                                            "Icon":  "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_gs.png",
-                                                                            "Spread":  3,
-                                                                            "Velocity":  6.6667,
-                                                                            "Gravity":  0.05,
-                                                                            "Damage":  8,
-                                                                            "ProjectileAmount":  16,
-                                                                            "DamageReduce":  {
-                                                                                                 "Type":  "Shotgun"
-                                                                                             },
-                                                                            "ExplosionDamage":  0,
-                                                                            "ExplosionRadius":  0,
-                                                                            "Projectile":  "superbwarfare:projectile",
-                                                                            "Name":  "dragonrise_reforge:30mm_shotgun",
-                                                                            "Crosshair": "@VehicleUsTank"
-                                                                        }
-                                                       }
-                                                   ],
+                                        {"Ammo":"superbwarfare:small_shell_ap","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_ap.png","Override":{"Name":"dragonrise_reforge:30mm_mk258_apfsds","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_ap.png"}},
+                                        {"Ammo":"superbwarfare:small_shell_he","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_he.png","Velocity":32,"Gravity":0.05,"Damage":15,"ExplosionDamage":18,"ExplosionRadius":5,"Name":"dragonrise_reforge:30mm_mk258_he"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_he.png"},
+                                        {"Ammo":"superbwarfare:small_shell_gs","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_gs.png","Spread":3,"Velocity":6.6667,"Gravity":0.05,"Damage":8,"ProjectileAmount":16,"DamageReduce":{"Type":"Shotgun"},"ExplosionDamage":0,"ExplosionRadius":0,"Projectile":"superbwarfare:projectile","Name":"dragonrise_reforge:30mm_shotgun","Crosshair":"@VehicleUsTank"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_gs.png"}
+                                      ],
                                       "Magazine":  250,
                                       "EmptyReloadTime":  20,
                                       "ShootPos":  {

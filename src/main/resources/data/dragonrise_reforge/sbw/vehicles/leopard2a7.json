@@ -123,20 +123,8 @@
       "CrosshairColor": "0x00ff66",
       "Name": "dragonrise_reforge:DM63",
       "AmmoType": [
-        "superbwarfare:large_shell_ap",
-        {
-          "Ammo": "superbwarfare:large_shell_he",
-          "Override": {
-            "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png",
-            "IsArmorPiercingProjectile": false,
-            "IsHighExplosiveProjectile": true,
-            "Velocity": 30,
-            "Damage": 260,
-            "ExplosionDamage": 135,
-            "ExplosionRadius": 11,
-            "Name": "dragonrise_reforge:DM11"
-          }
-        }
+        {"Ammo":"superbwarfare:large_shell_ap","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png","Override":{"Name":"dragonrise_reforge:DM63","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png"}},
+        {"Ammo":"superbwarfare:large_shell_he","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png","IsArmorPiercingProjectile":false,"IsHighExplosiveProjectile":true,"Velocity":30,"Damage":260,"ExplosionDamage":135,"ExplosionRadius":11,"Name":"dragonrise_reforge:DM11"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png"}
       ],
       "SoundInfo": {
         "Fire1P": "dragonrise_reforge:m256_fire_1p",
@@ -155,7 +143,7 @@
       "ShootPos": {
         "Transform": "Barrel",
         "Positions": [
-          [0.052,-0.22,2.62]
+          [0.06946844,0.00083344,6.86536063]
         ],
         "Directions": [
           "Barrel"

@@ -56,6 +56,8 @@ public final class EngineControl {
         put(m, 64, "dragonrise_reforge:type100", "dragonrise_reforge:vt4a1", "dragonrise_reforge:vt4b", "dragonrise_reforge:ztz96a", "dragonrise_reforge:ztz99a", "dragonrise_reforge:ztz99ah", "dragonrise_reforge:ztz99bh");
         put(m, 66, "dragonrise_reforge:tunguska", "dragonrise_reforge:zsu234");
         put(m, 70, "dragonrise_reforge:humvee", "dragonrise_reforge:humveetow");
+        put(m, 70, "dragonrise_reforge:sbc", "dragonrise_reforge:kraka_commander", "dragonrise_reforge:kraka_milan_f1");
+        put(m, 43, "dragonrise_reforge:marder_1a1_milan_f1", "dragonrise_reforge:marder_1a2_milan_f1");
         put(m, 71, "dragonrise_reforge:ztz59a");
         put(m, 72, "dragonrise_reforge:akm", "dragonrise_reforge:brdm2");
         put(m, 80, "dragonrise_reforge:mv3", "dragonrise_reforge:mv3_armed", "dragonrise_reforge:mv3_supply");
@@ -64,6 +66,14 @@ public final class EngineControl {
         put(m, 260, "dragonrise_reforge:m1a1hc", "dragonrise_reforge:m1a2sepv1", "dragonrise_reforge:m1a2sepv2", "dragonrise_reforge:project640", "dragonrise_reforge:t80", "dragonrise_reforge:t80b");
         put(m, 400, "dragonrise_reforge:ah1f", "dragonrise_reforge:ah64", "dragonrise_reforge:ka50", "dragonrise_reforge:mi24p", "dragonrise_reforge:mi24v", "dragonrise_reforge:nh90", "dragonrise_reforge:uh60", "dragonrise_reforge:z20");
         put(m, 415, "dragonrise_reforge:ec665", "dragonrise_reforge:z10a", "dragonrise_reforge:z10me", "dragonrise_reforge:z9");
+        // Keep these aligned with the interior start recordings in dragonrise_squad_engines.
+        put(m, 110, "dragonrise_reforge:bm13n");
+        put(m, 400, "dragonrise_reforge:ch53e");
+        put(m, 80, "dragonrise_reforge:kamaz_typhoon");
+        put(m, 70, "dragonrise_reforge:kozak5");
+        put(m, 40, "dragonrise_reforge:leopard2a7");
+        put(m, 25, "dragonrise_reforge:santana");
+        put(m, 49, "dragonrise_reforge:sba60k2");
         return Map.copyOf(m);
     }
 

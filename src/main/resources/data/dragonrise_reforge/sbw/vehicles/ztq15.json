@@ -164,56 +164,12 @@
       "Spread": 0.02,
       "ShootAnimationTime": 40,
       "Crosshair": "dragonrise_reforge:textures/overlay/vehicle/crosshair/cn_tank_cannon_cross.png",
-      "CrosshairColor": "0xFF0000",
+      "CrosshairColor": "0x00ff66",
       "Name": "dragonrise_reforge:dtc10105",
       "AmmoType": [
-        "superbwarfare:large_shell_ap",
-        {
-          "Ammo": "superbwarfare:large_shell_he",
-          "Override": {
-            "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png",
-            "IsArmorPiercingProjectile": false,
-            "IsHighExplosiveProjectile": true,
-            "Velocity": 27.6667,
-            "Damage": 250,
-            "ExplosionDamage": 120,
-            "ExplosionRadius": 10,
-            "Name": "dragonrise_reforge:dtb10105"
-          }
-        },
-        {
-          "Ammo": "superbwarfare:medium_anti_ground_missile",
-          "Override": {
-            "Spread": 0.5,
-            "CrosshairColor": "0xFF0000",
-            "Name": "dragonrise_reforge:gp105",
-            "Projectile": "superbwarfare:wire_guide_missile",
-            "IsArmorPiercingProjectile": true,
-            "Damage": 600,
-            "ExplosionDamage": 60,
-            "ExplosionRadius": 5,
-            "Velocity": 6.6667,
-            "RecoilTime": 18,
-            "RecoilForce": 0.05,
-            "Crosshair": "@VehicleCommonMissile",
-            "SoundInfo": {
-              "Fire1P": "dragonrise_reforge:missile_delay_aps03_fire_1p_fire1p",
-              "Fire3P": "dragonrise_reforge:missile_delay_aps03_fire_3p_fire3p",
-              "Fire3PFar": "dragonrise_reforge:missile_delay_aps03_fire_3p_far_fire3pfar",
-              "Fire3PVeryFar": "dragonrise_reforge:missile_delay_aps03_fire_3p_very_far_fire3pveryfar",
-              "VehicleReload": "dragonrise_reforge:auto_loader_4s",
-              "Change": "dragonrise_reforge:change_weapon",
-              "VehicleReloadSoundTime": 0,
-              "CancellableSounds": [
-                "dragonrise_reforge:auto_loader_4s"
-              ],
-              "VehicleReload3p": "minecraft:intentionally_empty"
-            },
-            "SoundRadius": 12,
-            "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_gp_105.png",
-            "ShootDelayTime": 30
-          }
-        }
+        {"Ammo":"superbwarfare:large_shell_ap","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png","Override":{"Name":"dragonrise_reforge:dtc10105","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png"}},
+        {"Ammo":"superbwarfare:large_shell_he","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png","IsArmorPiercingProjectile":false,"IsHighExplosiveProjectile":true,"Velocity":27.6667,"Damage":250,"ExplosionDamage":120,"ExplosionRadius":10,"Name":"dragonrise_reforge:dtb10105"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png"},
+        {"Ammo":"superbwarfare:medium_anti_ground_missile","Override":{"Spread":0.5,"CrosshairColor":"0xFFC700","Name":"dragonrise_reforge:gp105","Projectile":"superbwarfare:wire_guide_missile","IsArmorPiercingProjectile":true,"Damage":600,"ExplosionDamage":60,"ExplosionRadius":5,"Velocity":6.6667,"RecoilTime":18,"RecoilForce":0.05,"Crosshair":"@VehicleCommonMissile","SoundInfo":{"Fire1P":"dragonrise_reforge:missile_delay_aps03_fire_1p_fire1p","Fire3P":"dragonrise_reforge:missile_delay_aps03_fire_3p_fire3p","Fire3PFar":"dragonrise_reforge:missile_delay_aps03_fire_3p_far_fire3pfar","Fire3PVeryFar":"dragonrise_reforge:missile_delay_aps03_fire_3p_very_far_fire3pveryfar","VehicleReload":"dragonrise_reforge:auto_loader_4s","Change":"dragonrise_reforge:change_weapon","VehicleReloadSoundTime":0,"CancellableSounds":["dragonrise_reforge:auto_loader_4s"],"VehicleReload3p":"minecraft:intentionally_empty"},"SoundRadius":12,"Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_gp_105.png","ShootDelayTime":30},"Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_gp_105.png"}
       ],
       "SoundInfo": {
         "Fire1P": "dragonrise_reforge:zpt98_fire_1p",
@@ -242,7 +198,7 @@
       "DefaultFireMode": "Auto",
       "AvailableFireModes": "Auto",
       "Spread": 0.25,
-      "CrosshairColor": "0xFF0000",
+      "CrosshairColor": "0x00ff66",
       "Projectile": "superbwarfare:projectile",
       "DefaultZoom": 3,
       "RPM": 800,
@@ -265,7 +221,7 @@
           "Barrel"
         ]
       },
-      "Crosshair": "dragonrise_reforge:textures/overlay/vehicle/crosshair/cn_tank_cannon_cross.png",
+      "Crosshair": "@VehicleCommonGun",
       "Name": "dragonrise_reforge:QJT",
       "SoundInfo": {
         "Fire1P": "dragonrise_reforge:qjt_fire_1p",
@@ -287,7 +243,7 @@
       "DefaultFireMode": "Auto",
       "AvailableFireModes": "Auto",
       "Spread": 0.25,
-      "CrosshairColor": "0xFF0000",
+      "CrosshairColor": "0x00ff66",
       "Projectile": "superbwarfare:projectile",
       "DefaultZoom": 3,
       "RPM": 600,
@@ -345,8 +301,8 @@
       "RecoilForce": 0.05,
       "ShootAnimationTime": 1,
       "Spread": 1.2,
-      "Crosshair": "@VehicleCommonGunDynamic",
-      "CrosshairColor": "0xFF0000",
+      "Crosshair": "@VehicleCommonGun",
+      "CrosshairColor": "0xFFC700",
       "Name": "dragonrise_reforge:87",
       "SoundInfo": {
         "Fire1P": "dragonrise_reforge:ag17_fire_1p",
@@ -373,7 +329,7 @@
       }
     }
   },
-  "HUDColor": "0xFF0000",
+  "HUDColor": "0x00ff66",
   "EngineType": "Track",
   "EngineInfo": {
     "Buoyancy": 0,

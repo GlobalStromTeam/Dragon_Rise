@@ -296,22 +296,10 @@
                                    "CrosshairColor":  "0xFF0000",
                                    "Name":  "dragonrise_reforge:3BM60",
                                    "AmmoType":  [
-                                                    "superbwarfare:large_shell_ap",
-                                                    {
-                                                        "Ammo":  "superbwarfare:large_shell_he",
-                                                        "Override":  {
-                                                                         "Icon":  "superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png",
-                                                                         "IsArmorPiercingProjectile":  false,
-                                                                         "IsHighExplosiveProjectile":  true,
-                                                                         "Velocity":  30,
-                                                                         "Gravity":  0.05,
-                                                                         "Damage":  220,
-                                                                         "ExplosionDamage":  100,
-                                                                         "ExplosionRadius":  10,
-                                                                         "Name":  "dragonrise_reforge:3OF46"
-                                                                     }
-                                                    }
-                                                ],
+                                     {"Ammo":"superbwarfare:large_shell_ap","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png","Override":{"Name":"dragonrise_reforge:3BM60","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png"}},
+                                     {"Ammo":"superbwarfare:large_shell_he","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png","IsArmorPiercingProjectile":false,"IsHighExplosiveProjectile":true,"Velocity":30,"Gravity":0.05,"Damage":220,"ExplosionDamage":100,"ExplosionRadius":10,"Name":"dragonrise_reforge:3OF46"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png"},
+                                     {"Ammo":"superbwarfare:medium_anti_ground_missile","Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_gp_125.png","Override":{"Spread":0.5,"CrosshairColor":"0xFFC700","Name":"dragonrise_reforge:9m119m1","Projectile":"superbwarfare:wire_guide_missile","IsArmorPiercingProjectile":true,"Damage":600,"ExplosionDamage":60,"ExplosionRadius":5,"Velocity":10,"Gravity":0.05,"RecoilTime":0,"RecoilForce":0.05,"Crosshair":"@VehicleCommonMissile","SoundRadius":12,"Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_gp_125.png"}}
+                                   ],
                                    "SoundInfo":  {
                                                      "Fire1P":  "dragonrise_reforge:zpt98_fire_1p",
                                                      "Fire3P":  "dragonrise_reforge:zpt98_fire_3p",

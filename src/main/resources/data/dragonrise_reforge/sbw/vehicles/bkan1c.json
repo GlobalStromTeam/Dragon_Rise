@@ -67,44 +67,10 @@
       },
       "SoundRadius": 32,
       "AmmoType": [
-        "superbwarfare:large_shell_ap",
-        {
-          "Ammo": "superbwarfare:large_shell_he",
-          "Override": {
-            "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png",
-            "ShellType": "HE",
-            "Damage": 450,
-            "ExplosionDamage": 260,
-            "ExplosionRadius": 14,
-            "Name": "dragonrise_reforge:155mm_m60_he"
-          }
-        },
-        {
-          "Ammo": "superbwarfare:large_shell_cm",
-          "Override": {
-            "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/cm_shell.png",
-            "ShellType": "CM",
-            "SpreadAmount": 22,
-            "SpreadAngle": 8,
-            "Damage": 600,
-            "ExplosionDamage": 240,
-            "ExplosionRadius": 7,
-            "Name": "dragonrise_reforge:155mm_m60_cm"
-          }
-        },
-        {
-          "Ammo": "superbwarfare:large_shell_wp",
-          "Override": {
-            "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/wp_shell.png",
-            "ShellType": "WP",
-            "SpreadAmount": 128,
-            "SpreadAngle": 16,
-            "Damage": 300,
-            "ExplosionDamage": 40,
-            "ExplosionRadius": 11,
-            "Name": "dragonrise_reforge:155mm_m60_wp"
-          }
-        }
+        {"Ammo":"superbwarfare:large_shell_ap","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png","Override":{"Name":"dragonrise_reforge:155mm_m60","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png"}},
+        {"Ammo":"superbwarfare:large_shell_he","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png","ShellType":"HE","Damage":450,"ExplosionDamage":260,"ExplosionRadius":14,"Name":"dragonrise_reforge:155mm_m60_he"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png"},
+        {"Ammo":"superbwarfare:large_shell_cm","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/cm_shell.png","ShellType":"CM","SpreadAmount":22,"SpreadAngle":8,"Damage":600,"ExplosionDamage":240,"ExplosionRadius":7,"Name":"dragonrise_reforge:155mm_m60_cm"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/cm_shell.png"},
+        {"Ammo":"superbwarfare:large_shell_wp","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/wp_shell.png","ShellType":"WP","SpreadAmount":128,"SpreadAngle":16,"Damage":300,"ExplosionDamage":40,"ExplosionRadius":11,"Name":"dragonrise_reforge:155mm_m60_wp"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/wp_shell.png"}
       ],
       "ShootPos": {
         "Transform": "Barrel",

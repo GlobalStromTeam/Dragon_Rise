@@ -140,20 +140,8 @@
       "CrosshairColor": "0x00ff66",
       "Name": "dragonrise_reforge:K279",
       "AmmoType": [
-        "superbwarfare:large_shell_ap",
-        {
-          "Ammo": "superbwarfare:large_shell_he",
-          "Override": {
-            "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png",
-            "IsArmorPiercingProjectile": false,
-            "IsHighExplosiveProjectile": true,
-            "Velocity": 24.4,
-            "Damage": 250,
-            "ExplosionDamage": 120,
-            "ExplosionRadius": 10,
-            "Name": "dragonrise_reforge:K280"
-          }
-        }
+        {"Ammo":"superbwarfare:large_shell_ap","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png","Override":{"Name":"dragonrise_reforge:K279","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png"}},
+        {"Ammo":"superbwarfare:large_shell_he","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png","IsArmorPiercingProjectile":false,"IsHighExplosiveProjectile":true,"Velocity":24.4,"Damage":250,"ExplosionDamage":120,"ExplosionRadius":10,"Name":"dragonrise_reforge:K280"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png"}
       ],
       "SoundInfo": {
         "Fire1P": "dragonrise_reforge:m256_fire_1p",

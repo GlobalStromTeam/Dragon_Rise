@@ -144,6 +144,7 @@
                        "animation.cannon1.idle":  {
                                                       "loop":  true,
                                                       "bones":  {
+                                                                  "flare_bmpt72_cannon1_0": {"scale":0}
                                                                     
                                                                 }
                                                   },
@@ -151,12 +152,14 @@
                                                       "loop":  "hold_on_last_frame",
                                                       "animation_length":  0.15,
                                                       "bones":  {
+                                                                  "flare_bmpt72_cannon1_0": {"scale":{"0.0":[0,0,0],"0.0083":[9,9,9],"0.05":[11.25,11.25,11.25],"0.075":[1.125,1.125,1.125],"0.0917":[0,0,0]}}
                                                                     
                                                                 }
                                                   },
                        "animation.cannon2.idle":  {
                                                       "loop":  true,
                                                       "bones":  {
+                                                                  "flare_bmpt72_cannon2_0": {"scale":0}
                                                                     
                                                                 }
                                                   },
@@ -164,12 +167,14 @@
                                                       "loop":  "hold_on_last_frame",
                                                       "animation_length":  0.15,
                                                       "bones":  {
+                                                                  "flare_bmpt72_cannon2_0": {"scale":{"0.0":[0,0,0],"0.0083":[9,9,9],"0.05":[11.25,11.25,11.25],"0.075":[1.125,1.125,1.125],"0.0917":[0,0,0]}}
                                                                     
                                                                 }
                                                   },
                        "animation.main_machine_gun.idle":  {
                                                                "loop":  true,
                                                                "bones":  {
+                                                                           "flare_bmpt72_main_machine_gun_0": {"scale":0}
                                                                              
                                                                          }
                                                            },
@@ -177,12 +182,14 @@
                                                                "loop":  "hold_on_last_frame",
                                                                "animation_length":  0.15,
                                                                "bones":  {
+                                                                           "flare_bmpt72_main_machine_gun_0": {"scale":{"0.0":[0,0,0],"0.0083":[4,4,4],"0.05":[5,5,5],"0.075":[0.5,0.5,0.5],"0.0917":[0,0,0]}}
                                                                              
                                                                          }
                                                            },
                        "animation.missile.idle":  {
                                                       "loop":  true,
                                                       "bones":  {
+                                                                  "flare_bmpt72_missile_0": {"scale":0}
                                                                     
                                                                 }
                                                   },
@@ -190,6 +197,7 @@
                                                       "loop":  "hold_on_last_frame",
                                                       "animation_length":  0.15,
                                                       "bones":  {
+                                                                  "flare_bmpt72_missile_0": {"scale":{"0.0":[0,0,0],"0.0083":[9,9,9],"0.05":[11.25,11.25,11.25],"0.075":[1.125,1.125,1.125],"0.0917":[0,0,0]}}
                                                                     
                                                                 }
                                                   },
@@ -332,6 +340,12 @@
                                                                                               }
                                                                              }
                                                                }
-                                                 }
+                                                 },
+                     "animation.missile.fire.1": {"loop":"hold_on_last_frame","animation_length":0.15,"bones":{"flare_bmpt72_missile_1":{"scale":{"0.0":[0,0,0],"0.0083":[9,9,9],"0.05":[11.25,11.25,11.25],"0.075":[1.125,1.125,1.125],"0.0917":[0,0,0]}}}},
+                     "animation.missile.idle.1": {"loop":true,"bones":{"flare_bmpt72_missile_1":{"scale":0}}},
+                     "animation.missile.fire.2": {"loop":"hold_on_last_frame","animation_length":0.15,"bones":{"flare_bmpt72_missile_2":{"scale":{"0.0":[0,0,0],"0.0083":[9,9,9],"0.05":[11.25,11.25,11.25],"0.075":[1.125,1.125,1.125],"0.0917":[0,0,0]}}}},
+                     "animation.missile.idle.2": {"loop":true,"bones":{"flare_bmpt72_missile_2":{"scale":0}}},
+                     "animation.missile.fire.3": {"loop":"hold_on_last_frame","animation_length":0.15,"bones":{"flare_bmpt72_missile_3":{"scale":{"0.0":[0,0,0],"0.0083":[9,9,9],"0.05":[11.25,11.25,11.25],"0.075":[1.125,1.125,1.125],"0.0917":[0,0,0]}}}},
+                     "animation.missile.idle.3": {"loop":true,"bones":{"flare_bmpt72_missile_3":{"scale":0}}}
                    }
 }

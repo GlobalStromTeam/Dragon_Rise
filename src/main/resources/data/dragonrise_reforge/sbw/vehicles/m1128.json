@@ -146,53 +146,13 @@
       "ShootShake": [8,10,60],
       "Spread": 0.02,
       "ShootAnimationTime": 40,
-      "Crosshair": "@VehicleUsTank",
-      "CrosshairColor": "0x66FF00",
+      "Crosshair": "dragonrise_reforge:textures/overlay/vehicle/crosshair/cn_tank_cannon_cross.png",
+      "CrosshairColor": "0x00ff66",
       "Name": "dragonrise_reforge:M900",
       "AmmoType": [
-        "superbwarfare:large_shell_ap",
-        {
-          "Ammo": "superbwarfare:large_shell_he",
-          "Override": {
-            "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png",
-            "IsArmorPiercingProjectile": false,
-            "IsHighExplosiveProjectile": true,
-            "Velocity": 27.6667,
-            "Damage": 200,
-            "ExplosionDamage": 40,
-            "ExplosionRadius": 6,
-            "Name": "dragonrise_reforge:M393A2"
-          }
-        },
-        {
-          "Ammo": "superbwarfare:medium_anti_ground_missile",
-          "Override": {
-            "Spread": 0.5,
-            "CrosshairColor": "0x66FF00",
-            "Name": "dragonrise_reforge:LAHAT",
-            "Projectile": "superbwarfare:wire_guide_missile",
-            "IsArmorPiercingProjectile": true,
-            "Damage": 600,
-            "ExplosionDamage": 60,
-            "ExplosionRadius": 5,
-            "Velocity": 6.6667,
-            "RecoilTime": 18,
-            "RecoilForce": 0.05,
-            "Crosshair": "@VehicleCommonMissile",
-            "SoundInfo": {
-              "Fire1P": "dragonrise_reforge:missile_delay_sbw_m_1a_2_fire_1p_fire1p",
-              "Fire3P": "dragonrise_reforge:missile_delay_sbw_m_1a_2_fire_3p_fire3p",
-              "Fire3PFar": "dragonrise_reforge:missile_delay_sbw_m_1a_2_far_fire3pfar",
-              "Fire3PVeryFar": "dragonrise_reforge:missile_delay_sbw_m_1a_2_veryfar_fire3pveryfar",
-              "VehicleReload3p": "superbwarfare:medium_missile_reload",
-              "VehicleReloadSoundTime": 28,
-              "Change": "dragonrise_reforge:change_weapon"
-            },
-            "SoundRadius": 12,
-            "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_gp_105.png",
-            "ShootDelayTime": 30
-          }
-        }
+        {"Ammo":"superbwarfare:large_shell_ap","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png","Override":{"Name":"dragonrise_reforge:M900","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png"}},
+        {"Ammo":"superbwarfare:large_shell_he","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png","IsArmorPiercingProjectile":false,"IsHighExplosiveProjectile":true,"Velocity":27.6667,"Damage":200,"ExplosionDamage":40,"ExplosionRadius":6,"Name":"dragonrise_reforge:M393A2"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png"},
+        {"Ammo":"superbwarfare:medium_anti_ground_missile","Override":{"Spread":0.5,"CrosshairColor":"0x66FF00","Name":"dragonrise_reforge:LAHAT","Projectile":"superbwarfare:wire_guide_missile","IsArmorPiercingProjectile":true,"Damage":600,"ExplosionDamage":60,"ExplosionRadius":5,"Velocity":6.6667,"RecoilTime":18,"RecoilForce":0.05,"Crosshair":"@VehicleCommonMissile","SoundInfo":{"Fire1P":"dragonrise_reforge:missile_delay_sbw_m_1a_2_fire_1p_fire1p","Fire3P":"dragonrise_reforge:missile_delay_sbw_m_1a_2_fire_3p_fire3p","Fire3PFar":"dragonrise_reforge:missile_delay_sbw_m_1a_2_far_fire3pfar","Fire3PVeryFar":"dragonrise_reforge:missile_delay_sbw_m_1a_2_veryfar_fire3pveryfar","VehicleReload3p":"superbwarfare:medium_missile_reload","VehicleReloadSoundTime":28,"Change":"dragonrise_reforge:change_weapon"},"SoundRadius":12,"Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_gp_105.png","ShootDelayTime":30},"Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_gp_105.png"}
       ],
       "SoundInfo": {
         "Fire1P": "dragonrise_reforge:m256_fire_1p",
@@ -221,7 +181,7 @@
       "DefaultFireMode": "Auto",
       "AvailableFireModes": "Auto",
       "Spread": 0.25,
-      "CrosshairColor": "0x66FF00",
+      "CrosshairColor": "0x00ff66",
       "Projectile": "superbwarfare:projectile",
       "DefaultZoom": 3,
       "RPM": 800,
@@ -244,7 +204,7 @@
           "Barrel"
         ]
       },
-      "Crosshair": "@VehicleUsTank",
+      "Crosshair": "@VehicleCommonGun",
       "Name": "dragonrise_reforge:M240",
       "SoundInfo": {
         "Fire1P": "dragonrise_reforge:m240_fire_1p",
@@ -266,7 +226,7 @@
       "DefaultFireMode": "Auto",
       "AvailableFireModes": "Auto",
       "Spread": 0.25,
-      "CrosshairColor": "0x66FF00",
+      "CrosshairColor": "0x00ff66",
       "Projectile": "superbwarfare:projectile",
       "DefaultZoom": 3,
       "RPM": 600,

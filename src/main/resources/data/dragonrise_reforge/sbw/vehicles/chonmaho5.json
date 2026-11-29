@@ -131,20 +131,8 @@
       "CrosshairColor": "0x8B0000",
       "Name": "dragonrise_reforge:chonmaho5_115mm",
       "AmmoType": [
-        "superbwarfare:large_shell_ap",
-        {
-          "Ammo": "superbwarfare:large_shell_he",
-          "Override": {
-            "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png",
-            "IsArmorPiercingProjectile": false,
-            "IsHighExplosiveProjectile": true,
-            "Velocity": 24.4,
-            "Damage": 220,
-            "ExplosionDamage": 110,
-            "ExplosionRadius": 10,
-            "Name": "dragonrise_reforge:chonmaho5_115mm_he"
-          }
-        }
+        {"Ammo":"superbwarfare:large_shell_ap","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png","Override":{"Name":"dragonrise_reforge:chonmaho5_115mm","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png"}},
+        {"Ammo":"superbwarfare:large_shell_he","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png","IsArmorPiercingProjectile":false,"IsHighExplosiveProjectile":true,"Velocity":24.4,"Damage":220,"ExplosionDamage":110,"ExplosionRadius":10,"Name":"dragonrise_reforge:chonmaho5_115mm_he"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png"}
       ],
       "SoundInfo": {
         "Fire1P": "superbwarfare:m_1a_2_fire_1p",

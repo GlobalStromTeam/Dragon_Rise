@@ -149,22 +149,9 @@
                                    "CrosshairColor":  "0x66FF00",
                                    "Name":  "dragonrise_reforge:75mmAPHE",
                                    "AmmoType":  [
-                                                    "superbwarfare:large_shell_ap",
-                                                    {
-                                                        "Ammo":  "superbwarfare:large_shell_he",
-                                                        "Override":  {
-                                                                         "Icon":  "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/he.png",
-                                                                         "IsArmorPiercingProjectile":  false,
-                                                                         "IsHighExplosiveProjectile":  true,
-                                                                         "Velocity":  22.6667,
-                                                                         "Gravity":  0.05,
-                                                                         "Damage":  150,
-                                                                         "ExplosionDamage":  120,
-                                                                         "ExplosionRadius":  10,
-                                                                         "Name":  "dragonrise_reforge:88mmHE"
-                                                                     }
-                                                    }
-                                                ],
+                                     {"Ammo":"superbwarfare:large_shell_ap","Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/aphe.png","Override":{"Name":"dragonrise_reforge:75mmAPHE","Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/aphe.png"}},
+                                     {"Ammo":"superbwarfare:large_shell_he","Override":{"Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/he.png","IsArmorPiercingProjectile":false,"IsHighExplosiveProjectile":true,"Velocity":22.6667,"Gravity":0.05,"Damage":150,"ExplosionDamage":120,"ExplosionRadius":10,"Name":"dragonrise_reforge:88mmHE"},"Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/he.png"}
+                                   ],
                                    "SoundInfo":  {
                                                      "Fire1P":  "dragonrise_reforge:m1a2_fire_1p",
                                                      "Fire3P":  "dragonrise_reforge:m1a2_fire_3p",

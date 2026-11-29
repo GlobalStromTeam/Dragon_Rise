@@ -206,21 +206,8 @@
       "CrosshairColor":  "0x66FF00",
       "Name":  "dragonrise_reforge:M61",
       "AmmoType":  [
-        "superbwarfare:large_shell_ap",
-        {
-          "Ammo":  "superbwarfare:large_shell_he",
-          "Override":  {
-            "Icon":  "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/he.png",
-            "IsArmorPiercingProjectile":  false,
-            "IsHighExplosiveProjectile":  true,
-            "Velocity":  18.3333,
-            "Gravity":  0.05,
-            "Damage":  150,
-            "ExplosionDamage":  120,
-            "ExplosionRadius":  10,
-            "Name":  "dragonrise_reforge:M48"
-          }
-        }
+        {"Ammo":"superbwarfare:large_shell_ap","Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/aphe.png","Override":{"Name":"dragonrise_reforge:M61","Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/aphe.png"}},
+        {"Ammo":"superbwarfare:large_shell_he","Override":{"Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/he.png","IsArmorPiercingProjectile":false,"IsHighExplosiveProjectile":true,"Velocity":18.3333,"Gravity":0.05,"Damage":150,"ExplosionDamage":120,"ExplosionRadius":10,"Name":"dragonrise_reforge:M48"},"Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/he.png"}
       ],
       "SoundInfo":  {
         "Fire1P":  "dragonrise_reforge:us_76_shoot",

@@ -228,21 +228,9 @@
                                    "CrosshairColor":  "0xFF0000",
                                    "Name":  "dragonrise_reforge:dtc10105",
                                    "AmmoType":  [
-                                                    "superbwarfare:large_shell_ap",
-                                                    {
-                                                        "Ammo":  "superbwarfare:large_shell_he",
-                                                        "Override":  {
-                                                                         "Icon":  "superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png",
-                                                                         "IsArmorPiercingProjectile":  false,
-                                                                         "IsHighExplosiveProjectile":  true,
-                                                                         "Velocity":  16.6667,
-                                                                         "Damage":  250,
-                                                                         "ExplosionDamage":  120,
-                                                                         "ExplosionRadius":  10,
-                                                                         "Name":  "dragonrise_reforge:dtb10105"
-                                                                     }
-                                                    }
-                                                ],
+                                     {"Ammo":"superbwarfare:large_shell_ap","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png","Override":{"Name":"dragonrise_reforge:dtc10105","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png"}},
+                                     {"Ammo":"superbwarfare:large_shell_he","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png","IsArmorPiercingProjectile":false,"IsHighExplosiveProjectile":true,"Velocity":16.6667,"Damage":250,"ExplosionDamage":120,"ExplosionRadius":10,"Name":"dragonrise_reforge:dtb10105"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png"}
+                                   ],
                                    "SoundInfo":  {
                                                      "Fire1P":  "dragonrise_reforge:zpt98_fire_1p",
                                                      "Fire3P":  "dragonrise_reforge:zpt98_fire_3p",

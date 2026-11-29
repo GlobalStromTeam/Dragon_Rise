@@ -163,21 +163,9 @@
                                    "CrosshairColor":  "0x66FF00",
                                    "Name":  "dragonrise_reforge:m66",
                                    "AmmoType":  [
-                                                    "superbwarfare:large_shell_ap",
-                                                    {
-                                                        "Ammo":  "superbwarfare:large_shell_he",
-                                                        "Override":  {
-                                                                         "Icon":  "superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png",
-                                                                         "IsArmorPiercingProjectile":  false,
-                                                                         "IsHighExplosiveProjectile":  true,
-                                                                         "Velocity":  24.3333,
-                                                                         "Damage":  340,
-                                                                         "ExplosionDamage":  150,
-                                                                         "ExplosionRadius":  6,
-                                                                         "Name":  "dragonrise_reforge:m61a"
-                                                                     }
-                                                    }
-                                                ],
+                                     {"Ammo":"superbwarfare:large_shell_ap","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png","Override":{"Name":"dragonrise_reforge:m66","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png"}},
+                                     {"Ammo":"superbwarfare:large_shell_he","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png","IsArmorPiercingProjectile":false,"IsHighExplosiveProjectile":true,"Velocity":24.3333,"Damage":340,"ExplosionDamage":150,"ExplosionRadius":6,"Name":"dragonrise_reforge:m61a"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png"}
+                                   ],
                                    "SoundInfo":  {
                                                      "Fire1P":  "dragonrise_reforge:m256_fire_1p",
                                                      "Fire3P":  "dragonrise_reforge:m256_fire_3p",

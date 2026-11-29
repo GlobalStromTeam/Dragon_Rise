@@ -151,23 +151,11 @@
       "Spread": 0.02,
       "ShootAnimationTime": 40,
       "Crosshair": "@VehicleUsTank",
-      "CrosshairColor": "0x66FF00",
+      "CrosshairColor": "0x00ff66",
       "Name": "dragonrise_reforge:M829A1",
       "AmmoType": [
-        "superbwarfare:large_shell_ap",
-        {
-          "Ammo": "superbwarfare:large_shell_he",
-          "Override": {
-            "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png",
-            "IsArmorPiercingProjectile": false,
-            "IsHighExplosiveProjectile": true,
-            "Velocity": 24.4,
-            "Damage": 250,
-            "ExplosionDamage": 120,
-            "ExplosionRadius": 10,
-            "Name": "dragonrise_reforge:M908"
-          }
-        }
+        {"Ammo":"superbwarfare:large_shell_ap","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png","Override":{"Name":"dragonrise_reforge:M829A1","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png"}},
+        {"Ammo":"superbwarfare:large_shell_he","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png","IsArmorPiercingProjectile":false,"IsHighExplosiveProjectile":true,"Velocity":24.4,"Damage":250,"ExplosionDamage":120,"ExplosionRadius":10,"Name":"dragonrise_reforge:M908"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png"}
       ],
       "SoundInfo": {
         "Fire1P":  "dragonrise_reforge:m256_fire_1p",
@@ -196,7 +184,7 @@
       "DefaultFireMode": "Auto",
       "AvailableFireModes": "Auto",
       "Spread": 0.25,
-      "CrosshairColor": "0x66FF00",
+      "CrosshairColor": "0x00ff66",
       "Projectile": "superbwarfare:projectile",
       "DefaultZoom": 3,
       "RPM": 700,
@@ -219,7 +207,7 @@
           "Barrel"
         ]
       },
-      "Crosshair": "@VehicleUsTank",
+      "Crosshair": "@VehicleCommonGun",
       "Name": "dragonrise_reforge:M240",
       "SoundInfo": {
         "Fire1P": "dragonrise_reforge:m240_fire_1p",
@@ -241,7 +229,7 @@
       "DefaultFireMode": "Auto",
       "AvailableFireModes": "Auto",
       "Spread": 0.25,
-      "CrosshairColor": "0x66FF00",
+      "CrosshairColor": "0x00ff66",
       "Projectile": "superbwarfare:projectile",
       "DefaultZoom": 3,
       "RPM": 575,
@@ -274,7 +262,7 @@
       "SoundRadius": 16
     }
   },
-  "HUDColor": "0x66FF00",
+  "HUDColor": "0x00ff66",
   "EngineType": "Track",
   "EngineInfo": {
     "Buoyancy": 0,

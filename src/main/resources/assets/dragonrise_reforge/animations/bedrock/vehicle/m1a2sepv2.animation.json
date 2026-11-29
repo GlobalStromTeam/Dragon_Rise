@@ -28,6 +28,7 @@
                        "animation.cannon.idle":  {
                                                      "loop":  true,
                                                      "bones":  {
+                                                                 
                                                                    
                                                                }
                                                  },
@@ -60,6 +61,7 @@
                        "animation.machine_gun.idle":  {
                                                           "loop":  true,
                                                           "bones":  {
+                                                                      "flare_m1a2sepv2_machine_gun_0": {"scale":0}
                                                                         
                                                                     }
                                                       },
@@ -67,8 +69,11 @@
                                                           "loop":  "hold_on_last_frame",
                                                           "animation_length":  0.15,
                                                           "bones":  {
+                                                                      "flare_m1a2sepv2_machine_gun_0": {"scale":{"0.0":[0,0,0],"0.0083":[4,4,4],"0.05":[5,5,5],"0.075":[0.5,0.5,0.5],"0.0917":[0,0,0]}}
                                                                         
                                                                     }
-                                                      }
+                                                      },
+                     "animation.passenger_machine_gun.fire": {"loop":"hold_on_last_frame","animation_length":0.15,"bones":{"flare_m1a2sepv2_passenger_machine_gun_0":{"scale":{"0.0":[0,0,0],"0.0083":[8,8,8],"0.05":[10,10,10],"0.075":[1,1,1],"0.0917":[0,0,0]}}}},
+                     "animation.passenger_machine_gun.idle": {"loop":true,"bones":{"flare_m1a2sepv2_passenger_machine_gun_0":{"scale":0}}}
                    }
 }

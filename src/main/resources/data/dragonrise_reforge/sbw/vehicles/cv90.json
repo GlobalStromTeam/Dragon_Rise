@@ -264,20 +264,9 @@
                                    "SoundRadius":  24,
                                    "Icon":  "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_ap.png",
                                    "AmmoType":  [
-                                                    "superbwarfare:small_shell_ap",
-                                                    {
-                                                        "Ammo":  "superbwarfare:small_shell_he",
-                                                        "Override":  {
-                                                                         "Icon":  "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_he.png",
-                                                                         "Velocity":  36,
-                                                                         "Gravity":  0.05,
-                                                                         "Damage":  15,
-                                                                         "ExplosionDamage":  18,
-                                                                         "ExplosionRadius":  5,
-                                                                         "Name":  "weapon.superbwarfare.30mm_2a42_he"
-                                                                     }
-                                                    }
-                                                ],
+                                     {"Ammo":"superbwarfare:small_shell_ap","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_ap.png","Override":{"Name":"dragonrise_reforge:30mm_mk258_apfsds","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_ap.png"}},
+                                     {"Ammo":"superbwarfare:small_shell_he","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_he.png","Velocity":36,"Gravity":0.05,"Damage":15,"ExplosionDamage":18,"ExplosionRadius":5,"Name":"weapon.superbwarfare.30mm_2a42_he"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_he.png"}
+                                   ],
                                    "Magazine":  200,
                                    "EmptyReloadTime":  100,
                                    "ShootPos":  {
@@ -341,7 +330,7 @@
                                     "Spread":  0.5,
                                     "RPM":  10,
                                     "CrosshairColor":  "0xFF0000",
-                                    "Name":  "dragonrise_reforge::spike",
+                                    "Name":  "dragonrise_reforge:spike_lr_entity",
                                     "SeekWeaponInfo":  {
                                                            "SeekDirection":  "Barrel",
                                                            "SeekRange":  512,
@@ -352,28 +341,9 @@
                                                            "OnlyLockEntity":  true
                                                        },
                                     "AmmoType":  [
-                                                     {
-                                                         "Ammo":  "superbwarfare:medium_anti_ground_missile",
-                                                         "ShouldUnload":  false
-                                                     },
-                                                     {
-                                                         "Ammo":  "superbwarfare:medium_anti_ground_missile",
-                                                         "ShouldUnload":  false,
-                                                         "Override":  {
-                                                                          "Name":  "dragonrise_reforge::spike",
-                                                                          "SeekWea  ponInfo":  {
-                                                                                                   "SeekDirection":  "Barrel",
-                                                                                                   "SeekRange":  384,
-                                                                                                   "SeekAngle":  20,
-                                                                                                   "SeekTime":  20,
-                                                                                                   "MaxTargetHeight":  32,
-                                                                                                   "MinTargetSize":  0.9,
-                                                                                                   "OnlyLockBlock":  true
-                                                                                               },
-                                                                          "ShootDelayTime": 30
-                                                                      }
-                                                     }
-                                                 ],
+                                      {"Ammo":"superbwarfare:medium_anti_ground_missile","ShouldUnload":false,"Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_spike-lr.png","Override":{"Name":"dragonrise_reforge:spike_lr_entity","Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_spike-lr.png"}},
+                                      {"Ammo":"superbwarfare:medium_anti_ground_missile","ShouldUnload":false,"Override":{"Name":"dragonrise_reforge:spike_lr_point","ShootDelayTime":30,"SeekWeaponInfo":{"SeekDirection":"Barrel","SeekRange":384,"SeekAngle":20,"SeekTime":20,"MaxTargetHeight":32,"MinTargetSize":0.9,"OnlyLockBlock":true},"Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_spike-lr.png"},"Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_spike-lr.png"}
+                                    ],
                                     "Projectile":  "superbwarfare:javelin_missile",
                                     "Magazine":  2,
                                     "EmptyReloadTime":  900,

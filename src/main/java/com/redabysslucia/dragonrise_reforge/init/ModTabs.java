@@ -163,7 +163,6 @@ public class ModTabs {
                         output.accept(ContainerBlockItem.createInstance(ModEntities.KRAKA_MILAN_F1.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.MARDER_1A1_MILAN_F1.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.MARDER_1A2_MILAN_F1.get()));
-                        output.accept(ContainerBlockItem.createInstance(ModEntities.MILAN_F1.get()));
 
                         //英国 坦克
                         output.accept(ContainerBlockItem.createInstance(ModEntities.CHALLENGER_DS.get()));
@@ -273,6 +272,7 @@ public class ModTabs {
                         output.accept(ModItems.ZU23_DEPLOYER.get());
                         output.accept(ModItems.HJ8_DEPLOYER.get());
                         output.accept(ModItems.R9M133_DEPLOYER.get());
+                        output.accept(ModItems.MILAN_F1_DEPLOYER.get());
                         output.accept(ModItems.qjz89_DEPLOYER.get());
                         output.accept(ModItems.DSHK_DEPLOYER.get());
                         output.accept(ModItems.M2_DEPLOYER.get());

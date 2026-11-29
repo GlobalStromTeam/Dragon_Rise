@@ -450,7 +450,7 @@
       "ShootAnimationTime": 3,
       "Spread": 0.25,
       "ProjectileLife": 40,
-      "Crosshair": "@VehicleRuApc",
+      "Crosshair": "@VehicleUsApc",
       "CrosshairColor": "0x66FF00",
       "Name": "dragonrise_reforge:30mm_3ubr8_apds",
       "Projectile": "superbwarfare:small_cannon_shell",
@@ -466,19 +466,8 @@
       "SoundRadius": 24,
       "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_ap.png",
       "AmmoType": [
-        "superbwarfare:small_shell_ap",
-        {
-          "Ammo": "superbwarfare:small_shell_he",
-          "Override": {
-            "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_he.png",
-            "Velocity": 32,
-            "Gravity": 0.05,
-            "Damage": 15,
-            "ExplosionDamage": 18,
-            "ExplosionRadius": 5,
-            "Name": "dragonrise_reforge:30mm_hefi_he"
-          }
-        }
+        {"Ammo":"superbwarfare:small_shell_ap","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_ap.png","Override":{"Name":"dragonrise_reforge:30mm_3ubr8_apds","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_ap.png"}},
+        {"Ammo":"superbwarfare:small_shell_he","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_he.png","Velocity":32,"Gravity":0.05,"Damage":15,"ExplosionDamage":18,"ExplosionRadius":5,"Name":"dragonrise_reforge:30mm_hefi_he"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_he.png"}
       ],
       "Magazine": 250,
       "EmptyReloadTime": 20,
@@ -501,7 +490,7 @@
       "DefaultFireMode": "Auto",
       "AvailableFireModes": "Auto",
       "Spread": 0.25,
-      "CrosshairColor": "0x66FF00",
+      "CrosshairColor": "0x00ff66",
       "Projectile": "superbwarfare:projectile",
       "DefaultZoom": 3,
       "Magazine": 250,
@@ -530,7 +519,7 @@
           "Barrel"
         ]
       },
-      "Crosshair": "@VehicleRuApc",
+      "Crosshair": "dragonrise_reforge:textures/overlay/vehicle/crosshair/ru_tank_cannon_cross.png",
       "Name": "dragonrise_reforge:pkt",
       "SoundInfo": {
         "Fire1P": "dragonrise_reforge:pkt_fire_1p",
@@ -572,7 +561,7 @@
       "Spread": 0.5,
       "ShootAnimationTime": 40,
       "Crosshair": "@VehicleCommonMissile",
-      "CrosshairColor": "0x66FF00",
+      "CrosshairColor": "0xFFC700",
       "Name": "dragonrise_reforge:9m113",
       "SoundInfo": {
         "Fire1P": "dragonrise_reforge:missile_delay_9m113_fire_1p_fire1p",
@@ -615,8 +604,8 @@
       "RecoilForce": 1.62,
       "ShootAnimationTime": 3,
       "Spread": 1.2,
-      "Crosshair": "@VehicleCommonGunDynamic",
-      "CrosshairColor": "0x66FF00",
+      "Crosshair": "@VehicleCommonGun",
+      "CrosshairColor": "0xFFC700",
       "Name": "dragonrise_reforge:ag17",
       "SoundInfo": {
         "Fire1P": "dragonrise_reforge:ag17_fire_1p",

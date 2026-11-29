@@ -1,0 +1,9 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.cannon.fire": {"loop":"hold_on_last_frame","animation_length":0.15,"bones":{}},
+    "animation.cannon.idle": {"loop":true,"bones":{}},
+    "animation.machine_gun.fire": {"loop":"hold_on_last_frame","animation_length":0.15,"bones":{"flare_kv2_machine_gun_0":{"scale":{"0.0":[0,0,0],"0.0083":[8,8,8],"0.05":[10,10,10],"0.075":[1,1,1],"0.0917":[0,0,0]}}}},
+    "animation.machine_gun.idle": {"loop":true,"bones":{"flare_kv2_machine_gun_0":{"scale":0}}}
+  }
+}

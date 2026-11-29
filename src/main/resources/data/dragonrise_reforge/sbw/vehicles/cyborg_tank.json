@@ -183,20 +183,9 @@
                                    "CrosshairColor":  "0x00ff66",
                                    "Name":  "dragonrise_reforge:fusion_battle_cannon_beam",
                                    "AmmoType":  [
-                                                    "superbwarfare:large_shell_ap",
-                                                    {
-                                                        "Ammo":  "superbwarfare:large_shell_he",
-                                                        "Override":  {
-                                                                         "IsArmorPiercingProjectile":  false,
-                                                                         "IsHighExplosiveProjectile":  true,
-                                                                         "Velocity":  16.6667,
-                                                                         "Damage":  150,
-                                                                         "ExplosionDamage":  500,
-                                                                         "ExplosionRadius":  12,
-                                                                         "Name":  "dragonrise_reforge:fusion_battle_cannon_explosive"
-                                                                     }
-                                                    }
-                                                ],
+                                     {"Ammo":"superbwarfare:large_shell_ap","Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/cyborg/fusion_battle_cannon.png","Override":{"Name":"dragonrise_reforge:fusion_battle_cannon_beam","Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/cyborg/fusion_battle_cannon.png"}},
+                                     {"Ammo":"superbwarfare:large_shell_he","Override":{"IsArmorPiercingProjectile":false,"IsHighExplosiveProjectile":true,"Velocity":16.6667,"Damage":150,"ExplosionDamage":500,"ExplosionRadius":12,"Name":"dragonrise_reforge:fusion_battle_cannon_explosive","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png"}
+                                   ],
                                    "SoundInfo":  {
                                                      "Fire1P":  "dragonrise_reforge:cyborg_tank_fire_1p",
                                                      "Fire3P":  "dragonrise_reforge:cyborg_tank_fire_3p",

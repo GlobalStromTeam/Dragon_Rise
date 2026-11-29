@@ -4,6 +4,7 @@
                        "animation.cannon.idle":  {
                                                      "loop":  true,
                                                      "bones":  {
+                                                                 "flare_zsu234_cannon_0": {"scale":0}
                                                                    
                                                                }
                                                  },
@@ -11,12 +12,14 @@
                                                      "loop":  "hold_on_last_frame",
                                                      "animation_length":  0.15,
                                                      "bones":  {
+                                                                 "flare_zsu234_cannon_0": {"scale":{"0.0":[0,0,0],"0.0083":[9,9,9],"0.05":[11.25,11.25,11.25],"0.075":[1.125,1.125,1.125],"0.0917":[0,0,0]}}
                                                                    
                                                                }
                                                  },
                        "animation.driver_a_a_missile.idle":  {
                                                                  "loop":  true,
                                                                  "bones":  {
+                                                                             "flare_zsu234_driver_a_a_missile_0": {"scale":0}
                                                                                
                                                                            }
                                                              },
@@ -24,8 +27,21 @@
                                                                  "loop":  "hold_on_last_frame",
                                                                  "animation_length":  0.15,
                                                                  "bones":  {
+                                                                             "flare_zsu234_driver_a_a_missile_0": {"scale":{"0.0":[0,0,0],"0.0083":[9,9,9],"0.05":[11.25,11.25,11.25],"0.075":[1.125,1.125,1.125],"0.0917":[0,0,0]}}
                                                                                
                                                                            }
-                                                             }
+                                                             },
+                     "animation.cannon.fire.1": {"loop":"hold_on_last_frame","animation_length":0.15,"bones":{"flare_zsu234_cannon_1":{"scale":{"0.0":[0,0,0],"0.0083":[9,9,9],"0.05":[11.25,11.25,11.25],"0.075":[1.125,1.125,1.125],"0.0917":[0,0,0]}}}},
+                     "animation.cannon.idle.1": {"loop":true,"bones":{"flare_zsu234_cannon_1":{"scale":0}}},
+                     "animation.cannon.fire.2": {"loop":"hold_on_last_frame","animation_length":0.15,"bones":{"flare_zsu234_cannon_2":{"scale":{"0.0":[0,0,0],"0.0083":[9,9,9],"0.05":[11.25,11.25,11.25],"0.075":[1.125,1.125,1.125],"0.0917":[0,0,0]}}}},
+                     "animation.cannon.idle.2": {"loop":true,"bones":{"flare_zsu234_cannon_2":{"scale":0}}},
+                     "animation.cannon.fire.3": {"loop":"hold_on_last_frame","animation_length":0.15,"bones":{"flare_zsu234_cannon_3":{"scale":{"0.0":[0,0,0],"0.0083":[9,9,9],"0.05":[11.25,11.25,11.25],"0.075":[1.125,1.125,1.125],"0.0917":[0,0,0]}}}},
+                     "animation.cannon.idle.3": {"loop":true,"bones":{"flare_zsu234_cannon_3":{"scale":0}}},
+                     "animation.driver_a_a_missile.fire.1": {"loop":"hold_on_last_frame","animation_length":0.15,"bones":{"flare_zsu234_driver_a_a_missile_1":{"scale":{"0.0":[0,0,0],"0.0083":[9,9,9],"0.05":[11.25,11.25,11.25],"0.075":[1.125,1.125,1.125],"0.0917":[0,0,0]}}}},
+                     "animation.driver_a_a_missile.idle.1": {"loop":true,"bones":{"flare_zsu234_driver_a_a_missile_1":{"scale":0}}},
+                     "animation.driver_a_a_missile.fire.2": {"loop":"hold_on_last_frame","animation_length":0.15,"bones":{"flare_zsu234_driver_a_a_missile_2":{"scale":{"0.0":[0,0,0],"0.0083":[9,9,9],"0.05":[11.25,11.25,11.25],"0.075":[1.125,1.125,1.125],"0.0917":[0,0,0]}}}},
+                     "animation.driver_a_a_missile.idle.2": {"loop":true,"bones":{"flare_zsu234_driver_a_a_missile_2":{"scale":0}}},
+                     "animation.driver_a_a_missile.fire.3": {"loop":"hold_on_last_frame","animation_length":0.15,"bones":{"flare_zsu234_driver_a_a_missile_3":{"scale":{"0.0":[0,0,0],"0.0083":[9,9,9],"0.05":[11.25,11.25,11.25],"0.075":[1.125,1.125,1.125],"0.0917":[0,0,0]}}}},
+                     "animation.driver_a_a_missile.idle.3": {"loop":true,"bones":{"flare_zsu234_driver_a_a_missile_3":{"scale":0}}}
                    }
 }

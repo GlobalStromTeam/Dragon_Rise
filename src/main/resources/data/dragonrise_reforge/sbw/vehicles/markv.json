@@ -197,36 +197,9 @@
       "CrosshairColor": "0x66FF00",
       "Name": "dragonrise_reforge:of6",
       "AmmoType": [
-        "superbwarfare:large_shell_ap",
-        {
-          "Ammo": "superbwarfare:large_shell_he",
-          "Override": {
-            "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png",
-            "IsArmorPiercingProjectile": false,
-            "IsHighExplosiveProjectile": true,
-            "Velocity": 16.6667,
-            "Damage": 250,
-            "ExplosionDamage": 120,
-            "ExplosionRadius": 10,
-            "Name": "dragonrise_reforge:of6_he"
-          }
-        },
-        {
-          "Ammo": "superbwarfare:large_shell_gs",
-          "Override": {
-            "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/grape_shell.png",
-            "Projectile": "superbwarfare:grapeshot",
-            "Spread": 5,
-            "Damage": 18,
-            "ExplosionDamage": 0,
-            "ExplosionRadius": 0,
-            "ProjectileAmount": 36,
-            "Velocity": 10,
-            "Name": "weapon.superbwarfare.cannon_gs",
-            "Crosshair": "@VehicleCommonCannon",
-            "CrosshairColor": "0x66FF00"
-          }
-        }
+        {"Ammo":"superbwarfare:large_shell_ap","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png","Override":{"Name":"dragonrise_reforge:of6","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png"}},
+        {"Ammo":"superbwarfare:large_shell_he","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png","IsArmorPiercingProjectile":false,"IsHighExplosiveProjectile":true,"Velocity":16.6667,"Damage":250,"ExplosionDamage":120,"ExplosionRadius":10,"Name":"dragonrise_reforge:of6_he"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png"},
+        {"Ammo":"superbwarfare:large_shell_gs","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/grape_shell.png","Projectile":"superbwarfare:grapeshot","Spread":5,"Damage":18,"ExplosionDamage":0,"ExplosionRadius":0,"ProjectileAmount":36,"Velocity":10,"Name":"weapon.superbwarfare.cannon_gs","Crosshair":"@VehicleCommonCannon","CrosshairColor":"0x66FF00"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/grape_shell.png"}
       ],
       "SoundInfo": {
         "Fire1P": "dragonrise_reforge:t80_fire_1p",
@@ -273,20 +246,8 @@
       "CrosshairColor": "0x66FF00",
       "Name": "dragonrise_reforge:of6",
       "AmmoType": [
-        "superbwarfare:large_shell_ap",
-        {
-          "Ammo": "superbwarfare:large_shell_he",
-          "Override": {
-            "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png",
-            "IsArmorPiercingProjectile": false,
-            "IsHighExplosiveProjectile": true,
-            "Velocity": 16.6667,
-            "Damage": 250,
-            "ExplosionDamage": 120,
-            "ExplosionRadius": 10,
-            "Name": "dragonrise_reforge:of6_he"
-          }
-        }
+        {"Ammo":"superbwarfare:large_shell_ap","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png","Override":{"Name":"dragonrise_reforge:of6","Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/ap_shell.png"}},
+        {"Ammo":"superbwarfare:large_shell_he","Override":{"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png","IsArmorPiercingProjectile":false,"IsHighExplosiveProjectile":true,"Velocity":16.6667,"Damage":250,"ExplosionDamage":120,"ExplosionRadius":10,"Name":"dragonrise_reforge:of6_he"},"Icon":"superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png"}
       ],
       "SoundInfo": {
         "Fire1P": "dragonrise_reforge:t80_fire_1p",
@@ -358,7 +319,8 @@
         ]
       },
       "Crosshair": "@VehicleCommonGun",
-      "CrosshairColor": "0x66FF00"
+      "CrosshairColor": "0x66FF00",
+      "Name": "dragonrise_reforge:generic_vehicle_mg"
     },
     "MG2": {
       "Template": "@MG",
@@ -373,7 +335,8 @@
         ]
       },
       "Crosshair": "@VehicleCommonGun",
-      "CrosshairColor": "0x66FF00"
+      "CrosshairColor": "0x66FF00",
+      "Name": "dragonrise_reforge:generic_vehicle_mg"
     },
     "MG3": {
       "Template": "@MG",
@@ -388,7 +351,8 @@
         ]
       },
       "Crosshair": "@VehicleCommonGun",
-      "CrosshairColor": "0x66FF00"
+      "CrosshairColor": "0x66FF00",
+      "Name": "dragonrise_reforge:generic_vehicle_mg"
     }
   },
   "HUDColor": "0x66FF00",

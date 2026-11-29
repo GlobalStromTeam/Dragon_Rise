@@ -362,16 +362,22 @@
 		},
 		"animation.cannon.idle": {
 			"loop": true,
-			"bones": {}
+			"bones": {
+				
+			}
 		},
 		"animation.main_machine_gun.idle": {
 			"loop": true,
-			"bones": {}
+			"bones": {
+				"flare_hyr0_main_machine_gun_0": {"scale":0}
+			}
 		},
 		"animation.main_machine_gun.fire": {
 			"loop": "hold_on_last_frame",
 			"animation_length": 0.15,
-			"bones": {}
+			"bones": {
+				"flare_hyr0_main_machine_gun_0": {"scale":{"0.0":[0,0,0],"0.0083":[9,9,9],"0.05":[11.25,11.25,11.25],"0.075":[1.125,1.125,1.125],"0.0917":[0,0,0]}}
+			}
 		},
 		"animation.passenger_machine_gun.fire": {
 			"loop": true,
@@ -490,7 +496,8 @@
 							"lerp_mode": "catmullrom"
 						}
 					}
-				}
+				},
+				"flare_hyr0_passenger_machine_gun_0": {"scale":{"0.0":[0,0,0],"0.0083":[9,9,9],"0.05":[11.25,11.25,11.25],"0.075":[1.125,1.125,1.125],"0.0917":[0,0,0]}}
 			}
 		},
 		"animation.passenger_machine_gun.idle": {
@@ -515,7 +522,8 @@
 							"lerp_mode": "catmullrom"
 						}
 					}
-				}
+				},
+				"flare_hyr0_passenger_machine_gun_0": {"scale":0}
 			}
 		},
 		"animation.turn_to_tree.on": {

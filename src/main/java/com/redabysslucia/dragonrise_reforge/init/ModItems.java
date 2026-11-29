@@ -30,6 +30,7 @@ public class ModItems {
     public static final RegistryObject<Item> MK19_DEPLOYER = REGISTRY.register("mk19", MK19Deployer::new);
     public static final RegistryObject<Item> HJ8_DEPLOYER = REGISTRY.register("hj8", HJ8Deployer::new);
     public static final RegistryObject<Item> R9M133_DEPLOYER = REGISTRY.register("9m133", R9M133Deployer::new);
+    public static final RegistryObject<Item> MILAN_F1_DEPLOYER = REGISTRY.register("milan_f1", MilanF1Deployer::new);
     public static final RegistryObject<Item> IED = REGISTRY.register("ied", IedItem::new);
     public static final RegistryObject<Item> PHONE = REGISTRY.register("phone", PhoneItem::new);
     public static final RegistryObject<Item> ZU23_DEPLOYER = REGISTRY.register("zu23", ZU23Deployer::new);

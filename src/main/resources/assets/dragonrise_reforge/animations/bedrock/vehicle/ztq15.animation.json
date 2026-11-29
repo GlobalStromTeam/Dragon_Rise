@@ -15,6 +15,14 @@
 					}
 				}
 			}
-		}
+		},
+		"animation.cannon.fire": {"loop":"hold_on_last_frame","animation_length":0.15,"bones":{}},
+		"animation.cannon.idle": {"loop":true,"bones":{}},
+		"animation.machine_gun.fire": {"loop":"hold_on_last_frame","animation_length":0.15,"bones":{"flare_ztq15_machine_gun_0":{"scale":{"0.0":[0,0,0],"0.0083":[4,4,4],"0.05":[5,5,5],"0.075":[0.5,0.5,0.5],"0.0917":[0,0,0]}}}},
+		"animation.machine_gun.idle": {"loop":true,"bones":{"flare_ztq15_machine_gun_0":{"scale":0}}},
+		"animation.passenger_machine_gun.fire": {"loop":"hold_on_last_frame","animation_length":0.15,"bones":{"flare_ztq15_passenger_machine_gun_0":{"scale":{"0.0":[0,0,0],"0.0083":[8,8,8],"0.05":[10,10,10],"0.075":[1,1,1],"0.0917":[0,0,0]}}}},
+		"animation.passenger_machine_gun.idle": {"loop":true,"bones":{"flare_ztq15_passenger_machine_gun_0":{"scale":0}}},
+		"animation.auto_cannon.fire": {"loop":"hold_on_last_frame","animation_length":0.15,"bones":{"flare_ztq15_auto_cannon_0":{"scale":{"0.0":[0,0,0],"0.0083":[9,9,9],"0.05":[11.25,11.25,11.25],"0.075":[1.125,1.125,1.125],"0.0917":[0,0,0]}}}},
+		"animation.auto_cannon.idle": {"loop":true,"bones":{"flare_ztq15_auto_cannon_0":{"scale":0}}}
 	}
 }

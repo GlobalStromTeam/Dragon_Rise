@@ -79,20 +79,8 @@
       "CrosshairColor": "0xFF0000",
       "Name": "dragonrise_reforge:152mm_he",
       "AmmoType": [
-        "superbwarfare:large_shell_he",
-        {
-          "Ammo": "superbwarfare:large_shell_ap",
-          "Override": {
-            "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/aphe.png",
-            "IsArmorPiercingProjectile": true,
-            "IsHighExplosiveProjectile": false,
-            "Velocity": 16.6667,
-            "Damage": 420,
-            "ExplosionDamage": 80,
-            "ExplosionRadius": 4.0,
-            "Name": "dragonrise_reforge:152mm_ap"
-          }
-        }
+        {"Ammo":"superbwarfare:large_shell_he","Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/he.png","Override":{"Name":"dragonrise_reforge:152mm_he","Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/he.png"}},
+        {"Ammo":"superbwarfare:large_shell_ap","Override":{"Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/aphe.png","IsArmorPiercingProjectile":true,"IsHighExplosiveProjectile":false,"Velocity":16.6667,"Damage":420,"ExplosionDamage":80,"ExplosionRadius":4,"Name":"dragonrise_reforge:152mm_ap"},"Icon":"dragonrise_reforge:textures/overlay/vehicle/weapon/icons/aphe.png"}
       ],
       "SoundInfo": {
         "Fire1P": "dragonrise_reforge:zbd04a_100mm_fire_1p",
