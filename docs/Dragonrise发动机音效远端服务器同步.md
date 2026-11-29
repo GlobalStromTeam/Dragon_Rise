@@ -7,12 +7,15 @@
 | 远端服务器和玩家当前的情况 | 操作 |
 | --- | --- |
 | 还在用移植发动机系统之前的 Dragonrise，或旧版还没有直升机分层启停状态机 | 服务端和客户端一起更新 Dragonrise JAR |
+| 整合包同时装有 FCP，Dragonrise 载具部署后未启动就响，熄火后怠速不停 | 更新客户端 Dragonrise JAR，并迁移仍使用旧目录的资源包 |
 | 所有人已经装好支持当前声组格式和状态机的 Dragonrise，之后只改录音、响度、衰减距离或声组参数 | 通过服务器下发客户端资源包 |
 | 服务器上已有平衡数据包，覆盖了车型的油门、机动和耗油数值 | 这些数值仍由世界数据包管理，按原命名空间和路径部署 |
 
-发动机声组由客户端从 `assets/dragonrise_reforge/squad_engines/` 读取。世界存档的 `datapacks/` 和服务端 `/reload` 负责服务端数据。发动机启停、HUD、音效状态机和网络同步由模组代码提供。
+发动机声组由客户端从 `assets/dragonrise_reforge/dragonrise_squad_engines/` 读取。世界存档的 `datapacks/` 和服务端 `/reload` 负责服务端数据。发动机启停、HUD、音效状态机和网络同步由模组代码提供。
 
-本地这次验证过的构建是 [dragonrise_reforge-1.5.1-20261116.jar](D:/minecraft/modp/GScode/build/libs/dragonrise_reforge-1.5.1-20261116.jar)。和旧构建可能同名，建议用 `Get-FileHash -Algorithm SHA256` 核对实际文件。即便文件名一样，也要确认服务端和客户端拿的是同一构建。
+若服务器下发或客户端启用了自制发动机资源包，请将其中 Dragonrise 的 `assets/dragonrise_reforge/squad_engines/` 改名为 `assets/dragonrise_reforge/dragonrise_squad_engines/`，清除旧路径下的副本。FCP 会扫描旧目录并把其中的 Dragonrise 载具当作持续运转。音频和声音事件路径沿用原值。
+
+当前构建是 [dragonrise_reforge-1.5.1-20261118.jar](D:/minecraft/modp/GScode/build/libs/dragonrise_reforge-1.5.1-20261118.jar)。旧构建可能同名，可以用 `Get-FileHash -Algorithm SHA256` 核对实际文件。
 
 ## 首次部署或更新状态机
 
@@ -35,7 +38,7 @@ dragonrise-engine-audio-r1.zip
 └── assets/
     └── dragonrise_reforge/
         ├── sounds.json
-        ├── squad_engines/
+        ├── dragonrise_squad_engines/
         │   └── *.json
         └── sounds/
             ├── engine/
@@ -52,11 +55,11 @@ import json
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
-jar = Path("build/libs/dragonrise_reforge-1.5.1-20261116.jar")
+jar = Path("build/libs/dragonrise_reforge-1.5.1-20261118.jar")
 out = Path("build/dragonrise-engine-audio-r1.zip")
 ns = "assets/dragonrise_reforge/"
 prefixes = tuple(ns + folder for folder in (
-    "squad_engines/", "sounds/engine/", "sounds/movement/"
+    "dragonrise_squad_engines/", "sounds/engine/", "sounds/movement/"
 ))
 meta = {"pack": {"pack_format": 15, "description": "Dragonrise vehicle engine audio r1"}}
 
@@ -109,7 +112,7 @@ print(f"Created {out} with {len(events)} sound events")
 
 1. **先验证模组功能。**找一架接入的直升机，确认驾驶员按默认键 `I` 后有启动进度，提前松键能取消点火，启动完成后能正常飞行。
 2. **再验证两种视角。**同一架直升机做一次启动和停机，驾驶员在第一与第三人称之间切换，另一位玩家在不同距离听外部声。启停声应随飞机移动，切换时保持当前进度。
-3. **核对地面音效。**用 M1 或 Bradley 检查车内怠速与车外加速，再用轮式车检查行驶时的轮胎声。若测试服务器资源包，确认客户端已接受并下载本次 ZIP。
+3. **核对地面音效。**在同时装有 FCP 的客户端部署一辆 M1A2 SEP v1。部署后应保持静音，启动后检查车内怠速与车外加速，熄火后确认只播放一次停机声且怠速退出。再用轮式车检查行驶时的轮胎声。若测试服务器资源包，确认客户端已接受并下载本次 ZIP。
 4. **排查失败。**下载失败时核对直链和 ZIP 的 SHA-1。能进服但新声组无效时，检查客户端日志、ZIP 根目录以及当前 JAR 版本。载具行为和数值有差异时，再检查现有平衡数据包是否覆盖了车型配置。
 
 只回退声音时，恢复上一版资源包 URL 与 SHA-1 后重启。回退模组版本时，服务端和客户端一起恢复匹配的 JAR。

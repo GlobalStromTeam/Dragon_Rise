@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * One vehicle's layered engine sound, as read from {@code assets/<ns>/squad_engines/*.json}.
+ * One vehicle's layered engine sound, as read from Dragonrise's engine profiles.
  *
  * Mirrors the Squad SoundCue graph it was taken from: each layer is a looping wave with a gain,
  * a CrossFadeByParam window on RPM and any number of continuous modulators on volume and pitch,

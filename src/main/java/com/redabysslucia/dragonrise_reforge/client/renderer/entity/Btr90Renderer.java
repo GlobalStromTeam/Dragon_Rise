@@ -16,6 +16,14 @@ public class Btr90Renderer extends GeoVehicleRenderer<Btr90Entity> {
     public void transformCustomModelPart(Btr90Entity entity, VehicleModelInstance instance,
                                          PoseStack stack, float yaw, float partialTick) {
         super.transformCustomModelPart(entity, instance, stack, yaw, partialTick);
+        var grenadeYaw = instance.getBone("passengerWeaponStationYaw");
+        if (grenadeYaw != null) grenadeYaw.rotation.rotationY(0f);
+        var grenadePitch = instance.getBone("passengerWeaponStationPitch");
+        if (grenadePitch != null) {
+            float elevation = -Mth.lerp(partialTick, entity.getTurretXRotO(), entity.getTurretXRot());
+            grenadePitch.rotation.rotationX(Mth.clamp(elevation, entity.getPassengerWeaponMinPitch(),
+                    entity.getPassengerWeaponMaxPitch()) * Mth.DEG_TO_RAD);
+        }
         var rack = instance.getBone("move_missileRack");
         if (rack != null) {
             rack.rotation.rotationX(entity.getMissileRackElevation(partialTick) * Mth.DEG_TO_RAD);

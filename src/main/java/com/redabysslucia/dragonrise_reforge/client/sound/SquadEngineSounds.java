@@ -50,6 +50,7 @@ public final class SquadEngineSounds {
     private static final double HELICOPTER_RANGE = 512.0;
     /** Ticks over which the idle crossfades in at the end of a start sound. */
     private static final int IDLE_HANDOVER = 6;
+    private static final int LOOP_FADE_TICKS = 4;
     private static final SoundSource SOURCE = SoundSource.NEUTRAL;
 
     private static final Map<Integer, EngineAudio> ACTIVE = new HashMap<>();
@@ -217,17 +218,23 @@ public final class SquadEngineSounds {
             // while the new one fades in.
             if (!loops.isEmpty() && loopsInside != inside) {
                 loops.forEach(LayerSound::retire);
-                loops.clear();
             }
             loopsInside = inside;
             loops.removeIf(sound -> {
-                if (wantsLoop(sound.layer) || sound.getVolume() > 0f) return false;
+                // The client tick owns teardown. The audio tick can stop updating a
+                // layer before its channel closes, leaving its last gain audible.
+                if (sound.layer.movement.isEmpty() && level <= 0f) {
+                    sound.finish();
+                    return true;
+                }
+                if (!wantsLoop(sound.layer)) sound.retire();
+                if (!sound.retirementComplete()) return false;
                 sound.finish();
                 return true;
             });
             for (SquadEngineProfile.Layer layer : profile.layers) {
                 if (layer.interior != inside || !wantsLoop(layer)
-                        || loops.stream().anyMatch(loop -> loop.layer == layer)) continue;
+                        || loops.stream().anyMatch(loop -> loop.layer == layer && !loop.retiring())) continue;
                 LayerSound sound = new LayerSound(this, layer);
                 loops.add(sound);
                 mc.getSoundManager().play(sound);
@@ -393,7 +400,9 @@ public final class SquadEngineSounds {
         }
 
         void finish() {
+            volume = 0f;
             stop();
+            Minecraft.getInstance().getSoundManager().stop(this);
         }
     }
 
@@ -405,8 +414,8 @@ public final class SquadEngineSounds {
     private static final class LayerSound extends AbstractTickableSoundInstance {
         private final EngineAudio audio;
         private final SquadEngineProfile.Layer layer;
-        /** Left behind by a set switch: fades to silence, then stops. */
-        private boolean retiring;
+        /** Remaining client ticks for the outgoing layer's fade, or -1 while active. */
+        private int retirement = -1;
 
         LayerSound(EngineAudio audio, SquadEngineProfile.Layer layer) {
             super(event(layer.sound), layer.movement.isEmpty() ? SOURCE : SoundSource.AMBIENT,
@@ -439,13 +448,20 @@ public final class SquadEngineSounds {
             }
             if (!layer.interior) follow();
             // Short smoothing so set switches (in/out of the vehicle) and RPM steps don't click.
-            volume = approach(volume, retiring ? 0f : audio.targetVolume(layer), 0.25f);
+            volume = approach(volume, retiring() ? 0f : audio.targetVolume(layer), 0.25f);
             pitch = approach(pitch, audio.targetPitch(layer), 0.1f);
-            if (retiring && volume <= 0f) stop();
         }
 
         void retire() {
-            retiring = true;
+            if (!retiring()) retirement = LOOP_FADE_TICKS;
+        }
+
+        boolean retiring() {
+            return retirement >= 0;
+        }
+
+        boolean retirementComplete() {
+            return retiring() && retirement-- == 0;
         }
 
         private void follow() {
@@ -455,7 +471,9 @@ public final class SquadEngineSounds {
         }
 
         void finish() {
+            volume = 0f;
             stop();
+            Minecraft.getInstance().getSoundManager().stop(this);
         }
     }
 }

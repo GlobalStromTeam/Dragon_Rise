@@ -19,7 +19,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Loads {@code assets/<ns>/squad_engines/*.json} on every resource reload and publishes which
+ * Loads {@code assets/dragonrise_reforge/dragonrise_squad_engines/*.json} on every resource reload and publishes which
  * vehicles they cover to {@link EngineControl#SQUAD_SOUND_VEHICLES}, which mutes SBW's own engine
  * loop on those vehicles.
  */
@@ -31,7 +31,8 @@ public final class SquadEngineProfiles extends SimpleJsonResourceReloadListener 
     private static volatile Map<String, SquadEngineProfile> byVehicle = Map.of();
 
     private SquadEngineProfiles() {
-        super(new Gson(), "squad_engines");
+        // FCP scans squad_engines across all namespaces and plays any vehicles it finds there.
+        super(new Gson(), "dragonrise_squad_engines");
     }
 
     @SubscribeEvent
@@ -47,9 +48,12 @@ public final class SquadEngineProfiles extends SimpleJsonResourceReloadListener 
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler) {
         Map<String, SquadEngineProfile> map = new HashMap<>();
         files.forEach((id, json) -> {
+            if (!Dragonrise_reforge.MODID.equals(id.getNamespace())) return;
             try {
                 SquadEngineProfile profile = new SquadEngineProfile(json.getAsJsonObject());
-                for (String vehicle : profile.vehicles) map.put(vehicle, profile);
+                for (String vehicle : profile.vehicles) {
+                    if (vehicle.startsWith(Dragonrise_reforge.MODID + ":")) map.put(vehicle, profile);
+                }
             } catch (RuntimeException e) {
                 LOGGER.error("Bad squad engine profile {}", id, e);
             }

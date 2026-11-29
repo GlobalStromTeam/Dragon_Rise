@@ -200,13 +200,13 @@ public final class EngineControl {
     public static void tick(VehicleEntity vehicle) {
         if (!(vehicle instanceof EngineControlled c) || !appliesTo(vehicle)) return;
         byte state = c.dragonrise$getEngineState();
-        if (isHelicopter(vehicle)) {
-            // SBW spools a helicopter up when the pilot presses up with its engine off; ours replaces
-            // that start, so SBW's flags simply mirror our state (inputs are blocked until RUNNING).
-            boolean running = state == RUNNING;
-            if (vehicle.getEngineStart() != running) vehicle.setEngineStart(running);
-            if (vehicle.getEngineStartOver() != running) vehicle.setEngineStartOver(running);
-        }
+        // SBW's own start flags mirror our state on every engine-controlled vehicle, not only on
+        // helicopters: a ground vehicle kept engineStart = true for its whole life, so SBW still
+        // believed the engine was turning and played its native idle loop whenever our Squad loop
+        // was silent (engine OFF, or the profile/mute hook not applied to that vehicle).
+        boolean running = state == RUNNING;
+        if (vehicle.getEngineStart() != running) vehicle.setEngineStart(running);
+        if (vehicle.getEngineStartOver() != running) vehicle.setEngineStartOver(running);
         if (vehicle.level().isClientSide()) return;
         if (isHelicopter(vehicle)) rotorPower(vehicle, state);
         if (state == OFF) return;
