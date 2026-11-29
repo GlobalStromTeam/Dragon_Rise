@@ -83,6 +83,18 @@ public final class VehicleGearDisplay {
             return "N";
         }
 
+        // 1.5) 自动挡：不做 N 过渡。
+        // N 是给手动换挡模拟"离合断开"的；自动挡如果也走 0.6 秒的 N，
+        // 中途连升两挡时中间的挡位会被 N 窗口吞掉，看起来就是"1 挡直接跳到 5 挡"。
+        if (AdvancedDriving.manualSlot(vehicle) == AdvancedDriving.SLOT_NONE) {
+            state.display = target;
+            state.pending = target;
+            state.candidateTicks = 0;
+            state.timer = 0;
+            state.hold = 0;
+            return label(vehicle, target);
+        }
+
         // 2) 目标挡变化 → 连续确认 CONFIRM_TICKS 才认，然后进 N
         if (target != state.display && state.display != NEUTRAL) {
             if (target == state.candidate) {

@@ -31,6 +31,8 @@ public final class VehicleGearRatio {
 
     /** 兜底等比间隔：1.35 → 升挡掉转 26% */
     public static final float DEFAULT_STEP = 1.35f;
+    /** 升挡迟滞：车速超过挡顶的 106% 才升挡 */
+    private static final double UPSHIFT_HYSTERESIS = 1.06;
     /** 齿比上限/下限，防止 JSON 写坏 */
     private static final float MIN_RATIO = 0.2f;
     private static final float MAX_RATIO = 50f;
@@ -111,7 +113,8 @@ public final class VehicleGearRatio {
         }
         float[] ratios = of(vehicle);
         for (int i = 0; i < ratios.length; i++) {
-            if (absKmh <= topSpeedOf(vehicle, i)) {
+            // 升挡迟滞：要超过挡顶 6% 才升，否则车速在边界抖动时会来回跳挡
+            if (absKmh <= topSpeedOf(vehicle, i) * UPSHIFT_HYSTERESIS) {
                 return i;
             }
         }
