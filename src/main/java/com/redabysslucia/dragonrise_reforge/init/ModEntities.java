@@ -157,6 +157,7 @@ import com.redabysslucia.dragonrise_reforge.entities.M270Entity;
 
 import com.redabysslucia.dragonrise_reforge.entities.Flarakpz1Entity;
 import com.redabysslucia.dragonrise_reforge.entities.SbcEntity;
+import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 
 
 import com.redabysslucia.dragonrise_reforge.entities.Leopard2a4Entity;
@@ -1345,6 +1346,22 @@ public class ModEntities {
                     .fireImmune()
                     .sized(4.0f, 2.9f)
     );
+
+    public static final RegistryObject<EntityType<VehicleEntity>> KRAKA_COMMANDER = register("kraka_commander",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(128).setUpdateInterval(2).sized(1.9f, 1.7f));
+    public static final RegistryObject<EntityType<VehicleEntity>> KRAKA_MILAN_F1 = register("kraka_milan_f1",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(128).setUpdateInterval(2).sized(1.9f, 1.7f));
+    public static final RegistryObject<EntityType<VehicleEntity>> MARDER_1A1_MILAN_F1 = register("marder_1a1_milan_f1",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(128).setUpdateInterval(2).sized(3.5f, 2.5f));
+    public static final RegistryObject<EntityType<VehicleEntity>> MARDER_1A2_MILAN_F1 = register("marder_1a2_milan_f1",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(128).setUpdateInterval(2).sized(3.5f, 2.5f));
+    public static final RegistryObject<EntityType<VehicleEntity>> MILAN_F1 = register("milan_f1",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(128).setUpdateInterval(2).sized(1.0f, 1.3f));
 
     public static final RegistryObject<EntityType<SbcEntity>> SBC = register("sbc",
             EntityType.Builder.of(SbcEntity::new, MobCategory.MISC)

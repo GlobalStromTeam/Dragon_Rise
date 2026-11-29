@@ -97,41 +97,29 @@
       "BanHand": true,
       "Transform": "Vehicle",
       "Position": [0,0.5,-2.5],
-      "CameraPos": {
-        "UseSimulate3P": true,
-        "Simulate3PPos": [6,1]
-      }
-    },
+      "CameraPos": {"UseFixedCameraPos": true, "Transform": "Vehicle", "Position": [-2.050962, 1.9375, -1.4375], "ZoomPosition": [-2.050962, 1.9375, -1.4375], "Direction": "Default"}
+    , "CanRotateHead": true, "RotateWithVehicle": true, "Orientation": 90, "MinPitch": -30, "MaxPitch": 30, "MinYaw": -30, "MaxYaw": 30},
     {
       "HidePassenger": true,
       "BanHand": true,
       "Transform": "Vehicle",
       "Position": [0,0.5,-2.5],
-      "CameraPos": {
-        "UseSimulate3P": true,
-        "Simulate3PPos": [6,1]
-      }
-    },
+      "CameraPos": {"UseFixedCameraPos": true, "Transform": "Vehicle", "Position": [2.050962, 1.9375, -1.4375], "ZoomPosition": [2.050962, 1.9375, -1.4375], "Direction": "Default"}
+    , "CanRotateHead": true, "RotateWithVehicle": true, "Orientation": -90, "MinPitch": -30, "MaxPitch": 30, "MinYaw": -30, "MaxYaw": 30},
     {
       "HidePassenger": true,
       "BanHand": true,
       "Transform": "Vehicle",
       "Position": [0,0.5,-2.5],
-      "CameraPos": {
-        "UseSimulate3P": true,
-        "Simulate3PPos": [6,1]
-      }
-    },
+      "CameraPos": {"UseFixedCameraPos": true, "Transform": "Vehicle", "Position": [-2.050962, 1.9375, -2.75], "ZoomPosition": [-2.050962, 1.9375, -2.75], "Direction": "Default"}
+    , "CanRotateHead": true, "RotateWithVehicle": true, "Orientation": 90, "MinPitch": -30, "MaxPitch": 30, "MinYaw": -30, "MaxYaw": 30},
     {
       "HidePassenger": true,
       "BanHand": true,
       "Transform": "Vehicle",
       "Position": [0,0.5,-2.5],
-      "CameraPos": {
-        "UseSimulate3P": true,
-        "Simulate3PPos": [6,1]
-      }
-    }
+      "CameraPos": {"UseFixedCameraPos": true, "Transform": "Vehicle", "Position": [2.050962, 1.9375, -2.75], "ZoomPosition": [2.050962, 1.9375, -2.75], "Direction": "Default"}
+    , "CanRotateHead": true, "RotateWithVehicle": true, "Orientation": -90, "MinPitch": -30, "MaxPitch": 30, "MinYaw": -30, "MaxYaw": 30}
   ],
   "Weapons": {
     "Cannon": {

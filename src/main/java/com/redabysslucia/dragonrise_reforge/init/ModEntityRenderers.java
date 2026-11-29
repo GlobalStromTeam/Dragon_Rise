@@ -135,6 +135,7 @@ import com.redabysslucia.dragonrise_reforge.client.renderer.ammo.NukerBombRender
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.atmg.HJ8Renderer;
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.atmg.R9M133Renderer;
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.SbcRenderer;
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.AnimatedTrackedVehicleRenderer;
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.hmg.DSHKRenderer;
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.hmg.M2Renderer;
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.hmg.qjz89Renderer;
@@ -334,6 +335,13 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.LEOPARD2A4.get(), Leopard2a4Renderer::new);
                 event.registerEntityRenderer(ModEntities.FLARAKPZ1.get(), Flarakpz1Renderer::new);
                 event.registerEntityRenderer(ModEntities.SBC.get(), SbcRenderer::new);
+                event.registerEntityRenderer(ModEntities.KRAKA_COMMANDER.get(), GeoVehicleRenderer::new);
+                event.registerEntityRenderer(ModEntities.KRAKA_MILAN_F1.get(), GeoVehicleRenderer::new);
+                event.registerEntityRenderer(ModEntities.MILAN_F1.get(), GeoVehicleRenderer::new);
+                event.registerEntityRenderer(ModEntities.MARDER_1A1_MILAN_F1.get(),
+                        context -> new AnimatedTrackedVehicleRenderer<>(context, "marder_1a1_milan_f1"));
+                event.registerEntityRenderer(ModEntities.MARDER_1A2_MILAN_F1.get(),
+                        context -> new AnimatedTrackedVehicleRenderer<>(context, "marder_1a2_milan_f1"));
                 event.registerEntityRenderer(ModEntities.M270.get(), M270Renderer::new);
                 event.registerEntityRenderer(ModEntities.M1A1HC.get(), M1a1hcRenderer::new);
                 event.registerEntityRenderer(ModEntities.DARKBEAR.get(), DarkbearRenderer::new);

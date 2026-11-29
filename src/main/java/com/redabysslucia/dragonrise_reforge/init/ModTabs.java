@@ -152,6 +152,11 @@ public class ModTabs {
                         //德国 防空
                         output.accept(ContainerBlockItem.createInstance(ModEntities.FLARAKPZ1.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.SBC.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.KRAKA_COMMANDER.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.KRAKA_MILAN_F1.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.MARDER_1A1_MILAN_F1.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.MARDER_1A2_MILAN_F1.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.MILAN_F1.get()));
 
                         //英国 坦克
                         output.accept(ContainerBlockItem.createInstance(ModEntities.CHALLENGER_DS.get()));
