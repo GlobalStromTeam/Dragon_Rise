@@ -34,6 +34,8 @@ public final class VehicleAudioManager {
     /** 同时发声的载具上限（按与玩家的距离择优） */
     private static final int MAX_SOUND_VEHICLES = 8;
     private static final int BUDGET_REFRESH_TICKS = 10;
+    /** 周期诊断开关（定位问题时才开） */
+    private static final boolean DIAG_ENABLED = false;
     private static final int DIAG_INTERVAL_TICKS = 200;
     private static final double MOVING_EPSILON = 0.02;
 
@@ -113,7 +115,8 @@ public final class VehicleAudioManager {
 
         pruneOutOfBudget();
 
-        if (--diagCooldown <= 0) {
+        // 周期诊断默认关闭（每 200 tick 一次字符串拼接 + IO，跑久了会拖帧）
+        if (DIAG_ENABLED && --diagCooldown <= 0) {
             diagCooldown = DIAG_INTERVAL_TICKS;
             logDiagnostics(mc);
         }

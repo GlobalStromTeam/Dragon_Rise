@@ -120,7 +120,6 @@ public class RemoteAircraftClientHandler {
         event.setCanceled(true);
     }
 
-    private static long lastRollLogMs;
 
     /**
      * 让遥控视角跟着飞机压坡度。
@@ -137,11 +136,5 @@ public class RemoteAircraftClientHandler {
         }
         ClientEventHandler.cameraRoll = aircraft.getRoll((float) event.getPartialTick());
 
-        long now = System.currentTimeMillis();
-        if (now - lastRollLogMs > 500L) {
-            lastRollLogMs = now;
-            Dragonrise_reforge.LOGGER.info("[DR-CAM] aircraftRoll={} cameraRoll={} pitch={} partialTick={}",
-                    aircraft.getRoll(), ClientEventHandler.cameraRoll, aircraft.getXRot(), event.getPartialTick());
-        }
     }
 }

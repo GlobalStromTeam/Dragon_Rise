@@ -96,8 +96,6 @@ public final class VehicleRpm {
     private float gearRpmRate = 1f;
     /** 熄火：转速被拖到熄火线以下，发动机停转（无状态，每 tick 重算） */
     private boolean stalled;
-    /** 换挡诊断开关（定位完改 false，避免刷日志） */
-    private static final boolean DEBUG_SHIFTS = true;
     private boolean reverse;
     private float volume = DEFAULT_VOLUME;
     /** 音量基准（载具配置的 EngineSoundVolume），诊断用 */
@@ -174,22 +172,6 @@ public final class VehicleRpm {
         this.gearRpmRate = com.redabysslucia.dragonrise_reforge.util.VehicleGearTable
                 .at(com.redabysslucia.dragonrise_reforge.util.VehicleGearTable.of(vehicle), this.gear)
                 .rpmRate();
-        if (this.gear != previousGear && DEBUG_SHIFTS) {
-            float[] rs = VehicleGearRatio.of(vehicle);
-            StringBuilder top = new StringBuilder();
-            for (int i = 0; i < rs.length; i++) {
-                if (i > 0) {
-                    top.append(',');
-                }
-                top.append(String.format("%.1f", VehicleGearRatio.topSpeedOf(vehicle, i)));
-            }
-            com.redabysslucia.dragonrise_reforge.Dragonrise_reforge.LOGGER.info(
-                    "[DR-SHIFT] id={} kmh={} {} -> {} top=[{}] k={} topKmh={}",
-                    vehicle.getId(), String.format("%.2f", absKmh), previousGear + 1, this.gear + 1,
-                    top,
-                    String.format("%.2f", VehicleGearRatio.k(vehicle)),
-                    String.format("%.1f", this.topKmh));
-        }
         // 显示层单独一台状态机：换挡过程中显示 N，停住也显示 N（音效仍用上面的物理挡位）
         this.gearLabel = VehicleGearDisplay.name(vehicle);
 

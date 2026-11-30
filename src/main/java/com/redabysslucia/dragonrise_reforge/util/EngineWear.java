@@ -37,12 +37,6 @@ public final class EngineWear {
     private static final Map<VehicleEntity, Boolean> WAS_STALLED = new WeakHashMap<>();
     /** 连续高转累计 tick */
     private static final Map<VehicleEntity, Integer> HOT_PROGRESS = new WeakHashMap<>();
-    /** 诊断计数（印到日志里，方便确认是哪一环没触发） */
-    private static final Map<VehicleEntity, Integer> DIAG = new WeakHashMap<>();
-    /** 诊断打印周期 */
-    private static final int DIAG_INTERVAL = 60;
-    /** 前 N 次诊断之后再打（600 tick ≈ 30 秒） */
-    private static final int DIAG_LIMIT = 10;
 
     private EngineWear() {
     }
@@ -61,17 +55,6 @@ public final class EngineWear {
 
         boolean stalled = VehiclePowertrain.isStalled(vehicle);
         boolean wasStalled = Boolean.TRUE.equals(WAS_STALLED.put(vehicle, stalled));
-
-        int diag = DIAG.merge(vehicle, 1, Integer::sum);
-        if (diag % DIAG_INTERVAL == 0 && diag / DIAG_INTERVAL <= DIAG_LIMIT) {
-            Dragonrise_reforge.LOGGER.info(
-                    "[DR-WEAR] 诊断 id={} slot={} stalled={} gear={} rpm={} enginePart={} hp={}/{}",
-                    vehicle.getId(), AdvancedDriving.rawSlot(vehicle.getId()), stalled,
-                    VehiclePowertrain.instantGear(vehicle) + 1,
-                    (int) VehiclePowertrain.instantRpm(vehicle),
-                    hasMainEnginePart(vehicle),
-                    vehicle.getMainEngineHealth(), vehicle.getEngineMaxHealth());
-        }
 
         if (stalled) {
             // 只在"刚熄火"的那一拍扣一次 25%，持续熄火不重复扣
