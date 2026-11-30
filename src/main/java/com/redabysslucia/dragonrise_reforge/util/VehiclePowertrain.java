@@ -142,12 +142,14 @@ public final class VehiclePowertrain {
             return 0;
         }
 
+        // 自动挡：用 4f93867c 那版的方法 —— 车速等分分段（VehicleAudioSpec#gearFor）。
+        // 齿比只负责算转速，不参与"什么时候换挡"，两者职责分开。
+        VehicleAudioSpec spec = specFor(vehicle);
         double mps = signedMps(vehicle);
         float absKmh = (float) Math.abs(mps * 3.6);
         boolean reverse = isReverse(vehicle);
 
-        // 齿比模型：自动挡位 = 当前车速还没超过其顶速的最高挡
-        int gear = VehicleGearRatio.gearForSpeed(vehicle, absKmh);
+        int gear = spec.gearFor(absKmh, topKmh(vehicle), reverse);
         if (!reverse) {
             int drop = VehicleAudioSpec.climbDownShift(slope(vehicle));
             gear = Math.max(0, gear - drop);
@@ -156,12 +158,10 @@ public final class VehiclePowertrain {
         // 诊断：低速却挂到高挡，把当时用到的量打出来（仅服务端，20 tick 一次）
         if (gear >= 2 && absKmh < 8.0 && !vehicle.level().isClientSide() && vehicle.tickCount % 20 == 0) {
             Dragonrise_reforge.LOGGER.info(
-                    "[DR-GEAR] id={} kmh={} gear={} top0={} top1={} top2={} ratio0={}",
+                    "[DR-GEAR] id={} kmh={} gear={} topKmh={} span={}",
                     vehicle.getId(), String.format("%.1f", absKmh), gear + 1,
-                    String.format("%.1f", VehicleGearRatio.topSpeedOf(vehicle, 0)),
-                    String.format("%.1f", VehicleGearRatio.topSpeedOf(vehicle, 1)),
-                    String.format("%.1f", VehicleGearRatio.topSpeedOf(vehicle, 2)),
-                    String.format("%.2f", VehicleGearRatio.of(vehicle)[0]));
+                    String.format("%.1f", topKmh(vehicle)),
+                    String.format("%.2f", spec.gearSpan(topKmh(vehicle))));
         }
         return gear;
     }
