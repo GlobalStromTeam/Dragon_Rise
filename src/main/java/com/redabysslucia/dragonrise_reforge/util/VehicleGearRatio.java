@@ -31,8 +31,7 @@ public final class VehicleGearRatio {
 
     /** 兜底等比间隔：1.35 → 升挡掉转 26% */
     public static final float DEFAULT_STEP = 1.35f;
-    /** 升挡迟滞：车速超过挡顶的 106% 才升挡 */
-    private static final double UPSHIFT_HYSTERESIS = 1.06;
+
     /** 齿比上限/下限，防止 JSON 写坏 */
     private static final float MIN_RATIO = 0.2f;
     private static final float MAX_RATIO = 50f;
@@ -105,20 +104,18 @@ public final class VehicleGearRatio {
      * 全是这个符号写反造成的。
      */
     public static int gearForSpeed(VehicleEntity vehicle, double absKmh) {
-        // 低速保护：车速没起来就一定是 1 挡。
-        // 不带这一条时，只要 topSpeedOf() 因为任何原因返回 NaN（NaN 参与比较恒为 false），
-        // 循环就会一路跳过所有挡位、直接落到最高挡 —— 表现就是"1 挡低速突然跳到 5 挡"。
-        if (!(absKmh > 2.0)) {
-            return 0;
-        }
-        float[] ratios = of(vehicle);
-        for (int i = 0; i < ratios.length; i++) {
-            // 升挡迟滞：要超过挡顶 6% 才升，否则车速在边界抖动时会来回跳挡
-            if (absKmh <= topSpeedOf(vehicle, i) * UPSHIFT_HYSTERESIS) {
-                return i;
-            }
-        }
-        return ratios.length - 1;
+        // 挡位边界用「顶速等分」而不是齿比顶速。
+        //
+        // 齿比顶速的问题：只要 k / topKmh / ratios 任何一个读到异常值（同步延迟、数据没加载），
+        // topSpeedOf 会整体偏移，循环就可能一口气跳过好几个挡 —— 1 挡红线时直接落到 5 挡。
+        // 等分边界是纯算术，只有车速一个输入，最多跨一挡，永远不会跳。
+        //
+        // 转速仍然走齿比（换挡落差真实），只是"什么时候换挡"用等分判断。
+        VehicleAudioSpec spec = VehiclePowertrain.specFor(vehicle);
+        int gears = Math.max(1, spec.forwardGears());
+        double span = Math.max(1.0, VehiclePowertrain.topKmh(vehicle)) / gears;
+        int gear = (int) Math.floor(Math.max(0.0, absKmh) / span);
+        return Math.max(0, Math.min(gears - 1, gear));
     }
 
     /** 当前挡位对应的转速（不含怠速/油门修正，钳在 [怠速, 红线]）。 */
