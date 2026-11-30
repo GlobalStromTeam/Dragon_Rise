@@ -53,6 +53,9 @@ public final class VehicleAudioSpecLoader extends SimpleJsonResourceReloadListen
     private static final Map<ResourceLocation, VehicleAudioSpec> SPECS = new ConcurrentHashMap<>();
     /** 齿比表（可选，长度 = 前进挡数；缺省按 forward_gears 生成等比） */
     private static final Map<ResourceLocation, float[]> RATIOS = new ConcurrentHashMap<>();
+    /** 每挡速度/转速表（可选，长度就是挡数；优先于 ratios 与 forward_gears） */
+    private static final Map<ResourceLocation, com.redabysslucia.dragonrise_reforge.util.VehicleGearTable.Entry[]> GEARS =
+            new ConcurrentHashMap<>();
     private static volatile int revision;
     private static volatile int customCount;
 
@@ -74,6 +77,7 @@ public final class VehicleAudioSpecLoader extends SimpleJsonResourceReloadListen
                          ProfilerFiller profiler) {
         Map<ResourceLocation, VehicleAudioSpec> parsed = new HashMap<>();
         Map<ResourceLocation, float[]> parsedRatios = new HashMap<>();
+        Map<ResourceLocation, com.redabysslucia.dragonrise_reforge.util.VehicleGearTable.Entry[]> parsedGears = new HashMap<>();
         int invalid = 0;
 
         for (Map.Entry<ResourceLocation, JsonElement> entry : data.entrySet()) {
@@ -95,6 +99,10 @@ public final class VehicleAudioSpecLoader extends SimpleJsonResourceReloadListen
                 if (ratios != null) {
                     parsedRatios.put(id, ratios);
                 }
+                var gears = parseGears(block);
+                if (gears != null) {
+                    parsedGears.put(id, gears);
+                }
             } catch (RuntimeException ex) {
                 invalid++;
                 LOGGER.warn("{} 载具 {} 的 EngineAudio 配置无效，回退该传动类型的默认参数：{}",
@@ -106,6 +114,8 @@ public final class VehicleAudioSpecLoader extends SimpleJsonResourceReloadListen
         SPECS.putAll(parsed);
         RATIOS.clear();
         RATIOS.putAll(parsedRatios);
+        GEARS.clear();
+        GEARS.putAll(parsedGears);
         customCount = parsed.size();
         revision++;
 
@@ -127,6 +137,11 @@ public final class VehicleAudioSpecLoader extends SimpleJsonResourceReloadListen
         return vehicleId == null ? null : RATIOS.get(vehicleId);
     }
 
+    /** 载具自定义每挡速度/转速表（JSON 的 {@code EngineAudio.gears}）；没写返回 {@code null}。 */
+    public static com.redabysslucia.dragonrise_reforge.util.VehicleGearTable.Entry[] gearTable(ResourceLocation vehicleId) {
+        return vehicleId == null ? null : GEARS.get(vehicleId);
+    }
+
     public static int revision() {
         return revision;
     }
@@ -138,6 +153,7 @@ public final class VehicleAudioSpecLoader extends SimpleJsonResourceReloadListen
     public static void clear() {
         SPECS.clear();
         RATIOS.clear();
+        GEARS.clear();
         customCount = 0;
         revision++;
     }
@@ -146,6 +162,34 @@ public final class VehicleAudioSpecLoader extends SimpleJsonResourceReloadListen
      * 解析 {@code ratios} 数组：只取前 {@code forwardGears} 个正数，长度不足或非法返回 {@code null}
      * （让调用方走等比兜底）。
      */
+    /**
+     * 解析 {@code gears} 数组：每项 {@code { "top_speed": 12.6, "max_rpm": 6300 }}。
+     * 至少要有 1 项，否则返回 {@code null} 走兜底。
+     */
+    private static com.redabysslucia.dragonrise_reforge.util.VehicleGearTable.Entry[] parseGears(JsonObject block) {
+        JsonElement element = getAny(block, "gears", "Gears", "gear_table", "GearTable");
+        if (element == null || !element.isJsonArray()) {
+            return null;
+        }
+        java.util.List<com.redabysslucia.dragonrise_reforge.util.VehicleGearTable.Entry> list = new java.util.ArrayList<>();
+        for (JsonElement item : element.getAsJsonArray()) {
+            if (item == null || !item.isJsonObject()) {
+                continue;
+            }
+            JsonObject gear = item.getAsJsonObject();
+            float topSpeed = number(gear, 0f, "top_speed", "TopSpeed", "topSpeed", "speed");
+            float maxRpm = number(gear, 0f, "max_rpm", "MaxRpm", "maxRpm", "rpm");
+            if (topSpeed > 0.5f && maxRpm > 100f) {
+                list.add(new com.redabysslucia.dragonrise_reforge.util.VehicleGearTable.Entry(topSpeed, maxRpm));
+            }
+        }
+        if (list.isEmpty()) {
+            LOGGER.warn("{} EngineAudio.gears 没有有效挡位，改用兜底表", LOG_TAG);
+            return null;
+        }
+        return list.toArray(new com.redabysslucia.dragonrise_reforge.util.VehicleGearTable.Entry[0]);
+    }
+
     private static float[] parseRatios(JsonObject block, int forwardGears) {
         JsonElement element = getAny(block, "ratios", "Ratios", "gear_ratios", "GearRatios");
         if (element == null || !element.isJsonArray()) {

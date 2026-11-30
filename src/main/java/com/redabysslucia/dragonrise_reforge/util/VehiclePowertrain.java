@@ -142,28 +142,28 @@ public final class VehiclePowertrain {
             return 0;
         }
 
-        // 自动挡：用 4f93867c 那版的方法 —— 车速等分分段（VehicleAudioSpec#gearFor）。
-        // 齿比只负责算转速，不参与"什么时候换挡"，两者职责分开。
-        VehicleAudioSpec spec = specFor(vehicle);
+        // 自动挡：按挡位表里每挡的 top_speed 找挡（数据驱动，边界由开发者写）
         double mps = signedMps(vehicle);
         float absKmh = (float) Math.abs(mps * 3.6);
         boolean reverse = isReverse(vehicle);
 
-        int gear = spec.gearFor(absKmh, topKmh(vehicle), reverse);
+        int gear = reverse ? 0 : gearForSpeed(vehicle, absKmh);
         if (!reverse) {
             int drop = VehicleAudioSpec.climbDownShift(slope(vehicle));
             gear = Math.max(0, gear - drop);
         }
-
-        // 诊断：低速却挂到高挡，把当时用到的量打出来（仅服务端，20 tick 一次）
-        if (gear >= 2 && absKmh < 8.0 && !vehicle.level().isClientSide() && vehicle.tickCount % 20 == 0) {
-            Dragonrise_reforge.LOGGER.info(
-                    "[DR-GEAR] id={} kmh={} gear={} topKmh={} span={}",
-                    vehicle.getId(), String.format("%.1f", absKmh), gear + 1,
-                    String.format("%.1f", topKmh(vehicle)),
-                    String.format("%.2f", spec.gearSpan(topKmh(vehicle))));
-        }
         return gear;
+    }
+
+    /** 用挡位表的 {@code top_speed} 找挡：第一个能容下车速的挡。 */
+    public static int gearForSpeed(VehicleEntity vehicle, float absKmh) {
+        var table = VehicleGearTable.of(vehicle);
+        for (int i = 0; i < table.length; i++) {
+            if (absKmh <= table[i].topSpeed()) {
+                return i;
+            }
+        }
+        return table.length - 1;
     }
 
     /**
@@ -198,12 +198,14 @@ public final class VehiclePowertrain {
         }
 
         int gear = instantGear(vehicle);
-        int gears = Math.max(1, spec.forwardGears());
+        var table = VehicleGearTable.of(vehicle);
+        var entry = VehicleGearTable.at(table, gear);
+        int gears = Math.max(1, table.length);
         float gearNorm = gears <= 1 ? 0f : (float) Math.max(0, gear) / (gears - 1);
         float idle = spec.idleRpm();
 
-        // 纯齿比转速：挂高挡跑低速时会远低于怠速（比如 6 挡 3 km/h 只有 260 转）
-        float ratioRpm = VehicleGearRatio.rpmRaw(vehicle, absKmh, gear);
+        // 该挡的"每 km/h 多少转"由数据决定：rpm = 车速 × (max_rpm / top_speed)
+        float ratioRpm = absKmh * entry.rpmPerKmh();
 
         // 怠速托底按挡位平方衰减：1 挡 1000 转完全托住（起步靠离合滑摩），
         // 2 挡 640、3 挡 360、4 挡 160、5/6 挡几乎为 0 —— 高挡低速直接被拽到怠速以下
@@ -216,7 +218,7 @@ public final class VehiclePowertrain {
         // 油门只能小幅帮忙（滑摩），高挡救不回来
         float throttleHelp = throttle * spec.throttleRpmBoost() * lugFactor * 0.5f;
 
-        return Math.min(spec.maxRpm(), Math.max(ratioRpm, floor) + throttleHelp);
+        return Math.min(entry.maxRpm(), Math.max(ratioRpm, floor) + throttleHelp);
     }
 
     /**
@@ -236,8 +238,15 @@ public final class VehiclePowertrain {
             return (1.2f) / gears;
         }
         int gear = Math.max(0, Math.min(gears - 1, instantGear(vehicle)));
-        // 齿比模型：该挡顶速 / 整车顶速。留 12% 余量让车速能越过分界，自动挡才不会卡在挡顶。
-        return Math.min(1f, VehicleGearRatio.speedFactorOf(vehicle, gear) * 1.12f);
+        var table = VehicleGearTable.of(vehicle);
+        float gearTop = VehicleGearTable.at(table, gear).topSpeed();
+        float wholeTop = Math.max(1f, (float) topKmh(vehicle));
+
+        // 余量按挡位递减：低挡给得多（起步有力），高挡给得少（避免在挡顶抖）
+        float gearNorm = table.length <= 1 ? 0f : (float) gear / (table.length - 1);
+        float headroom = 1.35f - (1.35f - 1.10f) * gearNorm;
+
+        return Math.max(0.05f, Math.min(1f, gearTop / wholeTop * headroom));
     }
 
     /** 当前挡位内的车速进度（0 = 刚到落点，1 = 到该挡顶）。 */
@@ -245,8 +254,9 @@ public final class VehiclePowertrain {
         double kmh = Math.abs(signedMps(vehicle) * 3.6);
         int gear = Math.max(0, instantGear(vehicle));
 
-        double top = VehicleGearRatio.topSpeedOf(vehicle, gear);
-        double bottom = gear <= 0 ? 0.0 : VehicleGearRatio.topSpeedOf(vehicle, gear - 1);
+        var table = VehicleGearTable.of(vehicle);
+        double top = VehicleGearTable.at(table, gear).topSpeed();
+        double bottom = gear <= 0 ? 0.0 : VehicleGearTable.at(table, gear - 1).topSpeed();
         double p = (kmh - bottom) / Math.max(1.0e-3, top - bottom);
         return Math.max(0.0, Math.min(1.0, p));
     }
