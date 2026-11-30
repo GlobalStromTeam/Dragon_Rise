@@ -40,9 +40,13 @@ public final class VehicleRpm {
 
     /** 参与推进的最大距离（格），更远听不到也就不必算 */
     private static final double MAX_TRACK_DISTANCE_SQR = 96.0 * 96.0;
-    /** 转速上升插值：1 挡最猛（0.45），最高挡最稳（0.18），按挡位线性过渡 */
-    private static final float RPM_LERP_UP_LOW = 0.45f;
-    private static final float RPM_LERP_UP_HIGH = 0.18f;
+    /**
+     * 转速上升插值：1 挡 0.50 → 最高挡 0.10（差 5 倍）。
+     * 挡位越高传动比越小，同车速增量带来的转速增量本来就更少，
+     * 这里再把插值速度一起压下去，形成"越往上越闷"的手感。
+     */
+    private static final float RPM_LERP_UP_LOW = 0.50f;
+    private static final float RPM_LERP_UP_HIGH = 0.10f;
     /** 以上系数还要乘「载具 Increment / 默认 Increment」的缩放，并夹在这个区间里 */
     private static final float RPM_LERP_UP_MIN = 0.05f;
     private static final float RPM_LERP_UP_MAX = 0.85f;
@@ -147,9 +151,12 @@ public final class VehicleRpm {
         boolean tracked = type == EngineType.TRACK;
 
         this.power = Mth.clamp(vehicle.getPower(), -1.2f, 1.2f);
-        // 转速上升速度跟载具数据里的 Increment 走：加速猛的车，转速也爬得猛
-        this.incrementScale = Mth.clamp(
-                VehiclePowertrain.increment(vehicle) / VehiclePowertrain.DEFAULT_INCREMENT, 0.35f, 3.0f);
+        // 转速上升速度跟载具数据里的 Increment 挂钩，但只占 45% 权重：
+        // 直接当乘数会把慢车（桑塔纳 Increment 0.008）压到 0.4 倍，
+        // 结果所有挡位一起变慢、挡位之间的差异反而听不出来。
+        float rawScale = Mth.clamp(
+                VehiclePowertrain.increment(vehicle) / VehiclePowertrain.DEFAULT_INCREMENT, 0.35f, 2.0f);
+        this.incrementScale = 0.55f + 0.45f * rawScale;
         double mps = VehiclePowertrain.signedMps(vehicle);
         this.signedKmh = (float) (mps * 3.6);
         float absKmh = Math.abs(this.signedKmh);
