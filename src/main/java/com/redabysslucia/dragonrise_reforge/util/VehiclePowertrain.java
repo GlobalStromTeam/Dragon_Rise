@@ -282,7 +282,7 @@ public final class VehiclePowertrain {
         rpmNorm = Math.max(0f, Math.min(1f, rpmNorm));
 
         // 低挡补偿用三次方：1 挡 +0.55，2 挡 +0.28，3 挡 +0.14……6 挡 +0
-        double lowGearBonus = Math.pow(1.0 - gearNorm, 3.0) * 0.55;
+        double lowGearBonus = Math.pow(1.0 - gearNorm, 3.0) * 0.80;
 
         float value = (float) (0.10 + 0.90 * Math.sqrt(rpmNorm) + lowGearBonus);
         return Math.max(0.10f, Math.min(1f, value));

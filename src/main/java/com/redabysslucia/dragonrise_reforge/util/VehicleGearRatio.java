@@ -32,6 +32,16 @@ public final class VehicleGearRatio {
     /** 兜底等比间隔：1.35 → 升挡掉转 26% */
     public static final float DEFAULT_STEP = 1.35f;
 
+    /**
+     * 挡位驱动余量：稳态车速比该挡升挡点高 30%。
+     *
+     * <p>SBW 的速度是**渐近逼近**稳态的，如果稳态刚好等于升挡点，车会越接近越慢、
+     * 永远差一点点才升挡 —— 体感就是"提速很慢"。留 30% 余量让整段都有力。
+     */
+    private static final float SPEED_HEADROOM_LOW = 1.35f;
+    /** 最高挡的驱动余量（越小越不容易在挡位边界抖动） */
+    private static final float SPEED_HEADROOM_HIGH = 1.10f;
+
     /** 齿比上限/下限，防止 JSON 写坏 */
     private static final float MIN_RATIO = 0.2f;
     private static final float MAX_RATIO = 50f;
@@ -137,11 +147,24 @@ public final class VehicleGearRatio {
     }
 
     /** 该挡的限速系数：顶速 / 整车顶速（1 挡最小，末挡 = 1）。 */
+    /**
+     * 该挡的驱动系数（= 稳态车速 / 整车顶速）。
+     *
+     * <p>留 {@link #SPEED_HEADROOM} 余量：SBW 的速度是渐近逼近稳态的，
+     * 如果稳态刚好等于升挡点，车会越接近越慢、永远差一点点才升挡 —— 体感就是"提速很慢"。
+     * 让稳态比升挡点高 30%，整段都有力。
+     */
     public static float speedFactorOf(VehicleEntity vehicle, int gear) {
         float[] ratios = of(vehicle);
         int index = Math.max(0, Math.min(ratios.length - 1, gear));
         float last = ratios[ratios.length - 1];
-        return Math.max(0.05f, Math.min(1f, last / Math.max(MIN_RATIO, ratios[index])));
+
+        // 余量按挡位递减：低挡给得多（起步有力），高挡给得少
+        // （否则 4 挡 ×1.3 会被 clamp 到 1.0，和 5 挡稳态一样 → 在边界来回抖）
+        float gearNorm = ratios.length <= 1 ? 0f : (float) index / (ratios.length - 1);
+        float headroom = SPEED_HEADROOM_LOW - (SPEED_HEADROOM_LOW - SPEED_HEADROOM_HIGH) * gearNorm;
+
+        return Math.max(0.05f, Math.min(1f, last / Math.max(MIN_RATIO, ratios[index]) * headroom));
     }
 
     public static void clear() {
