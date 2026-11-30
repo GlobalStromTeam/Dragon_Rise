@@ -246,9 +246,8 @@ public final class VehiclePowertrain {
         // 余量按挡位递减：低挡给得多（起步有力），高挡给得少（避免在挡顶抖）
         float gearNorm = table.length <= 1 ? 0f : (float) gear / (table.length - 1);
         float headroom = 1.35f - (1.35f - 1.10f) * gearNorm;
-        float torque = VehicleGearTable.at(table, gear).torque();
 
-        return Math.max(0.05f, Math.min(1f, gearTop / wholeTop * headroom * torque));
+        return Math.max(0.05f, Math.min(1f, gearTop / wholeTop * headroom));
     }
 
     /** 当前挡位内的车速进度（0 = 刚到落点，1 = 到该挡顶）。 */
@@ -297,7 +296,15 @@ public final class VehiclePowertrain {
         double lowGearBonus = Math.pow(1.0 - gearNorm, 3.0) * 0.80;
 
         float value = (float) (0.10 + 0.90 * Math.sqrt(rpmNorm) + lowGearBonus);
-        return Math.max(0.10f, Math.min(1f, value));
+
+        // 该挡的扭矩系数（JSON gears[].torque）：只在**低转**放大，红线处回到 1 倍。
+        // 这样 torque 大 = 起步/中段更有劲，但不会把稳态速度也顶上去（顶速仍由 speedFactor 决定）。
+        var table = VehicleGearTable.of(vehicle);
+        float torque = VehicleGearTable.at(table, gear).torque();
+        float torqueBonus = 1f + (torque - 1f) * (1f - rpmNorm);
+        value *= Math.max(0.10f, torqueBonus);
+
+        return Math.max(0.05f, Math.min(3f, value));
     }
 
     /**
@@ -312,7 +319,13 @@ public final class VehiclePowertrain {
             return false;   // 自动挡由 controller 选挡，不会进熄火区间
         }
         VehicleAudioSpec spec = specFor(vehicle);
-        return instantRpm(vehicle) < spec.idleRpm() * stallRatio();
+
+        // 扭矩大的挡位拖得动更低的转速：熄火线按该挡 torque 下调
+        var table = VehicleGearTable.of(vehicle);
+        float torque = VehicleGearTable.at(table, instantGear(vehicle)).torque();
+        float line = spec.idleRpm() * stallRatio() / Math.max(0.5f, torque);
+
+        return instantRpm(vehicle) < line;
     }
 
     /** 动力总成对 SBW「最大前进速率」的总缩放：挡位限速 × 扭矩系数。 */
