@@ -12,26 +12,31 @@ import net.minecraft.world.entity.EntityType;
  * <p>开发者直接在载具 JSON 里写：
  * <pre>
  *   "EngineAudio": {
+ *     "max_rpm": 7000,                          // 整体红线（硬上限，可选，缺省用 spec 的 max_rpm）
  *     "gears": [
- *       { "top_speed": 12.6, "max_rpm": 6300 },
- *       { "top_speed": 25.2, "max_rpm": 6600 },
- *       { "top_speed": 37.8, "max_rpm": 6900 },
- *       { "top_speed": 50.4, "max_rpm": 7000 },
- *       { "top_speed": 63.0, "max_rpm": 7000 }
+ *       { "top_speed": 12.6, "shift_rpm": 5200, "torque": 1.15, "rpm_rate": 1.0 },
+ *       { "top_speed": 25.2, "shift_rpm": 6100, "torque": 1.00, "rpm_rate": 0.8 },
+ *       ...
  *     ]
  *   }
  * </pre>
- * 数组长度就是挡数；每挡自己决定换挡车速与红线转速，不再依赖齿比推算。
  *
- * <p>没写的载具走兜底：按 {@code forward_gears} 等分顶速，红线统一用 {@code max_rpm}。
+ * <ul>
+ *   <li><b>top_speed</b>：这一挡跑到多少 km/h 换挡；</li>
+ *   <li><b>shift_rpm</b>：到 top_speed 时的转速 —— <b>最佳换挡转速</b>。
+ *       实际转速可以超过它（惯性、手动挂低挡），超过太久会磨损发动机；</li>
+ *   <li><b>torque</b>：这一挡的扭矩系数（驱动强度），默认 1.0；</li>
+ *   <li><b>rpm_rate</b>：这一挡的转速响应速度（到达转速的时间），默认 1.0 —— 越大越快。</li>
+ * </ul>
+ * 数组长度就是挡数。{@code max_rpm} 也接受作为 {@code shift_rpm} 的别名（旧数据兼容）。
  */
 public final class VehicleGearTable {
 
     /** 一挡的定义 */
-    public record Entry(float topSpeed, float maxRpm) {
-        /** 这一挡每 1 km/h 对应多少转（等价于该挡的齿比）。 */
+    public record Entry(float topSpeed, float shiftRpm, float torque, float rpmRate) {
+        /** 这一挡每 1 km/h 对应多少转。 */
         public float rpmPerKmh() {
-            return maxRpm / Math.max(0.5f, topSpeed);
+            return shiftRpm / Math.max(0.5f, topSpeed);
         }
     }
 
@@ -57,7 +62,7 @@ public final class VehicleGearTable {
 
         Entry[] table = new Entry[gears];
         for (int i = 0; i < gears; i++) {
-            table[i] = new Entry((float) (span * (i + 1)), spec.maxRpm());
+            table[i] = new Entry((float) (span * (i + 1)), spec.maxRpm(), 1.0f, 1.0f);
         }
         return table;
     }
@@ -66,5 +71,13 @@ public final class VehicleGearTable {
     public static Entry at(Entry[] table, int gear) {
         int index = Math.max(0, Math.min(table.length - 1, gear));
         return table[index];
+    }
+
+    /** 整体红线（硬上限）：JSON 的 {@code EngineAudio.max_rpm}，缺省用 spec。 */
+    public static float hardMaxRpm(VehicleEntity vehicle) {
+        VehicleAudioSpec spec = VehiclePowertrain.specFor(vehicle);
+        ResourceLocation id = EntityType.getKey(vehicle.getType());
+        Float custom = VehicleAudioSpecLoader.hardMaxRpm(id);
+        return custom != null && custom > 100f ? custom : spec.maxRpm();
     }
 }

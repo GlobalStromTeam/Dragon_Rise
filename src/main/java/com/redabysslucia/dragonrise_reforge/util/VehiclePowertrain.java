@@ -183,8 +183,8 @@ public final class VehiclePowertrain {
         if (AdvancedDriving.manualSlot(vehicle) == AdvancedDriving.SLOT_NEUTRAL) {
             // 空挡轰油：怠速 → 红线，全行程
             float idle = spec.idleRpm();
-            return Math.min(spec.maxRpm(),
-                    idle + Math.abs(vehicle.getPower()) * (spec.maxRpm() - idle));
+            float hardMax = VehicleGearTable.hardMaxRpm(vehicle);
+            return Math.min(hardMax, idle + Math.abs(vehicle.getPower()) * (hardMax - idle));
         }
 
         double mps = signedMps(vehicle);
@@ -218,7 +218,8 @@ public final class VehiclePowertrain {
         // 油门只能小幅帮忙（滑摩），高挡救不回来
         float throttleHelp = throttle * spec.throttleRpmBoost() * lugFactor * 0.5f;
 
-        return Math.min(entry.maxRpm(), Math.max(ratioRpm, floor) + throttleHelp);
+        // 上限是**整体红线**，不是该挡的最佳换挡转速 —— 惯性/手动挂低挡可以冲过 shift_rpm
+        return Math.min(VehicleGearTable.hardMaxRpm(vehicle), Math.max(ratioRpm, floor) + throttleHelp);
     }
 
     /**
@@ -245,8 +246,9 @@ public final class VehiclePowertrain {
         // 余量按挡位递减：低挡给得多（起步有力），高挡给得少（避免在挡顶抖）
         float gearNorm = table.length <= 1 ? 0f : (float) gear / (table.length - 1);
         float headroom = 1.35f - (1.35f - 1.10f) * gearNorm;
+        float torque = VehicleGearTable.at(table, gear).torque();
 
-        return Math.max(0.05f, Math.min(1f, gearTop / wholeTop * headroom));
+        return Math.max(0.05f, Math.min(1f, gearTop / wholeTop * headroom * torque));
     }
 
     /** 当前挡位内的车速进度（0 = 刚到落点，1 = 到该挡顶）。 */

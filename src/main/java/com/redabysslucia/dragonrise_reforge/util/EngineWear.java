@@ -52,6 +52,9 @@ public final class EngineWear {
      * 普通模式内部直接 return，零开销。
      */
     public static void tickOne(VehicleEntity vehicle) {
+        // 超转磨损是通用规则（超过该挡最佳换挡转速太久就伤发动机），不限于进阶模式
+        tickOverspeed(vehicle);
+
         if (!AdvancedDriving.isHardcore()) {
             return;
         }
@@ -81,10 +84,11 @@ public final class EngineWear {
             return;
         }
 
-        // 非最大挡位 + 高转 → 累计 5 秒烧一次
+        // 进阶模式额外惩罚：非最大挡位 + 高转 → 累计 5 秒烧一次（比通用超转更狠）
         int gear = VehiclePowertrain.instantGear(vehicle);
         var spec = VehiclePowertrain.specFor(vehicle);
-        int maxGear = Math.max(0, spec.forwardGears() - 1);
+        var table = com.redabysslucia.dragonrise_reforge.util.VehicleGearTable.of(vehicle);
+        int maxGear = Math.max(0, table.length - 1);
         float rpm = VehiclePowertrain.instantRpm(vehicle);
         boolean hot = gear < maxGear && rpm > spec.maxRpm() * HOT_RPM_RATIO;
 
@@ -106,6 +110,41 @@ public final class EngineWear {
     /**
      * 扣血：有 {@code MAIN_ENGINE} 部位就按引擎最大血量的百分比扣部件，没有就按整车最大血量扣主血。
      */
+    /** 超过最佳换挡转速多少算"超转" */
+    private static final float OVERSPEED_RATIO = 1.05f;
+    /** 超转持续多久扣一次（3 秒） */
+    private static final int OVERSPEED_TICKS = 60;
+    /** 超转扣当前最大血量的比例 */
+    private static final float OVERSPEED_FRACTION = 0.25f;
+    /** 每辆车累计的超转 tick */
+    private static final Map<VehicleEntity, Integer> OVERSPEED_PROGRESS = new WeakHashMap<>();
+
+    /**
+     * 通用超转磨损：转速超过**该挡最佳换挡转速**的 105%，持续 3 秒扣 25% 最大血量。
+     * 手动挂低挡长时间拉高转、或下坡惯性带着发动机超转，都会触发。
+     */
+    private static void tickOverspeed(VehicleEntity vehicle) {
+        var table = com.redabysslucia.dragonrise_reforge.util.VehicleGearTable.of(vehicle);
+        int gear = VehiclePowertrain.instantGear(vehicle);
+        var entry = com.redabysslucia.dragonrise_reforge.util.VehicleGearTable.at(table, gear);
+        float rpm = VehiclePowertrain.instantRpm(vehicle);
+
+        boolean over = rpm > entry.shiftRpm() * OVERSPEED_RATIO;
+        if (!over) {
+            OVERSPEED_PROGRESS.put(vehicle, 0);
+            return;
+        }
+        int progress = OVERSPEED_PROGRESS.getOrDefault(vehicle, 0) + 1;
+        if (progress >= OVERSPEED_TICKS) {
+            progress = 0;
+            damageEngine(vehicle, OVERSPEED_FRACTION);
+            Dragonrise_reforge.LOGGER.info("[DR-WEAR] 超转磨损 id={} gear={} rpm={} > shiftRpm={} -{}%",
+                    vehicle.getId(), gear + 1, (int) rpm, (int) entry.shiftRpm(),
+                    (int) (OVERSPEED_FRACTION * 100));
+        }
+        OVERSPEED_PROGRESS.put(vehicle, progress);
+    }
+
     /**
      * 掉血时播一次引擎受损音（{@code engine_damage} 事件配了 5 个 sample，游戏自己随机挑）。
      * 用 {@code ServerLevel#playSound} 广播，附近玩家都能听到。

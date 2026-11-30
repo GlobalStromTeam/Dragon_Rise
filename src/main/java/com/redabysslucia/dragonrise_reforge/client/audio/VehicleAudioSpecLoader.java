@@ -56,6 +56,8 @@ public final class VehicleAudioSpecLoader extends SimpleJsonResourceReloadListen
     /** 每挡速度/转速表（可选，长度就是挡数；优先于 ratios 与 forward_gears） */
     private static final Map<ResourceLocation, com.redabysslucia.dragonrise_reforge.util.VehicleGearTable.Entry[]> GEARS =
             new ConcurrentHashMap<>();
+    /** 整体红线（可选，EngineAudio.max_rpm） */
+    private static final Map<ResourceLocation, Float> HARD_MAX_RPM = new ConcurrentHashMap<>();
     private static volatile int revision;
     private static volatile int customCount;
 
@@ -78,6 +80,7 @@ public final class VehicleAudioSpecLoader extends SimpleJsonResourceReloadListen
         Map<ResourceLocation, VehicleAudioSpec> parsed = new HashMap<>();
         Map<ResourceLocation, float[]> parsedRatios = new HashMap<>();
         Map<ResourceLocation, com.redabysslucia.dragonrise_reforge.util.VehicleGearTable.Entry[]> parsedGears = new HashMap<>();
+        Map<ResourceLocation, Float> parsedHardMax = new HashMap<>();
         int invalid = 0;
 
         for (Map.Entry<ResourceLocation, JsonElement> entry : data.entrySet()) {
@@ -102,6 +105,10 @@ public final class VehicleAudioSpecLoader extends SimpleJsonResourceReloadListen
                 var gears = parseGears(block);
                 if (gears != null) {
                     parsedGears.put(id, gears);
+                    float hardMax = number(block, 0f, "max_rpm", "MaxRpm", "maxRpm");
+                    if (hardMax > 100f) {
+                        parsedHardMax.put(id, hardMax);
+                    }
                 }
             } catch (RuntimeException ex) {
                 invalid++;
@@ -116,6 +123,8 @@ public final class VehicleAudioSpecLoader extends SimpleJsonResourceReloadListen
         RATIOS.putAll(parsedRatios);
         GEARS.clear();
         GEARS.putAll(parsedGears);
+        HARD_MAX_RPM.clear();
+        HARD_MAX_RPM.putAll(parsedHardMax);
         customCount = parsed.size();
         revision++;
 
@@ -142,6 +151,11 @@ public final class VehicleAudioSpecLoader extends SimpleJsonResourceReloadListen
         return vehicleId == null ? null : GEARS.get(vehicleId);
     }
 
+    /** 整体红线（JSON 的 {@code EngineAudio.max_rpm}，与 gears 同级）；没写返回 {@code null}。 */
+    public static Float hardMaxRpm(ResourceLocation vehicleId) {
+        return vehicleId == null ? null : HARD_MAX_RPM.get(vehicleId);
+    }
+
     public static int revision() {
         return revision;
     }
@@ -154,6 +168,7 @@ public final class VehicleAudioSpecLoader extends SimpleJsonResourceReloadListen
         SPECS.clear();
         RATIOS.clear();
         GEARS.clear();
+        HARD_MAX_RPM.clear();
         customCount = 0;
         revision++;
     }
@@ -178,9 +193,13 @@ public final class VehicleAudioSpecLoader extends SimpleJsonResourceReloadListen
             }
             JsonObject gear = item.getAsJsonObject();
             float topSpeed = number(gear, 0f, "top_speed", "TopSpeed", "topSpeed", "speed");
-            float maxRpm = number(gear, 0f, "max_rpm", "MaxRpm", "maxRpm", "rpm");
-            if (topSpeed > 0.5f && maxRpm > 100f) {
-                list.add(new com.redabysslucia.dragonrise_reforge.util.VehicleGearTable.Entry(topSpeed, maxRpm));
+            // shift_rpm = 最佳换挡转速；max_rpm 作为旧别名兼容
+            float shiftRpm = number(gear, 0f, "shift_rpm", "ShiftRpm", "shiftRpm", "max_rpm", "MaxRpm", "rpm");
+            float torque = Math.max(0.1f, Math.min(3.0f, number(gear, 1.0f, "torque", "Torque")));
+            float rpmRate = Math.max(0.1f, Math.min(3.0f, number(gear, 1.0f, "rpm_rate", "RpmRate", "rpmRate")));
+            if (topSpeed > 0.5f && shiftRpm > 100f) {
+                list.add(new com.redabysslucia.dragonrise_reforge.util.VehicleGearTable.Entry(
+                        topSpeed, shiftRpm, torque, rpmRate));
             }
         }
         if (list.isEmpty()) {

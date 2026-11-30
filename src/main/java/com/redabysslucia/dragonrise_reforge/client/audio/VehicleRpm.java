@@ -92,6 +92,8 @@ public final class VehicleRpm {
     private int recoverTicks;
     /** 载具 EngineInfo.Increment 相对默认值(0.02)的倍数，用来缩放转速上升速度 */
     private float incrementScale = 1f;
+    /** 当前挡位的转速效率（gears[].rpm_rate），默认 1 */
+    private float gearRpmRate = 1f;
     /** 熄火：转速被拖到熄火线以下，发动机停转（无状态，每 tick 重算） */
     private boolean stalled;
     /** 换挡诊断开关（定位完改 false，避免刷日志） */
@@ -169,6 +171,9 @@ public final class VehicleRpm {
         int previousGear = this.gear;
         boolean previousReverse = this.reverse;
         this.gear = VehiclePowertrain.instantGear(vehicle);
+        this.gearRpmRate = com.redabysslucia.dragonrise_reforge.util.VehicleGearTable
+                .at(com.redabysslucia.dragonrise_reforge.util.VehicleGearTable.of(vehicle), this.gear)
+                .rpmRate();
         if (this.gear != previousGear && DEBUG_SHIFTS) {
             float[] rs = VehicleGearRatio.of(vehicle);
             StringBuilder top = new StringBuilder();
@@ -350,7 +355,9 @@ public final class VehicleRpm {
         int gears = Math.max(1, this.spec.forwardGears());
         float gearNorm = Mth.clamp((float) Math.max(0, gear) / Math.max(1, gears - 1), 0f, 1f);
         float base = RPM_LERP_UP_LOW - (RPM_LERP_UP_LOW - RPM_LERP_UP_HIGH) * gearNorm;
-        return Mth.clamp(base * this.incrementScale, RPM_LERP_UP_MIN, RPM_LERP_UP_MAX);
+        // 每挡自己的转速效率（JSON 的 gears[].rpm_rate）：越大，转速爬得越快
+        float rpmRate = this.gearRpmRate;
+        return Mth.clamp(base * this.incrementScale * rpmRate, RPM_LERP_UP_MIN, RPM_LERP_UP_MAX);
     }
 
     /** 是否处于熄火状态（转速 0、静音）。 */
