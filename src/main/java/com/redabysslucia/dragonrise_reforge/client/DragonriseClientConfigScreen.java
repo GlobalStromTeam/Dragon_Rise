@@ -55,9 +55,13 @@ public class DragonriseClientConfigScreen extends Screen {
         addRenderableWidget(modeButton);
 
         steerLimitButton = Button.builder(Component.literal(steerModeName()), b -> {
+            if (AdvancedDriving.steerForcedByServer()) {
+                return;
+            }
             setSteerLimit(!isSteerLimitOn());
             b.setMessage(Component.literal(steerModeName()));
         }).bounds(toggleX, y + ROW_HEIGHT, TOGGLE_WIDTH, 20).build();
+        steerLimitButton.active = !AdvancedDriving.steerForcedByServer();
         addRenderableWidget(steerLimitButton);
 
         addRenderableWidget(Button.builder(Component.literal("返回"), b -> {
@@ -133,7 +137,10 @@ public class DragonriseClientConfigScreen extends Screen {
 
         gui.drawCenteredString(this.font, this.title, cx, y - 34, 0xFFFFFF);
         if (AdvancedDriving.forcedByServer()) {
-            gui.drawCenteredString(this.font, Component.literal("服务器已强制模式，这里的开关不可改"),
+            gui.drawCenteredString(this.font, Component.literal("服务器已强制换挡模式，驾驶模式开关不可改"),
+                    cx, y - 18, 0xFFAA55);
+        } else if (AdvancedDriving.steerForcedByServer()) {
+            gui.drawCenteredString(this.font, Component.literal("服务器已强制转向设置，转向开关不可改"),
                     cx, y - 18, 0xFFAA55);
         }
 

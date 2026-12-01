@@ -54,11 +54,32 @@ public final class AdvancedDriving {
      * 联机时服务端读不到客户端 toml（会走 catch 分支返回 false），需要在服务端侧另行放开。
      */
     public static boolean isHighSpeedSteerLimit() {
+        DragonriseConfig.SteerModePolicy policy = steerPolicy();
+        if (policy == DragonriseConfig.SteerModePolicy.FORCE_ADVANCED) {
+            return true;
+        }
+        if (policy == DragonriseConfig.SteerModePolicy.FORCE_NORMAL) {
+            return false;
+        }
         try {
             return DragonriseConfig.CLIENT.highSpeedSteerLimit.get();
         } catch (Exception ignored) {
             return false;
         }
+    }
+
+    /** 服务端转向策略。 */
+    public static DragonriseConfig.SteerModePolicy steerPolicy() {
+        try {
+            return DragonriseConfig.SERVER.steerModePolicy.get();
+        } catch (Exception ignored) {
+            return DragonriseConfig.SteerModePolicy.CLIENT;
+        }
+    }
+
+    /** 转向设置是否被服务端锁定（锁定时客户端开关置灰）。 */
+    public static boolean steerForcedByServer() {
+        return steerPolicy() != DragonriseConfig.SteerModePolicy.CLIENT;
     }
 
     /** 服务端策略是否覆盖客户端。 */

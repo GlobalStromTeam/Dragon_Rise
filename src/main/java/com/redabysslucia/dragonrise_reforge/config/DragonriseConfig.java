@@ -34,6 +34,16 @@ public final class DragonriseConfig {
         FORCE_OFF
     }
 
+    /** 服务端对转向设置的态度。 */
+    public enum SteerModePolicy {
+        /** 听玩家自己的客户端设置 */
+        CLIENT,
+        /** 强制普通舵角（原版 0.6 rad，不做高速限制） */
+        FORCE_NORMAL,
+        /** 强制高速转向限制（轮式载具高速舵角收窄） */
+        FORCE_ADVANCED
+    }
+
     // ------------------------------------------------------------------ 客户端
 
     public static final class Client {
@@ -68,8 +78,10 @@ public final class DragonriseConfig {
     // ------------------------------------------------------------------ 服务端
 
     public static final class Server {
-        /** 高级模式策略 */
+        /** 换挡模式策略 */
         public final ForgeConfigSpec.EnumValue<AdvancedModePolicy> advancedModePolicy;
+        /** 转向设置策略 */
+        public final ForgeConfigSpec.EnumValue<SteerModePolicy> steerModePolicy;
 
         private Server(ForgeConfigSpec.Builder builder) {
             builder.comment(
@@ -78,8 +90,13 @@ public final class DragonriseConfig {
                     "FORCE_ON / FORCE_OFF 会覆盖所有玩家自己的客户端设置。"
             ).push("driving");
             this.advancedModePolicy = builder
-                    .comment("高级模式策略：AUTO 听客户端，FORCE_ON 强制开，FORCE_OFF 强制关")
+                    .comment("换挡模式策略：AUTO 听客户端，FORCE_ON 强制高级，",
+                            "FORCE_HARDCORE 强制进阶，FORCE_OFF 强制关闭")
                     .defineEnum("advancedModePolicy", AdvancedModePolicy.AUTO);
+            this.steerModePolicy = builder
+                    .comment("转向设置策略：CLIENT 听客户端，FORCE_NORMAL 强制普通舵角，",
+                            "FORCE_ADVANCED 强制高速转向限制（只影响轮式载具）")
+                    .defineEnum("steerModePolicy", SteerModePolicy.CLIENT);
             builder.pop();
         }
     }

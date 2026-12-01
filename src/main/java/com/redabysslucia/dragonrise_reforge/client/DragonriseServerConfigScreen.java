@@ -9,17 +9,24 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 /**
- * 服务端设置：一行「强制模式 —— 开关」。
- * 说明只在鼠标悬停到开关上时，显示在返回按钮上方。
+ * 服务端设置：两条独立策略。
+ *
+ * <ul>
+ *   <li><b>换挡模式</b>：关闭 → 自动 → 高级 → 进阶（四态）；</li>
+ *   <li><b>转向设置</b>：关闭 → 简单 → 进阶（三态）。</li>
+ * </ul>
+ * 联机时按钮置灰（serverconfig 归服务端），单机存档可改。
  */
 @OnlyIn(Dist.CLIENT)
 public class DragonriseServerConfigScreen extends Screen {
 
     private static final int LABEL_WIDTH = 210;
-    private static final int TOGGLE_WIDTH = 160;
+    private static final int TOGGLE_WIDTH = 120;
+    private static final int ROW_HEIGHT = 40;
 
     private final Screen parent;
-    private Button policyButton;
+    private Button gearButton;
+    private Button steerButton;
 
     public DragonriseServerConfigScreen(Screen parent) {
         super(Component.literal("服务端设置"));
@@ -33,16 +40,25 @@ public class DragonriseServerConfigScreen extends Screen {
         int toggleX = left + LABEL_WIDTH + 10;
         int y = this.height / 4 - 10;
 
-        policyButton = Button.builder(Component.literal(forceName()), b -> {
+        gearButton = Button.builder(Component.literal(gearPolicyName()), b -> {
             if (!canEdit()) {
                 return;
             }
-            toggleForceHardcore();
-            b.setMessage(Component.literal(forceName()));
-            this.rebuildWidgets();
+            cycleGearPolicy();
+            b.setMessage(Component.literal(gearPolicyName()));
         }).bounds(toggleX, y, TOGGLE_WIDTH, 20).build();
-        policyButton.active = canEdit();
-        addRenderableWidget(policyButton);
+        gearButton.active = canEdit();
+        addRenderableWidget(gearButton);
+
+        steerButton = Button.builder(Component.literal(steerPolicyName()), b -> {
+            if (!canEdit()) {
+                return;
+            }
+            cycleSteerPolicy();
+            b.setMessage(Component.literal(steerPolicyName()));
+        }).bounds(toggleX, y + ROW_HEIGHT, TOGGLE_WIDTH, 20).build();
+        steerButton.active = canEdit();
+        addRenderableWidget(steerButton);
 
         addRenderableWidget(Button.builder(Component.literal("返回"), b -> {
             if (this.minecraft != null) {
@@ -51,7 +67,9 @@ public class DragonriseServerConfigScreen extends Screen {
         }).bounds(cx - 100, this.height - 40, 200, 20).build());
     }
 
-    static DragonriseConfig.AdvancedModePolicy policy() {
+    // ------------------------------------------------------------------ 换挡策略
+
+    static DragonriseConfig.AdvancedModePolicy gearPolicy() {
         try {
             return DragonriseConfig.SERVER.advancedModePolicy.get();
         } catch (Exception ignored) {
@@ -59,50 +77,74 @@ public class DragonriseServerConfigScreen extends Screen {
         }
     }
 
-    /** 服务端是否强制所有人进阶操作。 */
-    static boolean forceHardcore() {
-        return policy() == DragonriseConfig.AdvancedModePolicy.FORCE_HARDCORE;
-    }
-
-    static String forceName() {
-        return forceHardcore() ? "强制进阶" : "不强制";
-    }
-
-    /** 只做「强制进阶 / 不强制」二选一，其余策略保留在 toml 里手动改。 */
-    private void toggleForceHardcore() {
-        try {
-            DragonriseConfig.SERVER.advancedModePolicy.set(forceHardcore()
-                    ? DragonriseConfig.AdvancedModePolicy.AUTO
-                    : DragonriseConfig.AdvancedModePolicy.FORCE_HARDCORE);
-            DragonriseConfig.SERVER_SPEC.save();
-        } catch (Exception ignored) {
-            // 联机只读
-        }
-    }
-
-    static String policyName() {
-        return switch (policy()) {
-            case FORCE_ON -> "强制高级";
-            case FORCE_HARDCORE -> "强制进阶";
-            case FORCE_OFF -> "强制关闭";
-            default -> "不强制";
+    static String gearPolicyName() {
+        return switch (gearPolicy()) {
+            case FORCE_ON -> "高级";
+            case FORCE_HARDCORE -> "进阶";
+            case FORCE_OFF -> "关闭";
+            default -> "自动";
         };
     }
 
-    private void cyclePolicy() {
-        DragonriseConfig.AdvancedModePolicy[] all = DragonriseConfig.AdvancedModePolicy.values();
-        int next = (policy().ordinal() + 1) % all.length;
+    /** 关闭 → 自动 → 高级 → 进阶 → 关闭 */
+    private void cycleGearPolicy() {
+        DragonriseConfig.AdvancedModePolicy next = switch (gearPolicy()) {
+            case FORCE_OFF -> DragonriseConfig.AdvancedModePolicy.AUTO;
+            case AUTO -> DragonriseConfig.AdvancedModePolicy.FORCE_ON;
+            case FORCE_ON -> DragonriseConfig.AdvancedModePolicy.FORCE_HARDCORE;
+            case FORCE_HARDCORE -> DragonriseConfig.AdvancedModePolicy.FORCE_OFF;
+        };
         try {
-            DragonriseConfig.SERVER.advancedModePolicy.set(all[next]);
+            DragonriseConfig.SERVER.advancedModePolicy.set(next);
             DragonriseConfig.SERVER_SPEC.save();
         } catch (Exception ignored) {
             // 联机只读
         }
+    }
+
+    // ------------------------------------------------------------------ 转向策略
+
+    static DragonriseConfig.SteerModePolicy steerPolicy() {
+        try {
+            return DragonriseConfig.SERVER.steerModePolicy.get();
+        } catch (Exception ignored) {
+            return DragonriseConfig.SteerModePolicy.CLIENT;
+        }
+    }
+
+    static String steerPolicyName() {
+        return switch (steerPolicy()) {
+            case FORCE_NORMAL -> "简单";
+            case FORCE_ADVANCED -> "进阶";
+            default -> "关闭";
+        };
+    }
+
+    /** 关闭 → 简单 → 进阶 → 关闭 */
+    private void cycleSteerPolicy() {
+        DragonriseConfig.SteerModePolicy next = switch (steerPolicy()) {
+            case CLIENT -> DragonriseConfig.SteerModePolicy.FORCE_NORMAL;
+            case FORCE_NORMAL -> DragonriseConfig.SteerModePolicy.FORCE_ADVANCED;
+            case FORCE_ADVANCED -> DragonriseConfig.SteerModePolicy.CLIENT;
+        };
+        try {
+            DragonriseConfig.SERVER.steerModePolicy.set(next);
+            DragonriseConfig.SERVER_SPEC.save();
+        } catch (Exception ignored) {
+            // 联机只读
+        }
+    }
+
+    /** 入口页摘要用。 */
+    static String policyName() {
+        return gearPolicyName();
     }
 
     private boolean canEdit() {
         return this.minecraft != null && this.minecraft.hasSingleplayerServer();
     }
+
+    // ------------------------------------------------------------------ 绘制
 
     @Override
     public void render(GuiGraphics gui, int mouseX, int mouseY, float partialTick) {
@@ -117,19 +159,47 @@ public class DragonriseServerConfigScreen extends Screen {
                     cx, y - 18, 0xFFAA55);
         }
 
-        gui.drawString(this.font, Component.literal("强制进阶操作"), left, y + 6, 0xFFFFFF, false);
+        gui.drawString(this.font, Component.literal("换挡模式"), left, y + 6, 0xFFFFFF, false);
+        gui.drawString(this.font, Component.literal("转向设置"), left, y + ROW_HEIGHT + 6, 0xFFFFFF, false);
 
         super.render(gui, mouseX, mouseY, partialTick);
 
-        if (policyButton != null && policyButton.isMouseOver(mouseX, mouseY)) {
-            if (forceHardcore()) {
-                drawHint(gui, "强制：所有玩家都用进阶操作，客户端模式开关置灰。",
-                        "手动换挡 + 发动机磨损 + 轮式高速转向限制，对每个人都生效。");
-            } else {
-                drawHint(gui, "不强制：听玩家自己的客户端设置（简单 / 进阶）。",
-                        "打开即覆盖所有玩家，客户端模式开关置灰。");
-            }
+        if (gearButton != null && gearButton.isMouseOver(mouseX, mouseY)) {
+            drawHint(gui, gearHint()[0], gearHint()[1]);
+        } else if (steerButton != null && steerButton.isMouseOver(mouseX, mouseY)) {
+            drawHint(gui, steerHint()[0], steerHint()[1]);
         }
+    }
+
+    private String[] gearHint() {
+        return switch (gearPolicy()) {
+            case FORCE_ON -> new String[]{
+                    "高级：所有人手动换挡（Shift 升 / Ctrl 降），不磨损发动机。",
+                    "覆盖玩家设置，客户端驾驶模式开关置灰。"};
+            case FORCE_HARDCORE -> new String[]{
+                    "进阶：所有人手动换挡 + 发动机磨损。",
+                    "覆盖玩家设置，客户端驾驶模式开关置灰。"};
+            case FORCE_OFF -> new String[]{
+                    "关闭：所有人用原版自动换挡，禁止手动挡。",
+                    "覆盖玩家设置，客户端驾驶模式开关置灰。"};
+            default -> new String[]{
+                    "自动：完全听玩家自己的客户端设置（简单 / 高级 / 进阶）。",
+                    "不覆盖任何人的选择。"};
+        };
+    }
+
+    private String[] steerHint() {
+        return switch (steerPolicy()) {
+            case FORCE_NORMAL -> new String[]{
+                    "简单：所有人强制原版舵角（0.6 rad，任何车速）。",
+                    "覆盖玩家设置，客户端转向开关置灰。"};
+            case FORCE_ADVANCED -> new String[]{
+                    "进阶：所有人强制高速转向限制（72 km/h 以上只剩 0.12 rad）。",
+                    "覆盖玩家设置，客户端转向开关置灰。"};
+            default -> new String[]{
+                    "关闭：听玩家自己的客户端转向设置（普通 / 进阶）。",
+                    "不覆盖任何人的选择。"};
+        };
     }
 
     private void drawHint(GuiGraphics gui, String line1, String line2) {
