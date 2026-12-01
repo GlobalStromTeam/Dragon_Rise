@@ -46,12 +46,15 @@ public final class EngineWear {
      * 普通模式内部直接 return，零开销。
      */
     public static void tickOne(VehicleEntity vehicle) {
-        // 超转磨损是通用规则（超过该挡最佳换挡转速太久就伤发动机），不限于进阶模式
-        tickOverspeed(vehicle);
-
+        // 所有发动机损伤（熄火 / 高转 / 超转）只在进阶模式生效；普通模式连计时都不跑
         if (!AdvancedDriving.isHardcore()) {
+            OVERSPEED_PROGRESS.put(vehicle, 0);
+            HOT_PROGRESS.put(vehicle, 0);
+            WAS_STALLED.put(vehicle, VehiclePowertrain.isStalled(vehicle));
             return;
         }
+
+        tickOverspeed(vehicle);
 
         boolean stalled = VehiclePowertrain.isStalled(vehicle);
         boolean wasStalled = Boolean.TRUE.equals(WAS_STALLED.put(vehicle, stalled));
