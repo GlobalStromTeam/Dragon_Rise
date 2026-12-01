@@ -369,19 +369,19 @@
   },
   "HUDColor": "0x00ff66",
   "EngineType": "Track",
-
   "EngineAudio": {
     "sound": "dragonrise_reforge:tank_engine_high",
       "max_rpm": 3800,
       "gears": [
-        { "top_speed": 8, "shift_rpm": 2000, "torque": 0.7, "rpm_rate": 1 },
-        { "top_speed": 12, "shift_rpm": 2500, "torque": 0.7, "rpm_rate": 1 },
-        { "top_speed": 20, "shift_rpm": 2800, "torque": 0.8, "rpm_rate": 1 },
-        { "top_speed": 28, "shift_rpm": 2800, "torque": 0.8, "rpm_rate": 1 },
-        { "top_speed": 35, "shift_rpm": 3000, "torque": 0.9, "rpm_rate": 1 },
-        { "top_speed": 50, "shift_rpm": 3100, "torque": 1, "rpm_rate": 1 }
+        { "top_speed": 8, "shift_rpm": 2000},
+        { "top_speed": 12, "shift_rpm": 2500},
+        { "top_speed": 20, "shift_rpm": 2800},
+        { "top_speed": 28, "shift_rpm": 2800},
+        { "top_speed": 35, "shift_rpm": 3100},
+        { "top_speed": 45, "shift_rpm": 3100},
+        { "top_speed": 50, "shift_rpm": 3200}
       ]
-    },
+  },
   "EngineInfo": {
     "Buoyancy": 0,
     "EnergyCostRate": 128,
@@ -391,7 +391,7 @@
     "TrackDifferential": 0.6,
     "MaxForwardSpeedRate": 0.85,
     "MaxBackwardSpeedRate": 0.5,
-    "Increment": 0.02,
+    "Increment": 0.005,
     "Decrement": 0.01,
     "SteeringSpeed": 0.1,
     "EngineSoundVolume": 0.6,
