@@ -43,14 +43,54 @@ public final class VehicleGearTable {
     private VehicleGearTable() {
     }
 
-    /** 该车生效的挡位表（长度 = 挡数）。 */
+    /** 该车生效的挡位表（长度 = 挡数，torque 已补全）。 */
     public static Entry[] of(VehicleEntity vehicle) {
         ResourceLocation id = EntityType.getKey(vehicle.getType());
         Entry[] custom = VehicleAudioSpecLoader.gearTable(id);
-        if (custom != null && custom.length > 0) {
-            return custom;
+        Entry[] table = custom != null && custom.length > 0 ? custom : fallback(vehicle);
+        return resolveTorque(table);
+    }
+
+    /**
+     * 补全没写的 torque。
+     *
+     * <p>依据是这一挡的「齿比」{@link Entry#rpmPerKmh()} = {@code shift_rpm / top_speed}：
+     * 齿比越大（低挡、高转换挡）该挡越有劲，扭矩也就越大。以**最高挡为 1.0** 做锚点：
+     * <pre>
+     *   torque = clamp( (rpmPerKmh_i / rpmPerKmh_最高挡) ^ 0.25 , 0.3 , 3.0 )
+     * </pre>
+     * 指数 0.25 用来压缩跨度（真实齿比差能有 4~10 倍，开方太陡）。
+     * 写了 {@code torque} 的挡位原样保留，只补没写的。
+     */
+    private static Entry[] resolveTorque(Entry[] table) {
+        float lastPerKmh = table[table.length - 1].rpmPerKmh();
+        if (!(lastPerKmh > 0f)) {
+            lastPerKmh = 1f;
         }
-        return fallback(vehicle);
+
+        boolean need = false;
+        for (Entry entry : table) {
+            if (entry.torque() <= 0f) {
+                need = true;
+                break;
+            }
+        }
+        if (!need) {
+            return table;
+        }
+
+        Entry[] out = new Entry[table.length];
+        for (int i = 0; i < table.length; i++) {
+            Entry entry = table[i];
+            float torque = entry.torque();
+            if (torque <= 0f) {
+                double ratio = entry.rpmPerKmh() / lastPerKmh;
+                torque = (float) Math.pow(Math.max(0.05, ratio), 0.25);
+                torque = Math.max(0.3f, Math.min(3.0f, torque));
+            }
+            out[i] = new Entry(entry.topSpeed(), entry.shiftRpm(), torque, entry.rpmRate());
+        }
+        return out;
     }
 
     /** 兜底：按 forward_gears 等分顶速，红线统一。 */
@@ -62,7 +102,8 @@ public final class VehicleGearTable {
 
         Entry[] table = new Entry[gears];
         for (int i = 0; i < gears; i++) {
-            table[i] = new Entry((float) (span * (i + 1)), spec.maxRpm(), 1.0f, 1.0f);
+            // torque 填 0 → 由 resolveTorque 按齿比补（等分表各挡齿比相同，补出来都是 1.0）
+            table[i] = new Entry((float) (span * (i + 1)), spec.maxRpm(), 0f, 1.0f);
         }
         return table;
     }

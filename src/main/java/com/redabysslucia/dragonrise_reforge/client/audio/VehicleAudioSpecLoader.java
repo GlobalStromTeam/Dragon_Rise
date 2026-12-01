@@ -195,7 +195,9 @@ public final class VehicleAudioSpecLoader extends SimpleJsonResourceReloadListen
             float topSpeed = number(gear, 0f, "top_speed", "TopSpeed", "topSpeed", "speed");
             // shift_rpm = 最佳换挡转速；max_rpm 作为旧别名兼容
             float shiftRpm = number(gear, 0f, "shift_rpm", "ShiftRpm", "shiftRpm", "max_rpm", "MaxRpm", "rpm");
-            float torque = Math.max(0.1f, Math.min(3.0f, number(gear, 1.0f, "torque", "Torque")));
+            // 0 = 未填，交给 VehicleGearTable 按 shift_rpm/top_speed 的比例推导
+            float rawTorque = number(gear, 0f, "torque", "Torque");
+            float torque = rawTorque > 0f ? Math.max(0.1f, Math.min(3.0f, rawTorque)) : 0f;
             float rpmRate = Math.max(0.1f, Math.min(3.0f, number(gear, 1.0f, "rpm_rate", "RpmRate", "rpmRate")));
             if (topSpeed > 0.5f && shiftRpm > 100f) {
                 list.add(new com.redabysslucia.dragonrise_reforge.util.VehicleGearTable.Entry(
