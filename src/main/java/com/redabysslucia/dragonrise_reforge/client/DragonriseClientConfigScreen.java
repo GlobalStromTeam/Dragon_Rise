@@ -10,13 +10,20 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 /**
- * 客户端设置：玩家自己选驾驶模式。
+ * 客户端设置：每行「功能名 —— 开关」，下方跟一段介绍。
  *
- * <p>三态循环：关闭（自动挡）→ 高级（手动换挡）→ 进阶（手动换挡 + 发动机磨损）。
- * 服务端设了 {@code FORCE_*} 时按钮置灰。
+ * <ul>
+ *   <li>高级模式：手动换挡（Shift 升 / Ctrl 降）；</li>
+ *   <li>进阶模式：换挡更严 + 熄火与超转会磨损发动机（依赖高级模式）。</li>
+ * </ul>
  */
 @OnlyIn(Dist.CLIENT)
 public class DragonriseClientConfigScreen extends Screen {
+
+    /** 行布局 */
+    private static final int ROW_HEIGHT = 58;
+    private static final int LABEL_WIDTH = 190;
+    private static final int TOGGLE_WIDTH = 90;
 
     private final Screen parent;
 
@@ -28,17 +35,31 @@ public class DragonriseClientConfigScreen extends Screen {
     @Override
     protected void init() {
         int cx = this.width / 2;
-        int y = this.height / 4 + 10;
+        int left = cx - (LABEL_WIDTH + TOGGLE_WIDTH) / 2;
+        int toggleX = left + LABEL_WIDTH + 10;
+        int y = this.height / 4 - 10;
 
-        Button mode = Button.builder(Component.literal(modeLabel()), b -> {
-            if (AdvancedDriving.forcedByServer()) {
+        boolean locked = AdvancedDriving.forcedByServer();
+
+        Button advanced = Button.builder(Component.literal(onOff(isAdvancedOn())), b -> {
+            if (locked) {
                 return;
             }
-            cycleMode();
-            b.setMessage(Component.literal(modeLabel()));
-        }).bounds(cx - 150, y, 300, 20).build();
-        mode.active = !AdvancedDriving.forcedByServer();
-        addRenderableWidget(mode);
+            setAdvanced(!isAdvancedOn());
+            b.setMessage(Component.literal(onOff(isAdvancedOn())));
+        }).bounds(toggleX, y, TOGGLE_WIDTH, 20).build();
+        advanced.active = !locked;
+        addRenderableWidget(advanced);
+
+        Button hardcore = Button.builder(Component.literal(onOff(isHardcoreOn())), b -> {
+            if (locked || !isAdvancedOn()) {
+                return;
+            }
+            setHardcore(!isHardcoreOn());
+            b.setMessage(Component.literal(onOff(isHardcoreOn())));
+        }).bounds(toggleX, y + ROW_HEIGHT, TOGGLE_WIDTH, 20).build();
+        hardcore.active = !locked && isAdvancedOn();
+        addRenderableWidget(hardcore);
 
         addRenderableWidget(Button.builder(Component.literal("返回"), b -> {
             if (this.minecraft != null) {
@@ -47,7 +68,8 @@ public class DragonriseClientConfigScreen extends Screen {
         }).bounds(cx - 100, this.height - 40, 200, 20).build());
     }
 
-    /** 0 = 关闭，1 = 高级，2 = 进阶 */
+    // ------------------------------------------------------------------ 读写
+
     static int clientMode() {
         try {
             if (!DragonriseConfig.CLIENT.advancedDriving.get()) {
@@ -59,44 +81,81 @@ public class DragonriseClientConfigScreen extends Screen {
         }
     }
 
-    private void cycleMode() {
-        int next = (clientMode() + 1) % 3;
+    private boolean isAdvancedOn() {
         try {
-            DragonriseConfig.CLIENT.advancedDriving.set(next >= 1);
-            DragonriseConfig.CLIENT.hardcoreDriving.set(next == 2);
-            DragonriseConfig.CLIENT_SPEC.save();
+            return DragonriseConfig.CLIENT.advancedDriving.get();
         } catch (Exception ignored) {
-            // 配置未加载时忽略
+            return false;
         }
     }
 
-    private String modeLabel() {
-        String state;
-        int mode = clientMode();
-        if (mode == 2) {
-            state = "进阶（手动换挡 + 发动机磨损）";
-        } else if (mode == 1) {
-            state = "高级（手动换挡）";
-        } else {
-            state = "关闭（自动挡）";
+    private boolean isHardcoreOn() {
+        try {
+            return DragonriseConfig.CLIENT.hardcoreDriving.get();
+        } catch (Exception ignored) {
+            return false;
         }
-        String hint = AdvancedDriving.forcedByServer() ? "  [服务器已强制]" : "  (点击切换)";
-        return "驾驶模式：" + state + hint;
     }
+
+    private void setAdvanced(boolean value) {
+        try {
+            DragonriseConfig.CLIENT.advancedDriving.set(value);
+            if (!value) {
+                DragonriseConfig.CLIENT.hardcoreDriving.set(false);
+            }
+            DragonriseConfig.CLIENT_SPEC.save();
+        } catch (Exception ignored) {
+            // 配置未加载
+        }
+        this.rebuildWidgets();
+    }
+
+    private void setHardcore(boolean value) {
+        try {
+            DragonriseConfig.CLIENT.hardcoreDriving.set(value);
+            DragonriseConfig.CLIENT_SPEC.save();
+        } catch (Exception ignored) {
+            // 配置未加载
+        }
+        this.rebuildWidgets();
+    }
+
+    private static String onOff(boolean on) {
+        return on ? "开" : "关";
+    }
+
+    // ------------------------------------------------------------------ 绘制
 
     @Override
     public void render(GuiGraphics gui, int mouseX, int mouseY, float partialTick) {
         this.renderBackground(gui);
         int cx = this.width / 2;
-        int y = this.height / 4;
-        gui.drawCenteredString(this.font, this.title, cx, y - 30, 0xFFFFFF);
-        gui.drawCenteredString(this.font,
-                Component.literal("Shift 升档 / Ctrl 降档；开启后覆盖原版 Ctrl 加力与 sbw_addition 慢速"),
-                cx, y + 46, 0xA0A0A0);
-        gui.drawCenteredString(this.font,
-                Component.literal("当前生效：" + (AdvancedDriving.isActive() ? "是" : "否")),
-                cx, y + 62, 0xC0C0C0);
+        int left = cx - (LABEL_WIDTH + TOGGLE_WIDTH) / 2;
+        int y = this.height / 4 - 10;
+
+        gui.drawCenteredString(this.font, this.title, cx, y - 34, 0xFFFFFF);
+        if (AdvancedDriving.forcedByServer()) {
+            gui.drawCenteredString(this.font, Component.literal("服务器已强制模式，这里的开关不可改"),
+                    cx, y - 18, 0xFFAA55);
+        }
+
+        drawRow(gui, left, y,
+                "高级模式（手动换挡）",
+                "前进需要自己换挡：Shift 升档、Ctrl 降档。",
+                "开启后会覆盖原版 Ctrl 加力与 sbw_addition 的慢速模式。");
+
+        drawRow(gui, left, y + ROW_HEIGHT,
+                "进阶模式（发动机磨损）",
+                "换挡窗口更窄、更容易拖挡熄火。",
+                "熄火扣 50% 最大血量；超过该挡最佳换挡转速会持续掉血。需要先开高级模式。");
+
         super.render(gui, mouseX, mouseY, partialTick);
+    }
+
+    private void drawRow(GuiGraphics gui, int left, int y, String title, String line1, String line2) {
+        gui.drawString(this.font, Component.literal(title), left, y + 6, 0xFFFFFF, false);
+        gui.drawString(this.font, Component.literal(line1), left, y + 22, 0x909090, false);
+        gui.drawString(this.font, Component.literal(line2), left, y + 34, 0x707070, false);
     }
 
     @Override

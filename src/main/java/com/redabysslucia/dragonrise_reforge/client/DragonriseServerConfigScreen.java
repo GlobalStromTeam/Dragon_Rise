@@ -9,13 +9,16 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 /**
- * 服务端设置：管理员决定是否强制覆盖玩家的客户端选择。
+ * 服务端设置：一行「强制模式 —— 四态开关」，下方跟介绍。
  *
- * <p>四态循环：AUTO → FORCE_ON → FORCE_HARDCORE → FORCE_OFF。
+ * <p>AUTO → FORCE_ON → FORCE_HARDCORE → FORCE_OFF 循环。
  * 联机时按钮置灰（serverconfig 归服务端），单机存档可改。
  */
 @OnlyIn(Dist.CLIENT)
 public class DragonriseServerConfigScreen extends Screen {
+
+    private static final int LABEL_WIDTH = 190;
+    private static final int TOGGLE_WIDTH = 150;
 
     private final Screen parent;
 
@@ -27,15 +30,17 @@ public class DragonriseServerConfigScreen extends Screen {
     @Override
     protected void init() {
         int cx = this.width / 2;
-        int y = this.height / 4 + 10;
+        int left = cx - (LABEL_WIDTH + TOGGLE_WIDTH) / 2;
+        int toggleX = left + LABEL_WIDTH + 10;
+        int y = this.height / 4 - 10;
 
-        Button policy = Button.builder(Component.literal(policyLabel()), b -> {
+        Button policy = Button.builder(Component.literal(policyName()), b -> {
             if (!canEdit()) {
                 return;
             }
             cyclePolicy();
-            b.setMessage(Component.literal(policyLabel()));
-        }).bounds(cx - 150, y, 300, 20).build();
+            b.setMessage(Component.literal(policyName()));
+        }).bounds(toggleX, y, TOGGLE_WIDTH, 20).build();
         policy.active = canEdit();
         addRenderableWidget(policy);
 
@@ -70,39 +75,34 @@ public class DragonriseServerConfigScreen extends Screen {
             DragonriseConfig.SERVER.advancedModePolicy.set(all[next]);
             DragonriseConfig.SERVER_SPEC.save();
         } catch (Exception ignored) {
-            // 联机时只读
+            // 联机只读
         }
     }
 
-    /** 单机存档（本地即管理员）才能改。 */
     private boolean canEdit() {
         return this.minecraft != null && this.minecraft.hasSingleplayerServer();
-    }
-
-    private String policyLabel() {
-        String state;
-        switch (policy()) {
-            case FORCE_ON -> state = "强制高级（覆盖玩家设置）";
-            case FORCE_HARDCORE -> state = "强制进阶（覆盖玩家设置）";
-            case FORCE_OFF -> state = "强制关闭（覆盖玩家设置）";
-            default -> state = "自动（听玩家自己的客户端设置）";
-        }
-        String hint = canEdit() ? "  (点击切换)" : "  [联机时由服务器管理员在 serverconfig 设置]";
-        return "服务端策略：" + state + hint;
     }
 
     @Override
     public void render(GuiGraphics gui, int mouseX, int mouseY, float partialTick) {
         this.renderBackground(gui);
         int cx = this.width / 2;
-        int y = this.height / 4;
-        gui.drawCenteredString(this.font, this.title, cx, y - 30, 0xFFFFFF);
-        gui.drawCenteredString(this.font,
-                Component.literal("服务端策略优先级最高，会覆盖所有玩家的客户端选择"),
-                cx, y + 46, 0xA0A0A0);
-        gui.drawCenteredString(this.font,
-                Component.literal("文件：serverconfig/dragonrise_reforge-server.toml"),
-                cx, y + 62, 0x808080);
+        int left = cx - (LABEL_WIDTH + TOGGLE_WIDTH) / 2;
+        int y = this.height / 4 - 10;
+
+        gui.drawCenteredString(this.font, this.title, cx, y - 34, 0xFFFFFF);
+        if (!canEdit()) {
+            gui.drawCenteredString(this.font, Component.literal("联机时由服务器管理员在 serverconfig 里设置"),
+                    cx, y - 18, 0xFFAA55);
+        }
+
+        gui.drawString(this.font, Component.literal("强制模式"), left, y + 6, 0xFFFFFF, false);
+        gui.drawString(this.font, Component.literal("自动 = 完全听玩家自己的客户端设置"), left, y + 22, 0x909090, false);
+        gui.drawString(this.font, Component.literal("强制高级 / 强制进阶 / 强制关闭 = 覆盖所有玩家，客户端开关置灰"),
+                left, y + 34, 0x707070, false);
+        gui.drawString(this.font, Component.literal("文件：serverconfig/dragonrise_reforge-server.toml"),
+                left, y + 52, 0x606060, false);
+
         super.render(gui, mouseX, mouseY, partialTick);
     }
 
