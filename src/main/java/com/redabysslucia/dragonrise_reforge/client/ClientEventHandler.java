@@ -62,6 +62,11 @@ public class ClientEventHandler {
             Dragonrise_reforge.MODID + "_m270_ballistic",
             new M270BallisticOverlay()
         );
+        // 快捷口令：纯文字叠层（左侧一列序号+名称，无背景框），按键选择
+        event.registerAboveAll(
+            Dragonrise_reforge.MODID + "_quick_voice",
+            new com.redabysslucia.dragonrise_reforge.client.commander.QuickVoiceOverlay()
+        );
         Dragonrise_reforge.LOGGER.info("Dragonrise overlays registered");
     }
 

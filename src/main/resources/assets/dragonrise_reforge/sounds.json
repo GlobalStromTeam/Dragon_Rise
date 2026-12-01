@@ -112,11 +112,31 @@
   },
   "engine_damage": {
     "sounds": [
-      { "attenuation_distance": 32, "name": "dragonrise_reforge:vehicle/engine_damage_1", "stream": false },
-      { "attenuation_distance": 32, "name": "dragonrise_reforge:vehicle/engine_damage_2", "stream": false },
-      { "attenuation_distance": 32, "name": "dragonrise_reforge:vehicle/engine_damage_3", "stream": false },
-      { "attenuation_distance": 32, "name": "dragonrise_reforge:vehicle/engine_damage_4", "stream": false },
-      { "attenuation_distance": 32, "name": "dragonrise_reforge:vehicle/engine_damage_5", "stream": false }
+      {
+        "attenuation_distance": 32,
+        "name": "dragonrise_reforge:vehicle/engine_damage_1",
+        "stream": false
+      },
+      {
+        "attenuation_distance": 32,
+        "name": "dragonrise_reforge:vehicle/engine_damage_2",
+        "stream": false
+      },
+      {
+        "attenuation_distance": 32,
+        "name": "dragonrise_reforge:vehicle/engine_damage_3",
+        "stream": false
+      },
+      {
+        "attenuation_distance": 32,
+        "name": "dragonrise_reforge:vehicle/engine_damage_4",
+        "stream": false
+      },
+      {
+        "attenuation_distance": 32,
+        "name": "dragonrise_reforge:vehicle/engine_damage_5",
+        "stream": false
+      }
     ]
   },
   "gas_turbine_engine": {
@@ -2476,6 +2496,492 @@
         "attenuation_distance": 64,
         "name": "dragonrise_reforge:santana/santana_loop",
         "stream": true
+      }
+    ]
+  },
+  "commander_voice_contact_5": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/contact_5",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_contact_1": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/contact_1",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_contact_2": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/contact_2",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_contact_3": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/contact_3",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_contact_4": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/contact_4",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_digit_0": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/digit_0",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_digit_1": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/digit_1",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_digit_2": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/digit_2",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_digit_3": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/digit_3",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_digit_4": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/digit_4",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_digit_5": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/digit_5",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_digit_6": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/digit_6",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_digit_7": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/digit_7",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_digit_8": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/digit_8",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_digit_9": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/digit_9",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_close_1": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/close_1",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_close_2": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/close_2",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_close_3": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/close_3",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_close_4": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/close_4",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_300": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_300",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_350": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_350",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_400": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_400",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_450": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_450",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_500": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_500",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_550": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_550",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_600": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_600",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_650": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_650",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_700": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_700",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_750": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_750",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_800": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_800",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_850": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_850",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_900": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_900",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_950": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_950",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_1000": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_1000",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_1100": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_1100",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_1200": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_1200",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_1300": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_1300",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_1500": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_1500",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_1600": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_1600",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_1700": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_1700",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_1800": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_1800",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_1900": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_1900",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_range_2000": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/range_2000",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_gunner": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/attack/gunner",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_sabot": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/attack/sabot",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_missile": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/attack/missile",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_smoke": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/attack/smoke",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_tank": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/attack/tank",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_pc": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/attack/pc",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_truck": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/attack/truck",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_hit_1": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/attack/hit_1",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_hit_2": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/attack/hit_2",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_miss_1": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/attack/miss_1",
+        "stream": false
+      }
+    ]
+  },
+  "commander_voice_miss_2": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:commander/voice/attack/miss_2",
+        "stream": false
       }
     ]
   }

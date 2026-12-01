@@ -176,6 +176,11 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import com.redabysslucia.dragonrise_reforge.client.renderer.ammo.IedRenderer;
+import com.atsuishio.superbwarfare.client.renderer.entity.GeoVehicleRenderer;
+import com.atsuishio.superbwarfare.client.renderer.projectile.BasicProjectileRenderer;
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.AnimatedTrackedVehicleRenderer;
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.KrakaChassisRenderer;
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.Marder1a1Renderer;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ModEntityRenderers {
@@ -406,5 +411,16 @@ public class ModEntityRenderers {
         event.registerEntityRenderer(ModEntities.KOZAK5.get(), Kozak5Renderer::new);
         event.registerEntityRenderer(ModEntities.KAMAZ_TYPHOON.get(), KamazTyphoonRenderer::new);
         event.registerEntityRenderer(ModEntities.SBA60K2.get(), Sba60k2Renderer::new);
+        // ---- 自 1.20.1/lab 同步：苏-25 / 幻影 2000 / SBC / Kraka / 黄鼠狼 / 米兰 F1 ----
+        event.registerEntityRenderer(ModEntities.SU25.get(), GeoVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.MIRAGE2000.get(), GeoVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.FAB500.get(), BasicProjectileRenderer::new);
+        event.registerEntityRenderer(ModEntities.SBC.get(), KrakaChassisRenderer::new);
+        event.registerEntityRenderer(ModEntities.KRAKA_COMMANDER.get(), KrakaChassisRenderer::new);
+        event.registerEntityRenderer(ModEntities.KRAKA_MILAN_F1.get(), KrakaChassisRenderer::new);
+        event.registerEntityRenderer(ModEntities.MILAN_F1.get(), GeoVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.MARDER_1A1_MILAN_F1.get(), Marder1a1Renderer::new);
+        event.registerEntityRenderer(ModEntities.MARDER_1A2_MILAN_F1.get(),
+                context -> new AnimatedTrackedVehicleRenderer<>(context, "marder_1a2_milan_f1"));
         }
 }

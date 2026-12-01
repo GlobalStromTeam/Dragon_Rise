@@ -105,6 +105,7 @@ public class ModTabs {
                         output.accept(ContainerBlockItem.createInstance(ModEntities.MIG29M.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.SU30SM.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.SU24M.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.SU25.get()));
 
                         //朝鲜 坦克
                         output.accept(ContainerBlockItem.createInstance(ModEntities.CHONMAHO5.get()));
@@ -145,6 +146,7 @@ public class ModTabs {
                         output.accept(ContainerBlockItem.createInstance(ModEntities.EC665.get()));
                         //法国 固定翼
                         output.accept(ContainerBlockItem.createInstance(ModEntities.REFALE.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.MIRAGE2000.get()));
 
                         //德国 坦克
                         output.accept(ContainerBlockItem.createInstance(ModEntities.L1A2.get()));
@@ -152,6 +154,12 @@ public class ModTabs {
                         output.accept(ContainerBlockItem.createInstance(ModEntities.LEOPARD2A7.get()));
                         //德国 防空
                         output.accept(ContainerBlockItem.createInstance(ModEntities.FLARAKPZ1.get()));
+                        //德国/荷兰 装甲车辆（Kraka 车族与黄鼠狼米兰型，SBC 轻型车）
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.MARDER_1A1_MILAN_F1.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.MARDER_1A2_MILAN_F1.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.KRAKA_MILAN_F1.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.KRAKA_COMMANDER.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.SBC.get()));
 
                         //英国 坦克
                         output.accept(ContainerBlockItem.createInstance(ModEntities.CHALLENGER_DS.get()));
@@ -270,6 +278,7 @@ public class ModTabs {
                         output.accept(ModItems.DSHK_DEPLOYER.get());
                         output.accept(ModItems.M2_DEPLOYER.get());
                         output.accept(ModItems.SPG9_DEPLOYER.get());
+                        output.accept(ModItems.MILAN_F1_DEPLOYER.get());
                         output.accept(ModItems.SHIELD_DEPLOYER.get());
                         output.accept(ModItems.PAK40_DEPLOYER.get());
 //                        output.accept(ModItems.GENERATOR_DEPLOYER.get());
@@ -280,6 +289,8 @@ public class ModTabs {
                         output.accept(ModItems.PHONE.get());
                         output.accept(ModItems.SIGNAL_FLARE.get());
                         output.accept(ModItems.SIGNAL_GUN.get());
+                        //便携电台（Java 立体模型物品）
+                        output.accept(ModItems.RADIO.get());
                         //无人机
                         output.accept(ModItems.R6_DRONE.get());
                         output.accept(ModItems.ATTACK_DRONE.get());

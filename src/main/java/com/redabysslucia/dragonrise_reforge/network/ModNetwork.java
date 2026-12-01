@@ -28,6 +28,13 @@ public class ModNetwork {
         playToClient(com.redabysslucia.dragonrise_reforge.network.message.OwnBombMessage.class, com.redabysslucia.dragonrise_reforge.network.message.OwnBombMessage::encode, com.redabysslucia.dragonrise_reforge.network.message.OwnBombMessage::decode, com.redabysslucia.dragonrise_reforge.network.message.OwnBombMessage::handle);
         playToServer(com.redabysslucia.dragonrise_reforge.network.message.ManualGearMessage.class, com.redabysslucia.dragonrise_reforge.network.message.ManualGearMessage::encode, com.redabysslucia.dragonrise_reforge.network.message.ManualGearMessage::decode, com.redabysslucia.dragonrise_reforge.network.message.ManualGearMessage::handle);
         playToClient(com.redabysslucia.dragonrise_reforge.network.message.RemoteSeatSyncMessage.class, com.redabysslucia.dragonrise_reforge.network.message.RemoteSeatSyncMessage::encode, com.redabysslucia.dragonrise_reforge.network.message.RemoteSeatSyncMessage::decode, com.redabysslucia.dragonrise_reforge.network.message.RemoteSeatSyncMessage::handle);
+        // 快捷口令（从 ywzj_redhammer 搬来）：索敌 / 攻击 / 语音时间轴广播
+        playToServer(QuickVoiceRequestPacket.class, QuickVoiceRequestPacket::encode,
+                QuickVoiceRequestPacket::decode, (msg, ctx) -> msg.handle(ctx));
+        playToServer(QuickVoiceAttackPacket.class, QuickVoiceAttackPacket::encode,
+                QuickVoiceAttackPacket::decode, (msg, ctx) -> msg.handle(ctx));
+        playToClient(QuickVoiceBroadcastPacket.class, QuickVoiceBroadcastPacket::encode,
+                QuickVoiceBroadcastPacket::decode, (msg, ctx) -> msg.handle(ctx));
     }
 
     public static <T> void playToClient(Class<T> messageType, BiConsumer<T, FriendlyByteBuf> encoder, Function<FriendlyByteBuf, T> decoder, BiConsumer<T, Supplier<NetworkEvent.Context>> messageConsumer) {

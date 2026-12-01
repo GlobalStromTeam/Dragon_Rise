@@ -36,6 +36,8 @@ public class Dragonrise_reforge {
         ModEntities.REGISTRY.register(bus);
         ModTabs.TABS.register(bus);
         ModSounds.REGISTRY.register(bus);
+        // 快捷口令语音片（从 ywzj_redhammer 搬来）
+        com.redabysslucia.dragonrise_reforge.sound.ModVoiceSounds.register(bus);
         ModRecipeSerializers.REGISTRY.register(bus);
         ModParticleTypes.REGISTRY.register(bus);
         DragonVehicleDeployer.register(bus);

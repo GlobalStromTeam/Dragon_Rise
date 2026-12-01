@@ -30,6 +30,7 @@ public class ModItems {
     public static final RegistryObject<Item> MK19_DEPLOYER = REGISTRY.register("mk19", MK19Deployer::new);
     public static final RegistryObject<Item> HJ8_DEPLOYER = REGISTRY.register("hj8", HJ8Deployer::new);
     public static final RegistryObject<Item> R9M133_DEPLOYER = REGISTRY.register("9m133", R9M133Deployer::new);
+    public static final RegistryObject<Item> MILAN_F1_DEPLOYER = REGISTRY.register("milan_f1", MilanF1Deployer::new);
     public static final RegistryObject<Item> IED = REGISTRY.register("ied", IedItem::new);
     public static final RegistryObject<Item> PHONE = REGISTRY.register("phone", PhoneItem::new);
     public static final RegistryObject<Item> ZU23_DEPLOYER = REGISTRY.register("zu23", ZU23Deployer::new);
@@ -90,6 +91,9 @@ public class ModItems {
             () -> new SignalFlareItem(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> SIGNAL_GUN = REGISTRY.register("signal_gun",
             () -> new SignalGunItem(new Item.Properties().stacksTo(1)));
+    /** 便携电台：Java 立体模型物品（models/item/radio.json），右键切换 1~8 频道 */
+    public static final RegistryObject<Item> RADIO = REGISTRY.register("radio",
+            () -> new RadioItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> KEVLAR = REGISTRY.register("kevlar", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> KV1_DEPLOYER = REGISTRY.register("kv1", KV1Deployer::new);
     public static final RegistryObject<Item> PAK40_DEPLOYER = REGISTRY.register("pak40", Pak40Deployer::new);

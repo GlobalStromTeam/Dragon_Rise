@@ -221,6 +221,12 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import com.redabysslucia.dragonrise_reforge.entities.IedEntity;
+import com.atsuishio.superbwarfare.entity.projectile.Mk82Entity;
+import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
+import com.redabysslucia.dragonrise_reforge.entities.FixedWingJetEntity;
+import com.redabysslucia.dragonrise_reforge.entities.Marder1a1Entity;
+import com.redabysslucia.dragonrise_reforge.entities.SbcEntity;
+import com.redabysslucia.dragonrise_reforge.entities.atmg.MilanF1Entity;
 
 @net.minecraftforge.fml.common.Mod.EventBusSubscriber(bus = net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus.MOD)
 public class ModEntities {
@@ -1359,6 +1365,28 @@ public class ModEntities {
                     .sized(4.0f, 2.9f)
     );
 
+    // ---- Kraka / Marder / Milan / SBC：自 1.20.1/lab 同步 ----
+    public static final RegistryObject<EntityType<VehicleEntity>> KRAKA_COMMANDER = register("kraka_commander",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(128).setUpdateInterval(2).sized(1.9f, 1.7f));
+    public static final RegistryObject<EntityType<VehicleEntity>> KRAKA_MILAN_F1 = register("kraka_milan_f1",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(128).setUpdateInterval(2).sized(1.9f, 1.7f));
+    public static final RegistryObject<EntityType<Marder1a1Entity>> MARDER_1A1_MILAN_F1 = register("marder_1a1_milan_f1",
+            EntityType.Builder.of(Marder1a1Entity::new, MobCategory.MISC)
+                    .setTrackingRange(128).setUpdateInterval(2).sized(3.5f, 2.5f));
+    public static final RegistryObject<EntityType<VehicleEntity>> MARDER_1A2_MILAN_F1 = register("marder_1a2_milan_f1",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(128).setUpdateInterval(2).sized(3.5f, 2.5f));
+    public static final RegistryObject<EntityType<MilanF1Entity>> MILAN_F1 = register("milan_f1",
+            EntityType.Builder.of(MilanF1Entity::new, MobCategory.MISC)
+                    .setTrackingRange(128).setUpdateInterval(2).sized(1.0f, 1.3f));
+    public static final RegistryObject<EntityType<SbcEntity>> SBC = register("sbc",
+            EntityType.Builder.of(SbcEntity::new, MobCategory.MISC)
+                    .setTrackingRange(128)
+                    .setUpdateInterval(2)
+                    .sized(1.9f, 1.6f));
+
     public static final RegistryObject<EntityType<M270Entity>> M270 = register("m270",
             EntityType.Builder.of(M270Entity::new, MobCategory.MISC)
                     .setTrackingRange(512)
@@ -1808,6 +1836,18 @@ public class ModEntities {
     public static final RegistryObject<EntityType<Ef2000Entity>> EF2000 = register("ef2000",
             EntityType.Builder.<Ef2000Entity>of(Ef2000Entity::new, MobCategory.MISC)
                     .setTrackingRange(512).setUpdateInterval(1).fireImmune().sized(4.5f, 2.9f));
+
+    public static final RegistryObject<EntityType<FixedWingJetEntity>> SU25 = register("su25",
+            EntityType.Builder.<FixedWingJetEntity>of(FixedWingJetEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(1).fireImmune().sized(4.5f, 2.9f));
+
+    public static final RegistryObject<EntityType<FixedWingJetEntity>> MIRAGE2000 = register("mirage2000",
+            EntityType.Builder.<FixedWingJetEntity>of(FixedWingJetEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(1).fireImmune().sized(4.5f, 2.9f));
+
+    public static final RegistryObject<EntityType<Mk82Entity>> FAB500 = register("fab500",
+            EntityType.Builder.<Mk82Entity>of(Mk82Entity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(1).fireImmune().sized(0.5f, 0.5f));
 
     public static final RegistryObject<EntityType<Leopard2a7Entity>> LEOPARD2A7 = register("leopard2a7",
             EntityType.Builder.<Leopard2a7Entity>of(Leopard2a7Entity::new, MobCategory.MISC)
