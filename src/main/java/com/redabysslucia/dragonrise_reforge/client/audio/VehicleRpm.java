@@ -4,6 +4,7 @@ import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineInfo;
 import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.atsuishio.superbwarfare.init.ModSounds;
+import com.redabysslucia.dragonrise_reforge.util.AdvancedDriving;
 import com.redabysslucia.dragonrise_reforge.util.VehicleGearDisplay;
 import com.redabysslucia.dragonrise_reforge.util.VehicleGearRatio;
 import com.redabysslucia.dragonrise_reforge.util.VehiclePowertrain;
@@ -94,6 +95,14 @@ public final class VehicleRpm {
     private float incrementScale = 1f;
     /** 当前挡位的转速效率（gears[].rpm_rate），默认 1 */
     private float gearRpmRate = 1f;
+    /** 手动换挡后的泄压窗口（tick）：这段时间转速掉到怠速再爬 */
+    private int shiftDipTicks;
+    private static final int SHIFT_DIP_TICKS = 10;
+
+    /** 当前是不是倒挡（倒挡不做泄压）。 */
+    private boolean isReverseGear() {
+        return this.reverse;
+    }
     /** 熄火：转速被拖到熄火线以下，发动机停转（无状态，每 tick 重算） */
     private boolean stalled;
     private boolean reverse;
@@ -184,12 +193,22 @@ public final class VehicleRpm {
         float steerTarget = Mth.clamp(deltaYaw / steerNorm, 0f, 1f);
         this.steer = Mth.lerp(STEER_SMOOTH, this.steer, steerTarget);
 
-        // 空挡分两种，音效表现完全不同：
-        //   升挡 N（泄压）：转速掉到怠速再爬 —— 真车换挡的"呜—"
-        //   降挡 N（换挡的一瞬）：只显示 N，转速照常被低挡拉高
+        // 换挡泄压（转速掉到怠速再爬）有两个触发源：
+        //   ① 自动挡：HUD 会过一下 N，用 isUpshiftNeutral 判断
+        //   ② 手动挡：HUD 直接显示目标挡、不再进 N，改用「刚换挡」的短计时窗口
         boolean neutralLabel = "N".equals(this.gearLabel);
-        boolean idleDip = NEUTRAL_IDLE_DIP && neutralLabel
-                && VehicleGearDisplay.isUpshiftNeutral(vehicle);
+        boolean shifted = this.gear != previousGear || this.reverse != previousReverse;
+        boolean manualMode = AdvancedDriving.manualSlot(vehicle) != AdvancedDriving.SLOT_NONE;
+
+        if (manualMode && shifted && !neutralLabel) {
+            this.shiftDipTicks = SHIFT_DIP_TICKS;
+        } else if (this.shiftDipTicks > 0) {
+            this.shiftDipTicks--;
+        }
+
+        boolean idleDip = NEUTRAL_IDLE_DIP && (
+                (neutralLabel && VehicleGearDisplay.isUpshiftNeutral(vehicle))
+                        || (manualMode && this.shiftDipTicks > 0 && !isReverseGear()));
 
         if (idleDip) {
             this.recoverTicks = RECOVER_TICKS;
@@ -219,7 +238,6 @@ public final class VehicleRpm {
             target = 0f;
         }
 
-        boolean shifted = this.gear != previousGear || this.reverse != previousReverse;
         float lerp;
         if (idleDip) {
             lerp = RPM_LERP_NEUTRAL;

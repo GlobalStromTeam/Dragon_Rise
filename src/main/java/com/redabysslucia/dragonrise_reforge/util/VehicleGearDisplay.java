@@ -73,7 +73,18 @@ public final class VehicleGearDisplay {
             return "N";
         }
 
-        // 1) 停住 → 空挡
+        // 0.5) 手动模式：始终显示玩家挂着的挡位 —— 车停住但挂着 1 挡，HUD 就显示 1。
+        // 只有真的挂到 N 槽位才显示 N；换挡也不插 N 过渡。
+        if (AdvancedDriving.manualSlot(vehicle) != AdvancedDriving.SLOT_NONE) {
+            state.display = target;
+            state.pending = target;
+            state.candidateTicks = 0;
+            state.timer = 0;
+            state.hold = 0;
+            return label(vehicle, target);
+        }
+
+        // 1) 停住 → 空挡（只对自动挡：自动挡没有"挂着挡"的概念，停住就是空挡）
         if (kmh < STANDSTILL_KMH && throttle < IDLE_THROTTLE) {
             state.display = NEUTRAL;
             state.pending = NEUTRAL;
@@ -84,7 +95,7 @@ public final class VehicleGearDisplay {
         }
 
         // 2) 目标挡变化 → 连续确认 CONFIRM_TICKS 才认，然后进 N
-        // 自动挡也走这条路：换挡时 HUD 过一下 N、转速掉到怠速再爬（配合 VehicleRpm 的 idleDip）
+        // 自动挡走这条路：换挡时 HUD 过一下 N、转速掉到怠速再爬（配合 VehicleRpm 的 idleDip）
         if (target != state.display && state.display != NEUTRAL) {
             if (target == state.candidate) {
                 state.candidateTicks++;
