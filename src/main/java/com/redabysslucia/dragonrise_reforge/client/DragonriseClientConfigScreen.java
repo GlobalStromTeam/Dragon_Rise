@@ -113,7 +113,7 @@ public class DragonriseClientConfigScreen extends Screen {
         if (modeButton != null && modeButton.isMouseOver(mouseX, mouseY)) {
             switch (clientMode()) {
                 case 2 -> drawHint(gui,
-                        "进阶：在高级的基础上，换挡窗口更窄、更容易拖挡熄火。",
+                        "进阶：换挡更严、会拖挡熄火；轮式载具高速转向受限（防甩尾）。",
                         "熄火扣 50% 最大血量；超过该挡最佳换挡转速会持续掉血。");
                 case 1 -> drawHint(gui,
                         "高级：手动换挡，Shift 升档、Ctrl 降档。",

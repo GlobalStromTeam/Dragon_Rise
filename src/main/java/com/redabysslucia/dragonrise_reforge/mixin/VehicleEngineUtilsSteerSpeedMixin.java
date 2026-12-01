@@ -6,7 +6,9 @@ import com.atsuishio.superbwarfare.entity.vehicle.utils.VehicleEngineUtils;
 import com.redabysslucia.dragonrise_reforge.util.VehiclePowertrain;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * 让「转速」决定「转向速度」：低转时履带车/轮式车打方向变慢，红线时恢复原速。
@@ -64,5 +66,21 @@ public class VehicleEngineUtilsSteerSpeedMixin {
     private static float dragonrise$wheelSteering(EngineInfo.Wheel receiver, VehicleEntity vehicle, EngineInfo.Wheel engineInfo) {
         dragonrise$logOnce();
         return receiver.getSteeringSpeed() * VehiclePowertrain.steerSpeedFactor(vehicle);
+    }
+
+    /**
+     * 进阶模式的高速转向限制：在 {@code wheelEngine} 收尾处按车速把 {@code rudderRot} 夹小，
+     * 并把被削掉的偏航量补回 {@code yRot}（只限舵角、不改行进方向）。
+     *
+     * <p>对应 1.21.1 桑塔纳那套速度敏感转向：低速 1.5 倍舵角、接近参考车速只剩 0.2 倍。
+     */
+    @Inject(
+            method = "wheelEngine(Lcom/atsuishio/superbwarfare/entity/vehicle/base/VehicleEntity;Lcom/atsuishio/superbwarfare/data/vehicle/subdata/EngineInfo$Wheel;)V",
+            at = @At("TAIL"),
+            require = 0,
+            remap = false
+    )
+    private static void dragonrise$wheelSteerLimit(VehicleEntity vehicle, EngineInfo.Wheel engineInfo, CallbackInfo ci) {
+        VehiclePowertrain.applyHighSpeedSteerLimit(vehicle);
     }
 }

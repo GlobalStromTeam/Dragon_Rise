@@ -41,6 +41,8 @@ public final class DragonriseConfig {
         public final ForgeConfigSpec.BooleanValue advancedDriving;
         /** 是否启用进阶模式（更严的手动换挡 + 发动机磨损） */
         public final ForgeConfigSpec.BooleanValue hardcoreDriving;
+        /** 高速转向限制：轮式载具跑高速时转向变钝 */
+        public final ForgeConfigSpec.BooleanValue highSpeedSteerLimit;
 
         private Client(ForgeConfigSpec.Builder builder) {
             builder.comment(
@@ -55,6 +57,10 @@ public final class DragonriseConfig {
                     .comment("启用进阶模式（需要先开启高级模式）：熄火线更高、拖挡更狠，",
                             "熄火与非最大挡位长时间高转都会磨损发动机部位")
                     .define("hardcoreDriving", false);
+            this.highSpeedSteerLimit = builder
+                    .comment("高速转向限制：轮式载具在高车速时转向幅度收窄（防高速甩尾 / 翻车）。",
+                            "思路同 1.21.1 桑塔纳的高速转向限制，对所有 Wheel 载具生效")
+                    .define("highSpeedSteerLimit", false);
             builder.pop();
         }
     }

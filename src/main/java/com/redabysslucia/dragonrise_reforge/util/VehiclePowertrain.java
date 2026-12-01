@@ -340,6 +340,61 @@ public final class VehiclePowertrain {
         return gearSpeedFactor(vehicle) * torqueFactor(vehicle);
     }
 
+    /* ---------------- 高速转向限制（进阶模式） ---------------- */
+
+    /** SBW wheelEngine 的舵角上限：{@code clamp(..., -0.8, 0.8) * 0.75} */
+    private static final float STEER_MAX_ANGLE = 0.6f;
+    /** 开始衰减的参考车速（格/tick）：1.0 ≈ 72 km/h */
+    private static final double STEER_SPEED_REF = 1.0;
+    /** 低速舵角系数（1.5 = 比原版更灵活一点） */
+    private static final float STEER_ANGLE_LOW = 1.5f;
+    /** 高速舵角系数（0.2 = 只剩两成，高速一把打不死方向） */
+    private static final float STEER_ANGLE_HIGH = 0.2f;
+
+    /** 当前车速下允许的最大舵角（rad）。 */
+    public static float steerMaxAngle(VehicleEntity vehicle) {
+        double hs = vehicle.getDeltaMovement().horizontalDistance();
+        float n = (float) Math.max(0.0, Math.min(1.0, hs / STEER_SPEED_REF));
+        return STEER_MAX_ANGLE * (STEER_ANGLE_LOW + (STEER_ANGLE_HIGH - STEER_ANGLE_LOW) * n);
+    }
+
+    /**
+     * 高速转向限制：把已经写进 {@code rudderRot} 的舵角按车速夹小，并把被削掉的偏航补回去。
+     *
+     * <p>SBW {@code wheelEngine} 的偏航公式：
+     * <pre>
+     *   rudderRot = clamp(rudderRot - deltaRot, -0.8, 0.8) * 0.75
+     *   yRot -= max((涉水 6 : 12) × 车速, 0) × rudderRot × (power > 0 ? 1 : -1)
+     * </pre>
+     * 舵角从 {@code raw} 夹到 {@code clamped} 后车头会多转 {@code K × 车速 × (clamped - raw) × sign}，
+     * 这里反向补掉，保证只限制舵角、不改变行进方向。
+     *
+     * @return 是否做了夹取
+     */
+    public static boolean applyHighSpeedSteerLimit(VehicleEntity vehicle) {
+        if (!AdvancedDriving.isHighSpeedSteerLimit()) {
+            return false;
+        }
+        if (vehicle.computed().getEngineType() != EngineType.WHEEL) {
+            return false;
+        }
+
+        float raw = vehicle.getRudderRot();
+        float max = steerMaxAngle(vehicle);
+        float clamped = Math.max(-max, Math.min(max, raw));
+        if (Math.abs(clamped - raw) < 1.0e-4f) {
+            return false;
+        }
+
+        double hs = vehicle.getDeltaMovement().horizontalDistance();
+        double k = (vehicle.isInWater() && !vehicle.onGround() ? 6.0 : 12.0) * hs;
+        double sign = vehicle.getPower() > 0f ? 1.0 : -1.0;
+
+        vehicle.setYRot((float) (vehicle.getYRot() + k * (clamped - raw) * sign));
+        vehicle.setRudderRot(clamped);
+        return true;
+    }
+
     /** 转速决定的转向速度倍率（怠速 ~ 红线）；非地面载具恒为 1。 */
     public static float steerSpeedFactor(VehicleEntity vehicle) {
         EngineType type = vehicle.computed().getEngineType();
