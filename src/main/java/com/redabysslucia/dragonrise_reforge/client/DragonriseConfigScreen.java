@@ -53,11 +53,7 @@ public class DragonriseConfigScreen extends Screen {
                 Component.literal("客户端 = 你自己怎么开　服务端 = 管理员是否强制所有人"),
                 cx, y - 12, 0xA0A0A0);
 
-        String clientState = switch (DragonriseClientConfigScreen.clientMode()) {
-            case 2 -> "进阶";
-            case 1 -> "高级";
-            default -> "关闭";
-        };
+        String clientState = DragonriseClientConfigScreen.modeName();
         gui.drawCenteredString(this.font,
                 Component.literal("当前：客户端 " + clientState + "　·　服务端 " + DragonriseServerConfigScreen.policyName()
                         + (AdvancedDriving.isActive() ? "　（生效中）" : "　（未生效）")),
