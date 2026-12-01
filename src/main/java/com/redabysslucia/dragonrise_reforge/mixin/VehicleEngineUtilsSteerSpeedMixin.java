@@ -81,6 +81,13 @@ public class VehicleEngineUtilsSteerSpeedMixin {
             remap = false
     )
     private static void dragonrise$wheelSteerLimit(VehicleEntity vehicle, EngineInfo.Wheel engineInfo, CallbackInfo ci) {
-        VehiclePowertrain.applyHighSpeedSteerLimit(vehicle);
+        boolean clamped = VehiclePowertrain.applyHighSpeedSteerLimit(vehicle);
+        if (clamped && !dragonrise$steerLogged) {
+            dragonrise$steerLogged = true;
+            com.redabysslucia.dragonrise_reforge.Dragonrise_reforge.LOGGER.info(
+                    "[DR-STEER] 高速转向限制已生效（rudderRot 被按车速夹取）");
+        }
     }
+
+    private static boolean dragonrise$steerLogged;
 }

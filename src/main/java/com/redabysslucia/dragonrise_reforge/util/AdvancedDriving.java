@@ -48,19 +48,16 @@ public final class AdvancedDriving {
     // ------------------------------------------------------------------ 开关
 
     /**
-     * 高速转向限制是否生效：**进阶模式** + 客户端开关。
+     * 高速转向限制是否生效：由客户端开关独立控制，**不依赖**高级 / 进阶模式。
      *
-     * <p>只在进阶模式下提供，因为这条会改 {@code rudderRot} 与 {@code yRot}，属于物理量，
-     * 两端必须一致 —— 跟着 isHardcore 走，服务端用 FORCE_HARDCORE 时同样生效。
+     * <p>它会改 {@code rudderRot} 与 {@code yRot}，属于物理量；单机下客户端与服务端共用一个配置实例，
+     * 联机时服务端读不到客户端 toml（会走 catch 分支返回 false），需要在服务端侧另行放开。
      */
     public static boolean isHighSpeedSteerLimit() {
-        if (!isHardcore()) {
-            return false;
-        }
         try {
             return DragonriseConfig.CLIENT.highSpeedSteerLimit.get();
         } catch (Exception ignored) {
-            return true;   // 服务端读不到客户端配置时，进阶模式默认带上
+            return false;
         }
     }
 

@@ -27,7 +27,10 @@ public class DragonriseClientConfigScreen extends Screen {
     private static final int TOGGLE_WIDTH = 100;
 
     private final Screen parent;
+    private static final int ROW_HEIGHT = 40;
+
     private Button modeButton;
+    private Button steerLimitButton;
 
     public DragonriseClientConfigScreen(Screen parent) {
         super(Component.literal("客户端设置"));
@@ -50,6 +53,12 @@ public class DragonriseClientConfigScreen extends Screen {
         }).bounds(toggleX, y, TOGGLE_WIDTH, 20).build();
         modeButton.active = !AdvancedDriving.forcedByServer();
         addRenderableWidget(modeButton);
+
+        steerLimitButton = Button.builder(Component.literal(onOff(isSteerLimitOn())), b -> {
+            setSteerLimit(!isSteerLimitOn());
+            b.setMessage(Component.literal(onOff(isSteerLimitOn())));
+        }).bounds(toggleX, y + ROW_HEIGHT, TOGGLE_WIDTH, 20).build();
+        addRenderableWidget(steerLimitButton);
 
         addRenderableWidget(Button.builder(Component.literal("返回"), b -> {
             if (this.minecraft != null) {
@@ -80,6 +89,27 @@ public class DragonriseClientConfigScreen extends Screen {
         };
     }
 
+    private static boolean isSteerLimitOn() {
+        try {
+            return DragonriseConfig.CLIENT.highSpeedSteerLimit.get();
+        } catch (Exception ignored) {
+            return false;
+        }
+    }
+
+    private void setSteerLimit(boolean value) {
+        try {
+            DragonriseConfig.CLIENT.highSpeedSteerLimit.set(value);
+            DragonriseConfig.CLIENT_SPEC.save();
+        } catch (Exception ignored) {
+            // 配置未加载
+        }
+    }
+
+    private static String onOff(boolean on) {
+        return on ? "开" : "关";
+    }
+
     private void cycleMode() {
         int next = (clientMode() + 1) % 3;
         try {
@@ -107,10 +137,15 @@ public class DragonriseClientConfigScreen extends Screen {
         }
 
         gui.drawString(this.font, Component.literal("驾驶模式"), left, y + 6, 0xFFFFFF, false);
+        gui.drawString(this.font, Component.literal("高速转向限制"), left, y + ROW_HEIGHT + 6, 0xFFFFFF, false);
 
         super.render(gui, mouseX, mouseY, partialTick);
 
-        if (modeButton != null && modeButton.isMouseOver(mouseX, mouseY)) {
+        if (steerLimitButton != null && steerLimitButton.isMouseOver(mouseX, mouseY)) {
+            drawHint(gui,
+                    "轮式载具在高速时舵角收窄：0 km/h 满舵 0.9 rad，72 km/h 以上只剩 0.12 rad。",
+                    "低速比原版更灵活，高速一把打不死方向；履带车不受影响。");
+        } else if (modeButton != null && modeButton.isMouseOver(mouseX, mouseY)) {
             switch (clientMode()) {
                 case 2 -> drawHint(gui,
                         "进阶：换挡更严、会拖挡熄火；轮式载具高速转向受限（防甩尾）。",
