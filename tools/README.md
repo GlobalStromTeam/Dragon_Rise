@@ -52,6 +52,10 @@ node tools/armor_geo_norm.mjs --check --all  # 顺带体检 vehicles/entity（�
 
 Gradle 侧同名任务：`./gradlew armorGeoCheck` / `./gradlew armorGeoFix`（`check` 依赖前者，`build` 会自动跑）。
 
+> **1.20.1 工程（本仓库）已接入**：`tools/armor_geo_norm.mjs` 是本工程内的副本，`build.gradle` 末尾注册了
+> `armorGeoCheck` / `armorGeoFix` 两个任务并挂到 `check` 上；没装 node 时任务自动跳过。
+> 当前状态：46 个护甲 geo，0 问题。
+
 ### ④ `make_armor_icons.py` — 物品图标（离线渲染，不需 Blockbench）
 
 ```bash
