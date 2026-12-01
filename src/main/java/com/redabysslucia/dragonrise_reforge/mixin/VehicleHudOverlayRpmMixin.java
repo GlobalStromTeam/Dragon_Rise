@@ -6,6 +6,8 @@ import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.atsuishio.superbwarfare.tools.FormatTool;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
 import com.redabysslucia.dragonrise_reforge.client.audio.VehicleRpm;
+import com.redabysslucia.dragonrise_reforge.util.VehicleGearTable;
+import com.redabysslucia.dragonrise_reforge.util.VehiclePowertrain;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -49,8 +51,16 @@ public class VehicleHudOverlayRpmMixin {
      * 改成 10 就是挪到车速文字的**正下方**（截图红框那一格，但会和 renderHoverInfo 的交互提示共用一行）。
      */
     private static final int RPM_LINE_OFFSET = 0;
-    /** 转速文字颜色（白） */
+    /** 转速颜色：正常（白） */
     private static final int RPM_COLOR = 0xFFFFFFFF;
+    /** 转速颜色：接近换挡点 / 接近红线（黄） */
+    private static final int RPM_COLOR_WARN = 0xFFFFE04D;
+    /** 转速颜色：进入超转损坏区（红） */
+    private static final int RPM_COLOR_DANGER = 0xFFFF4D4D;
+    /** 距离该挡 shift_rpm 多近开始变黄 */
+    private static final float WARN_RATIO = 0.90f;
+    /** 超过 shift_rpm 的多少倍算进入损坏区（与 EngineWear 的超转判定一致） */
+    private static final float DANGER_RATIO = 1.05f;
     /** 挡位颜色：与载具 HUD 主色一致 */
     private static final int GEAR_COLOR = 0xFF00FF66;
 
@@ -89,9 +99,34 @@ public class VehicleHudOverlayRpmMixin {
         int x = SPEED_TEXT_X + font.width(speedText) + RPM_GAP;
 
         String rpmText = String.format(Locale.ROOT, "%.0f RPM", shown);
-        gui.drawString(font, Component.literal(rpmText), x, y, RPM_COLOR, false);
+        gui.drawString(font, Component.literal(rpmText), x, y, rpmColor(vehicle, shown), false);
 
         int gearX = x + font.width(rpmText) + GEAR_GAP;
         gui.drawString(font, Component.literal(rpm.gearName()), gearX, y, GEAR_COLOR, false);
+    }
+
+    /**
+     * 转速颜色：
+     * <ul>
+     *   <li>超过该挡 {@code shift_rpm} 的 105% → <b>红</b>（正在烧发动机，见 EngineWear 的超转判定）；</li>
+     *   <li>达到该挡 {@code shift_rpm} 的 90% → <b>黄</b>（该换挡了）；</li>
+     *   <li>其余 → 白。</li>
+     * </ul>
+     */
+    private static int rpmColor(VehicleEntity vehicle, float rpm) {
+        try {
+            var table = VehicleGearTable.of(vehicle);
+            var entry = VehicleGearTable.at(table, VehiclePowertrain.instantGear(vehicle));
+            float shift = entry.shiftRpm();
+            if (shift > 1f && rpm > shift * DANGER_RATIO) {
+                return RPM_COLOR_DANGER;
+            }
+            if (shift > 1f && rpm > shift * WARN_RATIO) {
+                return RPM_COLOR_WARN;
+            }
+        } catch (Throwable ignored) {
+            // 拿不到挡位表就按正常色画
+        }
+        return RPM_COLOR;
     }
 }
