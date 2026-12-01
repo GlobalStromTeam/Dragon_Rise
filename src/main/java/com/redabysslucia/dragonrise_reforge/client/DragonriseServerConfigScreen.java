@@ -65,7 +65,7 @@ public class DragonriseServerConfigScreen extends Screen {
     }
 
     static String forceName() {
-        return forceHardcore() ? "强制" : "不强制";
+        return forceHardcore() ? "强制进阶" : "不强制";
     }
 
     /** 只做「强制进阶 / 不强制」二选一，其余策略保留在 toml 里手动改。 */
