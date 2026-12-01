@@ -69,24 +69,18 @@ public class DragonriseClientConfigScreen extends Screen {
 
     // ------------------------------------------------------------------ 读写
 
-    /** 0 = 自动，1 = 高级，2 = 进阶 */
+    /** 0 = 简单（不干预），1 = 进阶（手动换挡 + 磨损 + 转向限制） */
     static int clientMode() {
         try {
-            if (!DragonriseConfig.CLIENT.advancedDriving.get()) {
-                return 0;
-            }
-            return DragonriseConfig.CLIENT.hardcoreDriving.get() ? 2 : 1;
+            return DragonriseConfig.CLIENT.advancedDriving.get()
+                    && DragonriseConfig.CLIENT.hardcoreDriving.get() ? 1 : 0;
         } catch (Exception ignored) {
             return 0;
         }
     }
 
     static String modeName() {
-        return switch (clientMode()) {
-            case 2 -> "进阶";
-            case 1 -> "高级";
-            default -> "自动";
-        };
+        return clientMode() == 1 ? "进阶" : "简单";
     }
 
     private static boolean isSteerLimitOn() {
@@ -111,10 +105,10 @@ public class DragonriseClientConfigScreen extends Screen {
     }
 
     private void cycleMode() {
-        int next = (clientMode() + 1) % 3;
+        boolean advanced = clientMode() == 0;   // 简单 → 进阶
         try {
-            DragonriseConfig.CLIENT.advancedDriving.set(next >= 1);
-            DragonriseConfig.CLIENT.hardcoreDriving.set(next == 2);
+            DragonriseConfig.CLIENT.advancedDriving.set(advanced);
+            DragonriseConfig.CLIENT.hardcoreDriving.set(advanced);
             DragonriseConfig.CLIENT_SPEC.save();
         } catch (Exception ignored) {
             // 配置未加载
@@ -146,15 +140,13 @@ public class DragonriseClientConfigScreen extends Screen {
                     "轮式载具在高速时舵角收窄：0 km/h 满舵 0.9 rad，72 km/h 以上只剩 0.12 rad。",
                     "低速比原版更灵活，高速一把打不死方向；履带车不受影响。");
         } else if (modeButton != null && modeButton.isMouseOver(mouseX, mouseY)) {
-            switch (clientMode()) {
-                case 2 -> drawHint(gui,
-                        "进阶：换挡更严、会拖挡熄火；轮式载具高速转向受限（防甩尾）。",
-                        "熄火扣 50% 最大血量；超过该挡最佳换挡转速会持续掉血。");
-                case 1 -> drawHint(gui,
-                        "高级：手动换挡，Shift 升档、Ctrl 降档。",
-                        "开启后会覆盖原版 Ctrl 加力与 sbw_addition 的慢速模式。");
-                default -> drawHint(gui,
-                        "自动：原版 SBW 自动换挡，不做任何干预。",
+            if (clientMode() == 1) {
+                drawHint(gui,
+                        "进阶：手动换挡（Shift 升 / Ctrl 降），换挡更严、会拖挡熄火。",
+                        "熄火扣 50% 最大血量；超过该挡最佳换挡转速会持续掉血；覆盖原版 Ctrl 加力。");
+            } else {
+                drawHint(gui,
+                        "简单：原版 SBW 自动换挡，不做任何干预。",
                         "Ctrl 加力、Shift 慢速模式照常可用。");
             }
         }

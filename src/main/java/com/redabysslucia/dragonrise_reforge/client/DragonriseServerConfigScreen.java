@@ -33,12 +33,13 @@ public class DragonriseServerConfigScreen extends Screen {
         int toggleX = left + LABEL_WIDTH + 10;
         int y = this.height / 4 - 10;
 
-        policyButton = Button.builder(Component.literal(policyName()), b -> {
+        policyButton = Button.builder(Component.literal(forceName()), b -> {
             if (!canEdit()) {
                 return;
             }
-            cyclePolicy();
-            b.setMessage(Component.literal(policyName()));
+            toggleForceHardcore();
+            b.setMessage(Component.literal(forceName()));
+            this.rebuildWidgets();
         }).bounds(toggleX, y, TOGGLE_WIDTH, 20).build();
         policyButton.active = canEdit();
         addRenderableWidget(policyButton);
@@ -58,12 +59,33 @@ public class DragonriseServerConfigScreen extends Screen {
         }
     }
 
+    /** 服务端是否强制所有人进阶操作。 */
+    static boolean forceHardcore() {
+        return policy() == DragonriseConfig.AdvancedModePolicy.FORCE_HARDCORE;
+    }
+
+    static String forceName() {
+        return forceHardcore() ? "强制" : "不强制";
+    }
+
+    /** 只做「强制进阶 / 不强制」二选一，其余策略保留在 toml 里手动改。 */
+    private void toggleForceHardcore() {
+        try {
+            DragonriseConfig.SERVER.advancedModePolicy.set(forceHardcore()
+                    ? DragonriseConfig.AdvancedModePolicy.AUTO
+                    : DragonriseConfig.AdvancedModePolicy.FORCE_HARDCORE);
+            DragonriseConfig.SERVER_SPEC.save();
+        } catch (Exception ignored) {
+            // 联机只读
+        }
+    }
+
     static String policyName() {
         return switch (policy()) {
             case FORCE_ON -> "强制高级";
             case FORCE_HARDCORE -> "强制进阶";
             case FORCE_OFF -> "强制关闭";
-            default -> "自动";
+            default -> "不强制";
         };
     }
 
@@ -95,13 +117,18 @@ public class DragonriseServerConfigScreen extends Screen {
                     cx, y - 18, 0xFFAA55);
         }
 
-        gui.drawString(this.font, Component.literal("强制模式"), left, y + 6, 0xFFFFFF, false);
+        gui.drawString(this.font, Component.literal("强制进阶操作"), left, y + 6, 0xFFFFFF, false);
 
         super.render(gui, mouseX, mouseY, partialTick);
 
         if (policyButton != null && policyButton.isMouseOver(mouseX, mouseY)) {
-            drawHint(gui, "自动 = 完全听玩家自己的客户端设置",
-                    "强制高级 / 强制进阶 / 强制关闭 = 覆盖所有玩家，客户端开关置灰");
+            if (forceHardcore()) {
+                drawHint(gui, "强制：所有玩家都用进阶操作，客户端模式开关置灰。",
+                        "手动换挡 + 发动机磨损 + 轮式高速转向限制，对每个人都生效。");
+            } else {
+                drawHint(gui, "不强制：听玩家自己的客户端设置（简单 / 进阶）。",
+                        "打开即覆盖所有玩家，客户端模式开关置灰。");
+            }
         }
     }
 
