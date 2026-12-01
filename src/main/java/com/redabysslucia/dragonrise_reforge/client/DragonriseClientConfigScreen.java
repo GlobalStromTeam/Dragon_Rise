@@ -10,22 +10,20 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 /**
- * 客户端设置：每行「功能名 —— 开关」，下方跟一段介绍。
- *
- * <ul>
- *   <li>高级模式：手动换挡（Shift 升 / Ctrl 降）；</li>
- *   <li>进阶模式：换挡更严 + 熄火与超转会磨损发动机（依赖高级模式）。</li>
- * </ul>
+ * 客户端设置：每行「功能名 —— 开关」。
+ * 功能说明只在鼠标悬停到开关上时，显示在返回按钮上方。
  */
 @OnlyIn(Dist.CLIENT)
 public class DragonriseClientConfigScreen extends Screen {
 
-    /** 行布局 */
-    private static final int ROW_HEIGHT = 58;
-    private static final int LABEL_WIDTH = 190;
-    private static final int TOGGLE_WIDTH = 90;
+    private static final int ROW_HEIGHT = 40;
+    private static final int LABEL_WIDTH = 210;
+    private static final int TOGGLE_WIDTH = 80;
 
     private final Screen parent;
+
+    private Button advancedButton;
+    private Button hardcoreButton;
 
     public DragonriseClientConfigScreen(Screen parent) {
         super(Component.literal("客户端设置"));
@@ -41,25 +39,23 @@ public class DragonriseClientConfigScreen extends Screen {
 
         boolean locked = AdvancedDriving.forcedByServer();
 
-        Button advanced = Button.builder(Component.literal(onOff(isAdvancedOn())), b -> {
+        advancedButton = Button.builder(Component.literal(onOff(isAdvancedOn())), b -> {
             if (locked) {
                 return;
             }
             setAdvanced(!isAdvancedOn());
-            b.setMessage(Component.literal(onOff(isAdvancedOn())));
         }).bounds(toggleX, y, TOGGLE_WIDTH, 20).build();
-        advanced.active = !locked;
-        addRenderableWidget(advanced);
+        advancedButton.active = !locked;
+        addRenderableWidget(advancedButton);
 
-        Button hardcore = Button.builder(Component.literal(onOff(isHardcoreOn())), b -> {
+        hardcoreButton = Button.builder(Component.literal(onOff(isHardcoreOn())), b -> {
             if (locked || !isAdvancedOn()) {
                 return;
             }
             setHardcore(!isHardcoreOn());
-            b.setMessage(Component.literal(onOff(isHardcoreOn())));
         }).bounds(toggleX, y + ROW_HEIGHT, TOGGLE_WIDTH, 20).build();
-        hardcore.active = !locked && isAdvancedOn();
-        addRenderableWidget(hardcore);
+        hardcoreButton.active = !locked && isAdvancedOn();
+        addRenderableWidget(hardcoreButton);
 
         addRenderableWidget(Button.builder(Component.literal("返回"), b -> {
             if (this.minecraft != null) {
@@ -139,23 +135,27 @@ public class DragonriseClientConfigScreen extends Screen {
                     cx, y - 18, 0xFFAA55);
         }
 
-        drawRow(gui, left, y,
-                "高级模式（手动换挡）",
-                "前进需要自己换挡：Shift 升档、Ctrl 降档。",
-                "开启后会覆盖原版 Ctrl 加力与 sbw_addition 的慢速模式。");
-
-        drawRow(gui, left, y + ROW_HEIGHT,
-                "进阶模式（发动机磨损）",
-                "换挡窗口更窄、更容易拖挡熄火。",
-                "熄火扣 50% 最大血量；超过该挡最佳换挡转速会持续掉血。需要先开高级模式。");
+        gui.drawString(this.font, Component.literal("高级模式"), left, y + 6, 0xFFFFFF, false);
+        gui.drawString(this.font, Component.literal("进阶模式"), left, y + ROW_HEIGHT + 6, 0xFFFFFF, false);
 
         super.render(gui, mouseX, mouseY, partialTick);
+
+        // 悬停到开关上才在返回按钮上方显示说明
+        if (advancedButton != null && advancedButton.isMouseOver(mouseX, mouseY)) {
+            drawHint(gui, "手动换挡：Shift 升档、Ctrl 降档。",
+                    "开启后会覆盖原版 Ctrl 加力与 sbw_addition 的慢速模式。");
+        } else if (hardcoreButton != null && hardcoreButton.isMouseOver(mouseX, mouseY)) {
+            drawHint(gui, "换挡窗口更窄、更容易拖挡熄火。",
+                    "熄火扣 50% 最大血量；超过该挡最佳换挡转速会持续掉血。需要先开高级模式。");
+        }
     }
 
-    private void drawRow(GuiGraphics gui, int left, int y, String title, String line1, String line2) {
-        gui.drawString(this.font, Component.literal(title), left, y + 6, 0xFFFFFF, false);
-        gui.drawString(this.font, Component.literal(line1), left, y + 22, 0x909090, false);
-        gui.drawString(this.font, Component.literal(line2), left, y + 34, 0x707070, false);
+    /** 说明画在返回按钮正上方。 */
+    private void drawHint(GuiGraphics gui, String line1, String line2) {
+        int cx = this.width / 2;
+        int baseY = this.height - 40 - 8 - 20;
+        gui.drawCenteredString(this.font, Component.literal(line1), cx, baseY, 0xB0B0B0);
+        gui.drawCenteredString(this.font, Component.literal(line2), cx, baseY + 12, 0x808080);
     }
 
     @Override

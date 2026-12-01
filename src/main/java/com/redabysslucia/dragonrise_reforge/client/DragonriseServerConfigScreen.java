@@ -9,18 +9,17 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 /**
- * 服务端设置：一行「强制模式 —— 四态开关」，下方跟介绍。
- *
- * <p>AUTO → FORCE_ON → FORCE_HARDCORE → FORCE_OFF 循环。
- * 联机时按钮置灰（serverconfig 归服务端），单机存档可改。
+ * 服务端设置：一行「强制模式 —— 开关」。
+ * 说明只在鼠标悬停到开关上时，显示在返回按钮上方。
  */
 @OnlyIn(Dist.CLIENT)
 public class DragonriseServerConfigScreen extends Screen {
 
-    private static final int LABEL_WIDTH = 190;
-    private static final int TOGGLE_WIDTH = 150;
+    private static final int LABEL_WIDTH = 210;
+    private static final int TOGGLE_WIDTH = 160;
 
     private final Screen parent;
+    private Button policyButton;
 
     public DragonriseServerConfigScreen(Screen parent) {
         super(Component.literal("服务端设置"));
@@ -34,15 +33,15 @@ public class DragonriseServerConfigScreen extends Screen {
         int toggleX = left + LABEL_WIDTH + 10;
         int y = this.height / 4 - 10;
 
-        Button policy = Button.builder(Component.literal(policyName()), b -> {
+        policyButton = Button.builder(Component.literal(policyName()), b -> {
             if (!canEdit()) {
                 return;
             }
             cyclePolicy();
             b.setMessage(Component.literal(policyName()));
         }).bounds(toggleX, y, TOGGLE_WIDTH, 20).build();
-        policy.active = canEdit();
-        addRenderableWidget(policy);
+        policyButton.active = canEdit();
+        addRenderableWidget(policyButton);
 
         addRenderableWidget(Button.builder(Component.literal("返回"), b -> {
             if (this.minecraft != null) {
@@ -97,13 +96,23 @@ public class DragonriseServerConfigScreen extends Screen {
         }
 
         gui.drawString(this.font, Component.literal("强制模式"), left, y + 6, 0xFFFFFF, false);
-        gui.drawString(this.font, Component.literal("自动 = 完全听玩家自己的客户端设置"), left, y + 22, 0x909090, false);
-        gui.drawString(this.font, Component.literal("强制高级 / 强制进阶 / 强制关闭 = 覆盖所有玩家，客户端开关置灰"),
-                left, y + 34, 0x707070, false);
-        gui.drawString(this.font, Component.literal("文件：serverconfig/dragonrise_reforge-server.toml"),
-                left, y + 52, 0x606060, false);
 
         super.render(gui, mouseX, mouseY, partialTick);
+
+        if (policyButton != null && policyButton.isMouseOver(mouseX, mouseY)) {
+            drawHint(gui, "自动 = 完全听玩家自己的客户端设置",
+                    "强制高级 / 强制进阶 / 强制关闭 = 覆盖所有玩家，客户端开关置灰");
+        }
+    }
+
+    private void drawHint(GuiGraphics gui, String line1, String line2) {
+        int cx = this.width / 2;
+        int baseY = this.height - 40 - 8 - 20;
+        gui.drawCenteredString(this.font, Component.literal(line1), cx, baseY, 0xB0B0B0);
+        gui.drawCenteredString(this.font, Component.literal(line2), cx, baseY + 12, 0x808080);
+        gui.drawCenteredString(this.font,
+                Component.literal("文件：serverconfig/dragonrise_reforge-server.toml"),
+                cx, baseY + 24, 0x606060);
     }
 
     @Override
