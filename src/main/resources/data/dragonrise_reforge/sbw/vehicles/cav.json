@@ -12,17 +12,46 @@
   "UpStep": 1.5,
   "EngineSound": "superbwarfare:lav_150_engine",
   "EngineInfo": {
-    "EngineSoundVolume": 0.65,
     "Buoyancy": 0.052,
     "EnergyCostRate": 64,
-    "WheelRotSpeed": 1.25,
+    "WheelRotSpeed": 1.30,
     "WheelDifferential": 0.3,
-    "MaxForwardSpeedRate": 1.64,
+    "MaxForwardSpeedRate": 1.68,
     "MaxBackwardSpeedRate": 0.6,
     "Increment": 0.012,
     "Decrement": 0.01,
-    "SteeringSpeed": 0.1
+    "SteeringSpeed": 0.3
   },
+  "DamageModifiers":  [
+    "All - 100",
+    "minecraft:lava + 13",
+    "minecraft:lava * 10",
+    "@minecraft:tnt * 3",
+    "@minecraft:tnt_minecart * 3",
+    "All * 0.05",
+    "minecraft:arrow * 1.5",
+    "minecraft:trident * 1.5",
+    "minecraft:mob_attack * 2.5",
+    "minecraft:mob_attack_no_aggro * 2",
+    "minecraft:mob_projectile * 1.5",
+    "minecraft:explosion * 6",
+    "minecraft:player_explosion * 6",
+    "superbwarfare:custom_explosion * 2",
+    "superbwarfare:projectile_explosion * 2",
+    "superbwarfare:mine * 0.7",
+    "superbwarfare:lunge_mine * 0.9",
+    "superbwarfare:projectile_hit * 1.35",
+    "superbwarfare:grapeshot_hit * 0.25",
+    "superbwarfare:laser * 1.25",
+    "@#superbwarfare:aerial_bomb * 3",
+    "@#superbwarfare:aa_missile * 0.5",
+    "#superbwarfare:projectile * 0.1",
+    "#superbwarfare:projectile_absolute * 0.7",
+    "@superbwarfare:mortar_shell * 1.1",
+    "@superbwarfare:gun_grenade * 1.5",
+    "@superbwarfare:javelin_missile * 0.8",
+    "$entity.getSourceAngle(source, 0.25) * damage"
+  ],
   "Weapons": {
     "Cannon": {
       "DefaultFireMode": "Auto",
@@ -30,7 +59,7 @@
       "DefaultZoom": 3,
       "RPM": 300,
       "Velocity": 48,
-      "Damage": 780,
+      "Damage": 880,
       "HeatPerShoot": 8,
       "NaturalCooldown": 1,
       "RecoilTime": 31,
@@ -65,7 +94,7 @@
           "Override": {
             "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_25mm_he.png",
             "Velocity": 15,
-            "Damage": 15,
+            "Damage": 95,
             "ExplosionDamage": 18,
             "ExplosionRadius": 5,
             "Name": "weapon.dragonrise_reforge.um44_he"
@@ -77,7 +106,7 @@
             "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_25mm_gs.png",
             "Spread": 3,
             "Velocity": 10,
-            "Damage": 8,
+            "Damage": 60,
             "ProjectileAmount": 16,
             "DamageReduce": {
               "Type": "Shotgun"
@@ -108,19 +137,10 @@
       "CrosshairColor": "0x66FF00",
       "AmmoType": "superbwarfare:medium_anti_ground_missile",
       "ProjectileLife": 400,
-      "Projectile": "superbwarfare:kh_39",
-      "SeekWeaponInfo": {
-        "SeekDirection": "Barrel",
-        "SeekRange": 384,
-        "SeekAngle": 20,
-        "SeekTime": 20,
-        "MaxTargetHeight": 32,
-        "MinTargetSize": 0.9,
-        "OnlyLockEntity": true
-      },
+      "Projectile": "superbwarfare:wire_guide_missile",
       "Magazine": 2,
       "EmptyReloadTime": 100,
-      "Damage": 960,
+      "Damage": 1660,
       "ExplosionDamage": 144,
       "ExplosionRadius": 8,
       "RPM": 60,
@@ -132,10 +152,6 @@
         "Positions": [
           [-0.722,0.068,0.597]
         ],
-        "Directions": [
-          [0,0.342,0.94]
-        ],
-        "ViewDirection": "Barrel"
       },
       "SoundRadius": 12,
       "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/missile_tow.png",
@@ -167,7 +183,7 @@
       "EmptyReloadTime": 100,
       "Velocity": 8,
       "Gravity": 0.05,
-      "Damage": 132,
+      "Damage": 182,
       "ExplosionDamage": 24,
       "ExplosionRadius": 5,
       "HeatPerShoot": 6,
@@ -209,8 +225,8 @@
       "CrosshairColor": "0x00ff66",
       "Projectile": "superbwarfare:projectile",
       "DefaultZoom": 3,
-      "RPM": 600,
-      "Damage": 96,
+      "RPM": 650,
+      "Damage": 106,
       "BypassesArmor": 0.2,
       "Velocity": 28.4333,
       "Gravity": 0.05,

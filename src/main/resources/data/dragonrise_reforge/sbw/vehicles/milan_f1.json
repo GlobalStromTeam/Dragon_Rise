@@ -1,0 +1,104 @@
+{
+  "MaxHealth": 60,
+  "MaxEnergy": 0,
+  "EngineType": "Fixed",
+  "Type": "Defense",
+  "VehicleContainerType": "One",
+  "TurretPos": [
+    -0.08393,
+    0.755411,
+    -0.010562
+  ],
+  "BarrelPos": [
+    -0.16607,
+    0.244589,
+    0.010562
+  ],
+  "TurretControllerIndex": 0,
+  "TurretPitchRange": [
+    -30,
+    45
+  ],
+  "Seats": [
+    {
+      "Transform": "Turret",
+      "Position": [
+        -0.29107,
+        -1.255411,
+        -0.676938
+      ],
+      "Weapons": [
+        "Missile"
+      ],
+      "MinPitch": -30,
+      "MaxPitch": 45,
+      "CameraPos": {
+        "UseFixedCameraPos": true,
+        "Transform": "Turret",
+        "Position": [
+          -0.16607,
+          0.244589,
+          0.010562
+        ],
+        "ZoomPosition": [
+          -0.16607,
+          0.244589,
+          0.010562
+        ],
+        "Direction": "Barrel"
+      }
+    }
+  ],
+  "Weapons": {
+    "Missile": {
+      "DefaultFireMode": "Semi",
+      "AvailableFireModes": "Semi",
+      "DefaultZoom": 3,
+      "HeatPerShoot": 0.5,
+      "Spread": 0,
+      "RPM": 30,
+      "CrosshairColor": "0x66FF00",
+      "Name": "dragonrise_reforge:milan_f1",
+      "AmmoType": "superbwarfare:medium_anti_ground_missile",
+      "Projectile": "superbwarfare:wire_guide_missile",
+      "Magazine": 1,
+      "EmptyReloadTime": 360,
+      "Damage": 400,
+      "ExplosionDamage": 120,
+      "ExplosionRadius": 2,
+      "Velocity": 2,
+      "RecoilTime": 18,
+      "RecoilForce": 0.65,
+      "ShootPos": {
+        "Transform": "Turret",
+        "Positions": [
+          [
+            0.15768,
+            0.161464,
+            1.072437
+          ]
+        ],
+        "Directions": [
+          "Turret"
+        ],
+        "ViewDirection": "Barrel"
+      },
+      "Crosshair": "@VehicleCommonMissile",
+      "SoundInfo": {
+        "Fire1P": "dragonrise_reforge:missile_delay_hj73c_fire_1p_fire1p",
+        "Fire3P": "dragonrise_reforge:missile_delay_hj73c_fire_3p_fire3p",
+        "VehicleReloadSoundTime": 0,
+        "Change": "dragonrise_reforge:change_weapon",
+        "VehicleReload": "minecraft:intentionally_empty",
+        "VehicleReload3p": "minecraft:intentionally_empty"
+      },
+      "SoundRadius": 12,
+      "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_hj-73c.png",
+      "ShootDelayTime": 30
+    }
+  },
+  "OBB": [
+    {"Position": [0, 0.57, 0.03], "Size": [0.44, 0.57, 0.6]}
+  ],
+  "ID": "dragonrise_reforge:milan_f1"
+}
