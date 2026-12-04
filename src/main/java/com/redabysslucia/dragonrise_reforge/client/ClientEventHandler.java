@@ -82,6 +82,8 @@ public class ClientEventHandler {
         event.registerReloadListener(ProjectileModelReloadListener.INSTANCE);
         event.registerReloadListener(BlockModelReloadListener.INSTANCE);
         event.registerReloadListener(new com.redabysslucia.dragonrise_reforge.client.audio.VehicleAudioSpecLoader());
+        // 座位 HUD 覆盖贴图（Seats[i].OverlayTexture）走服务端 data/ 资源 +
+        // SeatOverlaySyncMessage 同步，不在客户端资源包注册（客户端只看得到 assets/）
         Dragonrise_reforge.LOGGER.info("Dragonrise SBM model reload listeners registered");
     }
 }

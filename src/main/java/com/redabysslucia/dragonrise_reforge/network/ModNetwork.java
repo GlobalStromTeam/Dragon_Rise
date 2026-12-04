@@ -28,6 +28,8 @@ public class ModNetwork {
         playToClient(com.redabysslucia.dragonrise_reforge.network.message.OwnBombMessage.class, com.redabysslucia.dragonrise_reforge.network.message.OwnBombMessage::encode, com.redabysslucia.dragonrise_reforge.network.message.OwnBombMessage::decode, com.redabysslucia.dragonrise_reforge.network.message.OwnBombMessage::handle);
         playToServer(com.redabysslucia.dragonrise_reforge.network.message.ManualGearMessage.class, com.redabysslucia.dragonrise_reforge.network.message.ManualGearMessage::encode, com.redabysslucia.dragonrise_reforge.network.message.ManualGearMessage::decode, com.redabysslucia.dragonrise_reforge.network.message.ManualGearMessage::handle);
         playToClient(com.redabysslucia.dragonrise_reforge.network.message.RemoteSeatSyncMessage.class, com.redabysslucia.dragonrise_reforge.network.message.RemoteSeatSyncMessage::encode, com.redabysslucia.dragonrise_reforge.network.message.RemoteSeatSyncMessage::decode, com.redabysslucia.dragonrise_reforge.network.message.RemoteSeatSyncMessage::handle);
+        // 座位 HUD 覆盖表（载具 JSON 的 Seats[i].OverlayTexture）：服务端解析后同步给客户端
+        playToClient(com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage.class, com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage::encode, com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage::decode, com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage::handle);
         // 快捷口令（从 ywzj_redhammer 搬来）：索敌 / 攻击 / 语音时间轴广播
         playToServer(QuickVoiceRequestPacket.class, QuickVoiceRequestPacket::encode,
                 QuickVoiceRequestPacket::decode, (msg, ctx) -> msg.handle(ctx));

@@ -1,36 +1,19 @@
 package com.redabysslucia.dragonrise_reforge.entities;
 
-import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
-import com.redabysslucia.dragonrise_reforge.entities.utils.IVehicleBackground;
 import com.redabysslucia.dragonrise_reforge.entities.utils.SyncCameraVehicle;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 
+/**
+ * M113。座位 HUD 覆盖贴图已经搬到数据包：
+ * {@code data/dragonrise_reforge/sbw/vehicles/m113.json} 的 {@code Seats[0].OverlayTexture}
+ * （{@code testcroos2.png}）。
+ */
 @SuppressWarnings("removal")
-public class M113Entity extends SyncCameraVehicle implements IVehicleBackground {
+public class M113Entity extends SyncCameraVehicle {
     private float prevYRot;
 
-        public M113Entity(EntityType<M113Entity> type, Level world) {
-                super(type, world);
-        }
-
-    @Override
-    @OnlyIn(Dist.CLIENT)
-    public ResourceLocation getBackgroundTexture() {
-        var mc = net.minecraft.client.Minecraft.getInstance();
-        var player = mc.player;
-        if (player == null) return null;
-
-        var seatIndex = getSeatIndex(player);
-        // 一号位背景
-        if (seatIndex == 0) {
-            return new ResourceLocation(Dragonrise_reforge.MODID, "textures/overlay/vehicle/hud/testcroos2.png");
-        }
-        return null;
+    public M113Entity(EntityType<M113Entity> type, Level world) {
+        super(type, world);
     }
 }

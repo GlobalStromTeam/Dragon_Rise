@@ -7,6 +7,7 @@ import com.atsuishio.superbwarfare.data.gun.ProjectileInfo;
 import com.atsuishio.superbwarfare.data.vehicle.subdata.VehicleType;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.github.mcmodderanchor.simplebedrockmodel.v1.particle.data.ParticleEffectDefinition;
+import com.github.mcmodderanchor.simplebedrockmodel.v1.particle.runtime.ParticleEmitterInstance;
 import com.github.mcmodderanchor.simplebedrockmodel.v1.particle.resource.ParticleDefinitionLoader;
 import com.github.mcmodderanchor.simplebedrockmodel.v1.particle.world.WorldEmitterManager;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
@@ -54,8 +55,17 @@ import java.util.Map;
 @Mod.EventBusSubscriber(modid = Dragonrise_reforge.MODID, value = Dist.CLIENT)
 public final class TankCannonGroundSmokeHandler {
 
-    /** 粒子定义：assets/dragonrise_reforge/particle_definitions/smoker.json */
-    private static final ResourceLocation SMOKE_EFFECT = new ResourceLocation(Dragonrise_reforge.MODID, "smoker");
+    /** 地面扬尘：assets/dragonrise_reforge/particle_definitions/smoker.json */
+    private static final ResourceLocation GROUND_SMOKE_EFFECT = new ResourceLocation(Dragonrise_reforge.MODID, "smoker");
+
+    /** 炮口翻页烟：assets/dragonrise_reforge/particle_definitions/cannonsmoker2.json */
+    private static final ResourceLocation MUZZLE_SMOKE_EFFECT = new ResourceLocation(Dragonrise_reforge.MODID, "cannonsmoker2");
+
+    /** 地面翻页尘爆（带炮管朝向）：assets/dragonrise_reforge/particle_definitions/cannonsmoker3.json */
+    private static final ResourceLocation GROUND_BURST_EFFECT = new ResourceLocation(Dragonrise_reforge.MODID, "cannonsmoker3");
+
+    /** 落脚点容差：地面比载具碰撞箱底面低超过这个格数就当作"悬空"，不生成 */
+    private static final double MAX_DROP_BELOW_HULL = 3.0D;
 
     /** 弹种 ID 里出现这个片段才算"炮弹"（含 small_cannon_shell） */
     private static final String SHELL_PROJECTILE_KEYWORD = "cannon_shell";
@@ -108,25 +118,45 @@ public final class TankCannonGroundSmokeHandler {
             return;
         }
 
-        ParticleEffectDefinition definition = ParticleDefinitionLoader.getInstance().getDefinition(SMOKE_EFFECT);
-        if (definition == null) {
-            // 资源重载中/资源包缺文件：这一发就不扬尘，不要在战斗里刷日志
-            return;
-        }
-
         Vec3 muzzle = muzzlePosition(vehicle, event);
         if (muzzle == null) {
             return;
         }
 
-        // 只要炮口的 X/Z，Y 换成炮口正下方的地面：扬尘贴着地，不会跟着炮口一起抬到半空
-        double groundSurface = groundYUnder(level, muzzle);
-        if (Double.isNaN(groundSurface)) {
-            // 炮口下方 GROUND_RAY_DEPTH 格内没有方块（仰射打高空 / 悬在深水上）：这一发不扬尘
-            return;
+        ParticleDefinitionLoader loader = ParticleDefinitionLoader.getInstance();
+
+        // ① 地面扬尘：只要炮口的 X/Z，Y 换成炮口正下方的地面，贴着地扩散
+        ParticleEffectDefinition groundSmoke = loader.getDefinition(GROUND_SMOKE_EFFECT);
+        if (groundSmoke != null) {
+            double groundSurface = groundYUnder(level, muzzle);
+            if (!Double.isNaN(groundSurface)) {
+                WorldEmitterManager.getInstance()
+                        .addEmitter(level, new Vec3(muzzle.x, groundSurface, muzzle.z), Vec3.ZERO, groundSmoke);
+            }
         }
-        WorldEmitterManager.getInstance()
-                .addEmitter(level, new Vec3(muzzle.x, groundSurface, muzzle.z), Vec3.ZERO, definition);
+
+        // ② 炮口烟：位置就是这个 shootPos，Y 也跟着炮口（跟地面那层不同，是贴在炮管口的）
+        ParticleEffectDefinition muzzleSmoke = loader.getDefinition(MUZZLE_SMOKE_EFFECT);
+        if (muzzleSmoke != null) {
+            ParticleEmitterInstance emitter = WorldEmitterManager.getInstance()
+                    .addEmitter(level, muzzle, Vec3.ZERO, muzzleSmoke);
+            if (emitter != null) {
+                // 这层是 steady 持续喷 2 秒的，期间炮塔/炮管还在转：
+                // 交给 follower 每 tick 把发射器贴到最新的 shootPos 上，不然烟会从"开火那一瞬间的旧炮口"冒出来
+                MuzzleSmokeFollower.follow(emitter, vehicle.getId(),
+                        event.getWeaponName(), event.getIndex(), now);
+            }
+        }
+
+        // ③ 地面翻页尘爆：位置 = 炮口正下方的地面（固定不动），方向跟着炮管转
+        ParticleEffectDefinition groundBurst = loader.getDefinition(GROUND_BURST_EFFECT);
+        if (groundBurst != null) {
+            double surface = groundYUnder(level, muzzle);
+            if (!Double.isNaN(surface) && !isTooFarBelowHull(vehicle, surface)) {
+                RotatingEmitterSpawner.spawn(level, new Vec3(muzzle.x, surface, muzzle.z), groundBurst,
+                        vehicle.getId(), event.getWeaponName(), event.getIndex());
+            }
+        }
     }
 
     /**
@@ -164,23 +194,18 @@ public final class TankCannonGroundSmokeHandler {
      */
     @Nullable
     private static Vec3 muzzlePosition(VehicleEntity vehicle, ClientVehicleFireEvent event) {
-        String weaponName = event.getWeaponName();
-        if (weaponName != null && !weaponName.isEmpty()) {
-            Vec3 byName = vehicle.getShootPos(weaponName, 1.0F);
-            if (byName != null) {
-                return byName;
-            }
-        }
+        return MuzzleSmokeFollower.shotPos(vehicle, event.getWeaponName(), event.getShooter(),
+                event.getIndex(), 1.0F);
+    }
 
-        Entity shooter = event.getShooter();
-        if (shooter != null) {
-            Vec3 byEntity = vehicle.getShootPos(shooter, 1.0F);
-            if (byEntity != null) {
-                return byEntity;
-            }
-        }
-
-        return vehicle.getShootPos(event.getIndex(), 1.0F);
+    /**
+     * 落脚点判定：地面比载具碰撞箱底面（落脚点）低超过 {@link #MAX_DROP_BELOW_HULL} 格就跳过。
+     *
+     * <p>典型场景：炮口探出悬崖 / 架在坑边，向下射线打到的是几格以下的坑底，
+     * 那种位置生成尘爆会凭空在悬崖下方冒烟，不如不生成。
+     */
+    private static boolean isTooFarBelowHull(VehicleEntity vehicle, double groundSurface) {
+        return vehicle.getBoundingBox().minY - groundSurface > MAX_DROP_BELOW_HULL;
     }
 
     /** 只在本机玩家附近生成（全服广播会收到很远的开火事件）。 */

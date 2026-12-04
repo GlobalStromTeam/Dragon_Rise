@@ -1,16 +1,17 @@
 package com.redabysslucia.dragonrise_reforge.entities;
 
-import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
-import com.redabysslucia.dragonrise_reforge.entities.utils.IVehicleBackground;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 
+/**
+ * ZTZ99A。座位 HUD 覆盖贴图（炮镜）已经搬到数据包：
+ * {@code data/dragonrise_reforge/sbw/vehicles/ztz99a.json} 的 {@code Seats[i].OverlayTexture}。
+ * <p>主炮控制位（{@code TurretControllerIndex}）= {@code testcroos3.png}，
+ * 2 号位 = {@code testcroos2.png}；没写字段的座位没有叠层。</p>
+ */
 @SuppressWarnings("removal")
-public class ZTZ99AEntity extends VehicleEntity implements IVehicleBackground {
+public class ZTZ99AEntity extends VehicleEntity {
 
     private final Float[][] PitchAdjustments = {
             {180f, 180f, 180f, 4f, -4f},
@@ -19,43 +20,5 @@ public class ZTZ99AEntity extends VehicleEntity implements IVehicleBackground {
 
     public ZTZ99AEntity(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
-    }
-
-
-    @Override
-    @OnlyIn(Dist.CLIENT)
-    public ResourceLocation getBackgroundTexture() {
-        var mc = net.minecraft.client.Minecraft.getInstance();
-        var player = mc.player;
-        if (player == null) return null;
-
-        var seatIndex = getSeatIndex(player);
-        // 圆形炮镜跟随 JSON 中配置的主炮控制位
-        if (seatIndex == getTurretControllerIndex()) {
-            return new ResourceLocation(Dragonrise_reforge.MODID, "textures/overlay/vehicle/hud/testcroos3.png");
-        }
-        // 二号位保留原有矩形观察窗；若同时是主炮控制位，优先显示圆形炮镜
-        else if (seatIndex == 1) {
-            return new ResourceLocation(Dragonrise_reforge.MODID, "textures/overlay/vehicle/hud/testcroos2.png");
-        }
-        return null;
-    }
-
-    @Override
-    @OnlyIn(Dist.CLIENT)
-    public boolean shouldRenderBackground() {
-        var mc = net.minecraft.client.Minecraft.getInstance();
-        var player = mc.player;
-        if (player == null) return false;
-
-        var seatIndex = getSeatIndex(player);
-        return seatIndex == getTurretControllerIndex() || seatIndex == 1;
-    }
-
-    @Override
-    @OnlyIn(Dist.CLIENT)
-    public float getBackgroundAlpha() {
-        // 控制背景透明度 (0.0f - 1.0f)
-        return 1.0f;
     }
 }

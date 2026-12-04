@@ -1,24 +1,23 @@
 package com.redabysslucia.dragonrise_reforge.entities;
 
-import com.atsuishio.superbwarfare.tools.ParticleTool;
-import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
-import com.redabysslucia.dragonrise_reforge.entities.utils.IVehicleBackground;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
-import com.redabysslucia.dragonrise_reforge.utils.EngineParticleUtil;
+import com.atsuishio.superbwarfare.tools.ParticleTool;
 import com.redabysslucia.dragonrise_reforge.utils.GeoBasedParticleUtil;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.UUID;
 
+/**
+ * T-80。座位 HUD 覆盖贴图已经搬到数据包：
+ * {@code data/dragonrise_reforge/sbw/vehicles/t80.json} 的 {@code Seats[i].OverlayTexture}
+ * （1 号位 {@code testcroos1.png}，2 号位 {@code testcroos2.png}）。
+ */
 @SuppressWarnings("removal")
-public class T80Entity extends VehicleEntity implements IVehicleBackground {
+public class T80Entity extends VehicleEntity {
 
 	public T80Entity(EntityType<?> pEntityType, Level pLevel) {
 		super(pEntityType, pLevel);
@@ -40,7 +39,7 @@ public class T80Entity extends VehicleEntity implements IVehicleBackground {
 	public void tick() {
 		super.tick();
 		if (tickCount % 1 == 0 && hasPlayerOperator()) {
-            GeoBasedParticleUtil.spawnParticlesFromManualPosition(this, 0, 21.4995, 64.7884);
+			GeoBasedParticleUtil.spawnParticlesFromManualPosition(this, 0, 21.4995, 64.7884);
 		}
 	}
 
@@ -55,43 +54,5 @@ public class T80Entity extends VehicleEntity implements IVehicleBackground {
 			return this.getPassengers().get(0) instanceof net.minecraft.world.entity.player.Player;
 		}
 		return false;
-	}
-
-	@Override
-	@OnlyIn(Dist.CLIENT)
-	public ResourceLocation getBackgroundTexture() {
-		var mc = net.minecraft.client.Minecraft.getInstance();
-		var player = mc.player;
-		if (player == null) return null;
-		
-		var seatIndex = getSeatIndex(player);
-		// 一号位背景
-		if (seatIndex == 0) {
-			return new ResourceLocation(Dragonrise_reforge.MODID, "textures/overlay/vehicle/hud/testcroos1.png");
-		}
-		// 二号位背景
-		else if (seatIndex == 1) {
-			return new ResourceLocation(Dragonrise_reforge.MODID, "textures/overlay/vehicle/hud/testcroos2.png");
-		}
-		return null;
-	}
-
-	@Override
-	@OnlyIn(Dist.CLIENT)
-	public boolean shouldRenderBackground() {
-		// 只在一号位和二号位显示背景
-		var mc = net.minecraft.client.Minecraft.getInstance();
-		var player = mc.player;
-		if (player == null) return false;
-		
-		var seatIndex = getSeatIndex(player);
-		// 一号位是索引0，二号位是索引1
-		return seatIndex == 0 || seatIndex == 1;
-	}
-	@Override
-	@OnlyIn(Dist.CLIENT)
-	public float getBackgroundAlpha() {
-		// 控制背景透明度 (0.0f - 1.0f)
-		return 1.0f;
 	}
 }

@@ -1,51 +1,19 @@
 package com.redabysslucia.dragonrise_reforge.entities;
 
-import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
 import com.redabysslucia.dragonrise_reforge.entities.utils.SyncCameraVehicle;
-import com.redabysslucia.dragonrise_reforge.entities.utils.IVehicleBackground;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 
+/**
+ * M4A2 (105mm)。座位 HUD 覆盖贴图已经搬到数据包：
+ * {@code data/dragonrise_reforge/sbw/vehicles/m4a2_105.json} 的 {@code Seats[i].OverlayTexture}
+ * （1 号位 {@code testcroos2.png}，2 号位 {@code shermancroos.png}）。
+ */
 @SuppressWarnings("removal")
-public class M4A2105Entity extends SyncCameraVehicle implements IVehicleBackground {
+public class M4A2105Entity extends SyncCameraVehicle {
 
     public M4A2105Entity(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
-    }
-
-
-//    private PlayState cannonFirePredicate(AnimationState<PANZER4Entity> event) {
-//        if (getShootAnimationTimer(0, 0) > 0) {
-//            return event.setAndContinue(RawAnimation.begin().thenPlay("ztq15.fire.animation"));
-//        }
-//        return event.setAndContinue(RawAnimation.begin().thenLoop("animation.ztq15.idle"));
-//    }
-//
-//    @Override
-//    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-//        data.add(new AnimationController<>(this, "cannon", 0, this::cannonFirePredicate));
-//    }
-
-    @OnlyIn(Dist.CLIENT)
-    @Override
-    public ResourceLocation getBackgroundTexture() {
-        var mc = net.minecraft.client.Minecraft.getInstance();
-        var player = mc.player;
-        if (player == null) return null;
-
-        var seatIndex = getSeatIndex(player);
-        // 一号位背景
-        if (seatIndex == 0) {
-            return new ResourceLocation(Dragonrise_reforge.MODID, "textures/overlay/vehicle/hud/testcroos2.png");
-        }
-        // 二号位背景
-        else if (seatIndex == 1) {
-            return new ResourceLocation(Dragonrise_reforge.MODID, "textures/overlay/vehicle/hud/shermancroos.png");
-        }
-        return null;
     }
 
     @Override
