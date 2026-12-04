@@ -50,11 +50,12 @@ public class Dragonrise_reforge {
                 net.minecraftforge.fml.config.ModConfig.Type.SERVER,
                 com.redabysslucia.dragonrise_reforge.config.DragonriseConfig.SERVER_SPEC);
 
-        // 配置界面：Forge 不会自动生成，必须自己注册工厂，否则 Mod 列表里的"配置"按钮是灰的
-        net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(
-                net.minecraftforge.client.ConfigScreenHandler.ConfigScreenFactory.class,
-                () -> new net.minecraftforge.client.ConfigScreenHandler.ConfigScreenFactory(
-                        (mc, parent) -> new com.redabysslucia.dragonrise_reforge.client.DragonriseConfigScreen(parent)));
+        // 配置界面：Forge 不会自动生成，必须自己注册工厂，否则 Mod 列表里的"配置"按钮是灰的。
+        // 这一段搬进 client.DragonriseClientHooks 并用 DistExecutor 惰性调用：
+        // 服务端加载主类时不再解析 ConfigScreenHandler（其签名带 client-only 的 Screen）。
+        net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(
+                net.minecraftforge.api.distmarker.Dist.CLIENT,
+                () -> com.redabysslucia.dragonrise_reforge.client.DragonriseClientHooks::registerConfigScreen);
 
         bus.addListener(this::commonSetup);
         bus.addListener(this::setupClient);

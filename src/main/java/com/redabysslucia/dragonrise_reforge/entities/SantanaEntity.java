@@ -2,15 +2,11 @@ package com.redabysslucia.dragonrise_reforge.entities;
 
 import com.redabysslucia.dragonrise_reforge.entities.utils.DragonriseVehicleBase;
 // import net.minecraft.util.Mth;   // 速度敏感转向停用后不再使用，保留此行以便整段恢复
-import com.atsuishio.superbwarfare.client.animation.AnimationPlayType;
-import com.redabysslucia.dragonrise_reforge.client.sound.SantanaLoopSoundInstance;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 
 /**
  * 大众桑塔纳（VW Santana，民用量产轿车）。
@@ -36,7 +32,7 @@ public class SantanaEntity extends DragonriseVehicleBase {
         super(pEntityType, pLevel);
     }
 
-    /* ==================== V 键循环动画 + 循环音 ==================== */
+    /* ==================== V 键循环动画 + 循环音（状态位） ==================== */
 
     /** 涂装动画里那一段循环动画的名字（assets/dragonrise_reforge/animations/santana.animation.json） */
     public static final String LIGHT_ANIMATION = "animation.santana.lighton";
@@ -44,12 +40,6 @@ public class SantanaEntity extends DragonriseVehicleBase {
     /** 是否正在播放点灯循环动画 / 循环音（同步字段，旁观者也能看到听到） */
     private static final EntityDataAccessor<Boolean> DR$LIGHT_ON =
             SynchedEntityData.defineId(SantanaEntity.class, EntityDataSerializers.BOOLEAN);
-
-    @OnlyIn(Dist.CLIENT)
-    private SantanaLoopSoundInstance dr$loopSound;
-
-    @OnlyIn(Dist.CLIENT)
-    private boolean dr$animPlaying;
 
     @Override
     protected void defineSynchedData() {
@@ -66,53 +56,11 @@ public class SantanaEntity extends DragonriseVehicleBase {
         this.entityData.set(DR$LIGHT_ON, !this.dr$isLightOn());
     }
 
-    @Override
-    public void baseTick() {
-        super.baseTick();
-        if (this.level().isClientSide()) {
-            this.dr$tickLight();
-        }
-    }
-
-    /** 客户端每 tick：按开关状态起停循环动画与循环音 */
-    @OnlyIn(Dist.CLIENT)
-    private void dr$tickLight() {
-        boolean on = this.dr$isLightOn();
-
-        // 动画
-        if (on != this.dr$animPlaying) {
-            var animationInstance = this.getAnimationInstance();
-            if (animationInstance != null) {
-                var ctx = animationInstance.getContext();
-                if (on) {
-                    ctx.playAnimation(LIGHT_ANIMATION, AnimationPlayType.LOOP, 0);
-                } else {
-                    ctx.stopAnimation(LIGHT_ANIMATION, 0);
-                }
-                this.dr$animPlaying = on;
-            }
-        }
-
-        // 循环音
-        if (on) {
-            if (this.dr$loopSound == null) {
-                this.dr$loopSound = new SantanaLoopSoundInstance(this);
-                net.minecraft.client.Minecraft.getInstance().getSoundManager().play(this.dr$loopSound);
-            }
-        } else if (this.dr$loopSound != null) {
-            net.minecraft.client.Minecraft.getInstance().getSoundManager().stop(this.dr$loopSound);
-            this.dr$loopSound = null;
-        }
-    }
-
-    @Override
-    public void remove(RemovalReason reason) {
-        if (this.level().isClientSide() && this.dr$loopSound != null) {
-            net.minecraft.client.Minecraft.getInstance().getSoundManager().stop(this.dr$loopSound);
-            this.dr$loopSound = null;
-        }
-        super.remove(reason);
-    }
+    // 客户端侧（动画播放 + 循环 SoundInstance）由 client.SantanaLightClientHandler 每 tick 读取上面的
+    // 同步字段驱动。这里刻意不引用任何 net.minecraft.client.* 类：本类会在专用服务端的
+    // ModEntities 静态初始化里被加载，一旦字段/方法里挂着 client-only 类型，
+    // Forge 的 RuntimeDistCleaner 会直接抛
+    // "Attempted to load class ... for invalid dist DEDICATED_SERVER"。
 
     @Override
     public float getTurretMaxHealth() {
