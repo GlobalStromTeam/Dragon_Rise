@@ -25,7 +25,7 @@ public final class GroundMissileGuidance {
     public static final int WIRE = 1, ANTI_AIR = 2, ANTI_TANK = 3;
     private static final Set<String> LAUNCHERS = Set.of(
             "625e", "9m133", "akm", "bmd4m", "bmp3", "bmpt72", "btr90", "cv90", "flarakpz1",
-            "hj8", "humveetow", "l1a2", "m1128", "m3a3", "tunguska", "vt4a1", "vt4b", "zbd04a",
+            "hj8", "humveetow", "l1a2", "m1128", "m3a3", "puma", "tunguska", "vt4a1", "vt4b", "zbd04a",
             "zbd05", "zbl08", "zlt11", "zsu234", "ztd05", "ztq15", "ztz99a", "ztz99ah", "ztz99bh");
 
     private GroundMissileGuidance() {}

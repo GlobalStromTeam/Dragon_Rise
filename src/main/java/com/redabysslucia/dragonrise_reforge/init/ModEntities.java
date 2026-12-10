@@ -15,6 +15,7 @@ import com.redabysslucia.dragonrise_reforge.entities.Mig29mEntity;
 import com.redabysslucia.dragonrise_reforge.entities.projectile.R550Entity;
 import com.redabysslucia.dragonrise_reforge.entities.projectile.MicaEntity;
 import com.redabysslucia.dragonrise_reforge.entities.Btr90Entity;
+import com.redabysslucia.dragonrise_reforge.entities.PumaEntity;
 import com.redabysslucia.dragonrise_reforge.entities.projectile.Magic2Entity;
 import com.redabysslucia.dragonrise_reforge.entities.projectile.Ec665AtgmEntity;
 import com.redabysslucia.dragonrise_reforge.entities.projectile.Kh25Entity;
@@ -1422,6 +1423,9 @@ public class ModEntities {
     public static final RegistryObject<EntityType<com.redabysslucia.dragonrise_reforge.entities.Marder1a1Entity>> MARDER_1A1_MILAN_F1 = register("marder_1a1_milan_f1",
             EntityType.Builder.of(com.redabysslucia.dragonrise_reforge.entities.Marder1a1Entity::new, MobCategory.MISC)
                     .setTrackingRange(128).setUpdateInterval(2).sized(3.5f, 2.5f));
+    public static final RegistryObject<EntityType<PumaEntity>> PUMA = register("puma",
+            EntityType.Builder.of(PumaEntity::new, MobCategory.MISC)
+                    .setTrackingRange(128).setUpdateInterval(2).sized(4.1f, 3.8f));
     public static final RegistryObject<EntityType<VehicleEntity>> MARDER_1A2_MILAN_F1 = register("marder_1a2_milan_f1",
             EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
                     .setTrackingRange(128).setUpdateInterval(2).sized(3.5f, 2.5f));

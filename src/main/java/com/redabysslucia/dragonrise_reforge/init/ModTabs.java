@@ -163,6 +163,7 @@ public class ModTabs {
                         output.accept(ContainerBlockItem.createInstance(ModEntities.KRAKA_MILAN_F1.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.MARDER_1A1_MILAN_F1.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.MARDER_1A2_MILAN_F1.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.PUMA.get()));
 
                         //英国 坦克
                         output.accept(ContainerBlockItem.createInstance(ModEntities.CHALLENGER_DS.get()));

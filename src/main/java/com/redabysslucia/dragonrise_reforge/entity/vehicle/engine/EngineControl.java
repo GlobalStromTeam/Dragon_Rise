@@ -57,7 +57,7 @@ public final class EngineControl {
         put(m, 66, "dragonrise_reforge:tunguska", "dragonrise_reforge:zsu234");
         put(m, 70, "dragonrise_reforge:humvee", "dragonrise_reforge:humveetow");
         put(m, 70, "dragonrise_reforge:sbc", "dragonrise_reforge:kraka_commander", "dragonrise_reforge:kraka_milan_f1");
-        put(m, 43, "dragonrise_reforge:marder_1a1_milan_f1", "dragonrise_reforge:marder_1a2_milan_f1");
+        put(m, 43, "dragonrise_reforge:marder_1a1_milan_f1", "dragonrise_reforge:marder_1a2_milan_f1", "dragonrise_reforge:puma");
         put(m, 71, "dragonrise_reforge:ztz59a");
         put(m, 72, "dragonrise_reforge:akm", "dragonrise_reforge:brdm2");
         put(m, 80, "dragonrise_reforge:mv3", "dragonrise_reforge:mv3_armed", "dragonrise_reforge:mv3_supply");
