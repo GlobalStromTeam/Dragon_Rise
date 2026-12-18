@@ -1,6 +1,6 @@
 package com.redabysslucia.dragonrise_reforge.client.overlay;
 
-import com.atsuishio.superbwarfare.entity.vehicle.base.GeoVehicleEntity;
+import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
@@ -49,7 +49,7 @@ public class SupplyProgressOverlay implements IGuiOverlay {
 
     private float getNearbySupplyProgress(Minecraft mc) {
         Entity vehicle = mc.player.getVehicle();
-        if (!(vehicle instanceof GeoVehicleEntity)) {
+        if (!(vehicle instanceof VehicleEntity)) {
             return 0f;
         }
 

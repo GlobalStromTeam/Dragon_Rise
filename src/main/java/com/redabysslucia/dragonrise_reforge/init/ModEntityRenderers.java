@@ -192,7 +192,7 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.SBA60K2.get(), Sba60k2Renderer::new);
                 event.registerEntityRenderer(ModEntities.SU25.get(), GeoVehicleRenderer::new);
                 event.registerEntityRenderer(ModEntities.MIRAGE2000.get(), GeoVehicleRenderer::new);
-                event.registerEntityRenderer(ModEntities.FAB500.get(), BasicProjectileRenderer::new);
+                event.registerEntityRenderer(ModEntities.FAB500.get(), ctx -> new BasicProjectileRenderer<>(ctx, 1.0f));
                 event.registerEntityRenderer(ModEntities.EF2000.get(), Ef2000Renderer::new);
         event.registerEntityRenderer(ModEntities.MIG29M.get(), Mig29mRenderer::new);
         event.registerEntityRenderer(ModEntities.R550.get(), R550Renderer::new);
@@ -366,6 +366,7 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.ZTD05.get(), Ztd05Renderer::new);
                 event.registerEntityRenderer(ModEntities.ZBD05.get(), Zbd05Renderer::new);
                 event.registerEntityRenderer(ModEntities.ZSL10.get(), Zsl10Renderer::new);
+                event.registerEntityRenderer(ModEntities.ZSL92B.get(), com.redabysslucia.dragonrise_reforge.client.renderer.entity.Zsl92bRenderer::new);
 
                 event.registerEntityRenderer(ModEntities.MARKV.get(), MarkvRenderer::new);
 

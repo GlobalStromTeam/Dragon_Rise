@@ -16,17 +16,14 @@ public class T3485Entity extends DragonriseVehicleBase {
         return 80;
     }
 
-    @Override
     public float getTurretMaxHealth() {
         return 110;
     }
 
-    @Override
     public float getWheelMaxHealth() {
         return 100;
     }
 
-    @Override
     public float getEngineMaxHealth() {
         return 150;
     }

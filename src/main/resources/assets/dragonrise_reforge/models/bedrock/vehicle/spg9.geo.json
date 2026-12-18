@@ -4659,7 +4659,11 @@
 					"parent": "Obb",
 					"pivot": [-0.098, 19.44636, -9.58979]
 				},
-				{"name":"flare_spg9_cannon_0","parent":"barrel","pivot":[0.08762,16.95472,-18.88499]}
+				{"name":"flare_spg9_cannon_0","parent":"barrel","pivot":[0.08762,16.95472,-18.88499]},
+				{"name": "seat_1", "pivot": [5.408, -7.364, 4.5865], "parent": "turret"},
+				{"name": "driver_camera", "pivot": [5.408, 18.236, 4.5865], "parent": "seat_1"},
+				{"name": "dismount_1", "pivot": [0, 23.5, 4.4425], "parent": "turret"},
+				{"name": "muzzle_0_0_0", "pivot": [0.08, 16.956, -18.882], "parent": "barrel"}
 			]
 		}
 	]

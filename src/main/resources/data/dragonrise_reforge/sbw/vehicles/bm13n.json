@@ -1,5 +1,29 @@
 {
-  "ID": "dragonrise_reforge:bm13n",
+  "Physics": {
+    "Transmission": {
+      "DriveKind": "Wheeled",
+      "IdleRpm": 700,
+      "PeakTorqueRpm": 1600,
+      "RedlineRpm": 2800,
+      "ForwardGears": [4.88838, 2.749714, 1.543699, 1.313296, 0.999896, 0.84],
+      "ReverseGears": [1.575],
+      "MaxForwardSpeedMps": 8.25,
+      "MaxReverseSpeedMps": 4.4,
+      "MaxBrakeDecelMps2": 9,
+      "ShiftDurationSeconds": 0.6,
+      "ShiftUpRpmRatio": 0.9,
+      "ShiftDownRpmRatio": 0.4,
+      "ShiftCooldownSeconds": 0.3
+    },
+    "LinearDamping": 0.00027,
+    "WheelAcceleration": 0.4125,
+    "WheelSteerTime": 1,
+    "BulletRamps": {
+      "MaxRun": 3.0,
+      "RunPerRise": 2.0,
+      "MaxClimb": 3.0
+    }
+  , "RecoilScale": 1500.0},
   "Type": "Artillery",
   "HudType": "@Land",
   "EngineType": "Wheel",
@@ -7,13 +31,6 @@
   "MaxEnergy": 5000000,
   "Mass": 3.0,
   "UpStep": 1.5,
-  "RotateOffsetHeight": 0.9,
-  "InertiaRotateRate": 1.0,
-  "ThirdPersonCameraPos": [
-    0,
-    2.2,
-    7.5
-  ],
   "EngineSound": "dragonrise_reforge:wheel_loop1",
   "HornSound": "superbwarfare:truck_horn",
   "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/ussr_land.png",
@@ -24,7 +41,7 @@
     "EnergyCostRate": 64,
     "WheelRotSpeed": 1.25,
     "WheelDifferential": -0.3,
-    "MaxForwardSpeedRate": 0.55,
+    "MaxForwardSpeedRate": 0.4125,
     "MaxBackwardSpeedRate": 0.22,
     "Increment": 0.015,
     "Decrement": 0.02,
@@ -40,6 +57,7 @@
       "Magazine": 16,
       "EmptyReloadTime": 300,
       "Projectile": "superbwarfare:medium_rocket",
+      "ShellType": "HE",
       "AmmoType": "superbwarfare:medium_rocket_he",
       "Spread": 0.9,
       "Name": "weapon.dragonrise_reforge:bm13n_rocket",
@@ -51,91 +69,26 @@
       "Velocity": 9,
       "ProjectileLife": 80,
       "ShootPos": {
-        "Transform": "Barrel",
         "Positions": [
-          [
-            -2.556,
-            1.369,
-            -1.346
-          ],
-          [
-            -2.209,
-            1.369,
-            -1.346
-          ],
-          [
-            -1.828,
-            1.369,
-            -1.346
-          ],
-          [
-            -1.494,
-            1.369,
-            -1.346
-          ],
-          [
-            -1.116,
-            1.369,
-            -1.346
-          ],
-          [
-            -0.782,
-            1.369,
-            -1.346
-          ],
-          [
-            -0.401,
-            1.369,
-            -1.346
-          ],
-          [
-            -0.054,
-            1.369,
-            -1.346
-          ],
-          [
-            -2.556,
-            0.947,
-            -1.346
-          ],
-          [
-            -2.209,
-            0.947,
-            -1.346
-          ],
-          [
-            -1.828,
-            0.947,
-            -1.346
-          ],
-          [
-            -1.494,
-            0.947,
-            -1.346
-          ],
-          [
-            -1.116,
-            0.947,
-            -1.346
-          ],
-          [
-            -0.782,
-            0.947,
-            -1.346
-          ],
-          [
-            -0.401,
-            0.947,
-            -1.346
-          ],
-          [
-            -0.054,
-            0.947,
-            -1.346
-          ]
+          "muzzle_0_0_0",
+          "muzzle_0_0_1",
+          "muzzle_0_0_2",
+          "muzzle_0_0_3",
+          "muzzle_0_0_4",
+          "muzzle_0_0_5",
+          "muzzle_0_0_6",
+          "muzzle_0_0_7",
+          "muzzle_0_0_8",
+          "muzzle_0_0_9",
+          "muzzle_0_0_10",
+          "muzzle_0_0_11",
+          "muzzle_0_0_12",
+          "muzzle_0_0_13",
+          "muzzle_0_0_14",
+          "muzzle_0_0_15"
         ],
         "Directions": [
-          "Barrel"
+          "Barrel:main"
         ],
         "BoundUpWithAmmoAmount": true
       },
@@ -165,20 +118,17 @@
         "Change": "superbwarfare:into_missile"
       },
       "Crosshair": "@Empty",
-      "SoundRadius": 20
-    }
+      "SoundRadius": 20,
+      "HasMuzzleFlash": false
+    , "RecoilForce": 0.1}
   },
   "Seats": [
     {
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
       "IsEnclosed": false,
       "BanHand": true,
-      "Transform": "Vehicle",
       "RotateWithVehicle": true,
-      "Position": [
-        0.4204,
-        0.7469,
-        1.231
-      ],
+      "Position": "seat_1",
       "MinPitch": -10,
       "MaxPitch": 10,
       "MinYaw": -10,
@@ -190,22 +140,42 @@
       ],
       "Weapons": [
         "Rocket"
-      ]
+      ],
+      "Turrets": [
+        "main"
+      ],
+      "ThirdPersonCameraPos": [
+        0,
+        2.2,
+        7.5
+      ],
+      "CameraPos": {
+        "Position": "driver_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_roof"
+      }
     },
     {
       "IsEnclosed": false,
       "BanHand": true,
-      "Transform": "Vehicle",
       "RotateWithVehicle": true,
-      "Position": [
-        -0.4204,
-        0.7469,
-        1.231
-      ],
+      "Position": "seat_2",
       "MinPitch": -60,
       "MaxPitch": 60,
       "MinYaw": -95,
-      "MaxYaw": 95
+      "MaxYaw": 95,
+      "ThirdPersonCameraPos": [
+        0,
+        2.2,
+        7.5
+      ],
+      "CameraPos": {
+        "Position": "passenger_2_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_roof"
+      }
     }
   ],
   "DamageModifiers": [
@@ -235,19 +205,8 @@
     "$entity.getSourceAngle(source, 0.05) * damage"
   ],
   "DestroyInfo": {
-    "ParticleType": "Huge",
     "ExplosionDamage": 80,
     "ExplosionRadius": 8
-  },
-  "Models": [
-    {
-      "Model": "dragonrise_reforge:models/bedrock/vehicle/bm13n.geo.json",
-      "Texture": "dragonrise_reforge:textures/entity/bm13n.png"
-    }
-  ],
-  "Model": {
-    "Model": "dragonrise_reforge:models/bedrock/vehicle/bm13n.geo.json",
-    "Texture": "dragonrise_reforge:textures/entity/bm13n.png"
   },
   "OBB": [
     {
@@ -300,19 +259,6 @@
     },
     {
       "Size": [
-        1.5169,
-        1.3138,
-        3.63
-      ],
-      "Position": [
-        0.0,
-        1.3165,
-        0.2557
-      ],
-      "Part": "Collision"
-    },
-    {
-      "Size": [
         0.7518,
         0.3843,
         1.0253
@@ -332,7 +278,7 @@
       ],
       "Position": [
         1.0076,
-        0.4789,
+        0.4741,
         2.7605
       ],
       "Part": "WheelLeft"
@@ -345,7 +291,7 @@
       ],
       "Position": [
         1.0827,
-        0.4789,
+        0.4741,
         -1.3664
       ],
       "Part": "WheelLeft"
@@ -358,7 +304,7 @@
       ],
       "Position": [
         1.0827,
-        0.4789,
+        0.4741,
         -2.7476
       ],
       "Part": "WheelLeft"
@@ -371,7 +317,7 @@
       ],
       "Position": [
         -1.3079,
-        0.4789,
+        0.4741,
         2.7605
       ],
       "Part": "WheelRight"
@@ -384,7 +330,7 @@
       ],
       "Position": [
         -1.3079,
-        0.4789,
+        0.4741,
         -1.3664
       ],
       "Part": "WheelRight"
@@ -397,7 +343,7 @@
       ],
       "Position": [
         -1.3079,
-        0.4789,
+        0.4741,
         -2.8226
       ],
       "Part": "WheelRight"
@@ -415,7 +361,8 @@
       ],
       "Part": "Turret",
       "Transform": "Turret",
-      "Rotation": "Turret"
+      "Rotation": "Turret",
+      "Turret": "main"
     },
     {
       "Size": [
@@ -430,30 +377,38 @@
       ],
       "Part": "Turret",
       "Transform": "Turret",
-      "Rotation": "Turret"
+      "Rotation": "Turret",
+      "Turret": "main"
+    },
+    {
+      "Bone": "obb_barrel",
+      "Part": "Turret",
+      "Turret": "main"
     }
   ],
-  "TurretPos": [
-    0.0024,
-    1.5581,
-    -3.4065
+  "Turrets": [
+    {
+      "Id": "main",
+      "YawBone": "turret",
+      "PitchBone": "barrel",
+      "TurnSpeed": [
+        4.0,
+        3.0
+      ],
+      "BarrelPitchRange": [
+        -5,
+        45
+      ],
+      "TurretYawRange": [
+        -10,
+        10
+      ]
+    }
   ],
-  "BarrelPos": [
-    1.3039,
-    0.2676,
-    0.0204
-  ],
-  "TurretControllerIndex": 0,
-  "TurretYawRange": [
-    -10,
-    10
-  ],
-  "TurretPitchRange": [
-    -5,
-    45
-  ],
-  "TurretTurnSpeed": [
-    4.0,
-    3.0
-  ]
+  "PartHealth": {
+    "LeftWheel": 30,
+    "RightWheel": 30,
+    "MainEngine": 50,
+    "SubEngine": 50
+  }
 }

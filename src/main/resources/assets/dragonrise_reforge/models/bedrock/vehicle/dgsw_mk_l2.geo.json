@@ -14163,7 +14163,13 @@
 				{
 					"name": "shotpos",
 					"pivot": [0.30278, 13.49582, -49.40463]
-				}
+				},
+				{"name": "seat_1", "pivot": [0, 24.73033, -14.3], "parent": "bone"},
+				{"name": "driver_camera", "pivot": [0.30278, 15.81582, -2.48463], "parent": "barrel"},
+				{"name": "driver_3p_camera", "pivot": [0, 53.21033, 214.5], "parent": "bone"},
+				{"name": "dismount_1", "pivot": [0, 23.61033, -9.5], "parent": "bone"},
+				{"name": "muzzle_0_0_0", "pivot": [0.30278, -2.74418, -26.21423], "parent": "barrel"},
+				{"name": "muzzle_1_0_0", "pivot": [0.30278, -2.74418, -26.21423], "parent": "barrel"}
 			]
 		}
 	]

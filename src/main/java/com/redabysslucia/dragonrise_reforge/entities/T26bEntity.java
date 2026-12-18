@@ -19,17 +19,14 @@ public class T26bEntity extends DragonriseVehicleBase {
         return 80;
     }
 
-    @Override
     public float getTurretMaxHealth() {
         return 70;
     }
 
-    @Override
     public float getWheelMaxHealth() {
         return 60;
     }
 
-    @Override
     public float getEngineMaxHealth() {
         return 90;
     }

@@ -26,7 +26,7 @@ public final class GroundMissileGuidance {
     private static final Set<String> LAUNCHERS = Set.of(
             "625e", "9m133", "akm", "bmd4m", "bmp3", "bmpt72", "btr90", "cv90", "flarakpz1",
             "hj8", "humveetow", "l1a2", "m1128", "m3a3", "puma", "tunguska", "vt4a1", "vt4b", "zbd04a",
-            "zbd05", "zbl08", "zlt11", "zsu234", "ztd05", "ztq15", "ztz99a", "ztz99ah", "ztz99bh");
+            "zbd05", "zbl08", "zsl92b", "zlt11", "zsu234", "ztd05", "ztq15", "ztz99a", "ztz99ah", "ztz99bh");
 
     private GroundMissileGuidance() {}
 
@@ -38,7 +38,7 @@ public final class GroundMissileGuidance {
 
     public static boolean delayedMissile(VehicleEntity vehicle, GunData gun) {
         return eligibleLauncher(vehicle) && gun != null && gun.get(GunProp.SHOOT_DELAY_TIME) > 0
-                && gun.get(GunProp.PROJECTILE).getItemId().contains("missile");
+                && gun.get(GunProp.PROJECTILE).itemId.contains("missile");
     }
 
     public static boolean supported(Entity entity) {

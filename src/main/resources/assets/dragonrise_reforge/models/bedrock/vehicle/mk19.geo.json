@@ -1805,7 +1805,11 @@
 						}
 					]
 				},
-				{"name":"flare_mk19_cannon_0","parent":"barrel","pivot":[0,12.90001,-16.05]}
+				{"name":"flare_mk19_cannon_0","parent":"barrel","pivot":[0,12.90001,-16.05]},
+				{"name": "seat_1", "pivot": [0.0, -6.399992, 15.999998], "parent": "turret"},
+				{"name": "driver_camera", "pivot": [0.0, 21.102408, -2e-06], "parent": "turret"},
+				{"name": "dismount_1", "pivot": [0.0, 19.502408, -2e-06], "parent": "turret"},
+				{"name": "muzzle_0_0_0", "pivot": [0.0, 12.900008, -16.050002], "parent": "barrel"}
 			]
 		}
 	]

@@ -39015,7 +39015,41 @@
             27.7931605,
             13.5308988
           ]
-        }
+        },
+				{"name": "turret", "pivot": [0, 25, 13], "parent": "mig29M"},
+				{"name": "barrel", "pivot": [0, 25, 13], "parent": "turret"},
+				{"name": "nacelle_camera", "pivot": [0, 25, 13], "parent": "barrel"},
+				{"name": "seat_1", "pivot": [0, 46.12, -55.8], "parent": "mig29M"},
+				{"name": "driver_camera", "pivot": [0, 71.72, -55.8], "parent": "mig29M"},
+				{"name": "driver_3p_camera", "pivot": [0, 73, 237], "parent": "mig29M"},
+				{"name": "dismount_1", "pivot": [32, 25, -55.8], "parent": "mig29M"},
+				{"name": "eject_1", "pivot": [0, 97.0, -55.8], "parent": "mig29M", "rotation": [-90, 0, 0]},
+				{"name": "muzzle_0_0_0", "pivot": [9.405504, 56.119336, -55.32168], "parent": "mig29M"},
+				{"name": "direction", "pivot": [0, 25, 13], "parent": "mig29M", "rotation": [-0.0, 0.0, 0]},
+				{"name": "mig29m_direction", "pivot": [0, 25, 13], "parent": "mig29M", "rotation": [-0.0, 0.0, 0]},
+				{"name": "muzzle_1_0_0", "pivot": [-72.39023, 42.09407, 79.626394], "parent": "mig29M"},
+				{"name": "muzzle_1_0_1", "pivot": [72.398011, 42.260814, 79.617552], "parent": "mig29M"},
+				{"name": "muzzle_2_0_0", "pivot": [-61.238642, 41.143608, 82.715446], "parent": "mig29M"},
+				{"name": "muzzle_2_0_1", "pivot": [61.198346, 41.143608, 82.715446], "parent": "mig29M"},
+				{"name": "muzzle_2_1_0", "pivot": [-61.214603, 42.73092, 72.914216], "parent": "mig29M"},
+				{"name": "muzzle_2_1_1", "pivot": [61.222384, 42.73092, 72.914216], "parent": "mig29M"},
+				{"name": "muzzle_3_0_0", "pivot": [-51.238642, 41.743608, 76.715446], "parent": "mig29M"},
+				{"name": "muzzle_3_0_1", "pivot": [51.198346, 41.743608, 76.715446], "parent": "mig29M"},
+				{"name": "muzzle_3_1_0", "pivot": [-51.208227, 41.55664, 69.643856], "parent": "mig29M"},
+				{"name": "muzzle_3_1_1", "pivot": [51.22876, 41.55664, 69.643856], "parent": "mig29M"},
+				{"name": "mig29m_direction_", "pivot": [0, 25, 13], "parent": "mig29M", "rotation": [-0.0, 0.0, 0]},
+				{"name": "shoot_hud_3_1", "pivot": [13.6, 40.2, -43.0], "parent": "mig29M"},
+				{"name": "mig29m_direction__", "pivot": [0, 25, 13], "parent": "mig29M", "rotation": [1.14576, 0.0, 0]},
+				{"name": "muzzle_4_0_0", "pivot": [39.599538, 42.064053, 60.156139], "parent": "mig29M"},
+				{"name": "muzzle_4_0_1", "pivot": [-39.579005, 42.064053, 60.156139], "parent": "mig29M"},
+				{"name": "mig29m_direction___", "pivot": [0, 25, 13], "parent": "mig29M", "rotation": [-0.0, 0.0, 0]},
+				{"name": "shoot_hud_4_0", "pivot": [13.6, 40.2, -43.0], "parent": "mig29M"},
+				{"name": "mig29m_direction____", "pivot": [0, 25, 13], "parent": "mig29M", "rotation": [1.14576, 0.0, 0]},
+				{"name": "muzzle_4_1_0", "pivot": [39.569125, 42.251021, 67.22773], "parent": "mig29M"},
+				{"name": "muzzle_4_1_1", "pivot": [-39.609419, 42.251021, 67.22773], "parent": "mig29M"},
+				{"name": "muzzle_4_2_0", "pivot": [39.640922, 43.36116, 46.868398], "parent": "mig29M"},
+				{"name": "muzzle_4_2_1", "pivot": [-39.537621, 43.36116, 46.868398], "parent": "mig29M"},
+				{"name": "shoot_hud_4_2", "pivot": [13.6, 40.2, -43.0], "parent": "mig29M"}
       ]
     }
   ]

@@ -13,7 +13,7 @@
 			"bones": [
 				{
 					"name": "root",
-					"pivot": [-0.20755, 22.07093, -23.89095],
+					"pivot": [0, 0, 0],
 					"poly_mesh": {
 						"normalized_uvs": true,
 						"positions": [
@@ -6019,12 +6019,12 @@
 				},
 				{
 					"name": "Wheel",
-					"pivot": [0, 0, -3]
+					"pivot": [0, 0, 0]
 				},
 				{
 					"name": "WheelL",
 					"parent": "Wheel",
-					"pivot": [0, 0, -3]
+					"pivot": [0, 0, 0]
 				},
 				{
 					"name": "wheelL0Turn",
@@ -13629,7 +13629,7 @@
 				{
 					"name": "WheelR",
 					"parent": "Wheel",
-					"pivot": [0, 0, -3]
+					"pivot": [0, 0, 0]
 				},
 				{
 					"name": "wheelR0Turn",
@@ -21533,7 +21533,24 @@
 					"pivot": [-16.7, 0.6, -27.75]
 				},
 				{"name":"flare_brdm2_cannon1_0","parent":"barrel","pivot":[-0.13301,41.49413,-32.99875]},
-				{"name":"flare_brdm2_cannon2_0","parent":"barrel","pivot":[-3.13301,41.74413,-15.49875]}
+				{"name":"flare_brdm2_cannon2_0","parent":"barrel","pivot":[-3.13301,41.74413,-15.49875]},
+				{"name": "seat_1", "pivot": [4.497, 21.168, -2.664], "parent": "turret"},
+				{"name": "driver_camera", "pivot": [-7.3493, 22.156, -5.7734], "parent": "turret"},
+				{"name": "driver_zoom_camera", "pivot": [4.497, 46.928, -2.664], "parent": "turret"},
+				{"name": "dismount_roof", "pivot": [-0.20755, 68.90293, -23.89095], "parent": "root"},
+				{"name": "seat_2", "pivot": [-6.06355, 36.34293, -58.08295], "parent": "root"},
+				{"name": "passenger_2_camera", "pivot": [-6.06355, 61.94293, -58.08295], "parent": "seat_2"},
+				{"name": "passenger_2_zoom_camera", "pivot": [-3.231, 40.032, -35.192], "parent": "turret"},
+				{"name": "seat_3", "pivot": [-6.06355, 36.34293, -58.08295], "parent": "root"},
+				{"name": "passenger_3_camera", "pivot": [-6.06355, 61.94293, -58.08295], "parent": "seat_3"},
+				{"name": "passenger_3_zoom_camera", "pivot": [-3.231, 40.032, -35.192], "parent": "turret"},
+				{"name": "seat_4", "pivot": [-6.06355, 36.34293, -58.08295], "parent": "root"},
+				{"name": "passenger_4_camera", "pivot": [-6.06355, 61.94293, -58.08295], "parent": "seat_4"},
+				{"name": "passenger_4_zoom_camera", "pivot": [-3.231, 40.032, -35.192], "parent": "turret"},
+				{"name": "muzzle_0_0_0", "pivot": [-0.133008, 41.49413, -32.99875], "parent": "barrel"},
+				{"name": "muzzle_1_0_0", "pivot": [-3.133008, 41.74413, -15.49875], "parent": "barrel"},
+				{"name": "obb_barrel", "pivot": [-1, 41.57813, -8.71875], "parent": "barrel", "cubes": [{"origin": [-0.665, 40.96, -30.92], "size": [1.08, 1.08, 21.84], "uv": {}}]},
+        {"name": "dismount_rear", "parent": "root", "pivot": [0.0, 8.0, 71.54346]}
 			]
 		}
 	]

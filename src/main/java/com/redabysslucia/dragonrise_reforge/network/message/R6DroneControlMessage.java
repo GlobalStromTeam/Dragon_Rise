@@ -1,7 +1,7 @@
 package com.redabysslucia.dragonrise_reforge.network.message;
 
 import com.atsuishio.superbwarfare.init.ModItems;
-import com.atsuishio.superbwarfare.item.misc.MonitorItem;
+import com.redabysslucia.dragonrise_reforge.util.R6DroneMonitorHelper;
 import com.redabysslucia.dragonrise_reforge.entities.special.R6DroneEntity;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
@@ -40,9 +40,9 @@ public class R6DroneControlMessage {
             ItemStack stack = player.getMainHandItem();
             if (!stack.is(ModItems.MONITOR.get())) return;
             var tag = stack.getOrCreateTag();
-            if (!tag.getBoolean(MonitorItem.USING) || !tag.getBoolean(MonitorItem.LINKED)) return;
+            if (!tag.getBoolean(R6DroneMonitorHelper.USING) || !tag.getBoolean(R6DroneMonitorHelper.LINKED)) return;
 
-            String linked = tag.getString(MonitorItem.LINKED_DRONE);
+            String linked = tag.getString(R6DroneMonitorHelper.LINKED_DRONE);
             R6DroneEntity drone = R6DroneEntity.findServerDrone(player.serverLevel(), linked);
             if (drone != null) {
                 drone.processInput(msg.keys);

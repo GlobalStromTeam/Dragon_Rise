@@ -126,7 +126,6 @@ public abstract class VariableEngineVehicle extends DragonriseVehicleBase {
             ac.setLiftSpeed(0f);
         }
         this.gearEquipped = ac.getHasGear();
-        this.gearRotateAngle = ac.getGearRotateAngle();
         return ac;
     }
 
@@ -153,7 +152,6 @@ public abstract class VariableEngineVehicle extends DragonriseVehicleBase {
         setSynchedGearRot(getGearUp()
                 ? java.lang.Math.min(getSynchedGearRot() + 0.05f, 1f)
                 : java.lang.Math.max(getSynchedGearRot() - 0.05f, 0f));
-        setGearRot(getSynchedGearRot() * gearRotateAngle);
     }
 
     /**
@@ -187,24 +185,22 @@ public abstract class VariableEngineVehicle extends DragonriseVehicleBase {
      */
     private EngineInfo buildEngineCache(EngineType type) {
         var engineInfo = computed().getEngineInfo();
+        var json = DataLoader.INSTANCE.getJSON();
         try {
             return switch (type) {
-                case WHEEL -> DataLoader.GSON.fromJson(engineInfo, EngineInfo.Wheel.class);
-                case TRACK -> DataLoader.GSON.fromJson(engineInfo, EngineInfo.Track.class);
+                case WHEEL -> json.decodeFromJsonElement(EngineInfo.Wheel.Companion.serializer(), engineInfo);
+                case TRACK -> json.decodeFromJsonElement(EngineInfo.Track.Companion.serializer(), engineInfo);
                 case HELICOPTER -> {
-                    var heli = DataLoader.GSON.fromJson(engineInfo, EngineInfo.Helicopter.class);
-                    // 载具 JSON 把 LiftSpeed 配成接近 0（固定翼的微量气动升力参数，如 0.01~0.05）时，
-                    // 直升机模式会没有悬停升力（且 power 下限 0.035/lift 会除零）——
-                    // 兜底给一个基础悬停升力（与其它直升机一致）。正常直升机参数（≥0.1）不受影响。
+                    var heli = json.decodeFromJsonElement(EngineInfo.Helicopter.Companion.serializer(), engineInfo);
                     if (heli.getLiftSpeed() < 0.1f) {
                         heli.setLiftSpeed(1f);
                     }
                     yield heli;
                 }
-                case SHIP -> DataLoader.GSON.fromJson(engineInfo, EngineInfo.Ship.class);
-                case AIRCRAFT -> applyAircraftTweaks(DataLoader.GSON.fromJson(engineInfo, EngineInfo.Aircraft.class));
-                case WHEELCHAIR -> DataLoader.GSON.fromJson(engineInfo, EngineInfo.WheelChair.class);
-                case TOM6 -> DataLoader.GSON.fromJson(engineInfo, EngineInfo.Tom6.class);
+                case SHIP -> json.decodeFromJsonElement(EngineInfo.Ship.Companion.serializer(), engineInfo);
+                case AIRCRAFT -> applyAircraftTweaks(json.decodeFromJsonElement(EngineInfo.Aircraft.Companion.serializer(), engineInfo));
+                case WHEELCHAIR -> json.decodeFromJsonElement(EngineInfo.WheelChair.Companion.serializer(), engineInfo);
+                case TOM6 -> json.decodeFromJsonElement(EngineInfo.Tom6.Companion.serializer(), engineInfo);
                 default -> null;
             };
         } catch (Exception e) {

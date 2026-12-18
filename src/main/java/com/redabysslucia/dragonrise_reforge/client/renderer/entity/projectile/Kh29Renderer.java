@@ -8,6 +8,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 public class Kh29Renderer extends BasicProjectileRenderer<Kh29Entity> {
 
     public Kh29Renderer(EntityRendererProvider.Context context) {
-        super(context);
+        super(context, 1.0f);
     }
 }

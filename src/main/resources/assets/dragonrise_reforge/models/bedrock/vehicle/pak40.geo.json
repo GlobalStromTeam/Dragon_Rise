@@ -4104,7 +4104,15 @@
 							}
 						}
 					]
-				}
+				},
+				{"name": "seat_1", "pivot": [-8.816, 0, 15.904], "parent": "base"},
+				{"name": "driver_camera", "pivot": [-8.816, 25.6, 15.904], "parent": "seat_1"},
+				{"name": "dismount_roof", "pivot": [0, 16, 0], "parent": "base"},
+				{"name": "seat_2", "pivot": [8.816, -6.448, 15.904], "parent": "base"},
+				{"name": "passenger_2_camera", "pivot": [8.864, 17.136, -0.48876], "parent": "turret"},
+				{"name": "passenger_2_zoom_camera", "pivot": [8.864, 17.136, -0.48876], "parent": "turret"},
+				{"name": "muzzle_0_0_0", "pivot": [6e-06, 17.171368, -57.97958], "parent": "barrel"},
+				{"name": "obb_barrel", "pivot": [-1.00721, 17.95484, 4.68434], "parent": "barrel", "cubes": [{"origin": [-0.20193, 18.03147, -53.05529], "size": [0.82672, 0.5566, 40.26105], "pivot": [0.21144, 16.91826, -29.21407], "rotation": [0.99989, 0.50008, -0.00873], "uv": {}}]}
 			]
 		}
 	]

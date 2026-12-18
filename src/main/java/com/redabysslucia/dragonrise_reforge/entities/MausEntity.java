@@ -17,17 +17,14 @@ public class MausEntity extends SyncCameraVehicle {
         return 80;
     }
 
-    @Override
     public float getTurretMaxHealth() {
         return 180;
     }
 
-    @Override
     public float getWheelMaxHealth() {
         return 150;
     }
 
-    @Override
     public float getEngineMaxHealth() {
         return 220;
     }

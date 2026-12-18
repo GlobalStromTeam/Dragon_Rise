@@ -4493,7 +4493,12 @@
 					"cubes": [
 						{"origin": [-48, 0, -48], "size": [96, 0.01, 96], "uv": [0, 0]}
 					]
-				}
+				},
+				{"name": "seat_1", "pivot": [0.97496, 19.52345, 3.32829], "parent": "turret"},
+				{"name": "driver_camera", "pivot": [0.97496, 51.52345, 2.32829], "parent": "turret"},
+				{"name": "dismount_roof", "pivot": [0.97496, 35.52345, 3.32829], "parent": "turret"},
+				{"name": "muzzle_0_0_0", "pivot": [-13.09424, 35.055384, -94.895184], "parent": "barrel"},
+				{"name": "muzzle_0_0_1", "pivot": [13.247168, 35.055384, -94.895184], "parent": "barrel"}
 			]
 		}
 	]

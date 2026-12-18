@@ -8,6 +8,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 public class Pl12Renderer extends BasicProjectileRenderer<Pl12Entity> {
 
     public Pl12Renderer(EntityRendererProvider.Context context) {
-        super(context);
+        super(context, 1.0f);
     }
 }

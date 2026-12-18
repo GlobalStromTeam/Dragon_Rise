@@ -2942,7 +2942,20 @@
 							}
 						}
 					]
-				}
+				},
+				{"name": "seat_1", "pivot": [8.4931, 9.499, -37.5878], "parent": "wlsc"},
+				{"name": "driver_camera", "pivot": [8.4931, 35.099, -37.5878], "parent": "seat_1"},
+				{"name": "dismount_roof", "pivot": [0, 43.83764, 0], "parent": "wlsc"},
+				{"name": "seat_2", "pivot": [-10.5472, 9.499, -37.5878], "parent": "wlsc"},
+				{"name": "passenger_2_camera", "pivot": [-10.5472, 35.099, -37.5878], "parent": "seat_2"},
+				{"name": "seat_3", "pivot": [8.64, 9.499, -23.1894], "parent": "wlsc"},
+				{"name": "passenger_3_camera", "pivot": [8.64, 35.099, -23.1894], "parent": "seat_3"},
+				{"name": "seat_4", "pivot": [-8.64, 9.499, -23.1894], "parent": "wlsc"},
+				{"name": "passenger_4_camera", "pivot": [-8.64, 35.099, -23.1894], "parent": "seat_4"},
+				{"name": "seat_5", "pivot": [0, 9.499, -23.1894], "parent": "wlsc"},
+				{"name": "passenger_5_camera", "pivot": [0, 35.099, -23.1894], "parent": "seat_5"},
+        {"name": "dismount_side_left", "parent": "wlsc", "pivot": [40.583022, 8.0, 0.0]},
+        {"name": "dismount_side_right", "parent": "wlsc", "pivot": [-40.583022, 8.0, 0.0]}
 			]
 		}
 	]

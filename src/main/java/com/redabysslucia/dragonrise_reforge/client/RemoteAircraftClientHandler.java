@@ -1,17 +1,13 @@
 package com.redabysslucia.dragonrise_reforge.client;
 
 import com.atsuishio.superbwarfare.event.ClientEventHandler;
-import com.atsuishio.superbwarfare.init.ModItems;
-import com.atsuishio.superbwarfare.item.misc.MonitorItem;
 import com.atsuishio.superbwarfare.network.NetworkRegistry;
 import com.atsuishio.superbwarfare.network.message.send.SwitchVehicleWeaponMessage;
-import com.atsuishio.superbwarfare.tools.EntityFindUtil;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
 import com.redabysslucia.dragonrise_reforge.entities.AbstractRemotePilotDrone;
+import com.redabysslucia.dragonrise_reforge.util.RemotePilotHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.InputEvent;
@@ -41,16 +37,7 @@ public class RemoteAircraftClientHandler {
         if (player == null || mc.level == null) {
             return null;
         }
-        ItemStack stack = player.getMainHandItem();
-        if (!stack.is(ModItems.MONITOR.get())) {
-            return null;
-        }
-        CompoundTag tag = stack.getTag();
-        if (tag == null || !tag.getBoolean(MonitorItem.USING) || !tag.getBoolean(MonitorItem.LINKED)) {
-            return null;
-        }
-        var drone = EntityFindUtil.findDrone(mc.level, tag.getString(MonitorItem.LINKED_DRONE));
-        return drone instanceof AbstractRemotePilotDrone aircraft ? aircraft : null;
+        return RemotePilotHelper.remoteAircraft(player);
     }
 
     /**

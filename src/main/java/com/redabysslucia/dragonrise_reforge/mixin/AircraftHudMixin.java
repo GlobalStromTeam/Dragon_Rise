@@ -42,7 +42,7 @@ public class AircraftHudMixin {
         if (!"@AirBomb".equals(data.get(GunProp.CROSSHAIR))) return;
 
         Object projectile = data.get(GunProp.PROJECTILE);
-        if (projectile instanceof ProjectileInfo info && info.getItemId().startsWith("dragonrise_reforge:")) {
+        if (projectile instanceof ProjectileInfo info && info.itemId.startsWith("dragonrise_reforge:")) {
             ci.cancel();
         }
     }

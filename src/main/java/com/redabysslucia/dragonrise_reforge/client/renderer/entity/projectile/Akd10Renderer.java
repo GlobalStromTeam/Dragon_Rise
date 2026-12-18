@@ -5,5 +5,5 @@ import com.redabysslucia.dragonrise_reforge.entities.projectile.Akd10Entity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 
 public class Akd10Renderer extends BasicProjectileRenderer<Akd10Entity> {
-    public Akd10Renderer(EntityRendererProvider.Context context) { super(context); }
+    public Akd10Renderer(EntityRendererProvider.Context context) { super(context, 1.0f); }
 }

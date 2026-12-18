@@ -29,6 +29,8 @@ public class ModNetwork {
         playToClient(com.redabysslucia.dragonrise_reforge.network.message.MissileLaunchStateMessage.class, com.redabysslucia.dragonrise_reforge.network.message.MissileLaunchStateMessage::encode, com.redabysslucia.dragonrise_reforge.network.message.MissileLaunchStateMessage::decode, com.redabysslucia.dragonrise_reforge.network.message.MissileLaunchStateMessage::handle);
         playToServer(EngineControlPacket.class, EngineControlPacket::encode, EngineControlPacket::decode, EngineControlPacket::handle);
         playToServer(com.redabysslucia.dragonrise_reforge.network.message.SantanaLightMessage.class, com.redabysslucia.dragonrise_reforge.network.message.SantanaLightMessage::encode, com.redabysslucia.dragonrise_reforge.network.message.SantanaLightMessage::decode, com.redabysslucia.dragonrise_reforge.network.message.SantanaLightMessage::handle);
+        // 座位 HUD 覆盖表（载具 JSON 的 Seats[i].OverlayTexture）：服务端解析后同步给客户端
+        playToClient(com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage.class, com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage::encode, com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage::decode, com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage::handle);
     }
 
     public static <T> void playToClient(Class<T> messageType, BiConsumer<T, FriendlyByteBuf> encoder, Function<FriendlyByteBuf, T> decoder, BiConsumer<T, Supplier<NetworkEvent.Context>> messageConsumer) {

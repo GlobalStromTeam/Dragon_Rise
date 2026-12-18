@@ -1,0 +1,61 @@
+{
+  "maxDistance": 96,
+  "bones": [
+    {
+      "chain": [
+        "antenna_1_1",
+        "antenna_1_2",
+        "antenna_1_3",
+        "antenna_1_4"
+      ],
+      "type": "whip",
+      "mountedOnTurret": true,
+      "stiffness": 50.0,
+      "damping": 0.13,
+      "inertia": 1.35,
+      "windSensitivity": 1.25,
+      "flutterAmp": 5.0,
+      "idleWindAmp": 1.2,
+      "pitchLimit": [
+        -26.0,
+        32.0
+      ],
+      "rollLimit": [
+        -26.0,
+        26.0
+      ],
+      "recoilKick": 2.8,
+      "phaseOffset": 0.0,
+      "chainPhaseLag": 0.65,
+      "chainAmpScale": 1.35
+    },
+    {
+      "chain": [
+        "antenna_2_1",
+        "antenna_2_2",
+        "antenna_2_3",
+        "antenna_2_4"
+      ],
+      "type": "whip",
+      "mountedOnTurret": true,
+      "stiffness": 50.0,
+      "damping": 0.13,
+      "inertia": 1.35,
+      "windSensitivity": 1.25,
+      "flutterAmp": 5.0,
+      "idleWindAmp": 1.2,
+      "pitchLimit": [
+        -26.0,
+        32.0
+      ],
+      "rollLimit": [
+        -26.0,
+        26.0
+      ],
+      "recoilKick": 2.8,
+      "phaseOffset": 1.7,
+      "chainPhaseLag": 0.65,
+      "chainAmpScale": 1.35
+    }
+  ]
+}

@@ -6217,7 +6217,63 @@
 							}
 						}
 					]
-				}
+				},
+				{"name": "turret", "pivot": [0, 3.0, -38.44], "parent": "UH-60"},
+				{"name": "barrel", "pivot": [0, 0.76, -38.44], "parent": "turret"},
+				{"name": "seat_1", "pivot": [11.504, 9.096, -51.8], "parent": "UH-60"},
+				{"name": "driver_camera", "pivot": [11.504, 34.696, -51.8], "parent": "seat_1"},
+				{"name": "driver_3p_camera", "pivot": [-60.8, 49.0, 235], "parent": "UH-60"},
+				{"name": "dismount_1", "pivot": [-40.0, 1.0, -45.0], "parent": "UH-60"},
+				{"name": "seat_2", "pivot": [-11.504, 9.096, -51.8], "parent": "UH-60"},
+				{"name": "passenger_2_camera", "pivot": [-11.504, 34.696, -51.8], "parent": "seat_2"},
+				{"name": "dismount_2", "pivot": [-40.0, -2.2, -62.0], "parent": "UH-60"},
+				{"name": "seat_3", "pivot": [-14.496, 9.096, -30.808], "parent": "UH-60", "rotation": [0, 90.0, 0]},
+				{"name": "passenger_3_camera", "pivot": [-14.496, 34.696, -30.808], "parent": "seat_3"},
+				{"name": "dismount_3", "pivot": [-40.0, -2.2, -62.0], "parent": "UH-60"},
+				{"name": "seat_4", "pivot": [0.0, 9.096, -28.808], "parent": "UH-60", "rotation": [0, -180.0, 0]},
+				{"name": "passenger_4_camera", "pivot": [0.0, 34.696, -28.808], "parent": "seat_4"},
+				{"name": "dismount_4", "pivot": [-40.0, -2.2, -62.0], "parent": "UH-60"},
+				{"name": "seat_5", "pivot": [14.496, 9.096, -30.808], "parent": "UH-60", "rotation": [0, -90.0, 0]},
+				{"name": "passenger_5_camera", "pivot": [14.496, 34.696, -30.808], "parent": "seat_5"},
+				{"name": "dismount_5", "pivot": [-40.0, -2.2, -62.0], "parent": "UH-60"},
+				{"name": "seat_6", "pivot": [16.496, 9.096, 21.192], "parent": "UH-60"},
+				{"name": "passenger_6_camera", "pivot": [16.496, 34.696, 21.192], "parent": "seat_6"},
+				{"name": "dismount_6", "pivot": [-40.0, -2.2, -62.0], "parent": "UH-60"},
+				{"name": "seat_7", "pivot": [-16.496, 9.096, 21.192], "parent": "UH-60"},
+				{"name": "passenger_7_camera", "pivot": [-16.496, 34.696, 21.192], "parent": "seat_7"},
+				{"name": "dismount_7", "pivot": [-40.0, -2.2, -62.0], "parent": "UH-60"},
+				{"name": "seat_8", "pivot": [5.504, 9.096, 21.192], "parent": "UH-60"},
+				{"name": "passenger_8_camera", "pivot": [5.504, 34.696, 21.192], "parent": "seat_8"},
+				{"name": "dismount_8", "pivot": [-40.0, -2.2, -62.0], "parent": "UH-60"},
+				{"name": "seat_9", "pivot": [-5.504, 9.096, 21.192], "parent": "UH-60"},
+				{"name": "passenger_9_camera", "pivot": [-5.504, 34.696, 21.192], "parent": "seat_9"},
+				{"name": "dismount_9", "pivot": [-40.0, -2.2, -62.0], "parent": "UH-60"},
+				{"name": "obb_body", "parent": "UH-60", "pivot": [0, 30.768, 2.632], "cubes": [
+					{"origin": [-21.776, 14.688, -44.576], "size": [43.552, 32.16, 94.416], "uv": {}}
+				]},
+				{"name": "obb_engine", "parent": "UH-60", "pivot": [0, 52.112, 11.296], "cubes": [
+					{"origin": [-15.376, 45.952, -28.32], "size": [30.752, 12.32, 79.232], "uv": {}}
+				]},
+				{"name": "obb_body_front", "parent": "UH-60", "pivot": [0, 34.222696, -61.6053392], "cubes": [
+					{"origin": [-19.696, 30.806696, -88.0938464], "size": [39.392, 6.832, 52.9770144], "pivot": [0, 34.222696, -61.6053392], "rotation": [25.5750063, 0, 0], "uv": {}}
+				]},
+				{"name": "obb_body_core_front", "parent": "UH-60", "pivot": [0, 24.504, -57.672], "cubes": [
+					{"origin": [-19.216, 15.984, -71.632], "size": [38.432, 17.04, 27.92], "uv": {}}
+				]},
+				{"name": "obb_body_lower", "parent": "UH-60", "pivot": [0, 23.7506336, -77.5433504], "cubes": [
+					{"origin": [-18.192, 20.3026336, -87.0446048], "size": [36.384, 6.896, 19.0025088], "pivot": [0, 23.7506336, -77.5433504], "rotation": [-26.7632295, 0, 0], "uv": {}}
+				]},
+				{"name": "obb_body_rear", "parent": "UH-60", "pivot": [0, 44.350928, 64.676336], "cubes": [
+					{"origin": [-19.616, 40.214928, 45.3911264], "size": [39.232, 8.272, 38.5704192], "pivot": [0, 44.350928, 64.676336], "rotation": [-22.9338012, 0, 0], "uv": {}},
+					{"origin": [-17.968, 18.704, 49.424], "size": [35.936, 21.904, 33.456], "uv": {}},
+					{"origin": [-6.32, 20.72, 82.016], "size": [12.64, 12.928, 95.072], "pivot": [0, 27.184, 129.552], "rotation": [-7.91, 0, 0], "uv": {}}
+				]},
+				{"name": "obb_sub_engine", "parent": "UH-60", "pivot": [0, 47.9842688, 192.0759408], "cubes": [
+					{"origin": [-2.976, 44.0402688, 157.4573664], "size": [5.952, 7.888, 69.2371488], "pivot": [0, 47.9842688, 192.0759408], "rotation": [47.5050929, 0, 0], "uv": {}}
+				]},
+				{"name": "obb_body_rear_2", "parent": "UH-60", "pivot": [0, 28.848, 186.672], "cubes": [
+					{"origin": [-31.168, 27.616, 179.488], "size": [62.336, 2.464, 14.368], "uv": {}}
+				]}
 			]
 		}
 	]

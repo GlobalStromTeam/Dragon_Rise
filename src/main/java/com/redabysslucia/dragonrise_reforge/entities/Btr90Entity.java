@@ -18,45 +18,23 @@ public class Btr90Entity extends VehicleEntity {
         getRotationTransform().put("MissileRack", partialTicks ->
                 getMissileRackTransform(partialTicks).getNormalizedRotation(new Quaterniond()));
         getRotationTransform().put("WeaponStation", partialTicks ->
-                getGunTransform(partialTicks).getNormalizedRotation(new Quaterniond()));
+                getTurretTransform(1, partialTicks).getNormalizedRotation(new Quaterniond()));
         getRotationTransform().put("WeaponStationBarrel", partialTicks ->
-                getPassengerWeaponStationBarrelTransform(partialTicks).getNormalizedRotation(new Quaterniond()));
+                getBarrelTransform(1, partialTicks).getNormalizedRotation(new Quaterniond()));
     }
 
     public float getMissileRackElevation(float partialTicks) {
-        return Btr90ModelTransforms.missileElevation(getTurretXRotO(), getTurretXRot(), partialTicks);
+        return Btr90ModelTransforms.missileElevation(getTurretPitchO(0), getTurretPitch(0), partialTicks);
     }
 
     public Matrix4d getMissileRackTransform(float partialTicks) {
         return Btr90ModelTransforms.missileRackTransform(
-                getTurretTransform(partialTicks), getMissileRackElevation(partialTicks));
+                getTurretTransform(0, partialTicks), getMissileRackElevation(partialTicks));
     }
 
     public Vec3 getMissileRackVector(float partialTicks) {
         Vector3d direction = getMissileRackTransform(partialTicks)
                 .transformDirection(new Vector3d(0, 0, 1)).normalize();
-        return new Vec3(direction.x, direction.y, direction.z);
-    }
-
-    // Link the transforms, since SBW's angle normalization reads and writes its own gun yaw.
-    @Override
-    public Matrix4d getGunTransform(float partialTicks) {
-        Matrix4d transform = getTurretTransform(partialTicks);
-        Vec3 pivot = getPassengerWeaponStationPosition();
-        return pivot == null ? transform : transform.translate(pivot.x, pivot.y, pivot.z);
-    }
-
-    @Override
-    public Matrix4d getPassengerWeaponStationBarrelTransform(float partialTicks) {
-        Vec3 pivot = getPassengerWeaponStationBarrelPosition();
-        return getGunTransform(partialTicks).translate(pivot.x, pivot.y, pivot.z)
-                .rotateX(Math.toRadians(Mth.lerp(partialTicks, getTurretXRotO(), getTurretXRot())));
-    }
-
-    @Override
-    public Vec3 getPassengerWeaponStationVector(float partialTicks) {
-        Vector3d direction = getPassengerWeaponStationBarrelTransform(partialTicks)
-                .transformDirection(new Vector3d(0, 0, 1));
         return new Vec3(direction.x, direction.y, direction.z);
     }
 }

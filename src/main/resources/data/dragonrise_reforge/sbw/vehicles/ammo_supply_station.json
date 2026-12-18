@@ -1,31 +1,12 @@
 {
-  "ID": "dragonrise_reforge:ammo_supply_station",
   "OBB": [
-    {
-      "Part": "Body",
-      "Size": [
-        1.007813,
-        1.086263,
-        1.034256
-      ],
-      "Position": [
-        -0.060733,
-        1.086263,
-        0.017976
-      ]
-    },
-    {
-      "Part": "Collision",
-      "Size": [
-        1.007813,
-        1.086263,
-        1.034256
-      ],
-      "Position": [
-        -0.060733,
-        1.086263,
-        0.017976
-      ]
-    }
+    {"Bone": "obb_body_floor", "Part": "Body"},
+    {"Bone": "obb_body", "Part": "Body"},
+    {"Bone": "obb_body_side_right", "Part": "Body"},
+    {"Bone": "obb_body_2", "Part": "Body"},
+    {"Bone": "obb_body_roof", "Part": "Body"},
+    {"Bone": "obb_body_3", "Part": "Body"},
+    {"Bone": "obb_body_roof_2", "Part": "Body"},
+    {"Bone": "obb_body_side_left", "Part": "Body"}
   ]
 }

@@ -14,21 +14,24 @@ public class PumaEntity extends VehicleEntity {
     }
 
     private Matrix4d gunnerSightTransform(float partialTicks) {
-        float pitch = Mth.lerp(partialTicks, getTurretXRotO(), getTurretXRot());
-        float elevation = Mth.clamp(-pitch, getTurretMinPitch(), getTurretMaxPitch());
+        float pitch = Mth.lerp(partialTicks, getTurretPitchO(0), getTurretPitch(0));
+        var turret = getTurret(0);
+        float minP = turret != null ? turret.getDef().getBarrelPitchRange().x : -10f;
+        float maxP = turret != null ? turret.getDef().getBarrelPitchRange().y : 30f;
+        float elevation = Mth.clamp(-pitch, minP, maxP);
         // The square optic's pivot in turret-local blocks, matching move_gunner_sight.
-        return getTurretTransform(partialTicks).translate(0.258776, 0.538129, 1.099121)
+        return getTurretTransform(0, partialTicks).translate(0.258776, 0.538129, 1.099121)
                 .rotateX(Math.toRadians(-elevation));
     }
 
     public float missileRackElevation(float partialTicks) {
-        float pitch = Mth.lerp(partialTicks, getTurretXRotO(), getTurretXRot());
+        float pitch = Mth.lerp(partialTicks, getTurretPitchO(0), getTurretPitch(0));
         return Mth.clamp(-pitch, 0f, 30f);
     }
 
     private Matrix4d missileRackTransform(float partialTicks) {
         // Side hinge relative to the turret pivot, in blocks.
-        return getTurretTransform(partialTicks).translate(1.440653, 0.411798, 0.343577)
+        return getTurretTransform(0, partialTicks).translate(1.440653, 0.411798, 0.343577)
                 .rotateX(Math.toRadians(-missileRackElevation(partialTicks)));
     }
 }

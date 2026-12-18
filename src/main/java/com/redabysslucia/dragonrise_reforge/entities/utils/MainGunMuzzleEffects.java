@@ -31,7 +31,7 @@ public final class MainGunMuzzleEffects {
         // Test all selectable ammo, not just the active round: a gun-launched missile is still a cannon shot.
         var ammo = shot.data.get(GunProp.AMMO_CONSUMER);
         if (ammo == null || ammo.stream().noneMatch(a ->
-                a.getAmmo() != null && a.getAmmo().startsWith("superbwarfare:large_shell_"))) return;
+                a.getAmmo().list.stream().anyMatch(id -> id.startsWith("superbwarfare:large_shell_")))) return;
 
         // One burst of muzzle particles, even when the ammo spawns multiple pellets.
         long tick = shot.level.getGameTime();

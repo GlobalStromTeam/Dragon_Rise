@@ -27,7 +27,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(value = AircraftHud.class)
 public class AircraftHudRemotePilotMixin {
 
-    @Redirect(method = "render", at = @At(value = "INVOKE",
+    @Redirect(method = "render", require = 0, at = @At(value = "INVOKE",
             target = "Lcom/atsuishio/superbwarfare/entity/vehicle/base/VehicleEntity;getFirstPassenger()Lnet/minecraft/world/entity/Entity;"))
     private Entity dragonrise$remotePilotAsFirstPassenger(VehicleEntity vehicle) {
         Entity real = vehicle.getFirstPassenger();

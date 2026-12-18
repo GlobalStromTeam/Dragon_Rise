@@ -1,0 +1,281 @@
+{
+  "maxDistance": 96,
+  "bones": [
+    {
+      "bone": "bag1",
+      "type": "pendulum",
+      "mountedOnTurret": true,
+      "stiffness": 56,
+      "damping": 0.32,
+      "inertia": 0.85,
+      "gravity": 0.6,
+      "windSensitivity": 0.42,
+      "pitchLimit": [
+        -13,
+        1
+      ],
+      "rollLimit": [
+        -4,
+        4
+      ],
+      "recoilKick": 1.1,
+      "phaseOffset": 0.0
+    },
+    {
+      "bone": "bag2",
+      "type": "pendulum",
+      "mountedOnTurret": true,
+      "stiffness": 56,
+      "damping": 0.32,
+      "inertia": 0.85,
+      "gravity": 0.6,
+      "windSensitivity": 0.42,
+      "pitchLimit": [
+        -13,
+        1
+      ],
+      "rollLimit": [
+        -4,
+        4
+      ],
+      "recoilKick": 1.1,
+      "phaseOffset": 1.4
+    },
+    {
+      "chain": [
+        "camo_left_1",
+        "camo_left_2",
+        "camo_left_3"
+      ],
+      "type": "cloth",
+      "mountedOnTurret": true,
+      "outwardAxis": "roll-",
+      "stiffness": 84,
+      "damping": 0.33,
+      "windSensitivity": 0.66,
+      "flutterFreq": 5.8,
+      "flutterAmp": 3.5,
+      "idleWindAmp": 0.8,
+      "pitchLimit": [
+        -2,
+        2
+      ],
+      "rollLimit": [
+        -12,
+        0
+      ],
+      "phaseOffset": 1.5,
+      "chainPhaseLag": 0.78,
+      "chainAmpScale": 1.16
+    },
+    {
+      "chain": [
+        "camo_right_1",
+        "camo_right_2",
+        "camo_right_3"
+      ],
+      "type": "cloth",
+      "mountedOnTurret": true,
+      "outwardAxis": "roll+",
+      "stiffness": 84,
+      "damping": 0.33,
+      "windSensitivity": 0.66,
+      "flutterFreq": 5.8,
+      "flutterAmp": 3.5,
+      "idleWindAmp": 0.8,
+      "pitchLimit": [
+        -2,
+        2
+      ],
+      "rollLimit": [
+        0,
+        12
+      ],
+      "phaseOffset": 2.25,
+      "chainPhaseLag": 0.78,
+      "chainAmpScale": 1.16
+    },
+    {
+      "chain": [
+        "camo_front_1",
+        "camo_front_2",
+        "camo_front_3"
+      ],
+      "type": "cloth",
+      "mountedOnTurret": false,
+      "outwardAxis": "pitch+",
+      "stiffness": 84,
+      "damping": 0.33,
+      "windSensitivity": 0.66,
+      "flutterFreq": 5.8,
+      "flutterAmp": 3.5,
+      "idleWindAmp": 0.8,
+      "pitchLimit": [
+        0,
+        14
+      ],
+      "rollLimit": [
+        -2,
+        2
+      ],
+      "phaseOffset": 3.0,
+      "chainPhaseLag": 0.78,
+      "chainAmpScale": 1.16
+    },
+    {
+      "chain": [
+        "camo_rear_1",
+        "camo_rear_2",
+        "camo_rear_3"
+      ],
+      "type": "cloth",
+      "mountedOnTurret": true,
+      "outwardAxis": "pitch-",
+      "stiffness": 84,
+      "damping": 0.33,
+      "windSensitivity": 0.66,
+      "flutterFreq": 5.8,
+      "flutterAmp": 3.5,
+      "idleWindAmp": 0.8,
+      "pitchLimit": [
+        -14,
+        0
+      ],
+      "rollLimit": [
+        -2,
+        2
+      ],
+      "phaseOffset": 3.75,
+      "chainPhaseLag": 0.78,
+      "chainAmpScale": 1.16
+    },
+    {
+      "chain": [
+        "antenna_1_1",
+        "antenna_1_2",
+        "antenna_1_3",
+        "antenna_1_4"
+      ],
+      "type": "whip",
+      "mountedOnTurret": true,
+      "stiffness": 50.0,
+      "damping": 0.13,
+      "inertia": 1.35,
+      "windSensitivity": 1.25,
+      "flutterAmp": 5.0,
+      "idleWindAmp": 1.2,
+      "pitchLimit": [
+        -26.0,
+        32.0
+      ],
+      "rollLimit": [
+        -26.0,
+        26.0
+      ],
+      "recoilKick": 2.8,
+      "phaseOffset": 0.0,
+      "chainPhaseLag": 0.65,
+      "chainAmpScale": 1.35
+    },
+    {
+      "chain": [
+        "antenna_2_1",
+        "antenna_2_2",
+        "antenna_2_3",
+        "antenna_2_4"
+      ],
+      "type": "whip",
+      "mountedOnTurret": true,
+      "stiffness": 50.0,
+      "damping": 0.13,
+      "inertia": 1.35,
+      "windSensitivity": 1.25,
+      "flutterAmp": 5.0,
+      "idleWindAmp": 1.2,
+      "pitchLimit": [
+        -26.0,
+        32.0
+      ],
+      "rollLimit": [
+        -26.0,
+        26.0
+      ],
+      "recoilKick": 2.8,
+      "phaseOffset": 1.7,
+      "chainPhaseLag": 0.65,
+      "chainAmpScale": 1.35
+    },
+    {
+      "bone": "rattle_mudflap_rear_l",
+      "type": "rattle",
+      "mountedOnTurret": false,
+      "stiffness": 76,
+      "damping": 0.34,
+      "inertia": 1.65,
+      "pitchLimit": [
+        -6,
+        6
+      ],
+      "rollLimit": [
+        0,
+        0
+      ],
+      "bouncePixels": 0,
+      "phaseOffset": 0.0
+    },
+    {
+      "bone": "rattle_mudflap_rear_r",
+      "type": "rattle",
+      "mountedOnTurret": false,
+      "stiffness": 76,
+      "damping": 0.34,
+      "inertia": 1.65,
+      "pitchLimit": [
+        -6,
+        6
+      ],
+      "rollLimit": [
+        0,
+        0
+      ],
+      "bouncePixels": 0,
+      "phaseOffset": 1.25
+    },
+    {
+      "bone": "rattle_mudflap_front_l",
+      "type": "rattle",
+      "mountedOnTurret": false,
+      "stiffness": 76,
+      "damping": 0.34,
+      "inertia": 1.65,
+      "pitchLimit": [
+        -3,
+        3
+      ],
+      "rollLimit": [
+        0,
+        0
+      ],
+      "bouncePixels": 0,
+      "phaseOffset": 2.5
+    },
+    {
+      "bone": "rattle_mudflap_front_r",
+      "type": "rattle",
+      "mountedOnTurret": false,
+      "stiffness": 76,
+      "damping": 0.34,
+      "inertia": 1.65,
+      "pitchLimit": [
+        -3,
+        3
+      ],
+      "rollLimit": [
+        0,
+        0
+      ],
+      "bouncePixels": 0,
+      "phaseOffset": 3.75
+    }
+  ]
+}

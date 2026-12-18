@@ -5,5 +5,5 @@ import com.redabysslucia.dragonrise_reforge.entities.projectile.Ac130MissileEnti
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 
 public class Ac130MissileRenderer extends BasicProjectileRenderer<Ac130MissileEntity> {
-    public Ac130MissileRenderer(EntityRendererProvider.Context context) { super(context); }
+    public Ac130MissileRenderer(EntityRendererProvider.Context context) { super(context, 1.0f); }
 }

@@ -6,6 +6,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 
 public class TjgcBombRenderer extends BasicProjectileRenderer<TjgcBombEntity> {
     public TjgcBombRenderer(EntityRendererProvider.Context context) {
-        super(context);
+        super(context, 1.0f);
     }
 }

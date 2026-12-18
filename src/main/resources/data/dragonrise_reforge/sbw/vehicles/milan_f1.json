@@ -4,48 +4,25 @@
   "EngineType": "Fixed",
   "Type": "Defense",
   "VehicleContainerType": "One",
-  "TurretPos": [
-    -0.08393,
-    0.755411,
-    -0.010562
-  ],
-  "BarrelPos": [
-    -0.16607,
-    0.244589,
-    0.010562
-  ],
-  "TurretControllerIndex": 0,
-  "TurretPitchRange": [
-    -30,
-    45
-  ],
   "Seats": [
     {
-      "Transform": "Turret",
-      "Position": [
-        -0.29107,
-        -1.255411,
-        -0.676938
-      ],
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
+      "Position": "seat_1",
       "Weapons": [
         "Missile"
       ],
       "MinPitch": -30,
       "MaxPitch": 45,
       "CameraPos": {
-        "UseFixedCameraPos": true,
-        "Transform": "Turret",
-        "Position": [
-          -0.16607,
-          0.244589,
-          0.010562
-        ],
-        "ZoomPosition": [
-          -0.16607,
-          0.244589,
-          0.010562
-        ],
-        "Direction": "Barrel"
+        "Position": "driver_camera",
+        "ZoomPosition": "driver_zoom_camera",
+        "Direction": "Barrel:main"
+      },
+      "Turrets": [
+        "main"
+      ],
+      "DismountInfo": {
+        "Position": "dismount_roof"
       }
     }
   ],
@@ -67,22 +44,8 @@
       "ExplosionDamage": 120,
       "ExplosionRadius": 2,
       "Velocity": 2,
-      "RecoilTime": 18,
       "RecoilForce": 0.65,
-      "ShootPos": {
-        "Transform": "Turret",
-        "Positions": [
-          [
-            0.15768,
-            0.161464,
-            1.072437
-          ]
-        ],
-        "Directions": [
-          "Turret"
-        ],
-        "ViewDirection": "Barrel"
-      },
+      "ShootPos": {"Positions": ["muzzle_0_0_0"], "ShootDirectionForHud": "Barrel:main"},
       "Crosshair": "@VehicleCommonMissile",
       "SoundInfo": {
         "Fire1P": "dragonrise_reforge:missile_delay_hj73c_fire_1p_fire1p",
@@ -93,12 +56,34 @@
         "VehicleReload3p": "minecraft:intentionally_empty"
       },
       "SoundRadius": 12,
-      "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_hj-73c.png",
-      "ShootDelayTime": 30
+      "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_milan_f1.png",
+      "ShootDelayTime": 30,
+      "HasMuzzleFlash": false
     }
   },
   "OBB": [
-    {"Position": [0, 0.57, 0.03], "Size": [0.44, 0.57, 0.6]}
+    {
+      "Position": [
+        0,
+        0.57,
+        0.03
+      ],
+      "Size": [
+        0.44,
+        0.57,
+        0.6
+      ]
+    }
   ],
-  "ID": "dragonrise_reforge:milan_f1"
+  "Turrets": [
+    {
+      "Id": "main",
+      "YawBone": "turret",
+      "PitchBone": "barrel",
+      "BarrelPitchRange": [
+        -30,
+        45
+      ]
+    }
+  ]
 }

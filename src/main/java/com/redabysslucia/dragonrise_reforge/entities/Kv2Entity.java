@@ -20,17 +20,14 @@ public class Kv2Entity extends DragonriseVehicleBase {
         return 80;
     }
 
-    @Override
     public float getTurretMaxHealth() {
         return 160;
     }
 
-    @Override
     public float getWheelMaxHealth() {
         return 130;
     }
 
-    @Override
     public float getEngineMaxHealth() {
         return 170;
     }

@@ -14,17 +14,14 @@ public class Ba10Entity extends DragonriseVehicleBase {
         super(pEntityType, pLevel);
     }
 
-    @Override
     public float getTurretMaxHealth() {
         return 60;
     }
 
-    @Override
     public float getWheelMaxHealth() {
         return 50;
     }
 
-    @Override
     public float getEngineMaxHealth() {
         return 80;
     }

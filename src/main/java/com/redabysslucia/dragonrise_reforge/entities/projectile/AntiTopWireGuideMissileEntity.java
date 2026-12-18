@@ -124,12 +124,10 @@ public class AntiTopWireGuideMissileEntity extends WireGuideMissileEntity implem
         return 20f;
     }
 
-    @Override
     public ResourceLocation getModel() {
         return new ResourceLocation("dragonrise_reforge", "projectile/anti_top_wire_guide_missile");
     }
 
-    @Override
     public ResourceLocation getAnimation() {
         return null;
     }

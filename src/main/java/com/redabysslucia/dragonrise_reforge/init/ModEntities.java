@@ -1503,6 +1503,11 @@ public class ModEntities {
                     .sized(4.0f, 2.9f)
     );
 
+    public static final RegistryObject<EntityType<com.redabysslucia.dragonrise_reforge.entities.Zsl92bEntity>> ZSL92B =
+            register("zsl92b", EntityType.Builder.of(
+                            com.redabysslucia.dragonrise_reforge.entities.Zsl92bEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(2.88f, 2.77f));
+
     public static final RegistryObject<EntityType<Zsl10Entity>> ZSL10 = register("zsl10",
             EntityType.Builder.of(Zsl10Entity::new, MobCategory.MISC)
                     .setTrackingRange(512)

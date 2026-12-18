@@ -12372,7 +12372,13 @@
 					"parent": "Obb",
 					"pivot": [-36.9119, 33.423, -96.0078],
 					"rotation": [2.5, 0, 0]
-				}
+				},
+				{"name": "seat_1", "pivot": [0.0, 6.496, -87.744], "parent": "root"},
+				{"name": "driver_camera", "pivot": [0.0, 32.096, -87.744], "parent": "seat_1"},
+				{"name": "driver_3p_camera", "pivot": [0, 56.0, 240], "parent": "root"},
+				{"name": "dismount_1", "pivot": [-40.0, 8.0, -40.0], "parent": "root"},
+				{"name": "muzzle_0_0_0", "pivot": [36.912, 33.424, -96.0], "parent": "root"},
+				{"name": "muzzle_0_0_1", "pivot": [-36.912, 33.424, -96.0], "parent": "root"}
 			]
 		}
 	]

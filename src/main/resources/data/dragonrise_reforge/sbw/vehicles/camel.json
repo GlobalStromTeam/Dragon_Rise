@@ -1,196 +1,237 @@
 {
-    "ID":  "dragonrise_reforge:camel",
-    "MaxHealth":  120,
-    "MaxEnergy":  10000000,
-    "TurretPos":  [0.0, 2.1297889, 2.6938042],
-    "TurretTurnSpeed":  [
-                            15,
-                            15
-                        ],
-    "BarrelPos":  [
-                      0,
-                      0,
-                      0
-                  ],
-    "TurretPitchRange":  [
-                             -40,
-                             80
-                         ],
-    "TurretControllerIndex":  1,
-    "OBB":  [
-                {
-                    "Part":  "MainEngine",
-                    "Size":  [0.4735203, 0.5524403, 1.236414],
-                    "Position":  [0.0, 1.4994808, 0.6050537]
-                },
-                {
-                    "Size":  [4.1038423, 0.0526134, 0.6839737],
-                    "Position":  [0.0, 1.2627207, 0.2630668]
-                },
-                {
-                    "Size":  [4.1038423, 0.0526134, 0.6839737],
-                    "Position":  [0.0, 2.5254414, 0.7365871]
-                },
-                {
-                    "Size":  [0.3156802, 0.4735203, 0.9470405],
-                    "Position":  [0.0, 1.5257875, -1.5784009]
-                },
-                {
-                    "Size":  [1.0785739, 0.1052267, 0.4735203],
-                    "Position":  [0.0, 1.736241, -2.9989617]
-                },
-                {
-                    "Size":  [0.07892, 0.578747, 0.657667],
-                    "Position":  [0.0, 1.7888543, -3.1831084]
-                },
-                {
-                  "Part": "Collision",
-                  "Size": [0.4735203, 1.09230187, 2.1834545],
-                  "Position": [0.0, 0.95961933, -0.3419869]
-                }
-            ],
-    "Seats":  [
-                  {
-                      "IsEnclosed":  true,
-                      "Transform":  "Vehicle",
-                      "Position":  [0.0, 0.5887159, 0.4209069],
-                      "CanRotateHead":  false,
-                      "Sensitivity":  [
-                                          0,
-                                          0,
-                                          0
-                                      ],
-                      "CameraPos":  {
-                                        "Transform":  "Vehicle",
-                                        "Position":  [0.0, 2.1887159, 0.4209069],
-                                        "UseFixedCameraPos":  true,
-                                        "UseAircraftCamera":  true,
-                                        "AircraftCameraPos":  [0.0, 2.3149879, -11.7853932]
-                                    },
-                      "DismountInfo":  {
-                                           "Transform":  "Vehicle",
-                                           "Position":  [1.3469021, 0.4209069, 3.1988924],
-                                           "CanEject":  false,
-                                           "EjectPosition":  [0.0, 3.535618, 3.1147111],
-                                           "EjectDirection":  "Up",
-                                           "EjectForce":  4
-                                       },
-                      "Weapons":  [
-                                      "Cannon"
-                                  ],
-                      "HasThermalImaging":  true
-                  }
-              ],
-    "Weapons":  {
-                    "Cannon":  {
-                                   "Icon":  "superbwarfare:textures/overlay/vehicle/weapon/icons/gun_7_62mm.png",
-                                   "DefaultFireMode":  "Auto",
-                                   "AvailableFireModes":  "Auto",
-                                   "AmmoType":  "@RifleAmmo",
-                                   "Projectile":  "superbwarfare:projectile",
-                                   "DefaultZoom":  2,
-                                   "RPM":  600,
-                                   "Velocity":  35,
-                                   "Gravity":  0.05,
-                                   "Damage":  10,
-                                   "ExplosionDamage":  8,
-                                   "ExplosionRadius":  4,
-                                   "HeatPerShoot":  1.5,
-                                   "NaturalCooldown":  0.5,
-                                   "Spread":  0.5,
-                                   "Name":  "dragonrise_reforge:vickers_303",
-                                   "SoundInfo":  {
-                                                     "Fire1P":  "superbwarfare:coax_fire_1p",
-                                                     "Fire3P":  "superbwarfare:m_60_fire_3p",
-                                                     "Fire3PFar":  "superbwarfare:m_60_far",
-                                                     "Fire3PVeryFar":  "superbwarfare:m_60_veryfar",
-                                                     "Change":  "dragonrise_reforge:change_weapon"
-                                                 },
-                                   "Crosshair":  "@AirCraftCommon",
-                                   "CrosshairColor":  "0x66FF00",
-                                   "ShootPos":  {
-                                                    "Transform":  "Vehicle",
-                                                    "Positions":  [[0.0935668, 1.9607426, 1.7407337], [-0.0935668, 1.9607426, 1.7407337]],
-                                                    "Directions":  [
-                                                                       [
-                                                                           0,
-                                                                           -0.02,
-                                                                           1
-                                                                       ]
-                                                                   ],
-                                                    "ShootDirectionForHud":  [
-                                                                                 0,
-                                                                                 -0.03,
-                                                                                 1
-                                                                             ]
-                                                }
-                               }
-                },
-    "UpStep":  0.9259952,
-    "Mass":  20,
-    "AllowFreeCam":  true,
-    "HasDecoy":  true,
+  "MaxHealth": 120,
+  "MaxEnergy": 10000000,
+  "OBB": [
+    {
+      "Part": "MainEngine",
+      "Size": [
+        0.4735203,
+        0.5524403,
+        1.236414
+      ],
+      "Position": [
+        0.0,
+        1.4994808,
+        0.6050537
+      ]
+    },
+    {
+      "Size": [
+        4.1038423,
+        0.0526134,
+        0.6839737
+      ],
+      "Position": [
+        0.0,
+        1.2627207,
+        0.2630668
+      ]
+    },
+    {
+      "Size": [
+        4.1038423,
+        0.0526134,
+        0.6839737
+      ],
+      "Position": [
+        0.0,
+        2.5254414,
+        0.7365871
+      ]
+    },
+    {
+      "Size": [
+        0.3156802,
+        0.4735203,
+        0.9470405
+      ],
+      "Position": [
+        0.0,
+        1.5257875,
+        -1.5784009
+      ]
+    },
+    {
+      "Size": [
+        1.0785739,
+        0.1052267,
+        0.4735203
+      ],
+      "Position": [
+        0.0,
+        1.736241,
+        -2.9989617
+      ]
+    },
+    {
+      "Size": [
+        0.07892,
+        0.578747,
+        0.657667
+      ],
+      "Position": [
+        0.0,
+        1.7888543,
+        -3.1831084
+      ]
+    }
+  ],
+  "Seats": [
+    {
+      "IsEnclosed": true,
+      "Position": "seat_1",
+      "CanRotateHead": false,
+      "Sensitivity": [
+        0,
+        0,
+        0
+      ],
+      "CameraPos": {
+        "Position": "driver_camera",
+        "ThirdPersonPosition": "driver_3p_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_1",
+        "CanEject": false,
+        "EjectPosition": "eject_1",
+        "EjectDirection": "eject_1",
+        "EjectForce": 4
+      },
+      "Weapons": [
+        "Cannon"
+      ],
+      "HasThermalImaging": true
+    }
+  ],
+  "Weapons": {
+    "Cannon": {
+      "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/7_7mm.png",
+      "DefaultFireMode": "Auto",
+      "AvailableFireModes": "Auto",
+      "AmmoType": "@RifleAmmo",
+      "Projectile": "superbwarfare:projectile",
+      "DefaultZoom": 2,
+      "RPM": 600,
+      "Velocity": 35,
+      "Gravity": 0.05,
+      "Damage": 10,
+      "ExplosionDamage": 8,
+      "ExplosionRadius": 4,
+      "HeatPerShoot": 1.5,
+      "NaturalCooldown": 0.5,
+      "Spread": 0.5,
+      "Name": "dragonrise_reforge:vickers_303",
+      "SoundInfo": {
+        "Fire1P": "superbwarfare:coax_fire_1p",
+        "Fire3P": "superbwarfare:m_60_fire_3p",
+        "Fire3PFar": "superbwarfare:m_60_far",
+        "Fire3PVeryFar": "superbwarfare:m_60_veryfar",
+        "Change": "dragonrise_reforge:change_weapon"
+      },
+      "Crosshair": "@AirCraftCommon",
+      "CrosshairColor": "0x66FF00",
+      "ShootPos": {
+        "Positions": [
+          "muzzle_0_0_0",
+          "muzzle_0_0_1"
+        ],
+        "Directions": [
+          "direction"
+        ],
+        "ShootDirectionForHud": "camel_direction"
+      },
+      "HasMuzzleFlash": true,
+      "MuzzleFlashSize": 2.75
+    }
+  },
+  "UpStep": 0.9259952,
+  "Mass": 20,
+  "AllowFreeCam": true,
+  "HasDecoy": true,
   "SmokeDecoy": false,
-    "SendHitParticles":  false,
-    "DamageModifiers":  [
-                            "minecraft:arrow * 1.5",
-                            "minecraft:trident * 1.5",
-                            "minecraft:mob_attack * 2.5",
-                            "minecraft:mob_attack_no_aggro * 2",
-                            "minecraft:mob_projectile * 1.5",
-                            "minecraft:lava - -7",
-                            "minecraft:lava * 2.66",
-                            "@minecraft:tnt * 5",
-                            "@minecraft:tnt_minecart * 5",
-                            "minecraft:explosion * 6",
-                            "minecraft:player_explosion * 6",
-                            "superbwarfare:custom_explosion * 3.4",
-                            "superbwarfare:projectile_explosion * 3",
-                            "superbwarfare:mine * 1",
-                            "superbwarfare:projectile_hit * 1.5",
-                            "superbwarfare:grapeshot_hit * 0.75",
-                            "superbwarfare:laser * 1",
-                            "#superbwarfare:projectile * 1",
-                            "#superbwarfare:projectile_absolute * 1",
-                            "superbwarfare:vehicle_strike * 6",
-                            "@superbwarfare:rgo_grenade * 5",
-                            "@superbwarfare:hand_grenade * 5",
-                            "@superbwarfare:mortar_shell * 5",
-                            "@superbwarfare:igla_9k38_missile * 1.3",
-                            "@superbwarfare:gun_grenade * 1.5",
-                            "@#superbwarfare:at_rocket * 3"
-                        ],
-    "RotateOffsetHeight":  1.9993078,
-    "DestroyInfo":  {
-                        "ParticleType":  "Giant",
-                        "ExplosionDamage":  800,
-                        "ExplosionRadius":  16,
-                        "CrashPassengers":  true
-                    },
-    "VehicleIcon":  "dragonrise_reforge:textures/vehicle_icon/camel_icon.png",
-    "ContainerIcon":  "dragonrise_reforge:textures/gui/vehicle/type/uk_aircraft.png",
-    "Type":  "Airplane",
-    "EngineType":  "Aircraft",
-    "EngineInfo":  {
-                       "HasGear":  false,
-                       "EnergyCostRate":  120,
-                       "Increment":  0.8,
-                       "Decrement":  0.8,
-                       "PitchSpeed":  1.65,
-                       "YawSpeed":  1.65,
-                       "RollSpeed":  1.65,
-                       "LiftSpeed":  1.6,
-                       "SpeedRate":  0.5,
-                       "GearRotateAngle":  85,
-                       "EngineStartSound":  "dragonrise_reforge:plane_start1",
-                       "EngineSoundVolume":  1
-                   },
-    "TerrainCompat":  [[0.0, 1.3048114, -2.9463483], [-1.0522672, 0.0, 0.8418138], [1.0522672, 0.0, 0.8418138]],
-    "EngineSound":  "dragonrise_reforge:plane_loop",
-    "Models":  [
-                   {
-                       "Model":  "dragonrise_reforge:models/bedrock/vehicle/camel.geo.json",
-                       "Texture":  "dragonrise_reforge:textures/entity/camel.png"
-                   }
-               ]
+  "SendHitParticles": false,
+  "DamageModifiers": [
+    "minecraft:arrow * 1.5",
+    "minecraft:trident * 1.5",
+    "minecraft:mob_attack * 2.5",
+    "minecraft:mob_attack_no_aggro * 2",
+    "minecraft:mob_projectile * 1.5",
+    "minecraft:lava - -7",
+    "minecraft:lava * 2.66",
+    "@minecraft:tnt * 5",
+    "@minecraft:tnt_minecart * 5",
+    "minecraft:explosion * 6",
+    "minecraft:player_explosion * 6",
+    "superbwarfare:custom_explosion * 3.4",
+    "superbwarfare:projectile_explosion * 3",
+    "superbwarfare:mine * 1",
+    "superbwarfare:projectile_hit * 1.5",
+    "superbwarfare:grapeshot_hit * 0.75",
+    "superbwarfare:laser * 1",
+    "#superbwarfare:projectile * 1",
+    "#superbwarfare:projectile_absolute * 1",
+    "superbwarfare:vehicle_strike * 6",
+    "@superbwarfare:rgo_grenade * 5",
+    "@superbwarfare:hand_grenade * 5",
+    "@superbwarfare:mortar_shell * 5",
+    "@superbwarfare:igla_9k38_missile * 1.3",
+    "@superbwarfare:gun_grenade * 1.5",
+    "@#superbwarfare:at_rocket * 3"
+  ],
+  "DestroyInfo": {
+    "ExplosionDamage": 800,
+    "ExplosionRadius": 16,
+    "CrashPassengers": true
+  },
+  "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/camel_icon.png",
+  "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/uk_aircraft.png",
+  "Type": "Airplane",
+  "EngineType": "Aircraft",
+  "EngineInfo": {
+    "HasGear": false,
+    "EnergyCostRate": 120,
+    "Increment": 0.8,
+    "Decrement": 0.8,
+    "PitchSpeed": 1.65,
+    "YawSpeed": 1.65,
+    "RollSpeed": 1.65,
+    "LiftSpeed": 1.6,
+    "SpeedRate": 0.5,
+    "GearRotateAngle": 85,
+    "EngineStartSound": "dragonrise_reforge:plane_start1",
+    "EngineSoundVolume": 1
+  },
+  "TerrainCompat": [
+    [
+      0.0,
+      1.3048114,
+      -2.9463483
+    ],
+    [
+      -1.0522672,
+      0.0,
+      0.8418138
+    ],
+    [
+      1.0522672,
+      0.0,
+      0.8418138
+    ]
+  ],
+  "EngineSound": "dragonrise_reforge:plane_loop",
+  "Turrets": [
+    {
+      "Id": "main",
+      "YawBone": "turret",
+      "PitchBone": "barrel",
+      "TurnSpeed": [
+        15,
+        15
+      ],
+      "BarrelPitchRange": [
+        -40,
+        80
+      ]
+    }
+  ]
 }

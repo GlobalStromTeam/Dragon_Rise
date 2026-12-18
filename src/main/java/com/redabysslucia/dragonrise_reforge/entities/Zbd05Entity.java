@@ -1,5 +1,7 @@
 package com.redabysslucia.dragonrise_reforge.entities;
 
+import com.atsuishio.superbwarfare.api.physics.VehiclePhysicsApi;
+
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.redabysslucia.dragonrise_reforge.entities.utils.DragonriseVehicleBase;
 import com.redabysslucia.dragonrise_reforge.entities.utils.MissileFireGate;
@@ -77,7 +79,7 @@ public class Zbd05Entity extends DragonriseVehicleBase {
         @Override
         public void travel() {
                 super.travel();
-                if (!level().isClientSide && isInFluidType()) {
+                if (!level().isClientSide && !VehiclePhysicsApi.isManaged(this) && isInFluidType()) {
                         float power = entityData.get(VehicleEntity.POWER);
                         Vec3 viewVec = getViewVector(1f).normalize();
                         Vec3 delta = getDeltaMovement();

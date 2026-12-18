@@ -3,14 +3,12 @@ package com.redabysslucia.dragonrise_reforge.mixin;
 import com.atsuishio.superbwarfare.network.NetworkRegistry;
 import com.atsuishio.superbwarfare.network.message.send.SwitchVehicleWeaponMessage;
 import com.atsuishio.superbwarfare.init.ModKeyMappings;
-import com.atsuishio.superbwarfare.init.ModItems;
-import com.atsuishio.superbwarfare.tools.EntityFindUtil;
 import com.redabysslucia.dragonrise_reforge.entities.AbstractRemotePilotDrone;
 import com.redabysslucia.dragonrise_reforge.network.ModNetwork;
 import com.redabysslucia.dragonrise_reforge.network.message.RemoteSeatSwitchMessage;
+import com.redabysslucia.dragonrise_reforge.util.RemotePilotHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -35,17 +33,8 @@ public class MinecraftRemoteSeatMixin {
             return;
         }
 
-        // 只接管"遥控本模组飞机"的情形，其余一切照旧
-        ItemStack stack = player.getMainHandItem();
-        if (!stack.is(ModItems.MONITOR.get())) {
-            return;
-        }
-        var tag = stack.getOrCreateTag();
-        if (!tag.getBoolean("Using") || !tag.getBoolean("Linked")) {
-            return;
-        }
-        var drone = EntityFindUtil.findDrone(player.level(), tag.getString("LinkedDrone"));
-        if (!(drone instanceof AbstractRemotePilotDrone aircraft)) {
+        AbstractRemotePilotDrone aircraft = RemotePilotHelper.remoteAircraft(player);
+        if (aircraft == null) {
             return;
         }
 

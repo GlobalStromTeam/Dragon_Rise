@@ -17,6 +17,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+/**
+ * 保留非地面载具（飞机/直升机/船等）的龙之崛起引擎启动进度条。
+ * 地面载具统一 HUD 改造已迁移至 sbw_addition。
+ */
 @Mixin(value = VehicleHudOverlay.class, remap = false)
 public abstract class VehicleEngineHudMixin {
     @Unique private static final int DRAGONRISE_ENGINE_X = 84;

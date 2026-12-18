@@ -19,7 +19,27 @@
 						{"origin": [4.5, 10, -5], "size": [4, 7, 14], "uv": [28, 0]},
 						{"origin": [-8.5, 10, -5], "size": [4, 7, 14], "uv": [28, 21]}
 					]
-				}
+				},
+				{"name": "seat_1", "pivot": [0, 18.0, -27.2], "parent": "bb_main"},
+				{"name": "driver_camera", "pivot": [0, 44.0, -35.0], "parent": "bb_main"},
+				{"name": "driver_3p_camera", "pivot": [0, 44.0, 224], "parent": "bb_main"},
+				{"name": "dismount_1", "pivot": [25.6, 8.0, -60.8], "parent": "bb_main"},
+				{"name": "eject_1", "pivot": [0, 67.2, -59.2], "parent": "bb_main", "rotation": [-90, 0, 0]},
+				{"name": "muzzle_0_0_0", "pivot": [-10.0, 26.0, 0], "parent": "bb_main"},
+				{"name": "direction", "pivot": [0, 0, 0], "parent": "bb_main", "rotation": [1.14576, 0.0, 0]},
+				{"name": "spacebag_direction", "pivot": [0, 0, 0], "parent": "bb_main", "rotation": [1.71836, 0.0, 0]},
+				{"name": "muzzle_1_0_0", "pivot": [-41.6, 16.48, -67.36], "parent": "bb_main"},
+				{"name": "muzzle_1_0_1", "pivot": [41.6, 16.48, -67.36], "parent": "bb_main"},
+				{"name": "spacebag_direction_", "pivot": [0, 0, 0], "parent": "bb_main", "rotation": [-0.0, 0.13958, 0]},
+				{"name": "spacebag_direction__", "pivot": [0, 0, 0], "parent": "bb_main", "rotation": [-0.0, -0.13958, 0]},
+				{"name": "shoot_hud_1_0", "pivot": [0, 25.264, -2.048], "parent": "bb_main"},
+				{"name": "spacebag_direction___", "pivot": [0, 0, 0], "parent": "bb_main", "rotation": [1.71836, 0.0, 0]},
+				{"name": "muzzle_2_0_0", "pivot": [-25.6, 16.48, -67.36], "parent": "bb_main"},
+				{"name": "muzzle_2_0_1", "pivot": [25.6, 16.48, -67.36], "parent": "bb_main"},
+				{"name": "shoot_hud_2_0", "pivot": [0, 18.75, -1.0], "parent": "bb_main"},
+				{"name": "muzzle_3_0_0", "pivot": [51.84, 16.48, -67.36], "parent": "bb_main"},
+				{"name": "muzzle_3_0_1", "pivot": [-51.84, 16.48, -67.36], "parent": "bb_main"},
+				{"name": "shoot_hud_3_0", "pivot": [0, 17.0, -90.0], "parent": "bb_main"}
 			]
 		}
 	]

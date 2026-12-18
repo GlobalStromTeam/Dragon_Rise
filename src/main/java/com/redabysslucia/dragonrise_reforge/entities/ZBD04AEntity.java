@@ -1,5 +1,6 @@
 package com.redabysslucia.dragonrise_reforge.entities;
 
+import com.atsuishio.superbwarfare.api.physics.VehiclePhysicsApi;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -30,7 +31,7 @@ public class ZBD04AEntity extends VehicleEntity {
         @Override
         public void travel() {
                 super.travel();
-                if (!level().isClientSide && isInFluidType() && !onGround()) {
+                if (!level().isClientSide && !VehiclePhysicsApi.isManaged(this) && isInFluidType() && !onGround()) {
                         float power = entityData.get(VehicleEntity.POWER);
                         Vec3 viewVec = getViewVector(1f).normalize();
                         setDeltaMovement(getDeltaMovement().add(viewVec.scale(power * 0.004)));

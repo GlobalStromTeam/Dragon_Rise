@@ -4900,7 +4900,14 @@
 					]
 				},
 				{"name":"flare_ba10_cannon_0","parent":"barrel","pivot":[0.35518,37.89471,-12.87936]},
-				{"name":"flare_ba10_machine_gun_0","parent":"barrel","pivot":[-4.32314,37.40669,7.00141]}
+				{"name":"flare_ba10_machine_gun_0","parent":"barrel","pivot":[-4.32314,37.40669,7.00141]},
+				{"name": "seat_1", "pivot": [4.41692, 12.44524, 9.45961], "parent": "turret"},
+				{"name": "driver_camera", "pivot": [4.41692, 38.04524, 9.45961], "parent": "seat_1"},
+				{"name": "dismount_roof", "pivot": [0.44892, 75.14924, 24.11561], "parent": "turret"},
+				{"name": "muzzle_0_0_0", "pivot": [0.355176, 37.89471, -12.87936], "parent": "barrel"},
+				{"name": "muzzle_1_0_0", "pivot": [-4.323144, 37.406694, 7.001408], "parent": "barrel"},
+				{"name": "direction", "pivot": [0.19972, 38.44775, 12.75688], "parent": "barrel", "rotation": [-0.0, 0.0, 0]},
+        {"name": "dismount_rear", "parent": "turret", "pivot": [0.0, 8.0, 63.509742]}
 			]
 		}
 	]

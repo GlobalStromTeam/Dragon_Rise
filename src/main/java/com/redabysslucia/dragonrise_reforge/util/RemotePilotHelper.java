@@ -1,13 +1,8 @@
 package com.redabysslucia.dragonrise_reforge.util;
 
-import com.atsuishio.superbwarfare.init.ModItems;
-import com.atsuishio.superbwarfare.item.misc.MonitorItem;
-import com.atsuishio.superbwarfare.tools.EntityFindUtil;
 import com.redabysslucia.dragonrise_reforge.entities.AbstractRemotePilotDrone;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 import java.util.HashMap;
@@ -54,17 +49,8 @@ public final class RemotePilotHelper {
     }
 
     private static AbstractRemotePilotDrone resolve(Player player) {
-        // 热路径：不能用 getOrCreateTag 给物品凭空造 NBT
-        ItemStack stack = player.getMainHandItem();
-        if (!stack.is(ModItems.MONITOR.get())) {
-            return null;
-        }
-        CompoundTag tag = stack.getTag();
-        if (tag == null || !tag.getBoolean(MonitorItem.USING) || !tag.getBoolean(MonitorItem.LINKED)) {
-            return null;
-        }
-        var drone = EntityFindUtil.findDrone(player.level(), tag.getString(MonitorItem.LINKED_DRONE));
-        return drone instanceof AbstractRemotePilotDrone aircraft ? aircraft : null;
+        Entity ridden = player.getVehicle();
+        return ridden instanceof AbstractRemotePilotDrone aircraft ? aircraft : null;
     }
 
     /**
@@ -109,7 +95,7 @@ public final class RemotePilotHelper {
             return false;
         }
         String linked = tag.getString(
-                com.atsuishio.superbwarfare.item.misc.MonitorItem.LINKED_DRONE);
+                com.redabysslucia.dragonrise_reforge.util.R6DroneMonitorHelper.LINKED_DRONE);
         return !linked.isEmpty() && linked.equals(drone.getStringUUID());
     }
 

@@ -23,7 +23,7 @@
 				{
 					"name": "body",
 					"parent": "main3",
-					"pivot": [-21.08032, 11.78503, 10.06962]
+					"pivot": [0, 0, 0]
 				},
 				{
 					"name": "mainbody",
@@ -1217,7 +1217,7 @@
 				{
 					"name": "wheelR",
 					"parent": "mainbody",
-					"pivot": [-20.94167, 6, 15],
+					"pivot": [0, 0, 0],
 					"cubes": [
 						{
 							"origin": [-21.75, 3.51472, 10],
@@ -1420,7 +1420,7 @@
 				{
 					"name": "wheelL",
 					"parent": "mainbody",
-					"pivot": [0, 6, 15],
+					"pivot": [0, 0, 0],
 					"cubes": [
 						{
 							"origin": [-0.75, 3.51472, 10],
@@ -2523,7 +2523,13 @@
 							}
 						}
 					]
-				}
+				},
+				{"name": "seat_1", "pivot": [-21.08032, 18.82883, 12.07222], "parent": "motor"},
+				{"name": "driver_camera", "pivot": [-21.08032, 44.42883, 12.07222], "parent": "seat_1"},
+				{"name": "dismount_roof", "pivot": [-21.08032, 38.107398, 10.06962], "parent": "motor"},
+				{"name": "seat_2", "pivot": [-32.92412, 13.03363, 24.61642], "parent": "motor"},
+				{"name": "passenger_2_camera", "pivot": [-32.92412, 38.63363, 24.61642], "parent": "seat_2"},
+        {"name": "dismount_side_right", "parent": "motor", "pivot": [-39.25, 8.0, 0.0]}
 			]
 		}
 	]

@@ -214,7 +214,7 @@ public class AmmoSupplyStationEntity extends VehicleEntity {
     private boolean checkVehicleDamage() {
         for (Map.Entry<UUID, Float> entry : trackedVehicleHealth.entrySet()) {
             VehicleEntity vehicle = findTrackedVehicle(entry.getKey());
-            if (vehicle == null || !vehicle.isAlive()) {
+            if (vehicle == null || !vehicle.isAlive() || AmmoRackSupplyCompat.isCookOffActive(vehicle)) {
                 return true;
             }
             if (vehicle.getHealth() < entry.getValue()) {
@@ -281,6 +281,7 @@ public class AmmoSupplyStationEntity extends VehicleEntity {
         return this.level().getEntitiesOfClass(
                 VehicleEntity.class, searchBox,
                 v -> v.isAlive()
+                    && !AmmoRackSupplyCompat.isCookOffActive(v)
                     && v.distanceToSqr(this) <= range * range
                     && v.getPassengers().stream().anyMatch(p -> p instanceof Player)
         );
@@ -325,7 +326,8 @@ public class AmmoSupplyStationEntity extends VehicleEntity {
             healPercent = config.defaultRule.healPercent;
         }
         if (healPercent <= 0f) return false;
-        return vehicle.getHealth() < vehicle.getMaxHealth();
+        return vehicle.getHealth() < vehicle.getMaxHealth()
+                || AmmoRackSupplyCompat.needsSupplyRepair(vehicle);
     }
 
     private boolean vehicleNeedsBonusItem(VehicleEntity vehicle) {
@@ -427,6 +429,10 @@ public class AmmoSupplyStationEntity extends VehicleEntity {
             healPercent = config.defaultRule.healPercent;
         }
         if (healPercent <= 0f) return;
+        if (AmmoRackSupplyCompat.isCookOffActive(vehicle)) return;
+
+        // 同步按 healPercent 百分比修复弹药架血量（即使整车已满血，只要弹药架受损也会修复）
+        AmmoRackSupplyCompat.repairByPercent(vehicle, healPercent);
 
         float maxHealth = vehicle.getMaxHealth();
         float currentHealth = vehicle.getHealth();
@@ -710,5 +716,60 @@ public class AmmoSupplyStationEntity extends VehicleEntity {
         compound.putInt("TickCounter", tickCounter);
         compound.putInt("ChargeTick", chargeTick);
         compound.putInt("ChargeCooldown", chargeCooldown);
+    }
+
+    /**
+     * 对 sbw_addition 弹药架管理器的零硬依赖软反射桥接：
+     * <ul>
+     *   <li>弹药架爆燃期间禁止补给站充能/修血/补弹；</li>
+     *   <li>未爆燃且弹药架受损时，纳入补给站维修触发条件并按 healPercent 同步修复。</li>
+     * </ul>
+     */
+    private static final class AmmoRackSupplyCompat {
+        private static boolean probed;
+        private static java.lang.reflect.Method isCookOffMethod;
+        private static java.lang.reflect.Method needsRepairMethod;
+        private static java.lang.reflect.Method repairByPercentMethod;
+
+        private static void probe() {
+            if (probed) return;
+            probed = true;
+            try {
+                Class<?> cls = Class.forName("LOL_141.sbw_addition.combat.AmmoRackManager");
+                isCookOffMethod = cls.getMethod("isCookOffActive", Entity.class);
+                needsRepairMethod = cls.getMethod("needsSupplyRepair", Entity.class);
+                repairByPercentMethod = cls.getMethod("repairByPercent", Entity.class, float.class);
+            } catch (Throwable ignored) {
+            }
+        }
+
+        static boolean isCookOffActive(VehicleEntity v) {
+            probe();
+            if (isCookOffMethod == null || v == null) return false;
+            try {
+                return Boolean.TRUE.equals(isCookOffMethod.invoke(null, v));
+            } catch (Throwable ignored) {
+                return false;
+            }
+        }
+
+        static boolean needsSupplyRepair(VehicleEntity v) {
+            probe();
+            if (needsRepairMethod == null || v == null) return false;
+            try {
+                return Boolean.TRUE.equals(needsRepairMethod.invoke(null, v));
+            } catch (Throwable ignored) {
+                return false;
+            }
+        }
+
+        static void repairByPercent(VehicleEntity v, float healPercent) {
+            probe();
+            if (repairByPercentMethod == null || v == null) return;
+            try {
+                repairByPercentMethod.invoke(null, v, healPercent);
+            } catch (Throwable ignored) {
+            }
+        }
     }
 }

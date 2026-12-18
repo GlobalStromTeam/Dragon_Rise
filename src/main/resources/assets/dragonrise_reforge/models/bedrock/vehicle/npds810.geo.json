@@ -3997,7 +3997,11 @@
 				{
 					"name": "bone2",
 					"pivot": [1, 27.325, 3.1]
-				}
+				},
+				{"name": "seat_1", "pivot": [1.0186, 19, 3], "parent": "turret"},
+				{"name": "driver_camera", "pivot": [1.0186, 51.0691, -14.7367], "parent": "turret"},
+				{"name": "dismount_roof", "pivot": [1.0186, 35, 3], "parent": "turret"},
+				{"name": "muzzle_0_0_0", "pivot": [2.890976, 36.980648, -96.696496], "parent": "barrel"}
 			]
 		}
 	]

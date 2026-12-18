@@ -48,7 +48,7 @@ public class ClientEventHandlerRadarLowAltLockMixin {
 
         Object projectile = data.get(GunProp.PROJECTILE);
         if (!(projectile instanceof ProjectileInfo info)) return;
-        if (!RADAR_MISSILES.contains(info.getItemId())) return;
+        if (!RADAR_MISSILES.contains(info.itemId)) return;
 
         // 计算候选目标离地高度（WORLD_SURFACE 高度图）
         var level = Minecraft.getInstance().level;

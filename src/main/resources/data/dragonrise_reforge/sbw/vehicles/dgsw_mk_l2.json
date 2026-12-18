@@ -1,6 +1,4 @@
 {
-  "Animation": "dragonrise_reforge:animations/bedrock/vehicle/dgsw_mk_l2.animation.json",
-  "ID": "dragonrise_reforge:dgsw_mk_l2",
   "MaxHealth": 60,
   "MaxEnergy": 20000,
   "Mass": 0.6,
@@ -15,44 +13,18 @@
     "CameraFollowBarrel": true,
     "ThirdPersonHud": true
   },
-  "Type": "Drone",
+  "Type": "RC",
+  "EngineType": "Drone",
   "HudType": "@Aircraft",
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/dgsw_mk_l2_icon.png",
   "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/cn_aircraft.png",
-  "ThirdPersonCameraPos": [
-    0,
-    1.2,
-    3
-  ],
   "UsePassengerCreativeAmmoBox": true,
-  "BarrelPos": [
-    0.0189,
-    0.9685,
-    0.7247
-  ],
-  "TurretPitchRange": [
-    -60,
-    0
-  ],
-  "TurretTurnSpeed": [
-    6,
-    12
-  ],
-  "TurretYawRange": [
-    0,
-    0
-  ],
-  "TurretControllerIndex": 0,
   "Seats": [
     {
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
       "IsEnclosed": true,
       "HidePassenger": true,
-      "Transform": "Vehicle",
-      "Position": [
-        0,
-        0.97,
-        0.3
-      ],
+      "Position": "seat_1",
       "CanRotateHead": false,
       "Sensitivity": [
         0,
@@ -60,32 +32,21 @@
         0
       ],
       "CameraPos": {
-        "Transform": "Barrel",
-        "Position": [
-          0,
-          0.02,
-          0.88
-        ],
-        "UseFixedCameraPos": true,
-        "UseAircraftCamera": true,
-        "AircraftCameraPos": [
-          0,
-          2.75,
-          -14
-        ]
+        "Position": "driver_camera",
+        "ThirdPersonPosition": "driver_3p_camera"
       },
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [
-          0,
-          0.9,
-          0
-        ],
+        "Position": "dismount_1",
         "CanEject": false
       },
       "Weapons": [
         "Cannon",
         "Grenade"
+      ],
+      "ThirdPersonCameraPos": [
+        0,
+        1.2,
+        3
       ]
     }
   ],
@@ -102,9 +63,7 @@
       "ExplosionRadius": 2,
       "HeatPerShoot": 4,
       "NaturalCooldown": 1,
-      "RecoilTime": 31,
       "RecoilForce": 0.62,
-      "ShootAnimationTime": 3,
       "Spread": 1,
       "ProjectileLife": 40,
       "Crosshair": "@AirCraftCommon",
@@ -120,8 +79,12 @@
       },
       "SoundRadius": 24,
       "AmmoType": [
-        "superbwarfare:small_shell_ap",
         {
+          "Ammo": "superbwarfare:small_shell_ap",
+          "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_ap.png"
+        },
+        {
+          "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_he.png",
           "Ammo": "superbwarfare:small_shell_he",
           "Override": {
             "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_he.png",
@@ -133,6 +96,7 @@
           }
         },
         {
+          "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_gs.png",
           "Ammo": "superbwarfare:small_shell_gs",
           "Override": {
             "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm_gs.png",
@@ -151,19 +115,16 @@
         }
       ],
       "ShootPos": {
-        "Transform": "Barrel",
         "Positions": [
-          [
-            0,
-            -1.14,
-            2.3631
-          ]
+          "muzzle_0_0_0"
         ],
         "Directions": [
-          "Barrel"
+          "Default"
         ],
-        "ShootDirectionForHud": "Barrel"
-      }
+        "ShootDirectionForHud": "Default"
+      },
+      "HasMuzzleFlash": true,
+      "MuzzleFlashSize": 2.75
     },
     "Grenade": {
       "DefaultFireMode": "Auto",
@@ -180,9 +141,7 @@
       "ExplosionRadius": 5,
       "HeatPerShoot": 6,
       "NaturalCooldown": 1,
-      "RecoilTime": 31,
       "RecoilForce": 1.62,
-      "ShootAnimationTime": 3,
       "Spread": 1.2,
       "Crosshair": "@VehicleCommonGun",
       "CrosshairColor": "0xFFC700",
@@ -198,35 +157,17 @@
       "AmmoType": "superbwarfare:grenade_40mm",
       "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/grenade.png",
       "ShootPos": {
-        "Transform": "Barrel",
         "Positions": [
-          [
-            0,
-            -1.14,
-            2.3631
-          ]
+          "muzzle_1_0_0"
         ],
         "Directions": [
-          "Barrel"
+          "Default"
         ],
-        "ShootDirectionForHud": "Barrel"
+        "ShootDirectionForHud": "Default"
       }
     }
   },
   "OBB": [
-    {
-      "Part": "Collision",
-      "Size": [
-        1.4187,
-        0.9685,
-        1.989
-      ],
-      "Position": [
-        0,
-        0.9685,
-        0.472
-      ]
-    },
     {
       "Size": [
         1.4594,
@@ -300,16 +241,6 @@
         0.93,
         0.45
       ]
-    }
-  ],
-  "Model": {
-    "Model": "dragonrise_reforge:models/bedrock/vehicle/dgsw_mk_l2.geo.json",
-    "Texture": "dragonrise_reforge:textures/entity/dgsw_mk_l2.png"
-  },
-  "Models": [
-    {
-      "Model": "dragonrise_reforge:models/bedrock/vehicle/dgsw_mk_l2.geo.json",
-      "Texture": "dragonrise_reforge:textures/entity/dgsw_mk_l2.png"
     }
   ]
 }

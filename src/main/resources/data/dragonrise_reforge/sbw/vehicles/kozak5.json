@@ -1,5 +1,28 @@
 {
-  "ID": "dragonrise_reforge:kozak5",
+  "Physics": {
+    "Transmission": {
+      "DriveKind": "Wheeled",
+      "IdleRpm": 700,
+      "PeakTorqueRpm": 1600,
+      "RedlineRpm": 2800,
+      "ForwardGears": [4.88838, 2.749714, 1.543699, 1.313296, 0.999896, 0.84],
+      "ReverseGears": [1.8],
+      "MaxForwardSpeedMps": 15,
+      "MaxReverseSpeedMps": 7,
+      "MaxBrakeDecelMps2": 9,
+      "ShiftDurationSeconds": 0.6,
+      "ShiftUpRpmRatio": 0.9,
+      "ShiftDownRpmRatio": 0.4,
+      "ShiftCooldownSeconds": 0.3
+    },
+    "LinearDamping": 0.00027,
+    "WheelAcceleration": 1.521306316,
+    "BulletRamps": {
+      "MaxRun": 3.0,
+      "RunPerRise": 2.0,
+      "MaxClimb": 3.0
+    }
+  , "RecoilScale": 1500.0},
   "Type": "APC",
   "HudType": "@Land",
   "EngineType": "Wheel",
@@ -7,24 +30,17 @@
   "MaxEnergy": 5000000,
   "Mass": 8,
   "UpStep": 1.5,
-  "RotateOffsetHeight": 1,
-  "InertiaRotateRate": 1.1,
-  "ThirdPersonCameraPos": [0,2.6,7.5],
   "EngineSound": "dragonrise_reforge:wheel_loop1",
   "HornSound": "superbwarfare:truck_horn",
   "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/ukr_land.png",
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/kozak5_icon.png",
   "VehicleContainerType": "Medium",
-  "TurretControllerIndex": 1,
-  "TurretTurnSpeed": [3.6,3.2],
-  "TurretYawRange": [-180,180],
-  "TurretPitchRange": [-10,45],
   "EngineInfo": {
     "Buoyancy": 0,
     "EnergyCostRate": 64,
     "WheelRotSpeed": 1.25,
     "WheelDifferential": -0.3,
-    "MaxForwardSpeedRate": 1,
+    "MaxForwardSpeedRate": 0.75,
     "MaxBackwardSpeedRate": 0.35,
     "Increment": 0.015,
     "Decrement": 0.02,
@@ -42,11 +58,9 @@
       "Damage": 80,
       "BypassesArmor": 0.6,
       "Velocity": 25,
-      "RecoilTime": 16,
-      "RecoilForce": 0.05,
+      "RecoilForce": 0.053333,
       "HeatPerShoot": 5,
       "NaturalCooldown": 2,
-      "ShootAnimationTime": 1,
       "AmmoType": "@HeavyAmmo",
       "Crosshair": "@VehicleCommonGun",
       "CrosshairColor": "0x66FF00",
@@ -60,60 +74,131 @@
       },
       "SoundRadius": 16,
       "ShootPos": {
-        "Transform": "Barrel",
         "Positions": [
-          [-0.036,0.225,1.265]
+          "muzzle_0_0_0"
         ],
         "Directions": [
-          "Barrel"
+          "Barrel:main"
         ]
-      }
+      },
+      "HasMuzzleFlash": true,
+      "MuzzleFlashSize": 1.25
     }
   },
   "Seats": [
     {
       "IsEnclosed": false,
-      "Transform": "Vehicle",
-      "Position": [0.616,0.644,-0.114],
+      "Position": "seat_1",
       "MinPitch": -10,
       "MaxPitch": 45,
-      "Sensitivity": [0.52,0.75,0.9]
+      "Sensitivity": [
+        0.52,
+        0.75,
+        0.9
+      ],
+      "ThirdPersonCameraPos": [
+        0,
+        2.6,
+        7.5
+      ],
+      "CameraPos": {
+        "Position": "driver_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_rear"
+      }
     },
     {
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
       "IsEnclosed": false,
-      "Transform": "Vehicle",
-      "Position": [-0.009,1.894,-1.364],
+      "Position": "seat_2",
       "MinPitch": -20,
       "MaxPitch": 50,
       "MinYaw": -30,
       "MaxYaw": 30,
       "Weapons": [
         "MachineGun"
-      ]
+      ],
+      "Turrets": [
+        "main"
+      ],
+      "ThirdPersonCameraPos": [
+        0,
+        2.6,
+        7.5
+      ],
+      "CameraPos": {
+        "Position": "passenger_2_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_rear"
+      }
     },
     {
       "IsEnclosed": false,
-      "Transform": "Vehicle",
-      "Position": [-0.616,0.644,-0.114],
+      "Position": "seat_3",
       "MinPitch": -10,
       "MaxPitch": 45,
-      "Sensitivity": [0.52,0.75,0.9]
+      "Sensitivity": [
+        0.52,
+        0.75,
+        0.9
+      ],
+      "ThirdPersonCameraPos": [
+        0,
+        2.6,
+        7.5
+      ],
+      "CameraPos": {
+        "Position": "passenger_3_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_rear"
+      }
     },
     {
       "IsEnclosed": false,
-      "Transform": "Vehicle",
-      "Position": [-0.616,0.644,-1.551],
+      "Position": "seat_4",
       "MinPitch": -10,
       "MaxPitch": 45,
-      "Sensitivity": [0.52,0.75,0.9]
+      "Sensitivity": [
+        0.52,
+        0.75,
+        0.9
+      ],
+      "ThirdPersonCameraPos": [
+        0,
+        2.6,
+        7.5
+      ],
+      "CameraPos": {
+        "Position": "passenger_4_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_rear"
+      }
     },
     {
       "IsEnclosed": false,
-      "Transform": "Vehicle",
-      "Position": [0.616,0.644,-1.489],
+      "Position": "seat_5",
       "MinPitch": -10,
       "MaxPitch": 45,
-      "Sensitivity": [0.52,0.75,0.9]
+      "Sensitivity": [
+        0.52,
+        0.75,
+        0.9
+      ],
+      "ThirdPersonCameraPos": [
+        0,
+        2.6,
+        7.5
+      ],
+      "CameraPos": {
+        "Position": "passenger_5_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_rear"
+      }
     }
   ],
   "DamageModifiers": [
@@ -143,108 +228,271 @@
     "$entity.getSourceAngle(source, 0.05) * damage"
   ],
   "DestroyInfo": {
-    "ParticleType": "Huge",
     "ExplosionDamage": 60,
     "ExplosionRadius": 6
   },
-  "Models": [
-    {
-      "Model": "dragonrise_reforge:models/bedrock/vehicle/kozak5.geo.json",
-      "Texture": "dragonrise_reforge:textures/entity/kozak5.png"
-    }
-  ],
-  "Model": {
-    "Model": "dragonrise_reforge:models/bedrock/vehicle/kozak5.geo.json",
-    "Texture": "dragonrise_reforge:textures/entity/kozak5.png"
-  },
-  "TurretPos": [0.037,2.956,-0.023],
-  "BarrelPos": [-0.002,-0.009,0.148],
   "OBB": [
     {
-      "Size": [1.296,0.999,2.444],
-      "Position": [0.037,2.312,-1.492]
+      "Size": [
+        1.296,
+        0.999,
+        2.444
+      ],
+      "Position": [
+        0.037,
+        2.312,
+        -1.492
+      ]
     },
     {
-      "Size": [0.78,0.483,0.072],
-      "Position": [0.004,3.034,-2.111]
+      "Size": [
+        0.78,
+        0.483,
+        0.072
+      ],
+      "Position": [
+        0.004,
+        3.034,
+        -2.111
+      ]
     },
     {
-      "Size": [0.059,0.432,0.588],
-      "Position": [0.726,2.982,-1.595]
+      "Size": [
+        0.059,
+        0.432,
+        0.588
+      ],
+      "Position": [
+        0.726,
+        2.982,
+        -1.595
+      ]
     },
     {
-      "Size": [0.059,0.432,0.33],
-      "Position": [0.51,2.982,-0.816],
-      "CustomRotate": [0.0,-45.0,0.0]
+      "Size": [
+        0.059,
+        0.432,
+        0.33
+      ],
+      "Position": [
+        0.51,
+        2.982,
+        -0.816
+      ],
+      "CustomRotate": [
+        0.0,
+        -45.0,
+        0.0
+      ]
     },
     {
-      "Size": [0.033,0.432,0.433],
-      "Position": [-0.502,2.982,-0.816],
-      "CustomRotate": [0.0,35.0,0.0]
+      "Size": [
+        0.033,
+        0.432,
+        0.433
+      ],
+      "Position": [
+        -0.502,
+        2.982,
+        -0.816
+      ],
+      "CustomRotate": [
+        0.0,
+        35.0,
+        0.0
+      ]
     },
     {
-      "Size": [0.059,0.432,0.588],
-      "Position": [-0.718,2.982,-1.595]
+      "Size": [
+        0.059,
+        0.432,
+        0.588
+      ],
+      "Position": [
+        -0.718,
+        2.982,
+        -1.595
+      ]
     },
     {
-      "Size": [1.362,1.315,3.182],
-      "Position": [0.004,1.303,-0.605],
-      "Part": "Collision"
-    },
-    {
-      "Size": [1.188,0.683,0.893],
-      "Position": [0.004,1.285,1.366],
+      "Size": [
+        1.188,
+        0.683,
+        0.893
+      ],
+      "Position": [
+        0.004,
+        1.285,
+        1.366
+      ],
       "Part": "MainEngine"
     },
     {
-      "Size": [0.2,0.548,0.561],
-      "Position": [1.182,0.577,1.444],
+      "Size": [
+        0.2,
+        0.548,
+        0.561
+      ],
+      "Position": [
+        1.182,
+        0.548,
+        1.444
+      ],
       "Part": "WheelLeft"
     },
     {
-      "Size": [0.2,0.548,0.561],
-      "Position": [-1.174,0.577,1.444],
+      "Size": [
+        0.2,
+        0.548,
+        0.561
+      ],
+      "Position": [
+        -1.174,
+        0.548,
+        1.444
+      ],
       "Part": "WheelRight"
     },
     {
-      "Size": [0.2,0.548,0.561],
-      "Position": [-1.174,0.577,-2.733],
+      "Size": [
+        0.2,
+        0.548,
+        0.561
+      ],
+      "Position": [
+        -1.174,
+        0.548,
+        -2.733
+      ],
       "Part": "WheelRight"
     },
     {
-      "Size": [0.2,0.548,0.561],
-      "Position": [1.182,0.577,-2.733],
+      "Size": [
+        0.2,
+        0.548,
+        0.561
+      ],
+      "Position": [
+        1.182,
+        0.548,
+        -2.733
+      ],
       "Part": "WheelLeft"
     },
     {
-      "Size": [0.226,0.409,0.046],
-      "Position": [-0.347,0.024,-0.016],
-      "CustomRotate": [-15.0,0.0,0.0],
+      "Size": [
+        0.226,
+        0.409,
+        0.046
+      ],
+      "Position": [
+        -0.347,
+        0.024,
+        -0.016
+      ],
+      "CustomRotate": [
+        -15.0,
+        0.0,
+        0.0
+      ],
       "Part": "Turret",
       "Transform": "Turret",
-      "Rotation": "Turret"
+      "Rotation": "Turret",
+      "Turret": "main"
     },
     {
-      "Size": [0.226,0.409,0.046],
-      "Position": [0.28,0.024,-0.016],
-      "CustomRotate": [-15.0,0.0,0.0],
+      "Size": [
+        0.226,
+        0.409,
+        0.046
+      ],
+      "Position": [
+        0.28,
+        0.024,
+        -0.016
+      ],
+      "CustomRotate": [
+        -15.0,
+        0.0,
+        0.0
+      ],
       "Part": "Turret",
       "Transform": "Turret",
-      "Rotation": "Turret"
+      "Rotation": "Turret",
+      "Turret": "main"
     },
     {
-      "Size": [0.123,0.177,0.046],
-      "Position": [-0.029,-0.175,0.037],
-      "CustomRotate": [-15.0,0.0,0.0],
+      "Size": [
+        0.123,
+        0.177,
+        0.046
+      ],
+      "Position": [
+        -0.029,
+        -0.175,
+        0.037
+      ],
+      "CustomRotate": [
+        -15.0,
+        0.0,
+        0.0
+      ],
       "Part": "Turret",
       "Transform": "Turret",
-      "Rotation": "Turret"
+      "Rotation": "Turret",
+      "Turret": "main"
+    },
+    {
+      "Bone": "obb_barrel",
+      "Part": "Turret",
+      "Turret": "main"
     }
   ],
   "TerrainCompat": [
-    [1.1821,0,-2.733],
-    [-1.1741,0,-2.733],
-    [1.1821,0,1.4436],
-    [-1.1741,0,1.4436]
-  ]
+    [
+      1.1821,
+      0,
+      -2.733
+    ],
+    [
+      -1.1741,
+      0,
+      -2.733
+    ],
+    [
+      1.1821,
+      0,
+      1.4436
+    ],
+    [
+      -1.1741,
+      0,
+      1.4436
+    ]
+  ],
+  "Turrets": [
+    {
+      "Id": "main",
+      "YawBone": "turret",
+      "PitchBone": "barrel",
+      "TurnSpeed": [
+        3.6,
+        3.2
+      ],
+      "BarrelPitchRange": [
+        -10,
+        45
+      ],
+      "TurretYawRange": [
+        -180,
+        180
+      ]
+    }
+  ],
+  "PartHealth": {
+    "LeftWheel": 50,
+    "RightWheel": 50,
+    "MainEngine": 80,
+    "SubEngine": 80
+  }
 }

@@ -1,135 +1,249 @@
 {
-  "ID": "dragonrise_reforge:ch53e",
   "MaxHealth": 420,
   "MaxEnergy": 10000000,
-  "TurretPos": [0,0.625,2.09],
-  "TurretTurnSpeed": [15,15],
-  "TurretPitchRange": [-40,10],
-  "BarrelPos": [0,-0.14,0],
-  "TurretControllerIndex": 1,
   "OBB": [
     {
-      "Size": [2.004,2.012,10.169],
-      "Position": [-0.016,3.106,2.332]
+      "Size": [
+        2.004,
+        2.012,
+        10.169
+      ],
+      "Position": [
+        -0.016,
+        3.106,
+        2.332
+      ]
     },
     {
-      "Size": [1.161,1.074,6.981],
-      "Position": [0.188,4.919,-11.106]
+      "Size": [
+        1.161,
+        1.074,
+        6.981
+      ],
+      "Position": [
+        0.188,
+        4.919,
+        -11.106
+      ]
     },
     {
-      "Size": [0.629,3.231,1.419],
-      "Position": [0.266,7.309,-18.047],
-      "CustomRotate": [-35.0,0.0,0.0]
+      "Size": [
+        0.629,
+        3.231,
+        1.419
+      ],
+      "Position": [
+        0.266,
+        7.309,
+        -18.047
+      ],
+      "CustomRotate": [
+        -35.0,
+        0.0,
+        0.0
+      ]
     },
     {
-      "Size": [2.451,5.039,16.991],
-      "Position": [0.031,5.034,-4.006],
-      "Part": "Collision"
-    },
-    {
-      "Size": [2.814,1.226,6.51],
-      "Position": [0.0,5.578,1.752],
+      "Size": [
+        2.814,
+        1.226,
+        6.51
+      ],
+      "Position": [
+        0.0,
+        5.578,
+        1.752
+      ],
       "Part": "MainEngine"
     }
   ],
   "Seats": [
     {
-      "Transform": "Vehicle",
-      "Position": [1.038,2.524,10.088],
-      "Sensitivity": [0,0,0],
+      "Position": "seat_1",
+      "Sensitivity": [
+        0,
+        0,
+        0
+      ],
       "CameraPos": {
-        "Transform": "Vehicle",
-        "UseAircraftCamera": true,
-        "AircraftCameraPos": [-5.7,5.25,-22.5]
+        "Position": "driver_camera",
+        "ThirdPersonPosition": "driver_3p_camera"
       },
       "CanRotateHead": false,
       "Weapons": [
         "Rocket"
       ],
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [-3.75,0.75,3.75]
+        "Position": "dismount_1"
       },
-      "HasThermalImaging": true
+      "HasThermalImaging": true,
+      "ThirdPersonCameraPos": [
+        4.05,
+        6.0,
+        18.0
+      ]
     },
     {
-      "Transform": "Vehicle",
-      "Position": [-1.037,2.524,10.088],
-      "Sensitivity": [0.59,0.8,0.9],
+      "Position": "seat_2",
+      "Sensitivity": [
+        0.59,
+        0.8,
+        0.9
+      ],
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [-3.75,0.45,5.34375]
+        "Position": "dismount_2"
+      },
+      "Turrets": [
+        "main"
+      ],
+      "ThirdPersonCameraPos": [
+        4.05,
+        6.0,
+        18.0
+      ],
+      "CameraPos": {
+        "Position": "passenger_2_camera"
       }
     },
     {
-      "Transform": "Vehicle",
-      "Position": [2.22,1.897,-2.987],
-      "Sensitivity": [0.59,0.8,0.9],
+      "Position": "seat_3",
+      "Sensitivity": [
+        0.59,
+        0.8,
+        0.9
+      ],
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [-3.75,0.45,5.34375]
+        "Position": "dismount_3"
       },
-      "Orientation": 90.0
+      "ThirdPersonCameraPos": [
+        4.05,
+        6.0,
+        18.0
+      ],
+      "CameraPos": {
+        "Position": "passenger_3_camera",
+        "Direction": "Bone"
+      }
     },
     {
-      "Transform": "Vehicle",
-      "Position": [-2.22,1.897,-2.987],
-      "Sensitivity": [0.59,0.8,0.9],
+      "Position": "seat_4",
+      "Sensitivity": [
+        0.59,
+        0.8,
+        0.9
+      ],
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [-3.75,0.45,5.34375]
+        "Position": "dismount_4"
       },
-      "Orientation": -90.0
+      "ThirdPersonCameraPos": [
+        4.05,
+        6.0,
+        18.0
+      ],
+      "CameraPos": {
+        "Position": "passenger_4_camera",
+        "Direction": "Bone"
+      }
     },
     {
-      "Transform": "Vehicle",
-      "Position": [2.22,1.897,-2.987],
-      "Sensitivity": [0.59,0.8,0.9],
+      "Position": "seat_5",
+      "Sensitivity": [
+        0.59,
+        0.8,
+        0.9
+      ],
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [-3.75,0.45,5.34375]
+        "Position": "dismount_5"
       },
-      "Orientation": 90.0
+      "ThirdPersonCameraPos": [
+        4.05,
+        6.0,
+        18.0
+      ],
+      "CameraPos": {
+        "Position": "passenger_5_camera",
+        "Direction": "Bone"
+      }
     },
     {
-      "Transform": "Vehicle",
-      "Position": [-2.22,1.897,-2.987],
-      "Sensitivity": [0.59,0.8,0.9],
+      "Position": "seat_6",
+      "Sensitivity": [
+        0.59,
+        0.8,
+        0.9
+      ],
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [-3.75,0.45,5.34375]
+        "Position": "dismount_6"
       },
-      "Orientation": -90.0
+      "ThirdPersonCameraPos": [
+        4.05,
+        6.0,
+        18.0
+      ],
+      "CameraPos": {
+        "Position": "passenger_6_camera",
+        "Direction": "Bone"
+      }
     },
     {
-      "Transform": "Vehicle",
-      "Position": [2.22,1.897,-2.987],
-      "Sensitivity": [0.59,0.8,0.9],
+      "Position": "seat_7",
+      "Sensitivity": [
+        0.59,
+        0.8,
+        0.9
+      ],
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [-3.75,0.45,5.34375]
+        "Position": "dismount_7"
       },
-      "Orientation": 90.0
+      "ThirdPersonCameraPos": [
+        4.05,
+        6.0,
+        18.0
+      ],
+      "CameraPos": {
+        "Position": "passenger_7_camera",
+        "Direction": "Bone"
+      }
     },
     {
-      "Transform": "Vehicle",
-      "Position": [-2.22,1.897,-2.987],
-      "Sensitivity": [0.59,0.8,0.9],
+      "Position": "seat_8",
+      "Sensitivity": [
+        0.59,
+        0.8,
+        0.9
+      ],
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [-3.75,0.45,5.34375]
+        "Position": "dismount_8"
       },
-      "Orientation": -90.0
+      "ThirdPersonCameraPos": [
+        4.05,
+        6.0,
+        18.0
+      ],
+      "CameraPos": {
+        "Position": "passenger_8_camera",
+        "Direction": "Bone"
+      }
     },
     {
-      "Transform": "Vehicle",
-      "Position": [2.22,1.897,-2.987],
-      "Sensitivity": [0.59,0.8,0.9],
+      "Position": "seat_9",
+      "Sensitivity": [
+        0.59,
+        0.8,
+        0.9
+      ],
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [-3.75,0.45,5.34375]
+        "Position": "dismount_9"
       },
-      "Orientation": 90.0
+      "ThirdPersonCameraPos": [
+        4.05,
+        6.0,
+        18.0
+      ],
+      "CameraPos": {
+        "Position": "passenger_9_camera",
+        "Direction": "Bone"
+      }
     }
   ],
   "Weapons": {
@@ -153,9 +267,7 @@
     "EngineSoundVolume": 2
   },
   "EngineSound": "superbwarfare:mi_28_engine",
-  "ThirdPersonCameraPos": [4.05,6.0,18.0],
   "UpStep": 1.1,
-  "RotateOffsetHeight": 1.8,
   "Mass": 14.0,
   "AllowFreeCam": true,
   "HasDecoy": true,
@@ -191,7 +303,6 @@
     "@#superbwarfare:aerial_bomb * 2"
   ],
   "DestroyInfo": {
-    "ParticleType": "Giant",
     "ExplosionDamage": 400,
     "ExplosionRadius": 14,
     "CrashPassengers": true
@@ -202,19 +313,35 @@
   "Type": "Helicopter",
   "HudType": "@Helicopter",
   "TerrainCompat": [
-    [-1.284,0,1.728],
-    [1.284,0,1.728],
-    [0,0,-11.1]
+    [
+      -1.284,
+      0,
+      1.728
+    ],
+    [
+      1.284,
+      0,
+      1.728
+    ],
+    [
+      0,
+      0,
+      -11.1
+    ]
   ],
-  "TerrainCompatRotateRate": 0,
-  "Models": [
+  "Turrets": [
     {
-      "Model": "dragonrise_reforge:models/bedrock/vehicle/ch53e.geo.json",
-      "Texture": "dragonrise_reforge:textures/entity/ch53e.png"
+      "Id": "main",
+      "YawBone": "turret",
+      "PitchBone": "barrel",
+      "TurnSpeed": [
+        15,
+        15
+      ],
+      "BarrelPitchRange": [
+        -40,
+        10
+      ]
     }
-  ],
-  "Model": {
-    "Model": "dragonrise_reforge:models/bedrock/vehicle/ch53e.geo.json",
-    "Texture": "dragonrise_reforge:textures/entity/ch53e.png"
-  }
+  ]
 }

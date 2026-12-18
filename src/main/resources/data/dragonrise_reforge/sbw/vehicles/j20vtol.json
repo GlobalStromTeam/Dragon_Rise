@@ -1,6 +1,4 @@
 {
-  "Animation":  "dragonrise_reforge:animations/bedrock/vehicle/j20vtol.animation.json",
-  "ID": "dragonrise_reforge:j20vtol",
   "MaxHealth": 350,
   "MaxEnergy": 10000000,
   "OBB": [
@@ -125,72 +123,36 @@
         2.15625,
         3.53125
       ]
-    },
-    {
-      "Part": "Collision",
-      "Size": [
-        1.65625,
-        1.250246,
-        8.5625
-      ],
-      "Position": [
-        0.0,
-        1.124754,
-        1.4375
-      ]
     }
   ],
-  "Seats": {
-    "IsEnclosed": true,
-    "Transform": "Vehicle",
-    "Position": [
-      0.0,
-      1.0,
-      6.483425
-    ],
-    "CanRotateHead": false,
-    "Sensitivity": [
-      0,
-      0,
-      0
-    ],
-    "CameraPos": {
-      "Transform": "Vehicle",
-      "Position": [
-        0.0,
-        2.605,
-        6.483425
-      ],
-      "UseFixedCameraPos": true,
-      "UseAircraftCamera": true,
-      "AircraftCameraPos": [
+  "Seats": [
+    {
+      "IsEnclosed": true,
+      "Position": "j20vtol_seat_1",
+      "CanRotateHead": false,
+      "Sensitivity": [
         0,
-        2.75,
-        -14
-      ]
-    },
-    "DismountInfo": {
-      "Transform": "Vehicle",
-      "Position": [
-        1.6,
-        0.5,
-        3.8
-      ],
-      "CanEject": true,
-      "EjectPosition": [
         0,
-        4.2,
-        3.7
+        0
       ],
-      "EjectDirection": "Up",
-      "EjectForce": 4
-    },
-    "Weapons": [
-      "Missile",
-      "Missile2"
-    ],
-    "HasThermalImaging": true
-  },
+      "CameraPos": {
+        "Position": "j20vtol_driver_camera",
+        "ThirdPersonPosition": "j20vtol_driver_3p_camera"
+      },
+      "DismountInfo": {
+        "Position": "j20vtol_dismount_1",
+        "CanEject": true,
+        "EjectPosition": "j20vtol_eject_1",
+        "EjectDirection": "j20vtol_eject_1",
+        "EjectForce": 4
+      },
+      "Weapons": [
+        "Missile",
+        "Missile2"
+      ],
+      "HasThermalImaging": true
+    }
+  ],
   "HudType": "@Aircraft",
   "Weapons": {
     "Missile": {
@@ -218,50 +180,30 @@
         "OnlyLockEntity": true
       },
       "ShootPos": {
-        "Transform": "Vehicle",
-        "ViewDirection": "Default",
-        "ShootPositionForHud": [
-          0,
-          1.0625,
-          5.625
-        ],
+        "ShootPositionForHud": "j20vtol_shoot_hud_0_0",
         "Positions": [
-          [
-            1.74385625,
-            1.43651875,
-            4.2063375
-          ],
-          [
-            -1.74385625,
-            1.43651875,
-            4.2063375
-          ],
-          [
-            1.74385625,
-            1.43651875,
-            4.2063375
-          ],
-          [
-            -1.74385625,
-            1.43651875,
-            4.2063375
-          ]
+          "j20vtol_muzzle_0_0_0",
+          "j20vtol_muzzle_0_0_1",
+          "j20vtol_muzzle_0_0_2",
+          "j20vtol_muzzle_0_0_3"
         ],
-        "BoundUpWithAmmoAmount": true
+        "BoundUpWithAmmoAmount": true,
+        "ShootDirectionForHud": "Default"
       },
       "SoundInfo": {
         "Fire1P": "superbwarfare:bomb_release",
         "Fire3P": "superbwarfare:bomb_release",
         "VehicleReload3p": "minecraft:intentionally_empty",
         "VehicleReloadSoundTime": 0,
-        "Change":  "dragonrise_reforge:change_weapon",
+        "Change": "dragonrise_reforge:change_weapon",
         "Locking": "superbwarfare:javelin_locking",
         "Locked": "superbwarfare:javelin_locking",
         "VehicleReload": "minecraft:intentionally_empty"
       },
       "CrosshairColor": "0xFFC700",
       "Crosshair": "@VehicleCommonSeekMissile",
-      "SoundRadius": 8
+      "SoundRadius": 8,
+      "HasMuzzleFlash": false
     },
     "Missile2": {
       "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_pl15.png",
@@ -289,55 +231,36 @@
       },
       "AmmoType": [
         {
+          "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_pl15.png",
           "Ammo": "superbwarfare:large_anti_ground_missile",
           "ShouldUnload": false
         }
       ],
       "ShootPos": {
-        "Transform": "Vehicle",
-        "ViewDirection": "Default",
-        "ShootPositionForHud": [
-          0,
-          1.53,
-          0
-        ],
+        "ShootPositionForHud": "j20vtol_shoot_hud_1_0",
         "Positions": [
-          [
-            0.981075,
-            1.1622125,
-            1.8364625
-          ],
-          [
-            0.481075,
-            1.1622125,
-            1.8364625
-          ],
-          [
-            -0.481075,
-            1.1622125,
-            1.8364625
-          ],
-          [
-            -0.981075,
-            1.1622125,
-            1.8364625
-          ]
+          "j20vtol_muzzle_1_0_0",
+          "j20vtol_muzzle_1_0_1",
+          "j20vtol_muzzle_1_0_2",
+          "j20vtol_muzzle_1_0_3"
         ],
-        "BoundUpWithAmmoAmount": true
+        "BoundUpWithAmmoAmount": true,
+        "ShootDirectionForHud": "Default"
       },
       "SoundInfo": {
         "Fire1P": "superbwarfare:bomb_release",
         "Fire3P": "superbwarfare:bomb_release",
         "VehicleReload3p": "minecraft:intentionally_empty",
         "VehicleReloadSoundTime": 0,
-        "Change":  "dragonrise_reforge:change_weapon",
+        "Change": "dragonrise_reforge:change_weapon",
         "Locking": "superbwarfare:missile_locking",
         "Locked": "superbwarfare:missile_locked",
         "VehicleReload": "minecraft:intentionally_empty"
       },
       "Crosshair": "@VehicleCommonSeekMissile",
       "CrosshairColor": "0x66FF00",
-      "SoundRadius": 8
+      "SoundRadius": 8,
+      "HasMuzzleFlash": false
     }
   },
   "UpStep": 1.1,
@@ -377,9 +300,7 @@
     "All - 7",
     "$entity.getSourceAngle(source, 0.25) * damage * (entity.getHealth() > 0.1 ? 0.4 : 0.05)"
   ],
-  "RotateOffsetHeight": 2.375,
   "DestroyInfo": {
-    "ParticleType": "Giant",
     "ExplosionDamage": 800,
     "ExplosionRadius": 16,
     "CrashPassengers": true
@@ -419,5 +340,9 @@
       -0.74
     ]
   ],
-  "EngineSound": "dragonrise_reforge:jet_engine"
+  "EngineSound": "dragonrise_reforge:jet_engine",
+  "GearAnimations": {
+    "Up": "animation.j20vtol.gear_up",
+    "Down": "animation.j20vtol.gear_down"
+  }
 }

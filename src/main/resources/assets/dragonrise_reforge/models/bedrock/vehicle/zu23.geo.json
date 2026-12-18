@@ -3407,7 +3407,45 @@
 					]
 				},
 				{"name":"flare_zu23_cannon_0","parent":"barrel","pivot":[2.56155,24.00005,-60.00003]},
-				{"name":"flare_zu23_cannon_1","parent":"barrel","pivot":[-2.56155,24.00005,-60.00003]}
+				{"name":"flare_zu23_cannon_1","parent":"barrel","pivot":[-2.56155,24.00005,-60.00003]},
+				{"name": "seat_1", "pivot": [13.0, 5.52694, 18.96916], "parent": "turret"},
+				{"name": "driver_camera", "pivot": [0.0, 40.726948, -11.630832], "parent": "barrel"},
+				{"name": "dismount_1", "pivot": [0, 12.72694, 1.96916], "parent": "turret"},
+				{"name": "muzzle_0_0_0", "pivot": [2.561552, 24.000052, -60.000032], "parent": "barrel"},
+				{"name": "muzzle_0_0_1", "pivot": [-2.561552, 24.000052, -60.000032], "parent": "barrel"},
+				{"name": "obb_turret", "parent": "turret", "pivot": [0, 8.6080008, 0], "cubes": [
+					{"origin": [-13.2, 5.6640008, -9.904], "size": [26.4, 5.888, 19.808], "uv": {}}
+				]},
+				{"name": "obb_turret_core_front", "parent": "turret", "pivot": [0, 17.0079992, -5.088], "cubes": [
+					{"origin": [-7.008, 10.7839992, -16.592], "size": [14.016, 12.448, 23.008], "uv": {}}
+				]},
+				{"name": "obb_turret_2", "parent": "turret", "pivot": [-10.784, 18.3679992, -4.16], "cubes": [
+					{"origin": [-13.936, 15.4879992, -10.288], "size": [6.304, 5.76, 12.256], "uv": {}}
+				]},
+				{"name": "obb_barrel", "parent": "barrel", "pivot": [-2.176, 19.371332, -28.32], "cubes": [
+					{"origin": [-3.296, 18.251332, -47.68], "size": [2.24, 2.24, 38.72], "uv": {}}
+				]},
+				{"name": "obb_turret_3", "parent": "turret", "pivot": [-14.176, 15.0079992, 6.656], "cubes": [
+					{"origin": [-16.592, 12.0799992, 1.744], "size": [4.832, 5.856, 9.824], "uv": {}},
+					{"origin": [7.632, 15.4879992, -10.288], "size": [6.304, 5.76, 12.256], "uv": {}}
+				]},
+				{"name": "obb_barrel_2", "parent": "barrel", "pivot": [2.176, 19.371332, -28.32], "cubes": [
+					{"origin": [1.056, 18.251332, -47.68], "size": [2.24, 2.24, 38.72], "uv": {}}
+				]},
+				{"name": "obb_turret_4", "parent": "turret", "pivot": [14.176, 15.0079992, 6.656], "cubes": [
+					{"origin": [11.76, 12.0799992, 1.744], "size": [4.832, 5.856, 9.824], "uv": {}}
+				]},
+				{"name": "obb_body_floor", "parent": "base", "pivot": [0, 5.904, 0], "cubes": [
+					{"origin": [-11.264, 4.368, -24.4], "size": [22.528, 3.072, 48.8], "uv": {}}
+				]},
+				{"name": "obb_body_side_right", "parent": "base", "pivot": [-17.68, 6.064, -2.528], "cubes": [
+					{"origin": [-20.432, 0, -8.768], "size": [5.504, 12.128, 12.48], "uv": {}},
+					{"origin": [-9.744, 2.448, 0.016], "size": [2.752, 2.528, 29.28], "pivot": [-8.368, 3.712, 14.656], "rotation": [0, -31, 0], "uv": {}}
+				]},
+				{"name": "obb_body_side_left", "parent": "base", "pivot": [17.68, 6.064, -2.528], "cubes": [
+					{"origin": [14.928, 0, -8.768], "size": [5.504, 12.128, 12.48], "uv": {}},
+					{"origin": [6.992, 2.448, 0.016], "size": [2.752, 2.528, 29.28], "pivot": [8.368, 3.712, 14.656], "rotation": [0, 31, 0], "uv": {}}
+				]}
 			]
 		}
 	]

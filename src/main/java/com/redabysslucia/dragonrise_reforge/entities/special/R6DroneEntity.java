@@ -252,7 +252,7 @@ public class R6DroneEntity extends Entity {
             if (!player.isShiftKeyDown()) {
                 if (this.getController() == null) {
                     this.entityData.set(CONTROLLER, Optional.of(player.getUUID()));
-                    MonitorItem.link(stack, this.getStringUUID());
+                    com.redabysslucia.dragonrise_reforge.util.R6DroneMonitorHelper.link(stack, this.getStringUUID());
                     player.displayClientMessage(
                             Component.translatable("tips.superbwarfare.monitor.linked").withStyle(ChatFormatting.GREEN), true);
                     if (!this.level().isClientSide()) {
@@ -282,9 +282,9 @@ public class R6DroneEntity extends Entity {
         if (controller != null) {
             ItemStack ctrlStack = controller.getMainHandItem();
             if (ctrlStack.is(ModItems.MONITOR.get())) {
-                String linked = ctrlStack.getOrCreateTag().getString(MonitorItem.LINKED_DRONE);
+                String linked = ctrlStack.getOrCreateTag().getString(com.redabysslucia.dragonrise_reforge.util.R6DroneMonitorHelper.LINKED_DRONE);
                 if (linked.equals(this.getStringUUID())) {
-                    MonitorItem.disLink(ctrlStack, controller);
+                    com.redabysslucia.dragonrise_reforge.util.R6DroneMonitorHelper.disLink(ctrlStack, controller);
                 }
             }
         }
@@ -320,9 +320,9 @@ public class R6DroneEntity extends Entity {
             if (stack.is(ModItems.MONITOR.get())) {
                 // 仅当 monitor 当前链接的确实是本无人车时才解除，
                 // 否则场景中有多辆无人车时打掉任意一辆会误断当前遥控的链接。
-                String linked = stack.getOrCreateTag().getString(MonitorItem.LINKED_DRONE);
+                String linked = stack.getOrCreateTag().getString(com.redabysslucia.dragonrise_reforge.util.R6DroneMonitorHelper.LINKED_DRONE);
                 if (linked.equals(this.getStringUUID())) {
-                    MonitorItem.disLink(stack, controller);
+                    com.redabysslucia.dragonrise_reforge.util.R6DroneMonitorHelper.disLink(stack, controller);
                 }
             }
         }
@@ -385,8 +385,8 @@ public class R6DroneEntity extends Entity {
     public boolean isMonitorControlling(Player player) {
         ItemStack stack = player.getMainHandItem();
         return stack.is(ModItems.MONITOR.get())
-                && stack.getOrCreateTag().getBoolean(MonitorItem.USING)
-                && stack.getOrCreateTag().getBoolean(MonitorItem.LINKED);
+                && stack.getOrCreateTag().getBoolean(com.redabysslucia.dragonrise_reforge.util.R6DroneMonitorHelper.USING)
+                && stack.getOrCreateTag().getBoolean(com.redabysslucia.dragonrise_reforge.util.R6DroneMonitorHelper.LINKED);
     }
 
     /** 渲染插值位置（相机/车身使用）。

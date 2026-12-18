@@ -20,6 +20,10 @@ public abstract class AirshipVehicle extends VehicleEntity {
 
     @Override
     public void travel() {
+        if (com.atsuishio.superbwarfare.api.physics.VehiclePhysicsApi.isManaged(this)) {
+            super.travel();
+            return;
+        }
         var computed = computed();
 
         //var engineType = EngineType.AIRSHIP;
@@ -27,7 +31,7 @@ public abstract class AirshipVehicle extends VehicleEntity {
         if (this.engineCache == null) {
             var engineInfo = computed.getEngineInfo();
             try {
-                this.engineCache = DataLoader.GSON.fromJson(engineInfo, AirshipInfo.class);
+                this.engineCache = new com.google.gson.Gson().fromJson(engineInfo.toString(), AirshipInfo.class);
             } catch (Exception e) {
                 Mod.LOGGER.error("Failed to parse engine info for vehicle {}, {}", this, e);
             }

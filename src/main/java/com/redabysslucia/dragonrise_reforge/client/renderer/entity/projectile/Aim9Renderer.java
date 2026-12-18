@@ -10,6 +10,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 public class Aim9Renderer extends BasicProjectileRenderer<Aim9Entity> {
 
     public Aim9Renderer(EntityRendererProvider.Context context) {
-        super(context);
+        super(context, 1.0f);
     }
 }

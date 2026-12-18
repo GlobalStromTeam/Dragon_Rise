@@ -1,124 +1,296 @@
 {
-  "ID": "dragonrise_reforge:ik_locust",
   "MaxHealth": 300,
   "MaxEnergy": 10000000,
   "Gravity": 0.06,
-  "TurretPos": [0.0, 0.414525, 2.524681],
-  "TurretTurnSpeed": [15,15],
-  "TurretPitchRange": [-40,10],
-  "TurretYawRange": [-60,60],
-  "BarrelPos": [0.0, -0.18555, 0.0],
-  "TurretControllerIndex": 1,
-  "PassengerWeaponStationPos": [0.0,0.679,0.24],
-  "PassengerWeaponStationBarrelPos": [0.0,0.001,0.0],
-  "PassengerWeaponStationTurnSpeed": [100,100],
-  "PassengerWeaponStationPitchRange": [10,-85],
-  "PassengerWeaponStationYawRange": [-60,60],
   "OBB": [
     {
-      "Size": [1.505,0.731,0.695],
-      "Position": [0.0,1.32,-0.492]
+      "Size": [
+        1.505,
+        0.731,
+        0.695
+      ],
+      "Position": [
+        0.0,
+        1.32,
+        -0.492
+      ]
     },
     {
-      "Size": [0.723,0.45,1.883],
-      "Position": [-0.513,1.531,1.539],
-      "CustomRotate": [6.5,15.0,0.0]
+      "Size": [
+        0.723,
+        0.45,
+        1.883
+      ],
+      "Position": [
+        -0.513,
+        1.531,
+        1.539
+      ],
+      "CustomRotate": [
+        6.5,
+        15.0,
+        0.0
+      ]
     },
     {
-      "Size": [0.723,0.45,1.883],
-      "Position": [0.513,1.531,1.539],
-      "CustomRotate": [6.5,-15.0,0.0]
+      "Size": [
+        0.723,
+        0.45,
+        1.883
+      ],
+      "Position": [
+        0.513,
+        1.531,
+        1.539
+      ],
+      "CustomRotate": [
+        6.5,
+        -15.0,
+        0.0
+      ]
     },
     {
-      "Size": [0.723,0.45,1.883],
-      "Position": [0.0,1.531,1.539],
-      "CustomRotate": [6.5,0.0,0.0]
+      "Size": [
+        0.723,
+        0.45,
+        1.883
+      ],
+      "Position": [
+        0.0,
+        1.531,
+        1.539
+      ],
+      "CustomRotate": [
+        6.5,
+        0.0,
+        0.0
+      ]
     },
     {
-      "Size": [0.723,0.45,1.883],
-      "Position": [0.513,1.094,1.352],
-      "CustomRotate": [-4.0,-15.0,0.0]
+      "Size": [
+        0.723,
+        0.45,
+        1.883
+      ],
+      "Position": [
+        0.513,
+        1.094,
+        1.352
+      ],
+      "CustomRotate": [
+        -4.0,
+        -15.0,
+        0.0
+      ]
     },
     {
-      "Size": [0.723,0.45,1.883],
-      "Position": [0.0,1.094,1.352],
-      "CustomRotate": [-4.0,0.0,0.0]
+      "Size": [
+        0.723,
+        0.45,
+        1.883
+      ],
+      "Position": [
+        0.0,
+        1.094,
+        1.352
+      ],
+      "CustomRotate": [
+        -4.0,
+        0.0,
+        0.0
+      ]
     },
     {
-      "Size": [0.723,0.45,1.883],
-      "Position": [-0.516,1.114,1.338],
-      "CustomRotate": [-4.0,15.0,0.0]
+      "Size": [
+        0.723,
+        0.45,
+        1.883
+      ],
+      "Position": [
+        -0.516,
+        1.114,
+        1.338
+      ],
+      "CustomRotate": [
+        -4.0,
+        15.0,
+        0.0
+      ]
     },
     {
-      "Size": [0.973,0.419,1.602],
-      "Position": [-0.359,1.758,-2.148],
-      "CustomRotate": [0.0,-14.5,0.0]
+      "Size": [
+        0.973,
+        0.419,
+        1.602
+      ],
+      "Position": [
+        -0.359,
+        1.758,
+        -2.148
+      ],
+      "CustomRotate": [
+        0.0,
+        -14.5,
+        0.0
+      ]
     },
     {
-      "Size": [0.973,0.419,1.602],
-      "Position": [0.359,1.758,-2.148],
-      "CustomRotate": [0.0,14.5,0.0]
+      "Size": [
+        0.973,
+        0.419,
+        1.602
+      ],
+      "Position": [
+        0.359,
+        1.758,
+        -2.148
+      ],
+      "CustomRotate": [
+        0.0,
+        14.5,
+        0.0
+      ]
     },
     {
-      "Size": [0.973,0.419,1.602],
-      "Position": [0.359,1.32,-2.148],
-      "CustomRotate": [12.5,14.5,0.0]
+      "Size": [
+        0.973,
+        0.419,
+        1.602
+      ],
+      "Position": [
+        0.359,
+        1.32,
+        -2.148
+      ],
+      "CustomRotate": [
+        12.5,
+        14.5,
+        0.0
+      ]
     },
     {
-      "Size": [0.973,0.419,1.602],
-      "Position": [-0.38,1.311,-2.069],
-      "CustomRotate": [12.5,-14.5,0.0]
+      "Size": [
+        0.973,
+        0.419,
+        1.602
+      ],
+      "Position": [
+        -0.38,
+        1.311,
+        -2.069
+      ],
+      "CustomRotate": [
+        12.5,
+        -14.5,
+        0.0
+      ]
     },
     {
-      "Size": [0.098,0.388,0.914],
-      "Position": [-0.005,2.237,-1.433],
-      "CustomRotate": [25.0,0.0,0.0]
+      "Size": [
+        0.098,
+        0.388,
+        0.914
+      ],
+      "Position": [
+        -0.005,
+        2.237,
+        -1.433
+      ],
+      "CustomRotate": [
+        25.0,
+        0.0,
+        0.0
+      ]
     },
     {
-      "Size": [0.098,0.388,0.914],
-      "Position": [-0.005,2.696,-3.024],
-      "CustomRotate": [7.5,0.0,0.0]
+      "Size": [
+        0.098,
+        0.388,
+        0.914
+      ],
+      "Position": [
+        -0.005,
+        2.696,
+        -3.024
+      ],
+      "CustomRotate": [
+        7.5,
+        0.0,
+        0.0
+      ]
     },
     {
-      "Size": [0.098,0.388,0.664],
-      "Position": [-0.005,2.901,-4.58],
-      "CustomRotate": [7.5,0.0,0.0]
+      "Size": [
+        0.098,
+        0.388,
+        0.664
+      ],
+      "Position": [
+        -0.005,
+        2.901,
+        -4.58
+      ],
+      "CustomRotate": [
+        7.5,
+        0.0,
+        0.0
+      ]
     },
     {
-      "Size": [1.973, 0.88585803, 3.352],
-      "Position": [0.0, 0.83814197, 0.04],
-      "Part": "Collision"
-    },
-    {
-      "Size": [0.603,0.633,1.156],
-      "Position": [-2.625,1.202,-0.306],
+      "Size": [
+        0.603,
+        0.633,
+        1.156
+      ],
+      "Position": [
+        -2.625,
+        1.202,
+        -0.306
+      ],
       "Part": "MainEngine"
     },
     {
-      "Size": [0.603,0.633,1.156],
-      "Position": [2.625,1.202,-0.306],
+      "Size": [
+        0.603,
+        0.633,
+        1.156
+      ],
+      "Position": [
+        2.625,
+        1.202,
+        -0.306
+      ],
       "Part": "MainEngine"
     },
     {
-      "Size": [0.136,0.248,0.144],
-      "Position": [0.0, -0.052525, -0.014681],
+      "Size": [
+        0.136,
+        0.248,
+        0.144
+      ],
+      "Position": [
+        0.0,
+        -0.052525,
+        -0.014681
+      ],
       "Part": "Turret",
       "Transform": "Turret",
-      "Rotation": "Turret"
+      "Rotation": "Turret",
+      "Turret": "main"
     }
   ],
   "Seats": [
     {
       "HidePassenger": true,
-      "Transform": "Vehicle",
-      "Position": [0.594,-0.344,2.875],
-      "Sensitivity": [0,0,0],
+      "Position": "seat_1",
+      "Sensitivity": [
+        0,
+        0,
+        0
+      ],
       "CameraPos": {
-        "Transform": "Vehicle",
-        "Position": [0,3.0625,-0.8125],
-        "UseFixedCameraPos": true,
-        "UseAircraftCamera": true,
-        "AircraftCameraPos": [0,3.5,-15]
+        "Position": "driver_camera",
+        "ThirdPersonPosition": "driver_3p_camera"
       },
       "CanRotateHead": false,
       "MinPitch": -80,
@@ -129,21 +301,26 @@
         "Rocket"
       ],
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [-2.5,0.5,2.5]
+        "Position": "dismount_1"
       },
-      "HasThermalImaging": true
+      "HasThermalImaging": true,
+      "ThirdPersonCameraPos": [
+        2.7,
+        4,
+        12
+      ]
     },
     {
       "HidePassenger": true,
-      "Transform": "WeaponStationBarrel",
-      "Position": [0.038, -0.101525, 3.595319],
-      "Sensitivity": [0.59,0.8,0.9],
+      "Position": "seat_2",
+      "Sensitivity": [
+        0.59,
+        0.8,
+        0.9
+      ],
       "CameraPos": {
-        "Transform": "WeaponStationBarrel",
-        "UseFixedCameraPos": true,
-        "Position": [0.0, 0.196475, 0.459319],
-        "ZoomPosition": [0.0, 0.196475, 0.459319],
+        "Position": "passenger_2_camera",
+        "ZoomPosition": "passenger_2_zoom_camera",
         "ZoomDirection": "Barrel"
       },
       "MinPitch": -85,
@@ -154,10 +331,18 @@
         "Cannon"
       ],
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [-2.5,0.3,3.5625]
+        "Position": "dismount_2"
       },
-      "HasThermalImaging": true
+      "HasThermalImaging": true,
+      "Turrets": [
+        "main",
+        "passenger"
+      ],
+      "ThirdPersonCameraPos": [
+        2.7,
+        4,
+        12
+      ]
     }
   ],
   "Weapons": {
@@ -177,7 +362,6 @@
       "NaturalCooldown": 1,
       "Magazine": 350,
       "EmptyReloadTime": 160,
-      "RecoilTime": 31,
       "RecoilForce": 0.62,
       "Spread": 0.25,
       "Name": "dragonrise_reforge:23mm",
@@ -193,12 +377,15 @@
       "SoundRadius": 24,
       "AmmoType": "superbwarfare:small_shell_ap",
       "ShootPos": {
-        "Transform": "Barrel",
-        "Positions": [[-0.000819, -0.130305, 0.68093]],
+        "Positions": [
+          "muzzle_0_0_0"
+        ],
         "Directions": [
-          "Barrel"
+          "Barrel:main"
         ]
-      }
+      },
+      "HasMuzzleFlash": true,
+      "MuzzleFlashSize": 2.75
     },
     "Rocket": {
       "AmmoType": "superbwarfare:small_rocket",
@@ -218,15 +405,14 @@
       "Gravity": 0.06,
       "Velocity": 24.6333,
       "ShootPos": {
-        "Transform": "Vehicle",
-        "ShootPositionForHud": [0,0.62,0.8],
-        "ShootDirectionForHud": [0,0.018,1],
+        "ShootPositionForHud": "shoot_hud_1_0",
+        "ShootDirectionForHud": "ik_locust_direction",
         "Positions": [
-          [-1.787,1.548,-0.151],
-          [1.787,1.548,-0.151]
+          "muzzle_1_0_0",
+          "muzzle_1_0_1"
         ],
         "Directions": [
-          [0,0,1]
+          "direction"
         ]
       },
       "SoundInfo": {
@@ -237,7 +423,8 @@
         "Change": "dragonrise_reforge:change_weapon"
       },
       "Crosshair": "@Empty",
-      "SoundRadius": 12
+      "SoundRadius": 12,
+      "HasMuzzleFlash": false
     },
     "@Missile": {
       "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_akd10.png",
@@ -262,38 +449,39 @@
         "Change": "dragonrise_reforge:change_weapon",
         "VehicleReload": "minecraft:intentionally_empty"
       },
-      "SoundRadius": 8
+      "SoundRadius": 8,
+      "HasMuzzleFlash": false
     },
     "PassengerMissile": {
       "DefaultZoom": 3,
       "Magazine": 8,
-      "Template": "@Missile",
       "AmmoType": "superbwarfare:medium_anti_ground_missile",
       "Crosshair": "dragonrise_reforge:textures/overlay/vehicle/crosshair/z10_missile_crosshair.png",
       "ShootPos": {
-        "Transform": "Vehicle",
-        "ShootPositionForHud": [0,1.0625,5.625],
+        "ShootPositionForHud": "shoot_hud_3_0",
         "Positions": [
-          [2.434725,0.946925,-1.97293125],
-          [2.059725,0.946925,-1.97293125],
-          [2.059725,0.553175,-1.97293125],
-          [2.422225,0.553175,-1.97293125],
-          [-2.046525,0.946925,-1.97293125],
-          [-2.421525,0.946925,-1.97293125],
-          [-2.421525,0.553175,-1.97293125],
-          [-2.059025,0.553175,-1.97293125]
+          "muzzle_3_0_0",
+          "muzzle_3_0_1",
+          "muzzle_3_0_2",
+          "muzzle_3_0_3",
+          "muzzle_3_0_4",
+          "muzzle_3_0_5",
+          "muzzle_3_0_6",
+          "muzzle_3_0_7"
         ],
         "BoundUpWithAmmoAmount": true,
-        "ViewDirection": "Barrel"
+        "ShootDirectionForHud": "Barrel:main"
       }
     },
     "SeekMissile": {
       "AmmoType": [
         {
+          "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_ba11.png",
           "Ammo": "superbwarfare:large_anti_ground_missile",
           "ShouldUnload": false
         },
         {
+          "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_ba11.png",
           "Ammo": "superbwarfare:large_anti_ground_missile",
           "ShouldUnload": false,
           "Override": {
@@ -333,16 +521,15 @@
         "OnlyLockEntity": true
       },
       "ShootPos": {
-        "Transform": "Vehicle",
-        "ShootPositionForHud": [0,1.0625,5.625],
+        "ShootPositionForHud": "shoot_hud_4_0",
         "Positions": [
-          [2.19,1,2.29],
-          [2.19,0.64,2.29],
-          [2.59,1,2.29],
-          [2.59,0.64,2.29]
+          "muzzle_4_0_0",
+          "muzzle_4_0_1",
+          "muzzle_4_0_2",
+          "muzzle_4_0_3"
         ],
-        "ViewDirection": "Barrel",
-        "BoundUpWithAmmoAmount": true
+        "BoundUpWithAmmoAmount": true,
+        "ShootDirectionForHud": "Barrel:main"
       },
       "SoundInfo": {
         "Fire1P": "superbwarfare:bomb_release",
@@ -359,7 +546,8 @@
       "SoundRadius": 8,
       "AvailableFireModes": [
         "Semi"
-      ]
+      ],
+      "HasMuzzleFlash": false
     },
     "DriverAAMissile": {
       "AmmoType": "superbwarfare:medium_anti_air_missile",
@@ -386,13 +574,12 @@
         "OnlyLockEntity": true
       },
       "ShootPos": {
-        "Transform": "Vehicle",
-        "ShootPositionForHud": [0,1.0625,5.625],
+        "ShootPositionForHud": "shoot_hud_5_0",
         "Positions": [
-          [1.006,1.932,0],
-          [1.006,1.67,0],
-          [1.193,1.932,0],
-          [1.193,1.67,0]
+          "muzzle_5_0_0",
+          "muzzle_5_0_1",
+          "muzzle_5_0_2",
+          "muzzle_5_0_3"
         ],
         "BoundUpWithAmmoAmount": true
       },
@@ -408,7 +595,8 @@
       },
       "CrosshairColor": "0xFFC700",
       "Crosshair": "@VehicleCommonSeekMissile",
-      "SoundRadius": 8
+      "SoundRadius": 8,
+      "HasMuzzleFlash": false
     }
   },
   "EngineType": "Aircraft",
@@ -427,9 +615,7 @@
     "EngineSoundVolume": 2
   },
   "EngineSound": "dragonrise_reforge:jet_engine",
-  "ThirdPersonCameraPos": [2.7,4,12],
   "UpStep": 1.1,
-  "RotateOffsetHeight": 1.8,
   "Mass": 8.2,
   "AllowFreeCam": true,
   "HasDecoy": true,
@@ -465,7 +651,6 @@
     "@#superbwarfare:aerial_bomb * 2"
   ],
   "DestroyInfo": {
-    "ParticleType": "Giant",
     "ExplosionDamage": 400,
     "ExplosionRadius": 14,
     "CrashPassengers": true
@@ -477,20 +662,60 @@
   "Type": "Airplane",
   "HudType": "@Helicopter",
   "TerrainCompat": [
-    [0.0,0.0,1.375],
-    [-1.231,0.0,-1.484],
-    [1.231,0.0,-1.484]
+    [
+      0.0,
+      0.0,
+      1.375
+    ],
+    [
+      -1.231,
+      0.0,
+      -1.484
+    ],
+    [
+      1.231,
+      0.0,
+      -1.484
+    ]
   ],
-  "TerrainCompatRotateRate": 0,
-  "Models": [
+  "Turrets": [
     {
-      "Model": "dragonrise_reforge:models/bedrock/vehicle/ik_locust.geo.json",
-      "Texture": "dragonrise_reforge:textures/entity/ik_locust.png"
+      "Id": "main",
+      "YawBone": "turret",
+      "PitchBone": "barrel",
+      "TurnSpeed": [
+        15,
+        15
+      ],
+      "BarrelPitchRange": [
+        -40,
+        10
+      ],
+      "TurretYawRange": [
+        -60,
+        60
+      ]
+    },
+    {
+      "Id": "passenger",
+      "YawBone": "passengerWeaponStationYaw",
+      "PitchBone": "passengerWeaponStationPitch",
+      "TurnSpeed": [
+        100,
+        100
+      ],
+      "BarrelPitchRange": [
+        10,
+        -85
+      ],
+      "TurretYawRange": [
+        -60,
+        60
+      ]
     }
   ],
-  "TurretCustomPitch": -4.5,
-  "Model": {
-    "Model": "dragonrise_reforge:models/bedrock/vehicle/ik_locust.geo.json",
-    "Texture": "dragonrise_reforge:textures/entity/ik_locust.png"
+  "GearAnimations": {
+    "Up": "animation.ik_locust.gear_up",
+    "Down": "animation.ik_locust.gear_down"
   }
 }

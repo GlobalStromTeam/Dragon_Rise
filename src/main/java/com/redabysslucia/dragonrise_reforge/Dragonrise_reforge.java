@@ -2,6 +2,7 @@ package com.redabysslucia.dragonrise_reforge;
 
 import com.mojang.logging.LogUtils;
 import com.redabysslucia.dragonrise_reforge.client.outline.render.OutlineRenderer;
+import com.redabysslucia.dragonrise_reforge.compat.DragonrisePhysicsCompat;
 import com.redabysslucia.dragonrise_reforge.init.ModEntities;
 import com.redabysslucia.dragonrise_reforge.init.ModItems;
 import com.redabysslucia.dragonrise_reforge.init.ModParticleTypes;
@@ -44,6 +45,7 @@ public class Dragonrise_reforge {
 
         bus.addListener(this::commonSetup);
         bus.addListener(this::setupClient);
+        bus.addListener(DragonrisePhysicsCompat::onRegisterVehiclePhysics);
 
         MinecraftForge.EVENT_BUS.register(this);
     }

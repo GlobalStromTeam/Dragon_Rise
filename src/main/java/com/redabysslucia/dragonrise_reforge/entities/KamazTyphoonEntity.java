@@ -18,17 +18,14 @@ public class KamazTyphoonEntity extends DragonriseVehicleBase {
         super(pEntityType, pLevel);
     }
 
-    @Override
     public float getTurretMaxHealth() {
         return 120;
     }
 
-    @Override
     public float getWheelMaxHealth() {
         return 90;
     }
 
-    @Override
     public float getEngineMaxHealth() {
         return 140;
     }

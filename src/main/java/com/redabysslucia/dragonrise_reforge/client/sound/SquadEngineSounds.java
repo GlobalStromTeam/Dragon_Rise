@@ -2,6 +2,7 @@
 // Original license: META-INF/licenses/frontline-combat-pack.txt.
 package com.redabysslucia.dragonrise_reforge.client.sound;
 
+import com.atsuishio.superbwarfare.api.physics.VehiclePhysicsApi;
 import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineInfo;
 import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
@@ -192,17 +193,28 @@ public final class SquadEngineSounds {
             }
 
             boolean running = state == EngineControl.RUNNING;
-            // Tracked vehicles drive their tracks in a neutral (pivot) turn too: steering alone counts as throttle.
+            // Ground profiles use the same physical RPM as the HUD. The second mixer
+            // parameter is an RPM crossfade for assets authored with throttle envelopes.
+            if (profile.helicopter) {
+                float goal = running && (vehicle.forwardInputDown() || vehicle.backInputDown()) ? 1f : 0f;
+                throttle = approach(throttle, goal, goal > throttle ? 0.2f : 0.1f);
+                float target = running ? Math.max(speedFraction() * profile.rpmMax, throttle * profile.rpmLoad) : 0f;
+                rpm = approach(rpm, target, target > rpm ? profile.rpmRise : profile.rpmFall);
+            } else if (running) {
+                var snapshot = VehiclePhysicsApi.getRenderState(vehicle);
+                var tx = vehicle.computed().getPhysics().getTransmission();
+                double idle = tx != null && tx.getIdleRpm() != null ? tx.getIdleRpm() : 750;
+                double redline = tx != null && tx.getRedlineRpm() != null ? tx.getRedlineRpm() : 2400;
+                float actual = snapshot == null ? 0f : snapshot.getEngineRpm();
+                if (actual > 0 && Float.isFinite(actual)) {
+                    float fraction = Mth.clamp((float) ((actual - idle) / Math.max(1, redline - idle)), 0f, 1f);
+                    rpm = fraction * profile.rpmMax;
+                    throttle = Mth.clamp(fraction * 2f, 0f, 1f);
+                }
+            } else {
+                rpm = throttle = 0f;
+            }
             boolean tracked = vehicle.computed().getEngineType() == EngineType.TRACK;
-            boolean driving = vehicle.forwardInputDown() || vehicle.backInputDown()
-                    || tracked && (vehicle.leftInputDown() || vehicle.rightInputDown());
-            float targetThrottle = running && driving ? 1f : 0f;
-            throttle = approach(throttle, targetThrottle, targetThrottle > throttle ? 0.2f : 0.1f);
-
-            float targetRpm = state == EngineControl.OFF ? 0f
-                    : Math.max(speedFraction() * profile.rpmMax, throttle * profile.rpmLoad);
-            rpm = approach(rpm, targetRpm, targetRpm > rpm ? profile.rpmRise : profile.rpmFall);
-
             // Use positional deltas as well as velocity so remote vehicles sound while interpolating.
             double traveled = Math.hypot(vehicle.getX() - lastX, vehicle.getZ() - lastZ);
             double linear = Math.max(vehicle.getDeltaMovement().horizontalDistance(), traveled < 3 ? traveled : 0);
@@ -287,7 +299,11 @@ public final class SquadEngineSounds {
          * run on SBW's own start-up, so they count as running while the rotor has any power.
          */
         byte currentState() {
-            if (!profile.helicopter || EngineControl.appliesTo(vehicle)) return EngineControl.state(vehicle);
+            if (EngineControl.appliesTo(vehicle)) return EngineControl.state(vehicle);
+            if (!profile.helicopter) {
+                return vehicle.isAlive() && !vehicle.isWreck() && vehicle.getActiveDriver() != null
+                        && !EngineControl.outOfFuel(vehicle) ? EngineControl.RUNNING : EngineControl.OFF;
+            }
             return Math.abs(vehicle.getPower()) > 0.005f ? EngineControl.RUNNING : EngineControl.OFF;
         }
 
@@ -448,7 +464,8 @@ public final class SquadEngineSounds {
             }
             if (!layer.interior) follow();
             // Short smoothing so set switches (in/out of the vehicle) and RPM steps don't click.
-            volume = approach(volume, retiring() ? 0f : audio.targetVolume(layer), 0.25f);
+            float target = retiring() ? 0f : audio.targetVolume(layer);
+            volume = approach(volume, target, 0.25f);
             pitch = approach(pitch, audio.targetPitch(layer), 0.1f);
         }
 

@@ -1,12 +1,9 @@
 package com.redabysslucia.dragonrise_reforge.network.message;
 
-import com.atsuishio.superbwarfare.init.ModItems;
-import com.atsuishio.superbwarfare.item.misc.MonitorItem;
-import com.atsuishio.superbwarfare.tools.EntityFindUtil;
 import com.redabysslucia.dragonrise_reforge.entities.AbstractRemotePilotDrone;
+import com.redabysslucia.dragonrise_reforge.util.RemotePilotHelper;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.PacketDistributor;
 import com.redabysslucia.dragonrise_reforge.network.ModNetwork;
@@ -44,17 +41,8 @@ public class RemoteSeatSwitchMessage {
             if (player == null) {
                 return;
             }
-            ItemStack stack = player.getMainHandItem();
-            if (!stack.is(ModItems.MONITOR.get())) {
-                return;
-            }
-            var tag = stack.getOrCreateTag();
-            if (!tag.getBoolean(MonitorItem.USING) || !tag.getBoolean(MonitorItem.LINKED)) {
-                return;
-            }
-
-            var drone = EntityFindUtil.findDrone(player.level(), tag.getString(MonitorItem.LINKED_DRONE));
-            if (!(drone instanceof AbstractRemotePilotDrone aircraft)) {
+            AbstractRemotePilotDrone aircraft = RemotePilotHelper.remoteAircraft(player);
+            if (aircraft == null) {
                 return;
             }
 

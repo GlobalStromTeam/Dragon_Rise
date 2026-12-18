@@ -1,143 +1,323 @@
 {
-  "ID": "dragonrise_reforge:lcm",
   "MaxHealth": 250,
   "MaxEnergy": 20000000,
   "OBB": [
     {
-      "Size": [2.144,1.575,7.919],
-      "Position": [-0.016,1.57,-1.855],
-      "Part": "Collision"
+      "Size": [
+        0.3,
+        1.543,
+        7.013
+      ],
+      "Position": [
+        -1.859,
+        1.601,
+        -0.948
+      ]
     },
     {
-      "Size": [0.3,1.543,7.013],
-      "Position": [-1.859,1.601,-0.948]
+      "Size": [
+        0.3,
+        1.543,
+        7.013
+      ],
+      "Position": [
+        1.859,
+        1.601,
+        -0.948
+      ]
     },
     {
-      "Size": [0.3,1.543,7.013],
-      "Position": [1.859,1.601,-0.948]
+      "Size": [
+        2.144,
+        0.543,
+        7.513
+      ],
+      "Position": [
+        -0.016,
+        0.601,
+        -2.261
+      ]
     },
     {
-      "Size": [2.144,0.543,7.513],
-      "Position": [-0.016,0.601,-2.261]
+      "Size": [
+        1.831,
+        0.293,
+        1.95
+      ],
+      "Position": [
+        0.023,
+        2.726,
+        -6.011
+      ]
     },
     {
-      "Size": [1.831,0.293,1.95],
-      "Position": [0.023,2.726,-6.011]
+      "Size": [
+        0.8,
+        1.075,
+        0.856
+      ],
+      "Position": [
+        -0.008,
+        4.008,
+        -6.667
+      ]
     },
     {
-      "Size": [0.8,1.075,0.856],
-      "Position": [-0.008,4.008,-6.667]
+      "Size": [
+        1.581,
+        1.825,
+        0.231
+      ],
+      "Position": [
+        -0.016,
+        2.3,
+        6.123
+      ],
+      "CustomRotate": [
+        17.5,
+        0.0,
+        0.0
+      ]
     },
     {
-      "Size": [1.581,1.825,0.231],
-      "Position": [-0.016,2.3,6.123],
-      "CustomRotate": [17.5,0.0,0.0]
-    },
-    {
-      "Size": [2.147,1.167,2.77],
-      "Position": [0.0,1.315,-7.029],
+      "Size": [
+        2.147,
+        1.167,
+        2.77
+      ],
+      "Position": [
+        0.0,
+        1.315,
+        -7.029
+      ],
       "Part": "MainEngine"
     }
   ],
   "Seats": [
     {
-      "Transform": "Vehicle",
       "RotateWithVehicle": true,
-      "Position": [0.0,2.886,-6.665],
+      "Position": "seat_1",
       "MinPitch": -40,
       "MaxPitch": 40,
       "MinYaw": -90,
       "MaxYaw": 90,
-      "Sensitivity": [0.57,0.75,0.9],
-      "HasThermalImaging": true
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
+      "HasThermalImaging": true,
+      "ThirdPersonCameraPos": [
+        0,
+        3.0,
+        8.0
+      ],
+      "CameraPos": {
+        "Position": "driver_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_roof"
+      }
     },
     {
-      "Transform": "Vehicle",
       "RotateWithVehicle": true,
-      "Position": [-1.062,0.261,-3.415],
+      "Position": "seat_2",
       "MinPitch": -40,
       "MaxPitch": 60,
       "MinYaw": -120,
       "MaxYaw": 120,
-      "Sensitivity": [0.57,0.75,0.9],
-      "HasThermalImaging": true
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
+      "HasThermalImaging": true,
+      "ThirdPersonCameraPos": [
+        0,
+        3.0,
+        8.0
+      ],
+      "CameraPos": {
+        "Position": "passenger_2_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_roof"
+      }
     },
     {
-      "Transform": "Vehicle",
       "RotateWithVehicle": true,
-      "Position": [-1.062,0.261,-1.228],
+      "Position": "seat_3",
       "MinPitch": -40,
       "MaxPitch": 60,
       "MinYaw": -120,
       "MaxYaw": 120,
-      "Sensitivity": [0.57,0.75,0.9],
-      "HasThermalImaging": true
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
+      "HasThermalImaging": true,
+      "ThirdPersonCameraPos": [
+        0,
+        3.0,
+        8.0
+      ],
+      "CameraPos": {
+        "Position": "passenger_3_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_roof"
+      }
     },
     {
-      "Transform": "Vehicle",
       "RotateWithVehicle": true,
-      "Position": [-1.062,0.261,0.397],
+      "Position": "seat_4",
       "MinPitch": -40,
       "MaxPitch": 60,
       "MinYaw": -120,
       "MaxYaw": 120,
-      "Sensitivity": [0.57,0.75,0.9],
-      "HasThermalImaging": true
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
+      "HasThermalImaging": true,
+      "ThirdPersonCameraPos": [
+        0,
+        3.0,
+        8.0
+      ],
+      "CameraPos": {
+        "Position": "passenger_4_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_roof"
+      }
     },
     {
-      "Transform": "Vehicle",
       "RotateWithVehicle": true,
-      "Position": [-1.062,0.261,2.022],
+      "Position": "seat_5",
       "MinPitch": -40,
       "MaxPitch": 60,
       "MinYaw": -120,
       "MaxYaw": 120,
-      "Sensitivity": [0.57,0.75,0.9],
-      "HasThermalImaging": true
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
+      "HasThermalImaging": true,
+      "ThirdPersonCameraPos": [
+        0,
+        3.0,
+        8.0
+      ],
+      "CameraPos": {
+        "Position": "passenger_5_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_roof"
+      }
     },
     {
-      "Transform": "Vehicle",
       "RotateWithVehicle": true,
-      "Position": [0.875,0.261,2.022],
+      "Position": "seat_6",
       "MinPitch": -40,
       "MaxPitch": 60,
       "MinYaw": -120,
       "MaxYaw": 120,
-      "Sensitivity": [0.57,0.75,0.9],
-      "HasThermalImaging": true
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
+      "HasThermalImaging": true,
+      "ThirdPersonCameraPos": [
+        0,
+        3.0,
+        8.0
+      ],
+      "CameraPos": {
+        "Position": "passenger_6_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_roof"
+      }
     },
     {
-      "Transform": "Vehicle",
       "RotateWithVehicle": true,
-      "Position": [0.875,0.261,-3.415],
+      "Position": "seat_7",
       "MinPitch": -40,
       "MaxPitch": 60,
       "MinYaw": -120,
       "MaxYaw": 120,
-      "Sensitivity": [0.57,0.75,0.9],
-      "HasThermalImaging": true
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
+      "HasThermalImaging": true,
+      "ThirdPersonCameraPos": [
+        0,
+        3.0,
+        8.0
+      ],
+      "CameraPos": {
+        "Position": "passenger_7_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_roof"
+      }
     },
     {
-      "Transform": "Vehicle",
       "RotateWithVehicle": true,
-      "Position": [0.875,0.261,-1.228],
+      "Position": "seat_8",
       "MinPitch": -40,
       "MaxPitch": 60,
       "MinYaw": -120,
       "MaxYaw": 120,
-      "Sensitivity": [0.57,0.75,0.9],
-      "HasThermalImaging": true
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
+      "HasThermalImaging": true,
+      "ThirdPersonCameraPos": [
+        0,
+        3.0,
+        8.0
+      ],
+      "CameraPos": {
+        "Position": "passenger_8_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_roof"
+      }
     },
     {
-      "Transform": "Vehicle",
       "RotateWithVehicle": true,
-      "Position": [0.875,0.261,0.397],
+      "Position": "seat_9",
       "MinPitch": -40,
       "MaxPitch": 60,
       "MinYaw": -120,
       "MaxYaw": 120,
-      "Sensitivity": [0.57,0.75,0.9],
-      "HasThermalImaging": true
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
+      "HasThermalImaging": true,
+      "ThirdPersonCameraPos": [
+        0,
+        3.0,
+        8.0
+      ],
+      "CameraPos": {
+        "Position": "passenger_9_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_roof"
+      }
     }
   ],
   "Weapons": {
@@ -151,11 +331,9 @@
       "Damage": 40,
       "BypassesArmor": 0.6,
       "Velocity": 25.0,
-      "RecoilTime": 16,
       "RecoilForce": 0.05,
       "HeatPerShoot": 5,
       "NaturalCooldown": 1,
-      "ShootAnimationTime": 1,
       "AmmoType": "@HeavyAmmo",
       "Crosshair": "@VehicleCommonGun",
       "CrosshairColor": "0x66FF00",
@@ -169,14 +347,15 @@
       },
       "SoundRadius": 16,
       "ShootPos": {
-        "Transform": "Vehicle",
         "Positions": [
-          [1.313,3.144,-4.713]
+          "muzzle_0_0_0"
         ],
         "Directions": [
           "Passenger"
         ]
-      }
+      },
+      "HasMuzzleFlash": true,
+      "MuzzleFlashSize": 1.25
     },
     "MachineGun2": {
       "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/gun_12_7mm.png",
@@ -188,11 +367,9 @@
       "Damage": 40,
       "BypassesArmor": 0.6,
       "Velocity": 25.0,
-      "RecoilTime": 16,
       "RecoilForce": 0.05,
       "HeatPerShoot": 5,
       "NaturalCooldown": 1,
-      "ShootAnimationTime": 1,
       "AmmoType": "@HeavyAmmo",
       "Crosshair": "@VehicleCommonGun",
       "CrosshairColor": "0x66FF00",
@@ -206,14 +383,15 @@
       },
       "SoundRadius": 16,
       "ShootPos": {
-        "Transform": "Vehicle",
         "Positions": [
-          [-1.313,3.144,-4.713]
+          "muzzle_1_0_0"
         ],
         "Directions": [
           "Passenger"
         ]
-      }
+      },
+      "HasMuzzleFlash": true,
+      "MuzzleFlashSize": 1.25
     }
   },
   "EngineType": "Ship",
@@ -230,7 +408,6 @@
   },
   "HasDecoy": false,
   "UpStep": 1.1,
-  "RotateOffsetHeight": 1.2,
   "Mass": 30,
   "DamageModifiers": [
     "minecraft:arrow 0",
@@ -265,25 +442,12 @@
     "$entity.getSourceAngle(source, 0.3) * damage"
   ],
   "DestroyInfo": {
-    "ParticleType": "Huge",
     "ExplosionDamage": 80,
     "ExplosionRadius": 6
   },
-  "ThirdPersonCameraPos": [0,3.0,8.0],
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/lcm_icon.png",
   "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/us_water.png",
   "VehicleContainerType": "Medium",
   "Type": "Boat",
-  "EngineSound": "superbwarfare:lav_150_engine",
-  "InertiaRotateRate": 2.0,
-  "Models": [
-    {
-      "Model": "dragonrise_reforge:models/bedrock/vehicle/lcm.geo.json",
-      "Texture": "dragonrise_reforge:textures/entity/lcm.png"
-    }
-  ],
-  "Model": {
-    "Model": "dragonrise_reforge:models/bedrock/vehicle/lcm.geo.json",
-    "Texture": "dragonrise_reforge:textures/entity/lcm.png"
-  }
+  "EngineSound": "superbwarfare:lav_150_engine"
 }

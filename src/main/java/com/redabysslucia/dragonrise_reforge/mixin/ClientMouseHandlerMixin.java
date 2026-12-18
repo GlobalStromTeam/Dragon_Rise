@@ -2,7 +2,7 @@ package com.redabysslucia.dragonrise_reforge.mixin;
 
 import com.atsuishio.superbwarfare.event.ClientMouseHandler;
 import com.atsuishio.superbwarfare.init.ModItems;
-import com.atsuishio.superbwarfare.item.misc.MonitorItem;
+import com.redabysslucia.dragonrise_reforge.util.R6DroneMonitorHelper;
 import com.redabysslucia.dragonrise_reforge.entities.special.R6DroneEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -29,10 +29,10 @@ public class ClientMouseHandlerMixin {
         ItemStack stack = player.getMainHandItem();
         if (!stack.is(ModItems.MONITOR.get())) return;
         var tag = stack.getOrCreateTag();
-        if (!tag.getBoolean(MonitorItem.USING) || !tag.getBoolean(MonitorItem.LINKED)) return;
+        if (!tag.getBoolean(R6DroneMonitorHelper.USING) || !tag.getBoolean(R6DroneMonitorHelper.LINKED)) return;
 
         if (com.redabysslucia.dragonrise_reforge.client.R6DroneClientLookup
-                .findDrone(player.level(), tag.getString(MonitorItem.LINKED_DRONE)) != null) {
+                .findDrone(player.level(), tag.getString(R6DroneMonitorHelper.LINKED_DRONE)) != null) {
             cir.setReturnValue(original);
         }
     }

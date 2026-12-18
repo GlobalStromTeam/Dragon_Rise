@@ -225,7 +225,7 @@ public class ClientEvent {
                 GlStateManager.DestFactor.ZERO);
         RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
 
-        RenderHelper.preciseBlit(event.getGuiGraphics(), BOMB_RING, x - 12f, y - 12f, 0f, 0f, 24f, 24f, 24f, 24f);
+        RenderHelper.INSTANCE.blit(event.getGuiGraphics().pose(), BOMB_RING, x - 12f, y - 12f, 24f, 24f, -1, 0f);
     }
 
     /**
@@ -282,8 +282,8 @@ public class ClientEvent {
                     GlStateManager.DestFactor.ZERO);
             RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
 
-            RenderHelper.blit(event.getGuiGraphics().pose(), BOMB_LOCK_FRAME,
-                    fx - 12f, fy - 12f, 0f, 0f, 24f, 24f, 24f, 24f, 1f);
+            RenderHelper.INSTANCE.blit(event.getGuiGraphics().pose(), BOMB_LOCK_FRAME,
+                    fx - 12f, fy - 12f, 24f, 24f, -1, 0f);
         }
     }
 

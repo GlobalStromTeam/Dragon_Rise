@@ -4857,7 +4857,13 @@
             0
           ]
         },
-        {"name":"flare_milanf1_missile_0","parent":"turret","pivot":[1.18,14.66999,-16.99]}
+        {"name":"flare_milanf1_missile_0","parent":"turret","pivot":[1.16833, 14.74614, -16.97697]},
+				{"name": "barrel", "pivot": [-4.0, 15.999994, -2e-06], "parent": "turret"},
+				{"name": "seat_1", "pivot": [-6.0, -8.000006, 10.999998], "parent": "turret"},
+				{"name": "driver_camera", "pivot": [-4.0, 15.999994, -2e-06], "parent": "turret"},
+				{"name": "driver_zoom_camera", "pivot": [-4.0, 15.999994, -2e-06], "parent": "turret"},
+				{"name": "dismount_roof", "pivot": [0, 18.24, 0], "parent": "base"},
+				{"name": "muzzle_0_0_0", "pivot": [1.16833, 14.74614, -16.97697], "parent": "turret"}
       ]
     }
   ]

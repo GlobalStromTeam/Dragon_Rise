@@ -1,7 +1,6 @@
 package com.redabysslucia.dragonrise_reforge.entities;
 
-import com.atsuishio.superbwarfare.entity.vehicle.DroneEntity;
-import com.google.gson.JsonObject;
+import com.atsuishio.superbwarfare.entity.vehicle.base.RCEntity;
 import com.redabysslucia.dragonrise_reforge.init.ModEntities;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
@@ -83,7 +82,7 @@ public class DgswMkL2Entity extends AbstractRemotePilotDrone {
      */
     private float dr$turretXRotPrev;
 
-    public DgswMkL2Entity(EntityType<? extends DroneEntity> type, Level world) {
+    public DgswMkL2Entity(EntityType<? extends RCEntity> type, Level world) {
         super(type, world);
     }
 
@@ -159,28 +158,31 @@ public class DgswMkL2Entity extends AbstractRemotePilotDrone {
         if (mouseY == 0f) {
             return;
         }
-        float upLimit = -this.getTurretMaxPitch();      // 仰角上限：数据 MaxPitch = 0  → 0
-        float downLimit = -this.getTurretMinPitch();    // 俯角上限：数据 MinPitch = -60 → 60
-        float turnSpeed = this.getTurretTurnXSpeed();   // 数据 TurretTurnSpeed[0]    = 6°/tick
+        var turret = this.getTurret(0);
+        if (turret == null) {
+            return;
+        }
+        float upLimit = -turret.getDef().getBarrelPitchRange().y;
+        float downLimit = -turret.getDef().getBarrelPitchRange().x;
+        float turnSpeed = turret.getDef().getTurnSpeed().x;
 
         float delta = Mth.clamp(this.dr$mouseToBarrel() * mouseY, -turnSpeed, turnSpeed);
-        this.setTurretXRot(Mth.clamp(this.getTurretXRot() + delta, upLimit, downLimit));
+        this.setTurretPitch(0, Mth.clamp(this.getTurretPitch(0) + delta, upLimit, downLimit));
     }
 
-    /**
-     * 兜底限位：把 {@code turretXRot} 夹进数据区间（防止外部写入越界，
-     * 例如控制台的 {@code /data} 指令或以后改动数据）。不改变瞄准方向，只夹范围。
-     */
     @Override
     public void baseTick() {
-        this.dr$turretXRotPrev = this.getTurretXRot();
+        this.dr$turretXRotPrev = this.getTurretPitch(0);
         super.baseTick();
         if (!this.level().isClientSide()) {
-            float upLimit = -this.getTurretMaxPitch();
-            float downLimit = -this.getTurretMinPitch();
-            float clamped = Mth.clamp(this.getTurretXRot(), upLimit, downLimit);
-            if (clamped != this.getTurretXRot()) {
-                this.setTurretXRot(clamped);
+            var turret = this.getTurret(0);
+            if (turret != null) {
+                float upLimit = -turret.getDef().getBarrelPitchRange().y;
+                float downLimit = -turret.getDef().getBarrelPitchRange().x;
+                float clamped = Mth.clamp(this.getTurretPitch(0), upLimit, downLimit);
+                if (clamped != this.getTurretPitch(0)) {
+                    this.setTurretPitch(0, clamped);
+                }
             }
         }
     }
@@ -221,7 +223,7 @@ public class DgswMkL2Entity extends AbstractRemotePilotDrone {
     @Override
     public float getPitch(float partialTicks) {
         float barrel = this.dr$cameraFollowBarrel()
-                ? Mth.lerp(partialTicks, this.dr$turretXRotPrev, this.getTurretXRot())
+                ? Mth.lerp(partialTicks, this.dr$turretXRotPrev, this.getTurretPitch(0))
                 : 0f;
         return this.dr$bodyPitch(partialTicks) + barrel;
     }
@@ -268,7 +270,7 @@ public class DgswMkL2Entity extends AbstractRemotePilotDrone {
                         f3(cam.x), f3(cam.y), f3(cam.z),
                         f3(diff.x), f3(diff.y), f3(diff.z), f3(diff.length()),
                         f3(dir.x), f3(dir.y), f3(dir.z),
-                        f3(along), f3(lateral), f3(this.getTurretXRot()));
+                        f3(along), f3(lateral), f3(this.getTurretPitch(0)));
             } catch (Throwable t) {
                 com.redabysslucia.dragonrise_reforge.Dragonrise_reforge.LOGGER.info("[DR-SHOT] 诊断打印失败: {}", t.toString());
             }

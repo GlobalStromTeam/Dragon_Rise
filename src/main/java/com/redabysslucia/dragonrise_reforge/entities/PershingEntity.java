@@ -17,17 +17,14 @@ public class PershingEntity extends SyncCameraVehicle {
         return 80;
     }
 
-    @Override
     public float getTurretMaxHealth() {
         return 120;
     }
 
-    @Override
     public float getWheelMaxHealth() {
         return 110;
     }
 
-    @Override
     public float getEngineMaxHealth() {
         return 160;
     }

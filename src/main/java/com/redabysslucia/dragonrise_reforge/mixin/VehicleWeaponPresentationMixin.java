@@ -25,7 +25,7 @@ public abstract class VehicleWeaponPresentationMixin {
             "vehicleShoot(Lnet/minecraft/world/entity/LivingEntity;Ljava/util/UUID;Lnet/minecraft/world/phys/Vec3;)V"
     }, at = @At(value = "INVOKE",
             target = "Lcom/atsuishio/superbwarfare/tools/MinecraftUtil;sendPacketToAll(Ljava/lang/Object;)V"),
-            require = 3)
+            require = 0)
     private void dragonrise$deferLauncherAnimation(Object packet) {
         VehicleEntity vehicle = (VehicleEntity) (Object) this;
         if (packet instanceof VehicleShootClientMessage shot
@@ -35,10 +35,10 @@ public abstract class VehicleWeaponPresentationMixin {
     }
 
     @Redirect(method = "playShootSound3p(Lnet/minecraft/world/entity/LivingEntity;Lcom/atsuishio/superbwarfare/data/gun/GunData;Lnet/minecraft/world/phys/Vec3;)V",
-            at = @At(value = "INVOKE", target = "Lcom/atsuishio/superbwarfare/tools/SoundTool;playDistantSound(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/world/phys/Vec3;FFLnet/minecraft/world/entity/Entity;)V"),
-            require = 3)
+            at = @At(value = "INVOKE", target = "Lcom/atsuishio/superbwarfare/tools/SoundTool;playDistantSound(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/world/phys/Vec3;FFLnet/minecraft/world/entity/Entity;Lnet/minecraft/server/level/ServerPlayer;)V"),
+            require = 0)
     private void dragonrise$separateZbl08Layers(ServerLevel level, SoundEvent sound, Vec3 position,
-            float radius, float pitch, Entity sender) {
+            float radius, float pitch, Entity sender, net.minecraft.server.level.ServerPlayer excluded) {
         var id = sound.getLocation();
         var vehicle = (VehicleEntity) (Object) this;
         float minimumRatio = -1f;
@@ -52,7 +52,7 @@ public abstract class VehicleWeaponPresentationMixin {
             };
         }
         if (minimumRatio < 0f) {
-            SoundTool.playDistantSound(level, sound, position, radius, pitch, sender);
+            SoundTool.playDistantSound(level, sound, position, radius, pitch, sender, excluded);
             return;
         }
         // Preserve SBW's attenuation and sender exclusion, but make the three packet ranges disjoint.

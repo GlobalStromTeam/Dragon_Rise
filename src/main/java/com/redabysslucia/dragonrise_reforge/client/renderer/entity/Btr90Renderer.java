@@ -20,9 +20,11 @@ public class Btr90Renderer extends GeoVehicleRenderer<Btr90Entity> {
         if (grenadeYaw != null) grenadeYaw.rotation.rotationY(0f);
         var grenadePitch = instance.getBone("passengerWeaponStationPitch");
         if (grenadePitch != null) {
-            float elevation = -Mth.lerp(partialTick, entity.getTurretXRotO(), entity.getTurretXRot());
-            grenadePitch.rotation.rotationX(Mth.clamp(elevation, entity.getPassengerWeaponMinPitch(),
-                    entity.getPassengerWeaponMaxPitch()) * Mth.DEG_TO_RAD);
+            float elevation = -Mth.lerp(partialTick, entity.getTurretPitchO(0), entity.getTurretPitch(0));
+            var station = entity.getTurret(1);
+            float minP = station != null ? station.getDef().getBarrelPitchRange().x : -10f;
+            float maxP = station != null ? station.getDef().getBarrelPitchRange().y : 60f;
+            grenadePitch.rotation.rotationX(Mth.clamp(elevation, minP, maxP) * Mth.DEG_TO_RAD);
         }
         var rack = instance.getBone("move_missileRack");
         if (rack != null) {

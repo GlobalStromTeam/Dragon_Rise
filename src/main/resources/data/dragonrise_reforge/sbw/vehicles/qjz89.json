@@ -1,94 +1,123 @@
 {
-  "ID":  "dragonrise_reforge:qjz89",
-  "MaxHealth":  40,
-  "MaxEnergy":  0,
-  "TurretPos":  [
-    0.0,
-    0.325,
-    0.03125
-  ],
-  "TurretTurnSpeed":  [
-    10,
-    10
-  ],
-  "TurretPitchRange":  [
-    -40,
-    60
-  ],
-  "BarrelPos":  [
-    0.0,
-    0.17551875,
-    0.0388125
-  ],
-  "Seats":  {
-    "Transform":  "Turret",
-    "Position":  [
-      0,
-      -0.8689,
-      -1
-    ],
-    "MinPitch":  -9,
-    "MaxPitch":  60,
-    "CameraPos":  {
-      "UseFixedCameraPos":  true,
-      "Position":  [
-        0.21875,
-        0.4375,
-        -0.9375
+  "MaxHealth": 40,
+  "MaxEnergy": 0,
+  "Seats": [
+    {
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
+      "Position": "seat_1",
+      "MinPitch": -9,
+      "MaxPitch": 60,
+      "CameraPos": {
+        "Position": "driver_camera",
+        "ZoomPosition": "driver_zoom_camera",
+        "Direction": "Barrel:main"
+      },
+      "Weapons": [
+        "Cannon"
       ],
-      "Transform":  "Barrel",
-      "ZoomPosition":  [
-        0.0,
-        0.19603125,
-        -0.11530625
+      "Sensitivity": [
+        0.55,
+        0.75,
+        1
       ],
-      "Direction":  "Barrel"
-    },
-    "Weapons":  [
-      "Cannon"
-    ],
-    "Sensitivity":  [
-      0.55,
-      0.75,
-      1
-    ],
-    "DismountInfo":  {
-      "Transform":  "Turret",
-      "Position":  [
-        0,
-        0.25,
-        0
+      "DismountInfo": {
+        "Position": "dismount_1"
+      },
+      "Turrets": [
+        "main"
+      ],
+      "ThirdPersonCameraPos": [
+        -0.3,
+        1,
+        -1
       ]
     }
-  },
-  "UsePassengerCreativeAmmoBox":  true,
-  "Weapons":  {
-    "Cannon":  {"Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/gun_12_7mm.png", "DefaultFireMode": "Auto", "AvailableFireModes": "Auto", "Spread": 0.25, "CrosshairColor": "0x00ff66", "Projectile": "superbwarfare:projectile", "DefaultZoom": 3, "RPM": 600, "Damage": 40, "BypassesArmor": 0.2, "Magazine": 50, "EmptyReloadTime": 80, "Velocity": 16.6667, "Gravity": 0.05, "RecoilTime": 20, "RecoilForce": 5, "HeatPerShoot": 3.75, "NaturalCooldown": 1, "ShootAnimationTime": 1, "AmmoType": "@HeavyAmmo", "ShootPos": {"UseFixedCameraPos": true, "Position": [0.21875, 0.4375, -0.9375], "Transform": "Barrel", "Positions": [[0.000531, 0.065358, 1.157103]], "Directions": ["Barrel"]}, "Name": "dragonrise_reforge:QJZ89", "SoundInfo": {"Fire1P": "dragonrise_reforge:qjc88_fire_1p", "Fire3P": "dragonrise_reforge:qjc88_fire_3p", "Fire3PFar": "dragonrise_reforge:qjc88_fire_3p_far", "Fire3PVeryFar": "dragonrise_reforge:qjc88_fire_3p_very_far", "Change": "dragonrise_reforge:change_weapon", "VehicleReload": "dragonrise_reforge:hmg_reload_5s", "VehicleReload3p": "minecraft:intentionally_empty", "VehicleReloadSoundTime": 0, "CancellableSounds": ["dragonrise_reforge:hmg_reload_5s"]}, "SoundRadius": 16}
-  },
-  "ThirdPersonCameraPos":  [
-    -0.3,
-    1,
-    -1
   ],
-  "Mass":  0.05,
-  "DamageModifiers":  [
+  "UsePassengerCreativeAmmoBox": true,
+  "Weapons": {
+    "Cannon": {
+      "Crosshair": "@VehicleCommonGun",
+      "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/gun_12_7mm.png",
+      "DefaultFireMode": "Auto",
+      "AvailableFireModes": "Auto",
+      "Spread": 0.25,
+      "CrosshairColor": "0x00ff66",
+      "Projectile": "superbwarfare:projectile",
+      "DefaultZoom": 3,
+      "RPM": 600,
+      "Damage": 40,
+      "BypassesArmor": 0.2,
+      "Magazine": 50,
+      "EmptyReloadTime": 80,
+      "Velocity": 16.6667,
+      "Gravity": 0.05,
+      "RecoilForce": 5,
+      "HeatPerShoot": 3.75,
+      "NaturalCooldown": 1,
+      "AmmoType": "@HeavyAmmo",
+      "ShootPos": {
+        "Positions": [
+          "muzzle_0_0_0"
+        ],
+        "Directions": [
+          "Barrel:main"
+        ]
+      },
+      "Name": "dragonrise_reforge:QJZ89",
+      "SoundInfo": {
+        "Fire1P": "dragonrise_reforge:qjc88_fire_1p",
+        "Fire3P": "dragonrise_reforge:qjc88_fire_3p",
+        "Fire3PFar": "dragonrise_reforge:qjc88_fire_3p_far",
+        "Fire3PVeryFar": "dragonrise_reforge:qjc88_fire_3p_very_far",
+        "Change": "dragonrise_reforge:change_weapon",
+        "VehicleReload": "dragonrise_reforge:hmg_reload_5s",
+        "VehicleReload3p": "minecraft:intentionally_empty",
+        "VehicleReloadSoundTime": 0,
+        "CancellableSounds": [
+          "dragonrise_reforge:hmg_reload_5s"
+        ]
+      },
+      "SoundRadius": 16,
+      "HasMuzzleFlash": true,
+      "MuzzleFlashSize": 3.5
+    }
+  },
+  "Mass": 0.05,
+  "DamageModifiers": [
     "minecraft:lava * 2.667",
     "All * 1.75",
     "@minecraft:tnt * 3",
     "@minecraft:tnt_minecart * 3"
   ],
-  "VehicleContainerType":  "Mini",
-  "EngineType":  "Fixed",
-  "HasLowHealthWarning":  false,
-  "SelfHurtPercent":  0,
-  "VehicleIcon":  "dragonrise_reforge:textures/vehicle_icon/qjz89_icon.png",
-  "ContainerIcon":  "superbwarfare:textures/gui/vehicle/type/defense.png",
-  "Type":  "Defense",
-  "Models":  [
+  "VehicleContainerType": "Mini",
+  "EngineType": "Fixed",
+  "HasLowHealthWarning": false,
+  "SelfHurtPercent": 0,
+  "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/qjz89_icon.png",
+  "ContainerIcon": "superbwarfare:textures/gui/vehicle/type/defense.png",
+  "Type": "Defense",
+  "OBB": [
+    {"Bone": "obb_body_floor", "Part": "Body"},
+    {"Bone": "obb_turret", "Part": "Turret", "Turret": "main"},
+    {"Bone": "obb_barrel", "Part": "Turret", "Turret": "main"}
+  ],
+  "Turrets": [
     {
-      "Model":  "dragonrise_reforge:models/bedrock/vehicle/qjz89.geo.json",
-      "Texture":  "dragonrise_reforge:textures/entity/qjz89.png"
+      "Id": "main",
+      "YawBone": "turret",
+      "PitchBone": "barrel",
+      "TurnSpeed": [
+        10,
+        10
+      ],
+      "BarrelPitchRange": [
+        -40,
+        60
+      ]
     }
   ],
-  "OBB": []
+  "PartHealth": {"AmmoRack": 100},
+  "AmmoRack": [
+    {"Position": [0.26, 0.0294813, -0.2400625], "Size": [0.148, 0.082, 0.059], "Transform": "Barrel", "Rotation": "Barrel", "Health": 100}
+  ]
 }

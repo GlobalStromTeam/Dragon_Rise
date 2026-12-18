@@ -1,134 +1,110 @@
 {
-    "Animation":  "dragonrise_reforge:animations/bedrock/vehicle/hj8.animation.json",
-    "ID":  "dragonrise_reforge:hj8",
-    "MaxHealth":  60,
-    "MaxEnergy":  0,
-    "TurretPos":  [
-                      0,
-                      0,
-                      0
-                  ],
-    "TurretTurnSpeed":  [
-                            10,
-                            10
-                        ],
-    "TurretPitchRange":  [
-                             -40,
-                             40
-                         ],
-    "BarrelPos":  [
-                      0.0,
-                      0.8918625,
-                      0.0
-                  ],
-    "Seats":  {
-                  "Transform":  "Turret",
-                  "Position":  [
-                                   0.3,
-                                   -0.6,
-                                   -0.6
-                               ],
-                  "MinPitch":  -40,
-                  "MaxPitch":  40,
-                  "CameraPos":  {
-                                    "Transform":  "Barrel",
-                                    "UseFixedCameraPos":  true,
-                                    "Position":  [
-                                                     0.19375,
-                                                     0.0956375,
-                                                     0.1875
-                                                 ],
-                                    "Direction":  "Barrel"
-                                },
-                  "Weapons":  [
-                                  "Missile"
-                              ],
-                  "Sensitivity":  [
-                                      0.55,
-                                      0.75,
-                                      1
-                                  ],
-                  "DismountInfo":  {
-                                       "Transform":  "Turret",
-                                       "Position":  [
-                                                        0.3,
-                                                        1,
-                                                        -0.6
-                                                    ]
-                                   }
-              },
-    "UsePassengerCreativeAmmoBox":  false,
-    "Weapons":  {
-                    "Missile":  {
-                                    "DefaultFireMode":  "Semi",
-                                    "AvailableFireModes":  "Semi",
-                                    "Name":  "dragonrise_reforge:hj8",
-                                    "AmmoType":  "superbwarfare:medium_anti_ground_missile",
-                                    "Projectile":  "superbwarfare:wire_guide_missile",
-                                    "DefaultZoom":  3,
-                                    "Magazine":  1,
-                                    "Damage":  600,
-                                    "ExplosionDamage":  60,
-                                    "ExplosionRadius":  6,
-                                    "RPM":  15,
-                                    "Velocity":  4,
-                                    "Gravity":  0.05,
-                                    "ShootShake":  [
-                                                       6,
-                                                       6,
-                                                       14
-                                                   ],
-                                    "ShootPos":  {
-                                                     "Transform":  "Barrel",
-                                                     "Positions":  [
-                                                                       [
-                                                                           0.09115,
-                                                                           -0.29436875,
-                                                                           -0.3323875
-                                                                       ]
-                                                                   ],
-                                                     "Directions":  [
-                                                                        "Barrel"
-                                                                    ]
-                                                 },
-                                    "SoundInfo":  {
-                                                      "Fire1P":  "dragonrise_reforge:missile_delay_hj8_fire_1p_fire1p",
-                                                      "Fire3P":  "dragonrise_reforge:missile_delay_9m113_fire_3p_fire3p",
-                                                      "Change": "dragonrise_reforge:change_weapon",
-                                                      "VehicleReload": "minecraft:intentionally_empty",
-                                                      "VehicleReload3p": "minecraft:intentionally_empty"
-                                                  },
-                                    "SoundRadius":  12,
-                                    "Icon":  "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/he.png",
-                                    "Crosshair":  "@VehicleCommonMissile",
-                                    "ShootDelayTime": 30
-                                }
-                },
-    "ThirdPersonCameraPos":  [
-                                 -0.3,
-                                 1,
-                                 -1
-                             ],
-    "Mass":  0.05,
-    "DamageModifiers":  [
-                            "minecraft:lava * 2.667",
-                            "All * 0.75",
-                            "@minecraft:tnt * 3",
-                            "@minecraft:tnt_minecart * 3"
-                        ],
-    "EngineType":  "Fixed",
-    "HudType":  "@Land",
-    "VehicleContainerType":  "One",
-    "HasLowHealthWarning":  false,
-    "SelfHurtPercent":  0,
-    "VehicleIcon":  "dragonrise_reforge:textures/vehicle_icon/hj8_icon.png",
-    "ContainerIcon":  "superbwarfare:textures/gui/vehicle/type/defense.png",
-    "Type":  "Defense",
-    "Models":  [
-                   {
-                       "Model":  "dragonrise_reforge:models/bedrock/vehicle/hj8.geo.json",
-                       "Texture":  "dragonrise_reforge:textures/entity/hj8.png"
-                   }
-               ],
-    "OBB": []
+  "MaxHealth": 60,
+  "MaxEnergy": 0,
+  "Seats": [
+    {
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
+      "Position": "seat_1",
+      "MinPitch": -40,
+      "MaxPitch": 40,
+      "CameraPos": {
+        "Position": "driver_camera",
+        "Direction": "Barrel:main"
+      },
+      "Weapons": [
+        "Missile"
+      ],
+      "Sensitivity": [
+        0.55,
+        0.75,
+        1
+      ],
+      "DismountInfo": {
+        "Position": "dismount_1"
+      },
+      "Turrets": [
+        "main"
+      ],
+      "ThirdPersonCameraPos": [
+        -0.3,
+        1,
+        -1
+      ]
+    }
+  ],
+  "UsePassengerCreativeAmmoBox": false,
+  "Weapons": {
+    "Missile": {
+      "DefaultFireMode": "Semi",
+      "AvailableFireModes": "Semi",
+      "Name": "dragonrise_reforge:hj8",
+      "AmmoType": "superbwarfare:medium_anti_ground_missile",
+      "Projectile": "superbwarfare:wire_guide_missile",
+      "DefaultZoom": 3,
+      "Magazine": 1,
+      "Damage": 600,
+      "ExplosionDamage": 60,
+      "ExplosionRadius": 6,
+      "RPM": 15,
+      "Velocity": 4,
+      "Gravity": 0.05,
+      "ShootShake": [
+        6,
+        6,
+        14
+      ],
+      "ShootPos": {"Positions": ["muzzle_0_0_0"]},
+      "SoundInfo": {
+        "Fire1P": "dragonrise_reforge:missile_delay_hj8_fire_1p_fire1p",
+        "Fire3P": "dragonrise_reforge:missile_delay_9m113_fire_3p_fire3p",
+        "Change": "dragonrise_reforge:change_weapon",
+        "VehicleReload": "minecraft:intentionally_empty",
+        "VehicleReload3p": "minecraft:intentionally_empty"
+      },
+      "SoundRadius": 12,
+      "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_hj8.png",
+      "Crosshair": "@VehicleCommonMissile",
+      "ShootDelayTime": 30,
+      "HasMuzzleFlash": false
+    }
+  },
+  "Mass": 0.05,
+  "DamageModifiers": [
+    "minecraft:lava * 2.667",
+    "All * 0.75",
+    "@minecraft:tnt * 3",
+    "@minecraft:tnt_minecart * 3"
+  ],
+  "EngineType": "Fixed",
+  "HudType": "@Land",
+  "VehicleContainerType": "One",
+  "HasLowHealthWarning": false,
+  "SelfHurtPercent": 0,
+  "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/hj8_icon.png",
+  "ContainerIcon": "superbwarfare:textures/gui/vehicle/type/defense.png",
+  "Type": "Defense",
+  "OBB": [
+    {"Bone": "obb_body_floor", "Part": "Body"},
+    {"Bone": "obb_turret", "Part": "Turret", "Turret": "main"},
+    {"Bone": "obb_barrel", "Part": "Turret", "Turret": "main"}
+  ],
+  "Turrets": [
+    {
+      "Id": "main",
+      "YawBone": "turret",
+      "PitchBone": "barrel",
+      "TurnSpeed": [
+        10,
+        10
+      ],
+      "BarrelPitchRange": [
+        -40,
+        40
+      ]
+    }
+  ],
+  "PartHealth": {"AmmoRack": 100},
+  "AmmoRack": [
+    {"Position": [0, 0.20614, -0.12], "Size": [0.077, 0.079, 0.416], "Transform": "Barrel", "Rotation": "Barrel", "Health": 100}
+  ]
 }

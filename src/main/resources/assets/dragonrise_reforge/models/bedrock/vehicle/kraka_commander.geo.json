@@ -11934,7 +11934,14 @@
               }
             }
           ]
-        }
+        },
+				{"name": "seat_1", "pivot": [0, 6.0, -7.75], "parent": "base"},
+				{"name": "driver_camera", "pivot": [0, 31.6, -7.75], "parent": "seat_1"},
+				{"name": "dismount_roof", "pivot": [0, 19.36, 0], "parent": "base"},
+				{"name": "seat_2", "pivot": [5.5, 6.0, 1.25], "parent": "base"},
+				{"name": "passenger_2_camera", "pivot": [5.5, 31.6, 1.25], "parent": "seat_2"},
+				{"name": "seat_3", "pivot": [-5.5, 6.0, 1.25], "parent": "base"},
+				{"name": "passenger_3_camera", "pivot": [-5.5, 31.6, 1.25], "parent": "seat_3"}
       ]
     }
   ]

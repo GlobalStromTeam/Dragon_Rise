@@ -26,7 +26,22 @@ public final class IdleFuel {
         boolean running = EngineControl.appliesTo(vehicle) && EngineControl.state(vehicle) == EngineControl.RUNNING;
         if (!running) return carry;
 
-        carry += vehicle.getEngineInfo().getEnergyCostRate() * IDLE_SHARE;
+        var engineInfo = vehicle.getEngineInfo();
+        double rate;
+        if (engineInfo != null) {
+            rate = engineInfo.getEnergyCostRate();
+        } else {
+            var raw = vehicle.computed().getEngineInfo();
+            var el = raw != null ? raw.get("EnergyCostRate") : null;
+            if (el instanceof kotlinx.serialization.json.JsonPrimitive prim) {
+                double parsed = 1.0;
+                try { parsed = Double.parseDouble(prim.getContent()); } catch (NumberFormatException ignored) {}
+                rate = parsed;
+            } else {
+                rate = 1.0;
+            }
+        }
+        carry += rate * IDLE_SHARE;
         int whole = (int) carry;
         if (whole > 0) vehicle.consumeEnergy(whole);
         return carry - whole;

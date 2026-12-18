@@ -1,6 +1,5 @@
 package com.redabysslucia.dragonrise_reforge.entities;
 
-import com.atsuishio.superbwarfare.client.animation.AnimationPlayType;
 import com.atsuishio.superbwarfare.data.gun.GunData;
 import com.atsuishio.superbwarfare.event.ClientEventHandler;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
@@ -69,7 +68,7 @@ public class M3A3Entity extends VehicleEntity implements AddonArmorVehicle {
     }
 
     public Matrix4d getTowTransform(float partialTicks) {
-        return M3A3ModelTransforms.towTransform(getTurretTransform(partialTicks), getMissileRackRoll());
+        return M3A3ModelTransforms.towTransform(getTurretTransform(0, partialTicks), getMissileRackRoll());
     }
 
     @Override
@@ -241,14 +240,6 @@ public class M3A3Entity extends VehicleEntity implements AddonArmorVehicle {
     public void vehicleShoot(LivingEntity living, UUID uuid, Vec3 targetPos) {
         int seatIndex = getSeatIndex(living);
         int selectedWeapon = seatIndex >= 0 ? getSelectedWeapon(seatIndex) : -1;
-
-        // 客户端：主炮（索引 0）开火时播放一次性后坐动画
-        if (level().isClientSide && selectedWeapon == 0) {
-            var ani = getAnimationInstance();
-            if (ani != null) {
-                ani.getContext().playAnimation("animation.m3a3.main_cannon", AnimationPlayType.PLAY_ONCE_STOP, 0);
-            }
-        }
 
         if (seatIndex < 0) {
             super.vehicleShoot(living, uuid, targetPos);

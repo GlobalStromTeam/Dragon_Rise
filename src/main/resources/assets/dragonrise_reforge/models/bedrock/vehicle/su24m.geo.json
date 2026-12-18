@@ -41478,7 +41478,30 @@
 				    28.2353384,
 				    7.721
 				  ]
-				}
+				},
+				{"name": "turret", "pivot": [0.0, 50.48, -59.2], "parent": "bone5"},
+				{"name": "barrel", "pivot": [0.0, 50.48, -59.2], "parent": "turret"},
+				{"name": "seat_1", "pivot": [0.0, 26.0, -80.0], "parent": "bone5"},
+				{"name": "driver_camera", "pivot": [0.0, 51.6, -80.0], "parent": "bone5"},
+				{"name": "driver_3p_camera", "pivot": [0, 54.0, 224], "parent": "bone5"},
+				{"name": "dismount_1", "pivot": [25.6, 18.0, -60.8], "parent": "bone5"},
+				{"name": "eject_1", "pivot": [0, 77.2, -59.2], "parent": "bone5", "rotation": [-90, 0, 0]},
+				{"name": "seat_2", "pivot": [0.0, 26.0, -51.2], "parent": "bone5"},
+				{"name": "passenger_2_camera", "pivot": [0.0, 53.2, -51.2], "parent": "bone5"},
+				{"name": "passenger_2_zoom_camera", "pivot": [0.0, 53.2, -51.2], "parent": "bone5"},
+				{"name": "dismount_2", "pivot": [-40.0, 14.8, -57.0], "parent": "bone5"},
+				{"name": "muzzle_0_0_0", "pivot": [0.007312, 19.969792, -80.217648], "parent": "bone5"},
+				{"name": "direction", "pivot": [0, 10, 0], "parent": "bone5", "rotation": [1.14576, 0.0, 0]},
+				{"name": "su24m_direction", "pivot": [0, 10, 0], "parent": "bone5", "rotation": [1.71836, 0.0, 0]},
+				{"name": "muzzle_1_0_0", "pivot": [33.273424, 35.510178, -14.959614], "parent": "bone5"},
+				{"name": "muzzle_1_0_1", "pivot": [-33.273424, 35.510178, -14.959614], "parent": "bone5"},
+				{"name": "shoot_hud_1_0", "pivot": [0, 34.48, 0], "parent": "bone5"},
+				{"name": "muzzle_1_1_0", "pivot": [33.325075, 38.736059, 5.377885], "parent": "bone5"},
+				{"name": "muzzle_1_1_1", "pivot": [-33.221774, 38.736059, 5.377885], "parent": "bone5"},
+				{"name": "shoot_hud_1_1", "pivot": [0, 32.496, 24.992], "parent": "bone5"},
+				{"name": "muzzle_2_0_0", "pivot": [78.384472, 30.50001, 7.721], "parent": "bone5"},
+				{"name": "muzzle_2_0_1", "pivot": [-78.384472, 30.50001, 7.721], "parent": "bone5"},
+				{"name": "shoot_hud_2_0", "pivot": [0, 27.0, -90.0], "parent": "bone5"}
 			]
 		}
 	]

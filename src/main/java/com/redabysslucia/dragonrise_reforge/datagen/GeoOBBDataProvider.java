@@ -612,8 +612,8 @@ public class GeoOBBDataProvider implements DataProvider {
                     continue;
                 }
 
-                // 跳过基础的Obb骨骼（不生成碰撞盒）
-                if (boneName.equals("Obb")) {
+                // 新版 SBW 从车体 OBB 构建碰撞，履带原点保留在 Physics.Tracked 中。
+                if (boneName.equals("Obb") || boneName.toLowerCase(java.util.Locale.ROOT).contains("collisionobb")) {
                     continue;
                 }
 
@@ -659,9 +659,6 @@ public class GeoOBBDataProvider implements DataProvider {
                         obbEntry.addProperty("Transform", "Turret");
                         obbEntry.addProperty("Rotation", "Turret");
                     }
-                } else if (boneName.contains("CollisionObb")) {
-                    // 纯碰撞盒（不参与部件伤害路由）
-                    obbEntry.addProperty("Part", "Collision");
                 }
 
                 obbList.add(obbEntry);

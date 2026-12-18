@@ -1,6 +1,4 @@
 {
-  "Animation": "dragonrise_reforge:animations/bedrock/vehicle/shuangweixie.animation.json",
-  "ID": "dragonrise_reforge:shuangweixie",
   "MaxHealth": 80,
   "MaxEnergy": 100000000,
   "Mass": 1.5,
@@ -35,23 +33,22 @@
     {
       "IsEnclosed": true,
       "HidePassenger": true,
-      "Transform": "Vehicle",
-      "Position": [-0.3952377, -2.1255005, 1.5809508],
+      "Position": "seat_1",
       "CanRotateHead": false,
-      "Sensitivity": [0,0,0],
+      "Sensitivity": [
+        0,
+        0,
+        0
+      ],
       "CameraPos": {
-        "Transform": "Vehicle",
-        "Position": [0.0, -0.7904754, 8.8708905],
-        "UseFixedCameraPos": true,
-        "UseAircraftCamera": true,
-        "AircraftCameraPos": [0.0, 4.830683, -24.5925679]
+        "Position": "driver_camera",
+        "ThirdPersonPosition": "driver_3p_camera"
       },
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [1.5809508, -2.1255005, 1.5809508],
+        "Position": "dismount_1",
         "CanEject": true,
-        "EjectPosition": [0.0, 5.269836, 0.0],
-        "EjectDirection": "Up",
+        "EjectPosition": "eject_1",
+        "EjectDirection": "eject_1",
         "EjectForce": 3
       },
       "Weapons": [
@@ -64,23 +61,22 @@
     {
       "IsEnclosed": true,
       "HidePassenger": true,
-      "Transform": "Vehicle",
-      "Position": [0.0, -0.5269836, 0.5269836],
+      "Position": "seat_2",
       "CanRotateHead": false,
-      "Sensitivity": [0,0,0],
+      "Sensitivity": [
+        0,
+        0,
+        0
+      ],
       "CameraPos": {
-        "Transform": "Vehicle",
-        "Position": [0.0, 2.195765, 0.878306],
-        "UseFixedCameraPos": true,
-        "UseAircraftCamera": true,
-        "AircraftCameraPos": [0.0, 4.830683, -24.5925679]
+        "Position": "passenger_2_camera",
+        "ThirdPersonPosition": "passenger_2_3p_camera"
       },
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [1.5809508, -0.5269836, 0.5269836],
+        "Position": "dismount_2",
         "CanEject": true,
-        "EjectPosition": [0.0, 5.269836, 0.0],
-        "EjectDirection": "Up",
+        "EjectPosition": "eject_2",
+        "EjectDirection": "eject_2",
         "EjectForce": 3
       },
       "Weapons": []
@@ -88,23 +84,22 @@
     {
       "IsEnclosed": true,
       "HidePassenger": true,
-      "Transform": "Vehicle",
-      "Position": [0.0, -1.2296284, 2.4592568],
+      "Position": "seat_3",
       "CanRotateHead": false,
-      "Sensitivity": [0,0,0],
+      "Sensitivity": [
+        0,
+        0,
+        0
+      ],
       "CameraPos": {
-        "Transform": "Vehicle",
-        "Position": [0.0, -2.634918, 2.8105792],
-        "UseFixedCameraPos": true,
-        "UseAircraftCamera": true,
-        "AircraftCameraPos": [0.0, 4.830683, -24.5925679]
+        "Position": "passenger_3_camera",
+        "ThirdPersonPosition": "passenger_3_3p_camera"
       },
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [1.5809508, -1.2296284, 2.4592568],
+        "Position": "dismount_3",
         "CanEject": true,
-        "EjectPosition": [0.0, 5.269836, 0.0],
-        "EjectDirection": "Up",
+        "EjectPosition": "eject_3",
+        "EjectDirection": "eject_3",
         "EjectForce": 3
       },
       "Weapons": []
@@ -112,26 +107,24 @@
     {
       "IsEnclosed": true,
       "HidePassenger": true,
-      "Transform": "Vehicle",
-      "Position": [0.0, -0.3513224, -4.5671912],
+      "Position": "seat_4",
       "CanRotateHead": false,
-      "Sensitivity": [0,0,0],
+      "Sensitivity": [
+        0,
+        0,
+        0
+      ],
       "CameraPos": {
-        "Transform": "Vehicle",
-        "Position": [0.0, 3.7767158, -10.5396719],
-        "UseFixedCameraPos": true,
-        "UseAircraftCamera": true,
-        "AircraftCameraPos": [0.0, 4.830683, -24.5925679]
+        "Position": "passenger_4_camera",
+        "ThirdPersonPosition": "passenger_4_3p_camera"
       },
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [1.5809508, -0.3513224, -4.5671912],
+        "Position": "dismount_4",
         "CanEject": true,
-        "EjectPosition": [0.0, 5.269836, 0.0],
-        "EjectDirection": "Up",
+        "EjectPosition": "eject_4",
+        "EjectDirection": "eject_4",
         "EjectForce": 3
       },
-      "TerrainCompat": [[-0.4268567, 0.0, 8.1331135], [-4.5320589, 0.0, -1.2998929], [4.5320589, 0.0, -1.2998929]],
       "Weapons": []
     }
   ],
@@ -160,15 +153,18 @@
       "Crosshair": "@AirCraftCommon",
       "CrosshairColor": "0x66FF00",
       "ShootPos": {
-        "Transform": "Vehicle",
-        "Positions": [[-1.0978825, 2.8544945, 0.0]],
-        "Directions": [
-          [0,-0.02,1]
+        "Positions": [
+          "muzzle_0_0_0"
         ],
-        "ShootDirectionForHud": [0,-0.03,1]
+        "Directions": [
+          "direction"
+        ],
+        "ShootDirectionForHud": "shuangweixie_direction"
       },
       "Magazine": 350,
-      "EmptyReloadTime": 160
+      "EmptyReloadTime": 160,
+      "HasMuzzleFlash": true,
+      "MuzzleFlashSize": 2.75
     },
     "Rocket": {
       "AmmoType": "superbwarfare:small_rocket",
@@ -188,13 +184,15 @@
       "Gravity": 0.05,
       "Velocity": 24.6333,
       "ShootPos": {
-        "Transform": "Vehicle",
-        "ShootPositionForHud": [0.0, 2.7736903, 0.2248463],
-        "ShootDirectionForHud": [0,-0.03,1],
-        "Positions": [[-4.5671912, 1.8093103, 7.3953365], [4.5671912, 1.8093103, 7.3953365]],
+        "ShootPositionForHud": "shoot_hud_1_0",
+        "ShootDirectionForHud": "shuangweixie_direction___",
+        "Positions": [
+          "muzzle_1_0_0",
+          "muzzle_1_0_1"
+        ],
         "Directions": [
-          [0.02,0,8.21],
-          [-0.02,0,8.21]
+          "shuangweixie_direction_",
+          "shuangweixie_direction__"
         ]
       },
       "SoundInfo": {
@@ -206,11 +204,12 @@
       },
       "Crosshair": "@AirCraftCommon",
       "CrosshairColor": "0x66FF00",
-      "SoundRadius": 12
+      "SoundRadius": 12,
+      "HasMuzzleFlash": false
     },
     "Bomb": {
       "AmmoType": "superbwarfare:medium_aerial_bomb",
-      "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/500kg.png",
+      "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/bomb_mk_82.png",
       "DefaultZoom": 2,
       "DefaultFireMode": "Auto",
       "AvailableFireModes": "Semi",
@@ -225,16 +224,16 @@
       "AddShooterDeltaMovement": true,
       "Velocity": 0.6333,
       "ShootPos": {
-        "Transform": "Vehicle",
-        "ShootPositionForHud": [0.0, 2.0585297, 0.1097882],
+        "ShootPositionForHud": "shoot_hud_2_0",
         "ShootDirectionForHud": "Bomb",
-        "Positions": [[-2.8105792, 1.8093103, 7.3953365], [2.8105792, 1.8093103, 7.3953365]],
+        "Positions": [
+          "muzzle_2_0_0",
+          "muzzle_2_0_1"
+        ],
         "BoundUpWithAmmoAmount": true,
         "Directions": [
           "DeltaMovement"
-        ],
-        "ViewPosition": [0.0, 2.0585297, 0.1097882],
-        "ViewDirection": "Bomb"
+        ]
       },
       "SoundInfo": {
         "Fire1P": "superbwarfare:bomb_release",
@@ -245,7 +244,8 @@
       },
       "Crosshair": "@AirBomb",
       "CrosshairColor": "0x66FF00",
-      "SoundRadius": 8
+      "SoundRadius": 8,
+      "HasMuzzleFlash": false
     },
     "Missile": {
       "AmmoType": "superbwarfare:medium_anti_air_missile",
@@ -272,9 +272,11 @@
         "OnlyLockEntity": true
       },
       "ShootPos": {
-        "Transform": "Vehicle",
-        "ShootPositionForHud": [0.0, 1.8664002, 9.8809424],
-        "Positions": [[5.6914228, 1.8093103, 7.3953365], [-5.6914228, 1.8093103, 7.3953365]],
+        "ShootPositionForHud": "shoot_hud_3_0",
+        "Positions": [
+          "muzzle_3_0_0",
+          "muzzle_3_0_1"
+        ],
         "BoundUpWithAmmoAmount": true
       },
       "SoundInfo": {
@@ -289,59 +291,113 @@
       },
       "CrosshairColor": "0xFFC700",
       "Crosshair": "@VehicleCommonSeekMissile",
-      "SoundRadius": 8
+      "SoundRadius": 8,
+      "HasMuzzleFlash": false
     }
   },
   "OBB": [
     {
-      "Size": [0.556846, 0.5146873, 5.0168838],
-      "Position": [0.0, 1.3648875, 1.5282524]
+      "Size": [
+        0.556846,
+        0.5146873,
+        5.0168838
+      ],
+      "Position": [
+        0.0,
+        1.3648875,
+        1.5282524
+      ]
     },
     {
-      "Size": [0.3372695, 0.4356398, 2.7930131],
-      "Position": [-2.0306435, 1.4685276, -1.937543]
+      "Size": [
+        0.3372695,
+        0.4356398,
+        2.7930131
+      ],
+      "Position": [
+        -2.0306435,
+        1.4685276,
+        -1.937543
+      ]
     },
     {
-      "Size": [0.3372695, 0.4356398, 2.7930131],
-      "Position": [2.0306435, 1.4685276, -1.937543]
+      "Size": [
+        0.3372695,
+        0.4356398,
+        2.7930131
+      ],
+      "Position": [
+        2.0306435,
+        1.4685276,
+        -1.937543
+      ]
     },
     {
-      "Size": [1.9832149, 0.0509417, 0.5427931],
-      "Position": [0.0825608, 2.9493515, -5.6158885]
+      "Size": [
+        1.9832149,
+        0.0509417,
+        0.5427931
+      ],
+      "Position": [
+        0.0825608,
+        2.9493515,
+        -5.6158885
+      ]
     },
     {
-      "Size": [0.117693, 1.1488242, 0.5427931],
-      "Position": [-2.0042943, 2.1817121, -5.6158885]
+      "Size": [
+        0.117693,
+        1.1488242,
+        0.5427931
+      ],
+      "Position": [
+        -2.0042943,
+        2.1817121,
+        -5.6158885
+      ]
     },
     {
-      "Size": [0.117693, 1.1488242, 0.5427931],
-      "Position": [2.0042943, 2.1817121, -5.6158885]
+      "Size": [
+        0.117693,
+        1.1488242,
+        0.5427931
+      ],
+      "Position": [
+        2.0042943,
+        2.1817121,
+        -5.6158885
+      ]
     },
     {
-      "Size": [2.109691, 1.44010812, 5.858301],
-      "Position": [0.0, 1.43195248, 0.0439153],
-      "Part": "Collision"
-    },
-    {
-      "Size": [0.3319997, 0.4532059, 1.2261152],
-      "Position": [1.9480827, 1.4000198, 1.9797017],
+      "Size": [
+        0.3319997,
+        0.4532059,
+        1.2261152
+      ],
+      "Position": [
+        1.9480827,
+        1.4000198,
+        1.9797017
+      ],
       "Part": "MainEngine"
     },
     {
-      "Size": [0.3319997, 0.4532059, 1.2261152],
-      "Position": [-1.9480827, 1.4000198, 1.9797017],
+      "Size": [
+        0.3319997,
+        0.4532059,
+        1.2261152
+      ],
+      "Position": [
+        -1.9480827,
+        1.4000198,
+        1.9797017
+      ],
       "Part": "SubEngine"
     }
   ],
-  "Model": {
-    "Model": "dragonrise_reforge:models/bedrock/vehicle/shuangweixie.geo.json",
-    "Texture": "dragonrise_reforge:textures/entity/shuangweixie.png"
-  },
-  "Models": [
-    {
-      "Model": "dragonrise_reforge:models/bedrock/vehicle/shuangweixie.geo.json",
-      "Texture": "dragonrise_reforge:textures/entity/shuangweixie.png"
-    }
-  ],
-  "UsePassengerCreativeAmmoBox": true
+  "UsePassengerCreativeAmmoBox": true,
+  "GearAnimations": {
+    "Up": "animation.shuangweixie.gear_up",
+    "Down": "animation.shuangweixie.gear_down"
+  }
 }

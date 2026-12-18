@@ -229,7 +229,7 @@ public abstract class GuidedBombEntity extends MissileProjectile implements Basi
         Vec3 dir = owner.getLookAngle();
         if (owner.getVehicle() instanceof VehicleEntity vehicle) {
             // 吊舱世界位置 = ShootPos.ViewPosition 经载具变换（吊舱视角位置）
-            podPos = vehicle.getViewPos(owner, 1.0f);
+            podPos = vehicle.getCameraPos(owner, 1.0f);
             if (podPos == null) {
                 podPos = owner.getEyePosition();
             }
@@ -279,16 +279,6 @@ public abstract class GuidedBombEntity extends MissileProjectile implements Basi
     }
 
     // ==================== 模型渲染（按实体注册名自动解析，委托官方默认实现） ====================
-
-    @Override
-    public ResourceLocation getModel() {
-        return BasicGeoProjectileEntity.DefaultImpls.getModel(this);
-    }
-
-    @Override
-    public ResourceLocation getAnimation() {
-        return BasicGeoProjectileEntity.DefaultImpls.getAnimation(this);
-    }
 
     @Override
     public BasicProjectileAnimationInstance<?> getAnimationInstance() {

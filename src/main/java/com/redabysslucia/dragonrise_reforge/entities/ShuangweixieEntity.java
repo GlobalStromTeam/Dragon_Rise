@@ -2,10 +2,10 @@ package com.redabysslucia.dragonrise_reforge.entities;
 
 import com.atsuishio.superbwarfare.client.animation.AnimationPlayType;
 import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineInfo;
-import com.atsuishio.superbwarfare.entity.vehicle.DroneEntity;
+import com.atsuishio.superbwarfare.entity.vehicle.base.RCEntity;
 import com.atsuishio.superbwarfare.entity.vehicle.utils.VehicleEngineUtils;
 import com.redabysslucia.dragonrise_reforge.init.ModEntities;
-import com.google.gson.JsonObject;
+import kotlinx.serialization.json.JsonObject;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
@@ -50,7 +50,7 @@ public class ShuangweixieEntity extends AbstractRemotePilotDrone {
      */
     private boolean dr$wasGearUp;
 
-    public ShuangweixieEntity(EntityType<? extends DroneEntity> type, Level world) {
+    public ShuangweixieEntity(EntityType<? extends RCEntity> type, Level world) {
         super(type, world);
     }
 
@@ -63,6 +63,7 @@ public class ShuangweixieEntity extends AbstractRemotePilotDrone {
 
     @Override
     public void travel() {
+        if (com.atsuishio.superbwarfare.api.physics.VehiclePhysicsApi.isManaged(this)) return;
         // 注意：两侧都要跑（不能只跑服务端）。
         // SBW 的 roll 是普通字段、不参与 entityData 同步，各客户端是靠"本地也跑一遍引擎"得到坡度的
         // —— 输入位与 DELTA_ROT / MOUSE_SPEED_X/Y 都是同步量，客户端复算结果与服务端一致。
@@ -85,15 +86,7 @@ public class ShuangweixieEntity extends AbstractRemotePilotDrone {
         // 起落架收放动画（空格键触发），仅客户端
         this.dr$tickGearAnimation();
 
-        // DroneEntity.baseTick() 在 super 之后会执行 setZRot(getRoll() * 0.9f)（无人机自稳阻尼）。
-        // 那是四轴的自稳，对固定翼来说每 tick 削掉 10% 坡度会压不出杆，这里反算回去。
-        this.setZRot(this.getRoll() / DRONE_ROLL_DAMP);
-
-        // 地面自动摆正。
-        // SBW 的飞机引擎里舵面输入和"自动回正"都写在 `if (!onGround())` 里，
-        // 也就是停在地面上引擎完全不碰姿态；加上上面那行抵消了四轴自稳阻尼，
-        // 于是会出现"带坡度落地后一直斜着不起来"。这里补一个只在接地时生效的缓慢回正
-        // （不影响地面滑跑：地面上引擎本来也不响应鼠标姿态输入）。
+        // 地面自动摆正
         if (this.onGround()) {
             this.setXRot(this.getXRot() * 0.75f);
             this.setZRot(this.getRoll() * 0.75f);
@@ -152,7 +145,6 @@ public class ShuangweixieEntity extends AbstractRemotePilotDrone {
         ac.setClampPitch(dr$float(cfg, "ClampPitch", 60f));
         ac.setClampRoll(dr$float(cfg, "ClampRoll", 60f));
         ac.setSpeedRate(dr$float(cfg, "SpeedRate", 1.0f));
-        ac.setGearRotateAngle(dr$float(cfg, "GearRotateAngle", 85f));
         ac.setHasGear(dr$bool(cfg, "HasGear", false));
         ac.setHasStukaSound(dr$bool(cfg, "HasStukaSound", false));
         ac.setResistance(dr$float(cfg, "Resistance", 1.0f));

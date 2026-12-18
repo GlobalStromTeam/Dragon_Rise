@@ -18,17 +18,14 @@ public class KV1Entity extends SyncCameraVehicle {
         return 80;
     }
 
-    @Override
     public float getTurretMaxHealth() {
         return 120;
     }
 
-    @Override
     public float getWheelMaxHealth() {
         return 100;
     }
 
-    @Override
     public float getEngineMaxHealth() {
         return 180;
     }

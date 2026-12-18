@@ -13,7 +13,7 @@
 			"bones": [
 				{
 					"name": "Root",
-					"pivot": [0, 1.22119, 0.17844]
+					"pivot": [0, 0, 0]
 				},
 				{
 					"name": "AllHull",
@@ -29605,7 +29605,20 @@
 					"name": "Build",
 					"parent": "Obb",
 					"pivot": [-0.098, 19.94636, -9.58979]
-				}
+				},
+				{"name": "seat_1", "pivot": [8.608, 4.35719, 1.77844], "parent": "Root"},
+				{"name": "driver_camera", "pivot": [8.608, 29.95719, 1.77844], "parent": "seat_1"},
+				{"name": "dismount_roof", "pivot": [0, 39.60519, 0.17844], "parent": "Root"},
+				{"name": "seat_2", "pivot": [-8.592, 4.35719, 1.77844], "parent": "Root"},
+				{"name": "passenger_2_camera", "pivot": [-8.592, 29.95719, 1.77844], "parent": "seat_2"},
+				{"name": "seat_3", "pivot": [-8.592, 4.35719, 21.77844], "parent": "Root"},
+				{"name": "passenger_3_camera", "pivot": [-8.592, 29.95719, 21.77844], "parent": "seat_3"},
+				{"name": "seat_4", "pivot": [8.608, 4.35719, 21.77844], "parent": "Root"},
+				{"name": "passenger_4_camera", "pivot": [8.608, 29.95719, 21.77844], "parent": "seat_4"},
+				{"name": "seat_5", "pivot": [0.0, 4.35719, 21.77844], "parent": "Root"},
+				{"name": "passenger_5_camera", "pivot": [0.0, 29.95719, 21.77844], "parent": "seat_5"},
+        {"name": "dismount_side_left", "parent": "Root", "pivot": [39.757729, 8.0, 0.0]},
+        {"name": "dismount_side_right", "parent": "Root", "pivot": [-39.757729, 8.0, 0.0]}
 			]
 		}
 	]

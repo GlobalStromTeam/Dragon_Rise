@@ -1,58 +1,130 @@
 {
-  "ID": "dragonrise_reforge:santana",
-  "Animation": "dragonrise_reforge:animations/bedrock/vehicle/santana.animation.json",
+  "Physics": {
+    "Transmission": {
+      "DriveKind": "Wheeled",
+      "IdleRpm": 700,
+      "PeakTorqueRpm": 1600,
+      "RedlineRpm": 2800,
+      "ForwardGears": [4.88838, 2.749714, 1.543699, 1.313296, 0.999896, 0.84],
+      "ReverseGears": [2.79],
+      "MaxForwardSpeedMps": 23.25,
+      "MaxReverseSpeedMps": 7,
+      "MaxBrakeDecelMps2": 9,
+      "ShiftDurationSeconds": 0.6,
+      "ShiftUpRpmRatio": 0.9,
+      "ShiftDownRpmRatio": 0.4,
+      "ShiftCooldownSeconds": 0.3
+    },
+    "LinearDamping": 0.00027,
+    "WheelAcceleration": 2.354815606,
+    "BulletRamps": {
+      "MaxRun": 3.0,
+      "RunPerRise": 2.0,
+      "MaxClimb": 3.0
+    }
+  },
   "MaxHealth": 100,
   "MaxEnergy": 5000000,
   "Seats": [
     {
       "IsEnclosed": false,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [0.538,0.196,-0.1],
+      "Position": "seat_1",
       "MinPitch": -60,
       "MaxPitch": 60,
       "MinYaw": -95,
-      "MaxYaw": 95
+      "MaxYaw": 95,
+      "ThirdPersonCameraPos": [
+        0,
+        1.2,
+        5.2
+      ],
+      "CameraPos": {
+        "Position": "driver_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_side_left"
+      }
     },
     {
       "IsEnclosed": false,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [-0.537,0.196,-0.1],
+      "Position": "seat_2",
       "MinPitch": -60,
       "MaxPitch": 60,
       "MinYaw": -95,
-      "MaxYaw": 95
+      "MaxYaw": 95,
+      "ThirdPersonCameraPos": [
+        0,
+        1.2,
+        5.2
+      ],
+      "CameraPos": {
+        "Position": "passenger_2_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_side_right"
+      }
     },
     {
       "IsEnclosed": false,
-      "Transform": "Vehicle",
-      "Position": [-0.537,0.196,-1.35],
+      "Position": "seat_3",
       "CanRotateBody": true,
       "MinPitch": -5,
       "MaxPitch": 45,
       "MinYaw": -30,
-      "MaxYaw": 30
+      "MaxYaw": 30,
+      "ThirdPersonCameraPos": [
+        0,
+        1.2,
+        5.2
+      ],
+      "CameraPos": {
+        "Position": "passenger_3_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_side_right"
+      }
     },
     {
       "IsEnclosed": false,
-      "Transform": "Vehicle",
-      "Position": [0.538,0.196,-1.35],
+      "Position": "seat_4",
       "CanRotateBody": true,
       "MinPitch": -5,
       "MaxPitch": 45,
       "MinYaw": -30,
-      "MaxYaw": 30
+      "MaxYaw": 30,
+      "ThirdPersonCameraPos": [
+        0,
+        1.2,
+        5.2
+      ],
+      "CameraPos": {
+        "Position": "passenger_4_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_side_left"
+      }
     },
     {
       "IsEnclosed": false,
-      "Transform": "Vehicle",
-      "Position": [0.0,0.196,-1.35],
+      "Position": "seat_5",
       "CanRotateBody": true,
       "MinPitch": -5,
       "MaxPitch": 45,
       "MinYaw": -30,
-      "MaxYaw": 30
+      "MaxYaw": 30,
+      "ThirdPersonCameraPos": [
+        0,
+        1.2,
+        5.2
+      ],
+      "CameraPos": {
+        "Position": "passenger_5_camera"
+      },
+      "DismountInfo": {
+        "Position": "dismount_side_left"
+      }
     }
   ],
   "EngineType": "Wheel",
@@ -61,7 +133,7 @@
     "EnergyCostRate": 64,
     "WheelRotSpeed": 1.25,
     "WheelDifferential": -0.3,
-    "MaxForwardSpeedRate": 1.55,
+    "MaxForwardSpeedRate": 1.1625,
     "MaxBackwardSpeedRate": 0.35,
     "Increment": 0.015,
     "Decrement": 0.1,
@@ -70,7 +142,6 @@
   },
   "UpStep": 1.5,
   "Mass": 0.85,
-  "RotateOffsetHeight": 0.5,
   "DamageModifiers": [
     "minecraft:arrow * 0.2",
     "minecraft:trident * 0.4",
@@ -99,86 +170,182 @@
   ],
   "VehicleContainerType": "Huge",
   "DestroyInfo": {
-    "ParticleType": "Huge",
     "ExplosionDamage": 40,
     "ExplosionRadius": 5
   },
-  "ThirdPersonCameraPos": [0,1.2,5.2],
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/santana_icon.png",
   "ContainerIcon": "superbwarfare:textures/gui/vehicle/type/civilian.png",
   "Type": "Car",
   "EngineSound": "dragonrise_reforge:wheel_loop1",
   "HornSound": "superbwarfare:truck_horn",
-  "InertiaRotateRate": 0.9,
-  "Models": [
-    {
-      "Model": "dragonrise_reforge:models/bedrock/vehicle/santana.geo.json",
-      "Texture": "dragonrise_reforge:textures/entity/santana.png"
-    }
-  ],
-  "Model": {
-    "Model": "dragonrise_reforge:models/bedrock/vehicle/santana.geo.json",
-    "Texture": "dragonrise_reforge:textures/entity/santana.png"
-  },
   "OBB": [
     {
-      "Size": [1.223,0.512,1.95],
-      "Position": [0.0,0.95,-0.637]
+      "Size": [
+        1.223,
+        0.512,
+        1.95
+      ],
+      "Position": [
+        0.0,
+        0.95,
+        -0.637
+      ]
     },
     {
-      "Size": [0.973,0.074,1.044],
-      "Position": [0.0,2.075,-0.668]
+      "Size": [
+        0.973,
+        0.074,
+        1.044
+      ],
+      "Position": [
+        0.0,
+        2.075,
+        -0.668
+      ]
     },
     {
-      "Size": [1.223,0.449,0.606],
-      "Position": [0.0,0.95,-3.041],
-      "CustomRotate": [5.0,0.0,0.0]
+      "Size": [
+        1.223,
+        0.449,
+        0.606
+      ],
+      "Position": [
+        0.0,
+        0.95,
+        -3.041
+      ],
+      "CustomRotate": [
+        5.0,
+        0.0,
+        0.0
+      ]
     },
     {
-      "Size": [1.223,0.324,0.513],
-      "Position": [0.0,1.202,-3.037],
-      "CustomRotate": [-5.0,0.0,0.0]
+      "Size": [
+        1.223,
+        0.324,
+        0.513
+      ],
+      "Position": [
+        0.0,
+        1.202,
+        -3.037
+      ],
+      "CustomRotate": [
+        -5.0,
+        0.0,
+        0.0
+      ]
     },
     {
-      "Size": [0.973,0.074,0.325],
-      "Position": [0.0,2.325,-0.7]
+      "Size": [
+        0.973,
+        0.074,
+        0.325
+      ],
+      "Position": [
+        0.0,
+        2.325,
+        -0.7
+      ]
     },
     {
-      "Size": [1.263,0.821,3.429],
-      "Position": [0.0,0.846,-0.037],
-      "Part": "Collision"
-    },
-    {
-      "Size": [1.189,0.383,0.948],
-      "Position": [0.0,0.935,2.268],
-      "CustomRotate": [7.5,0.0,0.0],
+      "Size": [
+        1.189,
+        0.383,
+        0.948
+      ],
+      "Position": [
+        0.0,
+        0.935,
+        2.268
+      ],
+      "CustomRotate": [
+        7.5,
+        0.0,
+        0.0
+      ],
       "Part": "MainEngine"
     },
     {
-      "Size": [0.184,0.473,0.449],
-      "Position": [1.089,0.477,1.972],
+      "Size": [
+        0.184,
+        0.473,
+        0.449
+      ],
+      "Position": [
+        1.089,
+        0.473,
+        1.972
+      ],
       "Part": "WheelLeft"
     },
     {
-      "Size": [0.184,0.473,0.449],
-      "Position": [1.089,0.477,-2.028],
+      "Size": [
+        0.184,
+        0.473,
+        0.449
+      ],
+      "Position": [
+        1.089,
+        0.473,
+        -2.028
+      ],
       "Part": "WheelLeft"
     },
     {
-      "Size": [0.184,0.473,0.449],
-      "Position": [-1.089,0.477,-2.028],
+      "Size": [
+        0.184,
+        0.473,
+        0.449
+      ],
+      "Position": [
+        -1.089,
+        0.473,
+        -2.028
+      ],
       "Part": "WheelRight"
     },
     {
-      "Size": [0.184,0.473,0.449],
-      "Position": [-1.089,0.477,1.972],
+      "Size": [
+        0.184,
+        0.473,
+        0.449
+      ],
+      "Position": [
+        -1.089,
+        0.473,
+        1.972
+      ],
       "Part": "WheelRight"
     }
   ],
   "TerrainCompat": [
-    [1.0875,0,1.969],
-    [-1.0875,0,1.969],
-    [1.0875,0,-2.031],
-    [-1.0875,0,-2.031]
-  ]
+    [
+      1.0875,
+      0,
+      1.969
+    ],
+    [
+      -1.0875,
+      0,
+      1.969
+    ],
+    [
+      1.0875,
+      0,
+      -2.031
+    ],
+    [
+      -1.0875,
+      0,
+      -2.031
+    ]
+  ],
+  "PartHealth": {
+    "LeftWheel": 30,
+    "RightWheel": 30,
+    "MainEngine": 50,
+    "SubEngine": 50
+  }
 }

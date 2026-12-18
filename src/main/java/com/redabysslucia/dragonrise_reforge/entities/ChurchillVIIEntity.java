@@ -17,17 +17,14 @@ public class ChurchillVIIEntity extends SyncCameraVehicle {
         return 80;
     }
 
-    @Override
     public float getTurretMaxHealth() {
         return 130;
     }
 
-    @Override
     public float getWheelMaxHealth() {
         return 110;
     }
 
-    @Override
     public float getEngineMaxHealth() {
         return 190;
     }

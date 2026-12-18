@@ -25,7 +25,7 @@ public final class LauncherFireAnimation {
         if (!key.contains("missile") && !key.contains("cannon")) return false;
         var engine = vehicle.computed().getEngineType();
         if (engine != EngineType.TRACK && engine != EngineType.WHEEL && engine != EngineType.FIXED) return false;
-        var projectile = gun.get(GunProp.PROJECTILE).getItemId();
+        var projectile = gun.get(GunProp.PROJECTILE).itemId;
         return projectile.endsWith(":wire_guide_missile") || projectile.endsWith(":anti_top_wire_guide_missile")
                 || projectile.endsWith(":javelin_missile");
     }
@@ -42,7 +42,7 @@ public final class LauncherFireAnimation {
                     ? Mth.clamp(gun.ammo.get() - 1, 0, count - 1)
                     : Math.floorMod(gun.fireIndex.get(), count);
             MinecraftUtil.sendPacketToTrackingEntity(vehicle,
-                    new VehicleShootClientMessage(shot.shooter.getUUID(), vehicle.getUUID(), index, entry.getKey()));
+                    new VehicleShootClientMessage(shot.shooter.getUUID(), vehicle.getUUID(), index, entry.getKey(), false, null));
             return;
         }
     }

@@ -29,7 +29,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = ClickEventHandler.class, remap = false)
 public class ClickEventHandlerRemoteFireMixin {
 
-    @Inject(method = "handleWeaponFirePress", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "handleWeaponFirePress", at = @At("HEAD"), cancellable = true, require = 0)
     private void dragonrise$remoteFireInsteadOfDroneCommand(Player player, ItemStack stack, CallbackInfo ci) {
         // 只用本模组 helper：本 mixin remap = false，自身调原版成员打包后会 NoSuchMethodError。
         AbstractRemotePilotDrone aircraft = RemotePilotHelper.activeRemoteMonitor(player);
@@ -51,7 +51,7 @@ public class ClickEventHandlerRemoteFireMixin {
      * 松手时清掉开火状态位（与官方 handleWeaponFireRelease 同样的语义）。
      * 官方那份对遥控者不一定会执行到，这里兜底，避免松开后仍连发。
      */
-    @Inject(method = "handleWeaponFireRelease", at = @At("HEAD"))
+    @Inject(method = "handleWeaponFireRelease", at = @At("HEAD"), require = 0)
     private void dragonrise$remoteFireRelease(CallbackInfo ci) {
         // 目标方法没有参数（官方那份直接清状态位），所以玩家从本模组的客户端处理器取。
         // 本 mixin remap = false，不能在这里直接调原版成员（如 Minecraft.getInstance()）。

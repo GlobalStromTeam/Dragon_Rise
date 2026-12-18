@@ -19,8 +19,8 @@ public class CyborgTankRenderer extends AnimatedTrackedVehicleRenderer<CyborgTan
                 var yaw = instance.getBone("passengerWeaponStationYaw");
                 // This station is attached to the hull, so its yaw does not subtract the turret yaw.
                 if (yaw != null) {
-                        yaw.rotation.rotationY(Mth.lerp(partialTicks, entity.getGunYRotO(),
-                                entity.getGunYRot()) * Mth.DEG_TO_RAD);
+                        yaw.rotation.rotationY(Mth.lerp(partialTicks, entity.getTurretYawO(1),
+                                entity.getTurretYaw(1)) * Mth.DEG_TO_RAD);
                 }
                 var pitch = instance.getBone("passengerWeaponStationPitch");
                 if (pitch != null) {

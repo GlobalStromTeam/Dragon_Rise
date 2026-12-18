@@ -33446,7 +33446,36 @@
 			      -3.5,
 			      0
 			    ]
-			  }
+			  },
+				{"name": "seat_1", "pivot": [0.0, 22.992, -66.8], "parent": "root"},
+				{"name": "driver_camera", "pivot": [0.0, 48.592, -66.8], "parent": "seat_1"},
+				{"name": "driver_3p_camera", "pivot": [0, 44.0, 224], "parent": "root"},
+				{"name": "dismount_1", "pivot": [25.6, 8.0, -60.8], "parent": "root"},
+				{"name": "eject_1", "pivot": [0, 67.2, -59.2], "parent": "root", "rotation": [-90, 0, 0]},
+				{"name": "muzzle_0_0_0", "pivot": [0.0, 39.104, -114.256], "parent": "root"},
+				{"name": "direction", "pivot": [0, 0, 0], "parent": "root", "rotation": [1.71836, 0.0, 0]},
+				{"name": "muzzle_1_0_0", "pivot": [-106.948986, 32.360984, 54.106466], "parent": "root"},
+				{"name": "muzzle_1_0_1", "pivot": [107.051014, 32.360984, 54.106466], "parent": "root"},
+				{"name": "shoot_hud_1_0", "pivot": [0, 17.0, -90.0], "parent": "root"},
+				{"name": "muzzle_2_0_0", "pivot": [-71.0, 22.716672, 63.095454], "parent": "root"},
+				{"name": "muzzle_2_0_1", "pivot": [71.0, 22.716672, 63.095454], "parent": "root"},
+				{"name": "shoot_hud_2_0", "pivot": [0, 24.48, 0], "parent": "root"},
+				{"name": "muzzle_2_1_0", "pivot": [-70.969659, 21.539891, 58.027454], "parent": "root"},
+				{"name": "muzzle_2_1_1", "pivot": [71.030341, 21.539891, 58.027454], "parent": "root"},
+				{"name": "shoot_hud_2_1", "pivot": [0, 24.48, 0], "parent": "root"},
+				{"name": "fa18e_direction", "pivot": [0, 0, 0], "parent": "root", "rotation": [1.14576, 0.0, 0]},
+				{"name": "muzzle_3_0_0", "pivot": [-55.275, 21.966672, 55.095454], "parent": "root"},
+				{"name": "muzzle_3_0_1", "pivot": [55.275, 21.966672, 55.095454], "parent": "root"},
+				{"name": "shoot_hud_3_0", "pivot": [0, 22.496, 24.992], "parent": "root"},
+				{"name": "muzzle_3_1_0", "pivot": [-55.370702, 23.894834, 22.32296], "parent": "root"},
+				{"name": "muzzle_3_1_1", "pivot": [55.179298, 23.894834, 22.32296], "parent": "root"},
+				{"name": "shoot_hud_3_1", "pivot": [0, 22.496, 24.992], "parent": "root"},
+				{"name": "muzzle_4_0_0", "pivot": [-36.25, 22.466672, 49.095454], "parent": "root"},
+				{"name": "muzzle_4_0_1", "pivot": [36.25, 22.466672, 49.095454], "parent": "root"},
+				{"name": "shoot_hud_4_0", "pivot": [0, 18.0, 14.0], "parent": "root"},
+				{"name": "muzzle_4_1_0", "pivot": [-36.251429, 24.006624, 21.93432], "parent": "root"},
+				{"name": "muzzle_4_1_1", "pivot": [36.248571, 24.006624, 21.93432], "parent": "root"},
+				{"name": "shoot_hud_4_1", "pivot": [0, 18.0, 14.0], "parent": "root"}
 			]
 		}
 	]

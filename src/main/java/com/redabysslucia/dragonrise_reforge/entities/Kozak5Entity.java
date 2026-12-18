@@ -15,17 +15,14 @@ public class Kozak5Entity extends DragonriseVehicleBase {
         super(pEntityType, pLevel);
     }
 
-    @Override
     public float getTurretMaxHealth() {
         return 70;
     }
 
-    @Override
     public float getWheelMaxHealth() {
         return 80;
     }
 
-    @Override
     public float getEngineMaxHealth() {
         return 100;
     }
