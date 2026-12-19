@@ -1,6 +1,8 @@
 package com.redabysslucia.dragonrise_reforge.network;
 
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
+import com.redabysslucia.dragonrise_reforge.network.message.DrivingSyncMessage;
+import com.redabysslucia.dragonrise_reforge.network.message.PowertrainSyncMessage;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.network.NetworkDirection;
@@ -15,7 +17,7 @@ import java.util.function.Supplier;
 
 @SuppressWarnings("removal")
 public class ModNetwork {
-    private static final String PROTOCOL_VERSION = "1";
+    private static final String PROTOCOL_VERSION = "2";
     public static final SimpleChannel PACKET_HANDLER = net.minecraftforge.network.NetworkRegistry.newSimpleChannel(new ResourceLocation(Dragonrise_reforge.MODID, Dragonrise_reforge.MODID), () -> PROTOCOL_VERSION, PROTOCOL_VERSION::equals, PROTOCOL_VERSION::equals);
 
     public static int messageID = 0;
@@ -28,6 +30,8 @@ public class ModNetwork {
         playToClient(com.redabysslucia.dragonrise_reforge.network.message.OwnBombMessage.class, com.redabysslucia.dragonrise_reforge.network.message.OwnBombMessage::encode, com.redabysslucia.dragonrise_reforge.network.message.OwnBombMessage::decode, com.redabysslucia.dragonrise_reforge.network.message.OwnBombMessage::handle);
         playToServer(com.redabysslucia.dragonrise_reforge.network.message.ManualGearMessage.class, com.redabysslucia.dragonrise_reforge.network.message.ManualGearMessage::encode, com.redabysslucia.dragonrise_reforge.network.message.ManualGearMessage::decode, com.redabysslucia.dragonrise_reforge.network.message.ManualGearMessage::handle);
         playToClient(com.redabysslucia.dragonrise_reforge.network.message.RemoteSeatSyncMessage.class, com.redabysslucia.dragonrise_reforge.network.message.RemoteSeatSyncMessage::encode, com.redabysslucia.dragonrise_reforge.network.message.RemoteSeatSyncMessage::decode, com.redabysslucia.dragonrise_reforge.network.message.RemoteSeatSyncMessage::handle);
+        playToClient(DrivingSyncMessage.class, DrivingSyncMessage::encode, DrivingSyncMessage::decode, DrivingSyncMessage::handle);
+        playToClient(PowertrainSyncMessage.class, PowertrainSyncMessage::encode, PowertrainSyncMessage::decode, PowertrainSyncMessage::handle);
         // 座位 HUD 覆盖表（载具 JSON 的 Seats[i].OverlayTexture）：服务端解析后同步给客户端
         playToClient(com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage.class, com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage::encode, com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage::decode, com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage::handle);
         // 快捷口令（从 ywzj_redhammer 搬来）：索敌 / 攻击 / 语音时间轴广播

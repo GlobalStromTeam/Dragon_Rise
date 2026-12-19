@@ -1,9 +1,8 @@
 {
-    "Animation":  "dragonrise_reforge:animations/bedrock/vehicle/j20.animation.json",
-    "ID":  "dragonrise_reforge:j20",
-    "MaxHealth":  350,
-    "MaxEnergy":  10000000,
-    "OBB":  [
+  "ID":  "dragonrise_reforge:j20",
+  "MaxHealth":  350,
+  "MaxEnergy":  10000000,
+  "OBB":  [
                 {
                     "Part":  "MainEngine",
                     "Size":  [
@@ -125,248 +124,155 @@
                                      2.15625,
                                      3.53125
                                  ]
-                },
-                {
-                  "Part": "Collision",
-                  "Size": [
-                    1.65625,
-                    1.250246,
-                    8.5625
-                  ],
-                  "Position": [
-                    0.0,
-                    1.124754,
-                    1.4375
-                  ]
                 }
             ],
-    "Seats":  {
-                  "IsEnclosed":  true,
-                  "OverlayTexture":  "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
-                  "Transform":  "Vehicle",
-                  "Position":  [
-                                   0.0,
-                                   1.0,
-                                   6.483425
-                               ],
-                  "CanRotateHead":  false,
-                  "Sensitivity":  [
-                                      0,
-                                      0,
-                                      0
-                                  ],
-                  "CameraPos":  {
-                                    "Transform":  "Vehicle",
-                                    "Position":  [
-                                                     0.0,
-                                                     2.605,
-                                                     6.483425
-                                                 ],
-                                    "UseFixedCameraPos":  true,
-                                    "UseAircraftCamera":  true,
-                                    "AircraftCameraPos":  [
-                                                              0,
-                                                              2.75,
-                                                              -14
-                                                          ]
-                                },
-                  "DismountInfo":  {
-                                       "Transform":  "Vehicle",
-                                       "Position":  [
-                                                        1.6,
-                                                        0.5,
-                                                        3.8
-                                                    ],
-                                       "CanEject":  true,
-                                       "EjectPosition":  [
-                                                             0,
-                                                             4.2,
-                                                             3.7
-                                                         ],
-                                       "EjectDirection":  "Up",
-                                       "EjectForce":  4
-                                   },
-                  "Weapons":  [
-                                  "Missile",
-                                  "Missile2"
-                              ],
-                  "HasThermalImaging":  true
-              },
-    "HudType":  "@Aircraft",
-    "Weapons":  {
-                    "Missile":  {
-                                    "AmmoType":  "superbwarfare:medium_anti_air_missile",
-                                    "Icon":  "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_pl10.png",
-                                    "DefaultZoom":  2,
-                                    "DefaultFireMode":  "Semi",
-                                    "AvailableFireModes":  "Semi",
-                                    "Magazine":  2,
-                                    "EmptyReloadTime":  260,
-                                    "Projectile":  "superbwarfare:ru_9m336_missile",
-                                    "Name":  "dragonrise_reforge:pl10",
-                                    "Damage":  260,
-                                    "ExplosionDamage":  90,
-                                    "ExplosionRadius":  6,
-                                    "Velocity":  10,
-                                    "Gravity":  0.05,
-                                    "SeekWeaponInfo":  {
-                                                           "SeekDirection":  "Default",
-                                                           "SeekRange":  384,
-                                                           "SeekAngle":  20,
-                                                           "SeekTime":  5,
-                                                           "MinTargetHeight":  10,
-                                                           "MinTargetSize":  0.1,
-                                                           "OnlyLockEntity":  true
-                                                       },
-                                    "ShootPos":  {
-                                                     "Transform":  "Vehicle",
-                                                     "ViewDirection":  "Default",
-                                                     "ShootPositionForHud":  [
-                                                                                 0,
-                                                                                 1.0625,
-                                                                                 5.625
-                                                                             ],
-                                                     "Positions":  [
-                                                                       [
-                                                                           1.74385625,
-                                                                           1.43651875,
-                                                                           4.2063375
-                                                                       ],
-                                                                       [
-                                                                           -1.74385625,
-                                                                           1.43651875,
-                                                                           4.2063375
-                                                                       ],
-                                                                       [
-                                                                           1.74385625,
-                                                                           1.43651875,
-                                                                           4.2063375
-                                                                       ],
-                                                                       [
-                                                                           -1.74385625,
-                                                                           1.43651875,
-                                                                           4.2063375
-                                                                       ]
-                                                                   ],
-                                                     "BoundUpWithAmmoAmount":  true
-                                                 },
-                                    "SoundInfo":  {
-                                                      "Fire1P":  "superbwarfare:bomb_release",
-                                                      "Fire3P":  "superbwarfare:bomb_release",
-                                                      "VehicleReload3p":  "minecraft:intentionally_empty",
-                                                      "VehicleReloadSoundTime":  0,
-                                                      "Change":  "dragonrise_reforge:change_weapon",
-                                                      "Locking":  "superbwarfare:javelin_locking",
-                                                      "Locked":  "superbwarfare:javelin_locking",
-                                                      "VehicleReload": "minecraft:intentionally_empty"
-                                                  },
-                                    "CrosshairColor":  "0xFFC700",
-                                    "Crosshair":  "@VehicleCommonSeekMissile",
-                                    "SoundRadius":  8
-                                },
-                    "Missile2":  {
-                                     "Icon":  "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_pl15.png",
-                                     "DefaultZoom":  2,
-                                     "DefaultFireMode":  "Semi",
-                                     "AvailableFireModes":  "Semi",
-                                     "Magazine":  4,
-                                     "EmptyReloadTime":  200,
-                                     "Projectile":  "superbwarfare:agm_65",
-                                     "Name":  "dragonrise_reforge:pl15",
-                                     "Damage":  1100,
-                                     "ExplosionDamage":  180,
-                                     "ExplosionRadius":  12,
-                                     "AddShooterDeltaMovement":  true,
-                                     "Velocity":  10,
-                                     "SeekWeaponInfo":  {
-                                                            "SeekDirection":  "Default",
-                                                            "SeekRange":  512,
-                                                            "SeekAngle":  20,
-                                                            "SeekTime":  10,
-                                                            "MinTargetHeight":  15,
-                                                            "MinTargetSize":  0.9,
-                                                            "OnlyLockEntity":  true
-                                                        },
-                                     "AmmoType":  [
-                                                      {
-                                                          "Ammo":  "superbwarfare:large_anti_ground_missile",
-                                                          "ShouldUnload":  false
-                                                      }
-                                                  ],
-                                     "ShootPos":  {
-                                                      "Transform":  "Vehicle",
-                                                      "ViewDirection":  "Default",
-                                                      "ShootPositionForHud":  [
-                                                                                  0,
-                                                                                  1.53,
-                                                                                  0
-                                                                              ],
-                                                      "Positions":  [
-                                                                        [
-                                                                            0.981075,
-                                                                            1.1622125,
-                                                                            1.8364625
-                                                                        ],
-                                                                        [
-                                                                            0.481075,
-                                                                            1.1622125,
-                                                                            1.8364625
-                                                                        ],
-                                                                        [
-                                                                            -0.481075,
-                                                                            1.1622125,
-                                                                            1.8364625
-                                                                        ],
-                                                                        [
-                                                                            -0.981075,
-                                                                            1.1622125,
-                                                                            1.8364625
-                                                                        ],
-                                                                        [
-                                                                            0.981075,
-                                                                            1.1622125,
-                                                                            1.8364625
-                                                                        ],
-                                                                        [
-                                                                            0.481075,
-                                                                            1.1622125,
-                                                                            1.8364625
-                                                                        ],
-                                                                        [
-                                                                            -0.481075,
-                                                                            1.1622125,
-                                                                            1.8364625
-                                                                        ],
-                                                                        [
-                                                                            -0.981075,
-                                                                            1.1622125,
-                                                                            1.8364625
-                                                                        ]
-                                                                    ],
-                                                      "BoundUpWithAmmoAmount":  true
-                                                  },
-                                     "SoundInfo":  {
-                                                       "Fire1P":  "superbwarfare:bomb_release",
-                                                       "Fire3P":  "superbwarfare:bomb_release",
-                                                       "VehicleReload3p":  "minecraft:intentionally_empty",
-                                                       "VehicleReloadSoundTime":  0,
-                                                       "Change":  "dragonrise_reforge:change_weapon",
-                                                       "Locking":  "superbwarfare:missile_locking",
-                                                       "Locked":  "superbwarfare:missile_locked",
-                                                       "VehicleReload": "minecraft:intentionally_empty"
-                                                   },
-                                     "Crosshair":  "@VehicleCommonSeekMissile",
-                                     "CrosshairColor":  "0x66FF00",
-                                     "SoundRadius":  8
-                                 }
-                },
-    "UpStep":  1.1,
-    "Mass":  20,
-    "AllowFreeCam":  true,
-    "HasDecoy":  true,
+  "Seats":  {
+    "IsEnclosed": true,
+    "Position": "dummy_dr_j20_seat0",
+    "CanRotateHead": false,
+    "Sensitivity": [
+      0,
+      0,
+      0
+    ],
+    "CameraPos": {
+      "Position": "dummy_dr_j20_seat0_eye",
+      "HasFirstPersonFreeCamera": false,
+      "ThirdPersonPosition": "dummy_dr_j20_seat0_third",
+      "HasThirdPersonFreeCamera": false
+    },
+    "DismountInfo": {
+      "Position": "dummy_dr_j20_seat0_exit",
+      "CanEject": true,
+      "EjectPosition": "dummy_dr_j20_seat0_eject",
+      "EjectForce": 4
+    },
+    "Weapons": [
+      "Missile",
+      "Missile2"
+    ],
+    "HasThermalImaging": true
+  },
+  "HudType":  "@Aircraft",
+  "Weapons":  {
+    "Missile": {
+      "AmmoType": "superbwarfare:medium_anti_air_missile",
+      "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_pl10.png",
+      "DefaultZoom": 2,
+      "DefaultFireMode": "Semi",
+      "AvailableFireModes": "Semi",
+      "Magazine": 2,
+      "EmptyReloadTime": 260,
+      "Projectile": "superbwarfare:ru_9m336_missile",
+      "Name": "dragonrise_reforge:pl10",
+      "Damage": 260,
+      "ExplosionDamage": 90,
+      "ExplosionRadius": 6,
+      "Velocity": 10,
+      "Gravity": 0.05,
+      "SeekWeaponInfo": {
+        "SeekDirection": "Default",
+        "SeekRange": 384,
+        "SeekAngle": 20,
+        "SeekTime": 5,
+        "MinTargetHeight": 10,
+        "MinTargetSize": 0.1,
+        "OnlyLockEntity": true
+      },
+      "ShootPos": {
+        "ShootPositionForHud": "dummy_dr_j20_Missile_hud",
+        "Positions": [
+          "dummy_dr_j20_Missile_muzzle0",
+          "dummy_dr_j20_Missile_muzzle1",
+          "dummy_dr_j20_Missile_muzzle0",
+          "dummy_dr_j20_Missile_muzzle1"
+        ],
+        "BoundUpWithAmmoAmount": true
+      },
+      "SoundInfo": {
+        "Fire1P": "superbwarfare:bomb_release",
+        "Fire3P": "superbwarfare:bomb_release",
+        "VehicleReload3p": "minecraft:intentionally_empty",
+        "VehicleReloadSoundTime": 0,
+        "Change": "dragonrise_reforge:change_weapon",
+        "Locking": "superbwarfare:javelin_locking",
+        "Locked": "superbwarfare:javelin_locking",
+        "VehicleReload": "minecraft:intentionally_empty"
+      },
+      "CrosshairColor": "0xFFC700",
+      "Crosshair": "@VehicleCommonSeekMissile",
+      "SoundRadius": 8,
+      "CameraPos": {
+        "ZoomDirection": "Default"
+      }
+    },
+    "Missile2": {
+      "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_pl15.png",
+      "DefaultZoom": 2,
+      "DefaultFireMode": "Semi",
+      "AvailableFireModes": "Semi",
+      "Magazine": 4,
+      "EmptyReloadTime": 200,
+      "Projectile": "superbwarfare:agm_65",
+      "Name": "dragonrise_reforge:pl15",
+      "Damage": 1100,
+      "ExplosionDamage": 180,
+      "ExplosionRadius": 12,
+      "AddShooterDeltaMovement": true,
+      "Velocity": 10,
+      "SeekWeaponInfo": {
+        "SeekDirection": "Default",
+        "SeekRange": 512,
+        "SeekAngle": 20,
+        "SeekTime": 10,
+        "MinTargetHeight": 15,
+        "MinTargetSize": 0.9,
+        "OnlyLockEntity": true
+      },
+      "AmmoType": [
+        {
+          "Ammo": "superbwarfare:large_anti_ground_missile",
+          "ShouldUnload": false
+        }
+      ],
+      "ShootPos": {
+        "ShootPositionForHud": "dummy_dr_j20_Missile2_hud",
+        "Positions": [
+          "dummy_dr_j20_Missile2_muzzle0",
+          "dummy_dr_j20_Missile2_muzzle1",
+          "dummy_dr_j20_Missile2_muzzle2",
+          "dummy_dr_j20_Missile2_muzzle3",
+          "dummy_dr_j20_Missile2_muzzle0",
+          "dummy_dr_j20_Missile2_muzzle1",
+          "dummy_dr_j20_Missile2_muzzle2",
+          "dummy_dr_j20_Missile2_muzzle3"
+        ],
+        "BoundUpWithAmmoAmount": true
+      },
+      "SoundInfo": {
+        "Fire1P": "superbwarfare:bomb_release",
+        "Fire3P": "superbwarfare:bomb_release",
+        "VehicleReload3p": "minecraft:intentionally_empty",
+        "VehicleReloadSoundTime": 0,
+        "Change": "dragonrise_reforge:change_weapon",
+        "Locking": "superbwarfare:missile_locking",
+        "Locked": "superbwarfare:missile_locked",
+        "VehicleReload": "minecraft:intentionally_empty"
+      },
+      "Crosshair": "@VehicleCommonSeekMissile",
+      "CrosshairColor": "0x66FF00",
+      "SoundRadius": 8,
+      "CameraPos": {
+        "ZoomDirection": "Default"
+      }
+    }
+  },
+  "Mass":  20,
+  "AllowFreeCam":  true,
+  "HasDecoy":  true,
   "SmokeDecoy": false,
-    "SendHitParticles":  false,
-    "DamageModifiers":  [
+  "SendHitParticles":  false,
+  "DamageModifiers":  [
                             "minecraft:arrow * 1.5",
                             "minecraft:trident * 1.5",
                             "minecraft:mob_attack * 2.5",
@@ -397,53 +303,41 @@
                             "All - 7",
                             "$entity.getSourceAngle(source, 0.25) * damage * (entity.getHealth() > 0.1 ? 0.4 : 0.05)"
                         ],
-    "RotateOffsetHeight":  2.375,
-    "DestroyInfo":  {
-                        "ParticleType":  "Giant",
-                        "ExplosionDamage":  800,
-                        "ExplosionRadius":  16,
-                        "CrashPassengers":  true
-                    },
-    "VehicleIcon":  "dragonrise_reforge:textures/vehicle_icon/j20_icon.png",
-    "ContainerIcon":  "dragonrise_reforge:textures/gui/vehicle/type/cn_aircraft.png",
-    "Type":  "Airplane",
-    "EngineType":  "Aircraft",
-    "EngineInfo":  {
-                       "HasGear":  true,
-                       "EnergyCostRate":  512,
-                       "Increment":  1.2,
-                       "Decrement":  1,
-                       "PitchSpeed":  1.25,
-                       "YawSpeed":  1.25,
-                       "RollSpeed":  1.25,
-                       "LiftSpeed":  1.25,
-                       "SpeedRate":  1.2,
-                       "GearRotateAngle":  85,
-                       "EngineStartSound":  "dragonrise_reforge:jet_engine_start",
-                       "EngineSoundVolume":  0.8
-                   },
-    "TerrainCompat":  [
-                          [
-                              -0.243,
-                              0,
-                              4.63
-                          ],
-                          [
-                              -2.58,
-                              0,
-                              -0.74
-                          ],
-                          [
-                              2.58,
-                              0,
-                              -0.74
-                          ]
-                      ],
-    "EngineSound":  "dragonrise_reforge:jet_engine",
-    "Models":  [
-                   {
-                       "Model":  "dragonrise_reforge:models/bedrock/vehicle/j20.geo.json",
-                       "Texture":  "dragonrise_reforge:textures/entity/j20.png"
-                   }
-               ]
+  "DestroyInfo":  {
+    "ExplosionDamage": 800,
+    "ExplosionRadius": 16,
+    "CrashPassengers": true
+  },
+  "VehicleIcon":  "dragonrise_reforge:textures/vehicle_icon/j20_icon.png",
+  "ContainerIcon":  "dragonrise_reforge:textures/gui/vehicle/type/cn_aircraft.png",
+  "Type":  "Airplane",
+  "EngineType":  "Aircraft",
+  "EngineInfo":  {
+    "HasGear": true,
+    "EnergyCostRate": 512,
+    "Increment": 1.2,
+    "Decrement": 1,
+    "PitchSpeed": 1.25,
+    "YawSpeed": 1.25,
+    "RollSpeed": 1.25,
+    "LiftSpeed": 1.25,
+    "SpeedRate": 1.2,
+    "GearRotateAngle": 85,
+    "EngineStartSound": "dragonrise_reforge:jet_engine_start",
+    "EngineSoundVolume": 0.8,
+    "SeatOverlays": {
+      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
+    }
+  },
+  "EngineSound":  "dragonrise_reforge:jet_engine",
+  "Wheels": [
+    {"Side": "Right", "Index": 0, "Position": [-0.243, 0.2685, 4.63], "Radius": 0.2685, "Width": 0.08055},
+    {"Side": "Right", "Index": 1, "Position": [-2.58, 0.2685, -0.74], "Radius": 0.2685, "Width": 0.08055},
+    {"Side": "Left", "Index": 0, "Position": [2.58, 0.2685, -0.74], "Radius": 0.2685, "Width": 0.08055}
+  ],
+  "Physics": {
+    "Air": {
+      "ReferenceComFoot": [0.0, 1.124754, 1.4375]
+    }
+  }
 }

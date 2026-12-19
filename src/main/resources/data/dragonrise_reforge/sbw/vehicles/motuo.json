@@ -1,8 +1,8 @@
 {
-    "ID":  "dragonrise_reforge:motuo",
-    "MaxHealth":  100,
-    "MaxEnergy":  5000000,
-    "OBB":  [
+  "ID":  "dragonrise_reforge:motuo",
+  "MaxHealth":  100,
+  "MaxEnergy":  5000000,
+  "OBB":  [
       {
         "Part": "Body",
         "Size": [
@@ -15,52 +15,39 @@
           0.822574,
           -0.125
         ]
-      },
-      {
-        "Part": "Collision",
-        "Size": [
-          1.064129,
-          0.822574,
-          1.4375
-        ],
-        "Position": [
-          -0.388996,
-          0.822574,
-          -0.125
-        ]
       }
     ],
-    "Seats":  [
-                  {
-                      "IsEnclosed":  false,
-                      "BanHand":  true,
-                      "Transform":  "Vehicle",
-                      "Position":  [
-                                       0,
-                                       0.4402375,
-                                       -0.1251625
-                                   ],
-                      "MinPitch":  -60,
-                      "MaxPitch":  60,
-                      "MinYaw":  -95,
-                      "MaxYaw":  95
-                  },
-                  {
-                      "IsEnclosed":  false,
-                      "Transform":  "Vehicle",
-                      "Position":  [
-                                       -0.7402375,
-                                       0.0780375,
-                                       -0.909175
-                                   ],
-                      "MinPitch":  -60,
-                      "MaxPitch":  60,
-                      "MinYaw":  -95,
-                      "MaxYaw":  95
-                  }
-              ],
-    "EngineType":  "Wheel",
-    "EngineInfo":  {
+  "Seats":  [
+    {
+      "IsEnclosed": false,
+      "BanHand": true,
+      "Position": "dummy_dr_seat0",
+      "MinPitch": -60,
+      "MaxPitch": 60,
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "ThirdPersonCameraPos": [
+        0,
+        1,
+        5
+      ]
+    },
+    {
+      "IsEnclosed": false,
+      "Position": "dummy_dr_seat1",
+      "MinPitch": -60,
+      "MaxPitch": 60,
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "ThirdPersonCameraPos": [
+        0,
+        1,
+        5
+      ]
+    }
+  ],
+  "EngineType":  "Wheel",
+  "EngineInfo":  {
                        "Buoyancy":  0,
                        "EnergyCostRate":  64,
                        "WheelRotSpeed":  1.25,
@@ -72,10 +59,8 @@
                        "SteeringSpeed":  0.12,
                        "EngineSoundVolume":  0.6
                    },
-    "UpStep":  1.5,
-    "Mass":  0.9,
-    "RotateOffsetHeight":  0.5,
-    "DamageModifiers":  [
+  "Mass":  0.9,
+  "DamageModifiers":  [
                             "minecraft:arrow * 0.2",
                             "minecraft:trident * 0.4",
                             "minecraft:mob_attack * 0.4",
@@ -101,49 +86,31 @@
                             "All * 0.9",
                             "$entity.getSourceAngle(source, 0.05) * damage"
                         ],
-    "VehicleContainerType":  "Huge",
-    "DestroyInfo":  {
-                        "ParticleType":  "Huge",
-                        "ExplosionDamage":  40,
-                        "ExplosionRadius":  5
-                    },
-    "ThirdPersonCameraPos":  [
-                                 0,
-                                 1,
-                                 5
-                             ],
-    "VehicleIcon":  "dragonrise_reforge:textures/vehicle_icon/motuo_icon.png",
-    "ContainerIcon":  "superbwarfare:textures/gui/vehicle/type/civilian.png",
-    "Type":  "Car",
-    "EngineSound":  "dragonrise_reforge:wheel_loop1",
-    "HornSound":  "superbwarfare:truck_horn",
-    "TerrainCompat":  [
-                          [
-                              1.1875,
-                              0,
-                              3.1875
-                          ],
-                          [
-                              -1.1875,
-                              0,
-                              3.1875
-                          ],
-                          [
-                              1.1875,
-                              0,
-                              -1.0625
-                          ],
-                          [
-                              -1.1875,
-                              0,
-                              -1.0625
-                          ]
-                      ],
-    "InertiaRotateRate":  0.9,
-    "Models":  [
-                   {
-                       "Model":  "dragonrise_reforge:models/bedrock/vehicle/motuo.geo.json",
-                       "Texture":  "dragonrise_reforge:textures/entity/motuo.png"
-                   }
-               ]
+  "VehicleContainerType":  "Huge",
+  "DestroyInfo":  {
+    "ExplosionDamage": 40,
+    "ExplosionRadius": 5
+  },
+  "VehicleIcon":  "dragonrise_reforge:textures/vehicle_icon/motuo_icon.png",
+  "ContainerIcon":  "superbwarfare:textures/gui/vehicle/type/civilian.png",
+  "Type":  "Car",
+  "EngineSound":  "dragonrise_reforge:wheel_loop1",
+  "HornSound":  "superbwarfare:truck_horn",
+  "Wheels": [
+    {"Side": "Left", "Index": 0, "Name": "wheelL1Turn", "Position": [0.08, 0.375, 0.9375], "Radius": 0.3125, "Width": 0.1875},
+    {"Side": "Left", "Index": 1, "Name": "wheelL", "Position": [0.08, 0.375, -0.9375], "Radius": 0.3125, "Width": 0.1875},
+    {"Side": "Right", "Index": 0, "Name": "wheelL1Turn", "Position": [-1.308854, 0.375, 0.9375], "Radius": 0.3125, "Width": 0.1875},
+    {"Side": "Right", "Index": 1, "Name": "wheelL", "Position": [-1.308854, 0.375, -0.9375], "Radius": 0.3125, "Width": 0.1875}
+  ],
+  "Physics": {
+    "Transmission": {
+      "DriveKind": "Wheeled",
+      "IdleRpm": 800,
+      "RedlineRpm": 7000,
+      "ForwardGears": [5.0, 2.5, 1.666667, 1.25, 1.0],
+      "ReverseGears": [1.4],
+      "MaxForwardSpeedMps": 19.6,
+      "MaxReverseSpeedMps": 14.0
+    }
+  }
 }

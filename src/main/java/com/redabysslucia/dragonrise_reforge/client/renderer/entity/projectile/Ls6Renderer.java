@@ -8,6 +8,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 public class Ls6Renderer extends BasicProjectileRenderer<Ls6Entity> {
 
     public Ls6Renderer(EntityRendererProvider.Context context) {
-        super(context);
+        super(context, 1f);
     }
 }

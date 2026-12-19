@@ -11594,7 +11594,7 @@
 					]
 				},
 				{
-					"name": "barrel",
+					"name": "barrel", "parent": "dummy_dr_main_yaw",
 					"pivot": [0.30278, 15.49582, 11.59537],
 					"cubes": [
 						{
@@ -14163,7 +14163,13 @@
 				{
 					"name": "shotpos",
 					"pivot": [0.30278, 13.49582, -49.40463]
-				}
+				},
+				{"name": "dummy_dr_main_yaw", "pivot": [0, 0, 0]},
+				{"name": "dummy_dr_seat0", "pivot": [0, 15.52, -4.8]},
+				{"name": "dummy_dr_seat0_eye", "parent": "barrel", "pivot": [0.30278, 15.81582, -2.48463]},
+				{"name": "dummy_dr_seat0_third", "pivot": [0, 44.0, 224]},
+				{"name": "dummy_dr_seat0_exit", "pivot": [0, 14.4, 0]},
+				{"name": "dummy_dr_Cannon_muzzle0", "parent": "barrel", "pivot": [0.30278, -2.74418, -26.21423]}
 			]
 		}
 	]

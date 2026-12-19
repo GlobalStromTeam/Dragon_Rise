@@ -3,6 +3,8 @@ package com.redabysslucia.dragonrise_reforge.entities.projectile;
 import com.atsuishio.superbwarfare.client.animation.entity.BasicProjectileAnimationInstance;
 import com.atsuishio.superbwarfare.config.server.ExplosionConfig;
 import com.atsuishio.superbwarfare.entity.projectile.AerialBombEntity;
+import com.atsuishio.superbwarfare.data.gun.GunProp;
+import com.atsuishio.superbwarfare.data.vehicle.subdata.CameraPos;
 import com.atsuishio.superbwarfare.entity.projectile.BasicGeoProjectileEntity;
 import com.atsuishio.superbwarfare.entity.projectile.MissileProjectile;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
@@ -217,25 +219,35 @@ public abstract class GuidedBombEntity extends MissileProjectile implements Basi
     }
 
     /**
-     * 计算吊舱当前瞄准点：吊舱世界位置（ShootPos.ViewPosition 经载具变换）沿玩家视线
-     * （服务端同步的 lookAngle，吊舱视角下即吊舱视线）与地形（COLLIDER）的交点。
+     * SBW 0.8.10 的镜头位置来自模型骨骼。这里在服务端执行，不能调用依赖客户端的
+     * VehicleCameraUtils。先找吊舱，再按武器和座位合并后的瞄准镜头查找，最后回退乘员眼位。
      */
+    private static Vec3 podOrigin(Entity owner) {
+        if (!(owner.getVehicle() instanceof VehicleEntity vehicle)) return owner.getEyePosition();
+        int seat = vehicle.getSeatIndex(owner);
+        var seats = vehicle.computed().seats();
+        if (seat < 0 || seat >= seats.size()) return owner.getEyePosition();
+        var gun = vehicle.getGunData(seat);
+        if (gun != null && Boolean.TRUE.equals(gun.get(GunProp.USE_NACELLE_CAMERA))) {
+            Vec3 pod = vehicle.getBonePosition("nacelle_camera", 1f);
+            if (pod != null) return pod;
+        }
+        CameraPos camera = CameraPos.merge(seats.get(seat).getCameraPos(),
+                gun == null ? null : gun.get(GunProp.CAMERA_POS));
+        if (camera != null) {
+            for (String bone : camera.positionBones(true)) {
+                Vec3 position = vehicle.getBonePosition(bone, 1f);
+                if (position != null) return position;
+            }
+        }
+        return owner.getEyePosition();
+    }
+
     private Vec3 calculatePodAimPoint() {
         Entity owner = getOwner();
-        if (owner == null) {
-            return null;
-        }
-        Vec3 podPos;
+        if (owner == null) return null;
+        Vec3 podPos = podOrigin(owner);
         Vec3 dir = owner.getLookAngle();
-        if (owner.getVehicle() instanceof VehicleEntity vehicle) {
-            // 吊舱世界位置 = ShootPos.ViewPosition 经载具变换（吊舱视角位置）
-            podPos = vehicle.getViewPos(owner, 1.0f);
-            if (podPos == null) {
-                podPos = owner.getEyePosition();
-            }
-        } else {
-            podPos = owner.getEyePosition();
-        }
         BlockHitResult hit = level().clip(new ClipContext(
                 podPos, podPos.add(dir.scale(LASER_SEEK_DISTANCE)),
                 ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, owner));
@@ -279,16 +291,6 @@ public abstract class GuidedBombEntity extends MissileProjectile implements Basi
     }
 
     // ==================== 模型渲染（按实体注册名自动解析，委托官方默认实现） ====================
-
-    @Override
-    public ResourceLocation getModel() {
-        return BasicGeoProjectileEntity.DefaultImpls.getModel(this);
-    }
-
-    @Override
-    public ResourceLocation getAnimation() {
-        return BasicGeoProjectileEntity.DefaultImpls.getAnimation(this);
-    }
 
     @Override
     public BasicProjectileAnimationInstance<?> getAnimationInstance() {

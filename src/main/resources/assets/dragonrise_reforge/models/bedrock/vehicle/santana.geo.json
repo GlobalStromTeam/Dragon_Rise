@@ -29605,7 +29605,14 @@
 					"name": "Build",
 					"parent": "Obb",
 					"pivot": [-0.098, 19.94636, -9.58979]
-				}
+				},
+				{"name": "dummy_dr_main_yaw", "pivot": [0, 0, 0]},
+				{"name": "dummy_dr_main_pitch", "parent": "dummy_dr_main_yaw", "pivot": [0, 0, 0]},
+				{"name": "dummy_dr_seat0", "pivot": [8.608, 3.136, 1.6]},
+				{"name": "dummy_dr_seat1", "pivot": [-8.592, 3.136, 1.6]},
+				{"name": "dummy_dr_seat2", "pivot": [-8.592, 3.136, 21.6]},
+				{"name": "dummy_dr_seat3", "pivot": [8.608, 3.136, 21.6]},
+				{"name": "dummy_dr_seat4", "pivot": [0.0, 3.136, 21.6]}
 			]
 		}
 	]

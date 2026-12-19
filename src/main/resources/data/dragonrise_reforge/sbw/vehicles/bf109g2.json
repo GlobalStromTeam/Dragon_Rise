@@ -5,7 +5,6 @@
   "MaxHealth": 180,
   "MaxEnergy": 10000000,
   "Mass": 3.0,
-  "UpStep": 1.0,
   "PassengerRenderScale": 0.68,
   "MouseSensitivity": 0.25,
   "AllowFreeCam": true,
@@ -40,30 +39,25 @@
     "@superbwarfare:gun_grenade * 1.5",
     "@#superbwarfare:at_rocket * 3"
   ],
-  "RotateOffsetHeight": 2.119,
   "DestroyInfo": {
-    "ParticleType": "Giant",
     "ExplosionDamage": 800,
     "ExplosionRadius": 16,
     "CrashPassengers": true
   },
   "Seats": [
     {
-      "Transform": "Vehicle",
-      "Position": [0,1.76497,0.27637],
+      "Position": "dummy_dr_seat0",
       "IsEnclosed": true,
       "BanHand": true,
       "CanRotateHead": false,
       "CameraPos": {
-        "Transform": "Vehicle",
-        "Position": [0,2.98563,0.15625],
-        "UseFixedCameraPos": true,
-        "UseAircraftCamera": true,
-        "AircraftCameraPos": [0,3.49072,-12.40511]
+        "Position": "dummy_dr_seat0_eye",
+        "HasFirstPersonFreeCamera": false,
+        "ThirdPersonPosition": "dummy_dr_seat0_third",
+        "HasThirdPersonFreeCamera": false
       },
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [1.22,1.89843,0.27637],
+        "Position": "dummy_dr_seat0_exit",
         "CanEject": false
       },
       "Weapons": [
@@ -142,19 +136,6 @@
       "Position": [-1.40653,1.75196,0.84413]
     }
   ],
-  "TerrainCompat": [
-    [0,1.2948688,-4.2854143],
-    [
-      1.19475,
-      1.9e-06,
-      2.3907506
-    ],
-    [
-      -1.19475,
-      1.9e-06,
-      2.3907506
-    ]
-  ],
   "EngineInfo": {
     "HasGear": true,
     "EnergyCostRate": 460,
@@ -171,13 +152,6 @@
     "EngineSoundVolume": 0.8
   },
   "EngineSound": "dragonrise_reforge:plane_loop",
-  "Animation": "dragonrise_reforge:animations/bedrock/vehicle/bf109g2.animation.json",
-  "Models": [
-    {
-      "Model": "dragonrise_reforge:models/bedrock/vehicle/bf109g2.geo.json",
-      "Texture": "dragonrise_reforge:textures/entity/bf109g2.png"
-    }
-  ],
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/bf109g2_icon.png",
   "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/gm_aircraft.png",
   "HudType": "@OldAircraft",
@@ -198,9 +172,7 @@
       "HeatPerShoot": 6,
       "NaturalCooldown": 2,
       "Spread": 0.5,
-      "RecoilTime": 29,
       "RecoilForce": 0.1,
-      "ShootAnimationTime": 3,
       "Name": "dragonrise_reforge:mg151_20",
       "SoundInfo": {
         "Fire1P": "dragonrise_reforge:cannon_25mm_fire_1p",
@@ -211,14 +183,13 @@
       },
       "SoundRadius": 24,
       "ShootPos": {
-        "Transform": "Vehicle",
-        "ShootPositionForHud": [0,2.98563,0.15625],
-        "ShootDirectionForHud": [0,0,1],
+        "ShootPositionForHud": "dummy_dr_seat0_eye",
+        "ShootDirectionForHud": "Default",
         "Directions": [
-          [0.0,0.004,1]
+          "dummy_dr_Cannon_axis0"
         ],
         "Positions": [
-          [0.0,2.05,4.55]
+          "dummy_dr_Cannon_muzzle0"
         ]
       }
     },
@@ -236,7 +207,6 @@
       "HeatPerShoot": 1.2,
       "NaturalCooldown": 0.5,
       "Spread": 0.5,
-      "RecoilTime": 20,
       "RecoilForce": 0.08,
       "Name": "dragonrise_reforge:mg17",
       "SoundInfo": {
@@ -248,22 +218,25 @@
       },
       "SoundRadius": 24,
       "ShootPos": {
-        "Transform": "Vehicle",
-        "ShootPositionForHud": [0,2.98563,0.15625],
-        "ShootDirectionForHud": [0,0,1],
+        "ShootPositionForHud": "dummy_dr_seat0_eye",
+        "ShootDirectionForHud": "Default",
         "Directions": [
-          [-0.004,0.006,1],
-          [0.004,0.006,1]
+          "dummy_dr_MachineGun_axis0",
+          "dummy_dr_MachineGun_axis1"
         ],
         "Positions": [
-          [0.3,2.52,3.9],
-          [-0.3,2.52,3.9]
+          "dummy_dr_MachineGun_muzzle0",
+          "dummy_dr_MachineGun_muzzle1"
         ]
       }
     }
   },
-  "Model": {
-    "Model": "dragonrise_reforge:models/bedrock/vehicle/bf109g2.geo.json",
-    "Texture": "dragonrise_reforge:textures/entity/bf109g2.png"
+  "Wheels": [
+    {"Side": "Left", "Index": 0, "Position": [0, 1.487497, -4.2854143], "Radius": 0.1926282, "Width": 0.057788},
+    {"Side": "Left", "Index": 1, "Position": [1.19475, 0.396998, 2.3907506], "Radius": 0.3969961, "Width": 0.119099},
+    {"Side": "Right", "Index": 0, "Position": [-1.19475, 0.396998, 2.3907506], "Radius": 0.3969961, "Width": 0.119099}
+  ],
+  "Physics": {
+    "Air": {}
   }
 }

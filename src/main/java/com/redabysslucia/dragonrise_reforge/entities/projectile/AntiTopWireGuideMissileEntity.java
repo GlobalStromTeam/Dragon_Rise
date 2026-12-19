@@ -1,6 +1,5 @@
 package com.redabysslucia.dragonrise_reforge.entities.projectile;
 
-import com.atsuishio.superbwarfare.entity.projectile.BasicGeoProjectileEntity;
 import com.atsuishio.superbwarfare.entity.projectile.WireGuideMissileEntity;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.atsuishio.superbwarfare.init.ModItems;
@@ -14,12 +13,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.resources.ResourceLocation;
-import java.lang.reflect.Field;
 import java.util.List;
 import java.util.UUID;
 
-public class AntiTopWireGuideMissileEntity extends WireGuideMissileEntity implements BasicGeoProjectileEntity {
+public class AntiTopWireGuideMissileEntity extends WireGuideMissileEntity {
 
     public AntiTopWireGuideMissileEntity(EntityType<? extends AntiTopWireGuideMissileEntity> type, Level level) {
         super(type, level);
@@ -65,16 +62,6 @@ public class AntiTopWireGuideMissileEntity extends WireGuideMissileEntity implem
         }
     }
 
-    private float getDamageAmount() {
-        try {
-            Field field = com.atsuishio.superbwarfare.entity.projectile.FastThrowableProjectile.class.getDeclaredField("damageValue");
-            field.setAccessible(true);
-            return field.getFloat(this);
-        } catch (Exception e) {
-            return 400f;
-        }
-    }
-
     private void checkTopAttack() {
         Vec3 pos = this.position();
         AABB searchBox = new AABB(
@@ -94,7 +81,7 @@ public class AntiTopWireGuideMissileEntity extends WireGuideMissileEntity implem
 
                 spawnTopAttackParticles(pos);
 
-                float damage = getDamageAmount();
+                float damage = getDamage();
                 Entity owner = this.getOwner();
                 if (owner instanceof net.minecraft.world.entity.LivingEntity livingOwner) {
                     vehicleEntity.hurt(this.damageSources().mobProjectile(this, livingOwner), damage);
@@ -122,35 +109,5 @@ public class AntiTopWireGuideMissileEntity extends WireGuideMissileEntity implem
     @Override
     public float getMaxHealth() {
         return 20f;
-    }
-
-    @Override
-    public ResourceLocation getModel() {
-        return new ResourceLocation("dragonrise_reforge", "projectile/anti_top_wire_guide_missile");
-    }
-
-    @Override
-    public ResourceLocation getAnimation() {
-        return null;
-    }
-
-    @Override
-    public com.atsuishio.superbwarfare.client.animation.entity.BasicProjectileAnimationInstance<?> getAnimationInstance() {
-        return null;
-    }
-
-    @Override
-    public ResourceLocation getEmissiveTexture() {
-        return null;
-    }
-
-    @Override
-    public int getHiddenTicks() {
-        return 0;
-    }
-
-    @Override
-    public int getFlareHiddenTicks() {
-        return 3;
     }
 }

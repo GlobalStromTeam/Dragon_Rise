@@ -1,5 +1,29 @@
 package com.redabysslucia.dragonrise_reforge.init;
 
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.Vn20Renderer;
+
+
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.SpyderAioRenderer;
+
+
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.Namer30Renderer;
+
+
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.MerkavaMk3Renderer;
+
+
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.MerkavaMk2Renderer;
+
+
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.MerkavaMk1Renderer;
+
+
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.M48ga2448EdgeRenderer;
+
+
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.EitanRenderer;
+
+
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.Sba60k2Renderer;
 
 
@@ -418,7 +442,7 @@ public class ModEntityRenderers {
         // ---- 自 1.20.1/lab 同步：苏-25 / 幻影 2000 / SBC / Kraka / 黄鼠狼 / 米兰 F1 ----
         event.registerEntityRenderer(ModEntities.SU25.get(), GeoVehicleRenderer::new);
         event.registerEntityRenderer(ModEntities.MIRAGE2000.get(), GeoVehicleRenderer::new);
-        event.registerEntityRenderer(ModEntities.FAB500.get(), BasicProjectileRenderer::new);
+        event.registerEntityRenderer(ModEntities.FAB500.get(), context -> new BasicProjectileRenderer<>(context, 1f));
         event.registerEntityRenderer(ModEntities.SBC.get(), KrakaChassisRenderer::new);
         event.registerEntityRenderer(ModEntities.KRAKA_COMMANDER.get(), KrakaChassisRenderer::new);
         event.registerEntityRenderer(ModEntities.KRAKA_MILAN_F1.get(), KrakaChassisRenderer::new);
@@ -446,5 +470,13 @@ public class ModEntityRenderers {
                 context -> new AnimatedTrackedVehicleRenderer<>(context, "leopard_1"));
         event.registerEntityRenderer(ModEntities.M48GA2_448_EDGE.get(),
                 context -> new AnimatedTrackedVehicleRenderer<>(context, "m48ga2_448_edge"));
+        // 2026-12-19 以色列/出口装甲包
+        event.registerEntityRenderer(ModEntities.EITAN.get(), EitanRenderer::new);
+        event.registerEntityRenderer(ModEntities.MERKAVA_MK1.get(), MerkavaMk1Renderer::new);
+        event.registerEntityRenderer(ModEntities.MERKAVA_MK2.get(), MerkavaMk2Renderer::new);
+        event.registerEntityRenderer(ModEntities.MERKAVA_MK3.get(), MerkavaMk3Renderer::new);
+        event.registerEntityRenderer(ModEntities.NAMER_30.get(), Namer30Renderer::new);
+        event.registerEntityRenderer(ModEntities.SPYDER_AIO.get(), SpyderAioRenderer::new);
+        event.registerEntityRenderer(ModEntities.VN20.get(), Vn20Renderer::new);
         }
 }

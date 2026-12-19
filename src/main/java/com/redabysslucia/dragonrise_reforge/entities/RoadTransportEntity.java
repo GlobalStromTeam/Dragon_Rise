@@ -1,13 +1,12 @@
 package com.redabysslucia.dragonrise_reforge.entities;
 
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
-import com.redabysslucia.dragonrise_reforge.util.VehiclePowertrain;
+import com.atsuishio.superbwarfare.physics.water.AmphibiousWaterSpec;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
 
-/** Keep SBW's wheel/track handling, with separate road and swimming speeds. */
+/** 陆地由 SBW 变速箱限速，水中只限制水上推进器，不直接改写刚体速度。 */
 public final class RoadTransportEntity extends VehicleEntity {
     private final double swimKmh;
 
@@ -17,27 +16,22 @@ public final class RoadTransportEntity extends VehicleEntity {
     }
 
     @Override
-    public void baseTick() {
-        super.baseTick();
-        if (isWreck() || !hasTurret() || getNthEntity(getTurretControllerIndex()) != null) return;
-        setTurretYRot(Mth.approachDegrees(getTurretYRot(), 0.0f, getTurretTurnYSpeed()));
-        setTurretXRot(Mth.approach(getTurretXRot(), 0.0f, getTurretTurnXSpeed()));
+    public void tickTurrets() {
+        var turret = mainTurretRuntime();
+        if (!level().isClientSide && !isWreck() && turret != null && !turret.getDamaged()
+                && getPassengers().stream().noneMatch(p -> seatControlsTurret(getSeatIndex(p), turret.getDef().getId()))) {
+            turret.setYaw(Mth.approachDegrees(turret.getYaw(), 0f, turretYawSpeedFor(turret)));
+            turret.setPitch(Mth.approach(turret.getPitch(), 0f, turretPitchSpeedFor(turret)));
+            clampTurretRuntime(turret);
+        }
+        super.tickTurrets();
     }
 
-    @Override
-    public void travel() {
-        super.travel();
-        if (getEngineInfo() == null || !isVehicle()) return;
-
-        // SBW applies a further sprint multiplier. Use the same road limit as the gear table.
-        boolean swimming = isInWater() && !onGround();
-        if (!onGround() && !swimming) return;
-        double limit = (swimming ? swimKmh : VehiclePowertrain.topKmh(this)) / 72.0;
-        Vec3 motion = getDeltaMovement();
-        double speed = motion.horizontalDistance();
-        if (speed > limit) {
-            double scale = limit / speed;
-            setDeltaMovement(motion.x * scale, motion.y, motion.z * scale);
-        }
+    public AmphibiousWaterSpec limitWaterSpeed(AmphibiousWaterSpec spec) {
+        if (spec == null) return null;
+        double limit = Math.max(0.0, swimKmh) / 3.6;
+        return spec.copy(spec.getVehicleId(), spec.getBuoyancyPointsLocal(), spec.getDesignDraftM(),
+                Math.min(spec.getMaxForwardSpeedMps(), limit), Math.min(spec.getMaxBackwardSpeedMps(), limit),
+                spec.getMaxYawRateRadPerS(), spec.getTracked());
     }
 }

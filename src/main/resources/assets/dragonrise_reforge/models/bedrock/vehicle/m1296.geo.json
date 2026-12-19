@@ -7576,7 +7576,15 @@
 					"name": "TerrainCompatPos3",
 					"parent": "Obb",
 					"pivot": [-17.088, 0.384, -31.84]
-				}
+				},
+				{"name": "dummy_dr_station_yaw", "parent": "turret", "pivot": [-5.24975, 57.37569, 11.50813]},
+				{"name": "dummy_dr_station_pitch", "parent": "dummy_dr_station_yaw", "pivot": [-5.24895, 60.90319, 11.51083]},
+				{"name": "dummy_dr_seat0", "parent": "turret", "pivot": [-11.52655, 20.32419, 2.40543]},
+				{"name": "dummy_dr_seat1", "pivot": [7.248, 6.832, -34.736]},
+				{"name": "dummy_dr_seat2", "pivot": [7.52, -0.96, 42.24]},
+				{"name": "dummy_dr_Cannon_muzzle0", "parent": "barrel", "pivot": [-0.026208, 44.944384, -25.388528]},
+				{"name": "dummy_dr_MachineGun_muzzle0", "parent": "barrel", "pivot": [-0.078752, 50.047936, -6.00664]},
+				{"name": "dummy_dr_PassengerMachineGun_muzzle0", "parent": "dummy_dr_station_pitch", "pivot": [-5.24895, 60.74319, -17.28917]}
 			]
 		}
 	]

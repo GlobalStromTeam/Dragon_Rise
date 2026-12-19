@@ -1,7 +1,6 @@
 package com.redabysslucia.dragonrise_reforge.command;
 
 import com.atsuishio.superbwarfare.data.gun.GunData;
-import com.atsuishio.superbwarfare.entity.vehicle.DroneEntity;
 import com.atsuishio.superbwarfare.init.ModItems;
 import com.atsuishio.superbwarfare.item.misc.MonitorItem;
 import com.atsuishio.superbwarfare.tools.EntityFindUtil;
@@ -57,26 +56,9 @@ public class DroneDebugCommand {
             say(source, "必须由玩家执行");
             return null;
         }
-        ItemStack stack = player.getMainHandItem();
-        if (!stack.is(ModItems.MONITOR.get())) {
-            say(source, "主手不是监控平板");
-            return null;
-        }
-        CompoundTag tag = stack.getTag();
-        if (tag == null || !tag.getBoolean(MonitorItem.USING) || !tag.getBoolean(MonitorItem.LINKED)) {
-            say(source, "平板未处于遥控状态 (Using/Linked = " + (tag == null ? "无NBT" : tag.getBoolean(MonitorItem.USING) + "/" + tag.getBoolean(MonitorItem.LINKED)) + ")");
-            return null;
-        }
-        String linked = tag.getString(MonitorItem.LINKED_DRONE);
-        DroneEntity drone = EntityFindUtil.findDrone(player.level(), linked);
-        say(source, "LinkedDrone=" + linked + " → " + (drone == null ? "未找到实体" : drone.getType().toString()));
-        if (drone instanceof AbstractRemotePilotDrone aircraft) {
-            return aircraft;
-        }
-        if (drone != null) {
-            say(source, "链接到的不是本模组遥控无人机（是 " + drone.getClass().getSimpleName() + "）");
-        }
-        return null;
+        var aircraft = com.redabysslucia.dragonrise_reforge.util.RemotePilotHelper.remoteAircraft(player);
+        if (aircraft == null) say(source, "没有正在操控的遥控飞机");
+        return aircraft;
     }
 
     private static void report(CommandSourceStack source) {
@@ -134,7 +116,6 @@ public class DroneDebugCommand {
             return;
         }
 
-        net.minecraft.world.phys.Vec3 raw = gun.firePosition();
         net.minecraft.world.phys.Vec3 world = aircraft.getShootPos(player, 1f);
         net.minecraft.world.phys.Vec3 cam = aircraft.getCameraPos(player, 1f);
         net.minecraft.world.phys.Vec3 veh = aircraft.position();
@@ -142,9 +123,8 @@ public class DroneDebugCommand {
         net.minecraft.world.phys.Vec3 diff = world.subtract(cam);
 
         say(source, "席位=" + seat + " 武器=" + aircraft.getGunName(seat));
-        say(source, "配置偏移(Barrel 空间) = [" + fmt(raw.x) + ", " + fmt(raw.y) + ", " + fmt(raw.z) + "]");
         say(source, "BarrelPos(机体) = " + aircraft.getBarrelPosition()
-                + "  turretXRot=" + fmt(aircraft.getTurretXRot()) + " 度（>0 = 炮口下压）");
+                + "  turretXRot=" + fmt(aircraft.getTurretPitch(0)) + " 度（>0 = 炮口下压）");
         say(source, "载具坐标 = [" + fmt(veh.x) + ", " + fmt(veh.y) + ", " + fmt(veh.z) + "]");
         say(source, "相机坐标 = [" + fmt(cam.x) + ", " + fmt(cam.y) + ", " + fmt(cam.z) + "]");
         say(source, "出膛点   = [" + fmt(world.x) + ", " + fmt(world.y) + ", " + fmt(world.z) + "]");

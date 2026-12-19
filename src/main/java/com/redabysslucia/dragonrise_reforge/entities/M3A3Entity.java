@@ -69,7 +69,7 @@ public class M3A3Entity extends VehicleEntity implements AddonArmorVehicle {
     }
 
     public Matrix4d getTowTransform(float partialTicks) {
-        return M3A3ModelTransforms.towTransform(getTurretTransform(partialTicks), getMissileRackRoll());
+        return M3A3ModelTransforms.towTransform(getTurretTransform(0, partialTicks), getMissileRackRoll());
     }
 
     @Override

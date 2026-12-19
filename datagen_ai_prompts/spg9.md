@@ -90,6 +90,7 @@ fr_land.png
 gm_aircraft.png
 gm_land.png
 gm_water.png
+il_land.png
 jp_aircraft.png
 jp_land.png
 jp_water.png

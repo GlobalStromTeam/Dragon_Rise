@@ -17,19 +17,4 @@ public class Sba60k2Entity extends DragonriseVehicleBase {
     public Sba60k2Entity(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
-
-    @Override
-    public float getTurretMaxHealth() {
-        return 80;
-    }
-
-    @Override
-    public float getWheelMaxHealth() {
-        return 85;
-    }
-
-    @Override
-    public float getEngineMaxHealth() {
-        return 110;
-    }
 }

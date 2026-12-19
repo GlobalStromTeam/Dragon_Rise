@@ -17,7 +17,7 @@ public class DarkbearRenderer extends AnimatedTrackedVehicleRenderer<DarkbearEnt
                                              PoseStack poseStack, float entityYaw, float partialTicks) {
                 super.transformCustomModelPart(entity, instance, poseStack, entityYaw, partialTicks);
                 applySubcannonPitch(instance,
-                        Mth.lerp(partialTicks, entity.getTurretXRotO(), entity.getTurretXRot()));
+                        Mth.lerp(partialTicks, entity.getTurretPitchO(0), entity.getTurretPitch(0)));
         }
 
         /** Match DarkbearEntity's Turret * pitch transform at the modeled turret pivot. */

@@ -1,7 +1,7 @@
 package com.redabysslucia.dragonrise_reforge.entities.special;
 
 import com.atsuishio.superbwarfare.init.ModItems;
-import com.atsuishio.superbwarfare.item.misc.MonitorItem;
+import com.redabysslucia.dragonrise_reforge.util.R6Monitor;
 import com.redabysslucia.dragonrise_reforge.init.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
@@ -250,9 +250,11 @@ public class R6DroneEntity extends Entity {
         ItemStack stack = player.getItemInHand(hand);
         if (stack.is(ModItems.MONITOR.get())) {
             if (!player.isShiftKeyDown()) {
-                if (this.getController() == null) {
+                if (this.level().isClientSide()) return InteractionResult.SUCCESS;
+                if (com.atsuishio.superbwarfare.item.misc.MonitorItem.bindingId(stack) != null) return InteractionResult.FAIL;
+                if (this.getController() == null && !R6Monitor.isLinked(stack)) {
                     this.entityData.set(CONTROLLER, Optional.of(player.getUUID()));
-                    MonitorItem.link(stack, this.getStringUUID());
+                    R6Monitor.link(stack, this.getStringUUID());
                     player.displayClientMessage(
                             Component.translatable("tips.superbwarfare.monitor.linked").withStyle(ChatFormatting.GREEN), true);
                     if (!this.level().isClientSide()) {
@@ -282,9 +284,9 @@ public class R6DroneEntity extends Entity {
         if (controller != null) {
             ItemStack ctrlStack = controller.getMainHandItem();
             if (ctrlStack.is(ModItems.MONITOR.get())) {
-                String linked = ctrlStack.getOrCreateTag().getString(MonitorItem.LINKED_DRONE);
+                String linked = ctrlStack.getOrCreateTag().getString(R6Monitor.LINKED_DRONE);
                 if (linked.equals(this.getStringUUID())) {
-                    MonitorItem.disLink(ctrlStack, controller);
+                    R6Monitor.unlink(ctrlStack);
                 }
             }
         }
@@ -320,9 +322,9 @@ public class R6DroneEntity extends Entity {
             if (stack.is(ModItems.MONITOR.get())) {
                 // 仅当 monitor 当前链接的确实是本无人车时才解除，
                 // 否则场景中有多辆无人车时打掉任意一辆会误断当前遥控的链接。
-                String linked = stack.getOrCreateTag().getString(MonitorItem.LINKED_DRONE);
+                String linked = stack.getOrCreateTag().getString(R6Monitor.LINKED_DRONE);
                 if (linked.equals(this.getStringUUID())) {
-                    MonitorItem.disLink(stack, controller);
+                    R6Monitor.unlink(stack);
                 }
             }
         }
@@ -382,11 +384,17 @@ public class R6DroneEntity extends Entity {
     }
 
     /** 玩家是否正手持监控平板激活遥控本无人车 */
+    public void releaseController(Player player) {
+        if (!level().isClientSide && getController() == player) {
+            entityData.set(CONTROLLER, Optional.empty());
+            processInput((short) 0);
+        }
+    }
+
     public boolean isMonitorControlling(Player player) {
         ItemStack stack = player.getMainHandItem();
-        return stack.is(ModItems.MONITOR.get())
-                && stack.getOrCreateTag().getBoolean(MonitorItem.USING)
-                && stack.getOrCreateTag().getBoolean(MonitorItem.LINKED);
+        return getController() == player && R6Monitor.isUsing(stack)
+                && getStringUUID().equals(stack.getTag().getString(R6Monitor.LINKED_DRONE));
     }
 
     /** 渲染插值位置（相机/车身使用）。

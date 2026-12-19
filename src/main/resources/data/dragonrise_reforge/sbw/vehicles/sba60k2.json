@@ -6,10 +6,6 @@
   "MaxHealth": 300,
   "MaxEnergy": 6000000,
   "Mass": 9.5,
-  "UpStep": 1.5,
-  "RotateOffsetHeight": 1.0,
-  "InertiaRotateRate": 1.1,
-  "ThirdPersonCameraPos": [0,2.6,7.5],
   "EngineSound": "dragonrise_reforge:wheel_loop1",
   "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/ru_land.png",
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/sba60k2_icon.png",
@@ -51,91 +47,118 @@
     {
       "HidePassenger": true,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [0.56,0.413,1.536],
+      "Position": "dummy_dr_seat0",
       "MinPitch": -20,
       "MaxPitch": 30,
       "MinYaw": -95,
-      "MaxYaw": 95
+      "MaxYaw": 95,
+      "Turrets": [
+        "main"
+      ],
+      "ThirdPersonCameraPos": [
+        0,
+        2.6,
+        7.5
+      ]
     },
     {
       "HidePassenger": true,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [-0.56,0.413,1.536],
+      "Position": "dummy_dr_seat1",
       "MinPitch": -20,
       "MaxPitch": 30,
       "MinYaw": -95,
-      "MaxYaw": 95
+      "MaxYaw": 95,
+      "ThirdPersonCameraPos": [
+        0,
+        2.6,
+        7.5
+      ]
     },
     {
       "HidePassenger": true,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [-0.66,0.413,0.386],
+      "Position": "dummy_dr_seat2",
       "MinPitch": -20,
       "MaxPitch": 30,
       "MinYaw": -95,
-      "MaxYaw": 95
+      "MaxYaw": 95,
+      "ThirdPersonCameraPos": [
+        0,
+        2.6,
+        7.5
+      ]
     },
     {
       "HidePassenger": true,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [-0.66,0.413,-0.414],
+      "Position": "dummy_dr_seat3",
       "MinPitch": -20,
       "MaxPitch": 30,
       "MinYaw": -95,
-      "MaxYaw": 95
+      "MaxYaw": 95,
+      "ThirdPersonCameraPos": [
+        0,
+        2.6,
+        7.5
+      ]
     },
     {
       "HidePassenger": true,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [-0.66,0.413,-1.314],
+      "Position": "dummy_dr_seat4",
       "MinPitch": -20,
       "MaxPitch": 30,
       "MinYaw": -95,
-      "MaxYaw": 95
+      "MaxYaw": 95,
+      "ThirdPersonCameraPos": [
+        0,
+        2.6,
+        7.5
+      ]
     },
     {
       "HidePassenger": true,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [-0.66,0.413,-2.114],
+      "Position": "dummy_dr_seat5",
       "MinPitch": -20,
       "MaxPitch": 30,
       "MinYaw": -95,
-      "MaxYaw": 95
+      "MaxYaw": 95,
+      "ThirdPersonCameraPos": [
+        0,
+        2.6,
+        7.5
+      ]
     },
     {
       "HidePassenger": true,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [0.66,0.413,-2.114],
+      "Position": "dummy_dr_seat6",
       "MinPitch": -20,
       "MaxPitch": 30,
       "MinYaw": -95,
-      "MaxYaw": 95
+      "MaxYaw": 95,
+      "ThirdPersonCameraPos": [
+        0,
+        2.6,
+        7.5
+      ]
     },
     {
       "HidePassenger": true,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [0.66,0.413,0.386],
+      "Position": "dummy_dr_seat7",
       "MinPitch": -20,
       "MaxPitch": 30,
       "MinYaw": -95,
-      "MaxYaw": 95
+      "MaxYaw": 95,
+      "ThirdPersonCameraPos": [
+        0,
+        2.6,
+        7.5
+      ]
     }
-  ],
-  "TerrainCompat": [
-    [0.8071,0.0,1.4733],
-    [-0.8071,0.0,1.4733],
-    [0.8071,0.0,-0.5892],
-    [-0.8071,0.0,-0.5892],
-    [0.8071,0.0,-1.4017],
-    [-0.8071,0.0,-1.4017]
   ],
   "DamageModifiers": [
     "minecraft:arrow * 0.2",
@@ -161,28 +184,16 @@
     "@superbwarfare:hand_grenade * 2.5",
     "@superbwarfare:mortar_shell * 2",
     "All * 0.9",
-    ".getSourceAngle(source, 0.05) * damage"
+    "$entity.getSourceAngle(source, 0.05) * damage"
   ],
   "DestroyInfo": {
-    "ParticleType": "Huge",
     "ExplosionDamage": 70,
     "ExplosionRadius": 7
   },
-  "Models": [
-    {
-      "Model": "dragonrise_reforge:models/bedrock/vehicle/sba60k2.geo.json",
-      "Texture": "dragonrise_reforge:textures/entity/sba60k2.png"
-    }
-  ],
   "OBB": [
     {
       "Size": [1.524,0.899,2.511],
       "Position": [0.0,1.526,-0.435]
-    },
-    {
-      "Size": [1.479,1.204,3.592],
-      "Position": [0.0,1.202,0.749],
-      "Part": "Collision"
     },
     {
       "Size": [0.9,0.542,1.029],
@@ -221,8 +232,37 @@
       "Part": "WheelLeft"
     }
   ],
-  "Model": {
-    "Model": "dragonrise_reforge:models/bedrock/vehicle/sba60k2.geo.json",
-    "Texture": "dragonrise_reforge:textures/entity/sba60k2.png"
-  }
+  "Wheels": [
+    {"Side": "Left", "Index": 0, "Name": "wheelL0Turn", "Position": [1.354036, 0.610277, 3.077237], "Radius": 0.610277, "Width": 0.20325},
+    {"Side": "Left", "Index": 1, "Name": "wheelL1", "Position": [1.354053, 0.610295, -0.192754], "Radius": 0.610295, "Width": 0.20325},
+    {"Side": "Left", "Index": 2, "Name": "wheelL2", "Position": [1.353998, 0.610263, -1.502792], "Radius": 0.610263, "Width": 0.2033},
+    {"Side": "Right", "Index": 0, "Name": "wheelR0Turn", "Position": [-1.353978, 0.610263, 3.077212], "Radius": 0.610263, "Width": 0.20325},
+    {"Side": "Right", "Index": 1, "Name": "wheelR2", "Position": [-1.354022, 0.610277, -0.192777], "Radius": 0.610277, "Width": 0.20325},
+    {"Side": "Right", "Index": 2, "Name": "wheelR1", "Position": [-1.354022, 0.610274, -1.502808], "Radius": 0.610274, "Width": 0.2033}
+  ],
+  "Physics": {
+    "Transmission": {
+      "DriveKind": "Wheeled",
+      "IdleRpm": 800,
+      "RedlineRpm": 7000,
+      "ForwardGears": [5.0, 2.5, 1.666667, 1.25, 1.0],
+      "ReverseGears": [2.857143],
+      "MaxForwardSpeedMps": 20.0,
+      "MaxReverseSpeedMps": 7.0
+    }
+  },
+  "PartHealth": {
+    "LeftWheel": 85.0,
+    "RightWheel": 85.0,
+    "MainEngine": 110.0,
+    "SubEngine": 110.0
+  },
+  "Turrets": [
+    {
+      "Id": "main",
+      "YawBone": "dummy_dr_main_yaw",
+      "PitchBone": "dummy_dr_main_pitch",
+      "MaxHealth": 80.0
+    }
+  ]
 }

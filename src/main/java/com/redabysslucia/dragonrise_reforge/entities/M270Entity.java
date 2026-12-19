@@ -19,8 +19,8 @@ public class M270Entity extends VehicleEntity {
     }
 
     private boolean isAngleRestricted() {
-        float turretYaw = getTurretYRot();
-        float turretPitch = getTurretXRot();
+        float turretYaw = getTurretYaw(0);
+        float turretPitch = getTurretPitch(0);
         return Mth.abs(turretYaw) <= 50f && -turretPitch < 30f;
     }
 

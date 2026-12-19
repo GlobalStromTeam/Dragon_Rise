@@ -128,7 +128,7 @@ public abstract class SlidingDoorHelicopterEntity extends VehicleEntity {
         OBB looking = OBB.getLookingObb(player, player.getEntityReach());
         if (looking != null) {
             for (var info : getObb()) {
-                if (info.getOBB() != looking) continue;
+                if (info.getOBBs().stream().noneMatch(obb -> obb == looking)) continue;
                 for (DoorSide side : DoorSide.values()) {
                     if (!side.transform.equals(info.getTransform())) continue;
                     if (!this.level().isClientSide && hand == InteractionHand.MAIN_HAND) {
@@ -170,7 +170,6 @@ public abstract class SlidingDoorHelicopterEntity extends VehicleEntity {
         super.onSyncedDataUpdated(key);
         if ((key == LEFT_DOOR_STATE || key == RIGHT_DOOR_STATE) && isInitialized()) {
             updateOBB();
-            refreshBoundingBoxFromOBBs();
         }
     }
 

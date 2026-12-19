@@ -1,19 +1,7 @@
 {
-  "Animation":  "dragonrise_reforge:animations/bedrock/vehicle/wlhgzu23.animation.json",
   "ID":  "dragonrise_reforge:wlhgzu23",
   "MaxHealth":  120,
   "MaxEnergy":  5000000,
-  "TurretPos":  [0.0, 1.632812, -1.302734],
-  "TurretTurnSpeed":  [
-    12,
-    11.5
-  ],
-  "TurretPitchRange":  [
-    -3,
-    45
-  ],
-  "TurretControllerIndex":  5,
-  "BarrelPos":  [0.0, 0.702899, 0.310549],
   "OBB":  [
     {
       "Size":  [
@@ -110,180 +98,172 @@
         0.4605525,
         3.245518125
       ]
-    },
-    {
-      "Part": "Collision",
-      "Size": [
-        1.315845,
-        1.37305,
-        3.5
-      ],
-      "Position": [
-        -0.03125,
-        1.366802,
-        0.526768
-      ]
     }
   ],
   "Seats":  [
     {
-      "IsEnclosed":  false,
-      "BanHand":  true,
-      "Transform":  "Vehicle",
-      "Position":  [
-        0.53081875,
-        0.5936875,
-        2.3492375
-      ],
-      "MinPitch":  -60,
-      "MaxPitch":  60,
-      "MinYaw":  -95,
-      "MaxYaw":  95
-    },
-    {
-      "IsEnclosed":  false,
-      "Transform":  "Vehicle",
-      "Position":  [
-        -0.6592,
-        0.5936875,
-        2.3492375
-      ],
-      "MinPitch":  -60,
-      "MaxPitch":  60,
-      "MinYaw":  -95,
-      "MaxYaw":  95
-    },
-    {
-      "IsEnclosed":  false,
-      "Transform":  "Vehicle",
-      "Position":  [
-        0.54,
-        0.5936875,
-        1.4493375
-      ],
-      "CanRotateBody":  true,
-      "MinPitch":  -5,
-      "MaxPitch":  45,
-      "MinYaw":  -30,
-      "MaxYaw":  30
-    },
-    {
-      "IsEnclosed":  false,
-      "Transform":  "Vehicle",
-      "Position":  [
-        -0.54,
-        0.5936875,
-        1.4493375
-      ],
-      "CanRotateBody":  true,
-      "MinPitch":  -5,
-      "MaxPitch":  45,
-      "MinYaw":  -30,
-      "MaxYaw":  30
-    },
-    {
-      "IsEnclosed":  false,
-      "Transform":  "Vehicle",
-      "Position":  [
+      "IsEnclosed": false,
+      "BanHand": true,
+      "Position": "dummy_dr_seat0",
+      "MinPitch": -60,
+      "MaxPitch": 60,
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "ThirdPersonCameraPos": [
         0,
-        0.5936875,
-        1.4493375
-      ],
-      "CanRotateBody":  true,
-      "MinPitch":  -5,
-      "MaxPitch":  45,
-      "MinYaw":  -30,
-      "MaxYaw":  30
+        1,
+        5
+      ]
     },
     {
-      "OverlayTexture":  "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
-      "Transform":  "Turret",
-      "Position":  [0.8125, -0.432812, -1.147266],
-      "MinPitch":  -5,
-      "MaxPitch":  60,
-      "CameraPos":  {
-        "Transform":  "Barrel",
-        "Direction":  "Barrel",
-        "UseFixedCameraPos":  true,
-        "Position":  [0.0, 1.468595, -1.077815]
+      "IsEnclosed": false,
+      "Position": "dummy_dr_seat1",
+      "MinPitch": -60,
+      "MaxPitch": 60,
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "ThirdPersonCameraPos": [
+        0,
+        1,
+        5
+      ]
+    },
+    {
+      "IsEnclosed": false,
+      "Position": "dummy_dr_seat2",
+      "CanRotateBody": true,
+      "MinPitch": -5,
+      "MaxPitch": 45,
+      "MinYaw": -30,
+      "MaxYaw": 30,
+      "ThirdPersonCameraPos": [
+        0,
+        1,
+        5
+      ]
+    },
+    {
+      "IsEnclosed": false,
+      "Position": "dummy_dr_seat3",
+      "CanRotateBody": true,
+      "MinPitch": -5,
+      "MaxPitch": 45,
+      "MinYaw": -30,
+      "MaxYaw": 30,
+      "ThirdPersonCameraPos": [
+        0,
+        1,
+        5
+      ]
+    },
+    {
+      "IsEnclosed": false,
+      "Position": "dummy_dr_seat4",
+      "CanRotateBody": true,
+      "MinPitch": -5,
+      "MaxPitch": 45,
+      "MinYaw": -30,
+      "MaxYaw": 30,
+      "ThirdPersonCameraPos": [
+        0,
+        1,
+        5
+      ]
+    },
+    {
+      "Position": "dummy_dr_seat5",
+      "MinPitch": -5,
+      "MaxPitch": 60,
+      "CameraPos": {
+        "Direction": "Barrel:main",
+        "Position": "dummy_dr_seat5_eye",
+        "HasFirstPersonFreeCamera": false
       },
-      "Weapons":  [
+      "Weapons": [
         "Cannon"
       ],
-      "Sensitivity":  [
+      "Sensitivity": [
         0.55,
         0.75,
         1
       ],
-      "DismountInfo":  {
-        "Transform":  "Turret",
-        "Position":  [0.0, -1.382812, 0.002734]
+      "DismountInfo": {
+        "Position": "dummy_dr_seat5_exit"
       },
-      "HasThermalImaging":  true
+      "HasThermalImaging": true,
+      "Turrets": [
+        "main"
+      ],
+      "ThirdPersonCameraPos": [
+        0,
+        1,
+        5
+      ]
     }
   ],
   "Weapons":  {
-    "Cannon":  {
-      "Icon":  "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/cannon_23mm.png",
-      "DefaultFireMode":  "Auto",
-      "AvailableFireModes":  "Auto",
-      "Projectile":  "superbwarfare:small_cannon_shell",
-      "ShellType":  "AA",
-      "DefaultZoom":  3,
-      "RPM":  800,
-      "Velocity":  35,
-      "Gravity":  0.05,
-      "Damage":  23,
-      "ExplosionDamage":  2,
-      "ExplosionRadius":  1,
-      "ProjectileLife":  20,
-      "Spread":  0.75,
-      "RecoilTime":  31,
-      "RecoilForce":  0.2,
-      "HeatPerShoot":  1.8,
-      "NaturalCooldown":  0.75,
-      "ShootAnimationTime":  3,
-      "Crosshair":  "@VehicleCommonGunDynamic",
-      "CrosshairColor":  "0x66FF00",
-      "Name":  "dragonrise_reforge:cannon_23mm_aa",
-      "SoundInfo":  {
-        "Fire1P":  "dragonrise_reforge:zu23_fire_1p",
-        "Fire3P":  "dragonrise_reforge:zu23_fire_3p",
-        "Fire3PFar":  "dragonrise_reforge:zu23_fire_3p_far",
-        "Fire3PVeryFar":  "dragonrise_reforge:zu23_fire_3p_very_far",
-        "Change":  "dragonrise_reforge:change_weapon",
+    "Cannon": {
+      "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/cannon_23mm.png",
+      "DefaultFireMode": "Auto",
+      "AvailableFireModes": "Auto",
+      "Projectile": "superbwarfare:small_cannon_shell",
+      "ShellType": "AA",
+      "DefaultZoom": 3,
+      "RPM": 800,
+      "Velocity": 35,
+      "Gravity": 0.05,
+      "Damage": 23,
+      "ExplosionDamage": 2,
+      "ExplosionRadius": 1,
+      "ProjectileLife": 20,
+      "Spread": 0.75,
+      "RecoilForce": 0.2,
+      "HeatPerShoot": 1.8,
+      "NaturalCooldown": 0.75,
+      "Crosshair": "@VehicleCommonGunDynamic",
+      "CrosshairColor": "0x66FF00",
+      "Name": "dragonrise_reforge:cannon_23mm_aa",
+      "SoundInfo": {
+        "Fire1P": "dragonrise_reforge:zu23_fire_1p",
+        "Fire3P": "dragonrise_reforge:zu23_fire_3p",
+        "Fire3PFar": "dragonrise_reforge:zu23_fire_3p_far",
+        "Fire3PVeryFar": "dragonrise_reforge:zu23_fire_3p_very_far",
+        "Change": "dragonrise_reforge:change_weapon",
         "VehicleReload": "minecraft:intentionally_empty",
         "VehicleReload3p": "minecraft:intentionally_empty"
       },
-      "SoundRadius":  24,
-      "AmmoType":  "superbwarfare:small_shell_aa",
-      "Magazine":  120,
-      "EmptyReloadTime":  100,
-      "ShootPos":  {
-        "Transform":  "Barrel",
-        "Positions":  [[0.160098, 0.289289, 3.492185], [-0.160098, 0.289289, 3.492185]],
-        "Directions":  [
-          "Barrel"
+      "SoundRadius": 24,
+      "AmmoType": "superbwarfare:small_shell_aa",
+      "Magazine": 120,
+      "EmptyReloadTime": 100,
+      "ShootPos": {
+        "Positions": [
+          "dummy_dr_Cannon_muzzle0",
+          "dummy_dr_Cannon_muzzle1"
+        ],
+        "Directions": [
+          "Barrel:main"
         ]
       }
     }
   },
   "EngineType":  "Wheel",
   "EngineInfo":  {
-    "Buoyancy":  0,
-    "EnergyCostRate":  64,
-    "WheelRotSpeed":  1.25,
-    "WheelDifferential":  -0.3,
-    "MaxForwardSpeedRate":  0.98,
-    "MaxBackwardSpeedRate":  0.7,
-    "Increment":  0.015,
-    "Decrement":  0.02,
-    "SteeringSpeed":  0.12,
-    "EngineSoundVolume":  0.6
+    "Buoyancy": 0,
+    "EnergyCostRate": 64,
+    "WheelRotSpeed": 1.25,
+    "WheelDifferential": -0.3,
+    "MaxForwardSpeedRate": 0.98,
+    "MaxBackwardSpeedRate": 0.7,
+    "Increment": 0.015,
+    "Decrement": 0.02,
+    "SteeringSpeed": 0.12,
+    "EngineSoundVolume": 0.6,
+    "SeatOverlays": {
+      "5": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
+    }
   },
-  "UpStep":  1.5,
   "Mass":  0.9,
-  "RotateOffsetHeight":  2.2,
   "DamageModifiers":  [
     "minecraft:arrow * 0.2",
     "minecraft:trident * 0.4",
@@ -311,47 +291,51 @@
   ],
   "VehicleContainerType":  "Huge",
   "DestroyInfo":  {
-    "ParticleType":  "Huge",
-    "ExplosionDamage":  40,
-    "ExplosionRadius":  5
+    "ExplosionDamage": 40,
+    "ExplosionRadius": 5
   },
-  "ThirdPersonCameraPos":  [
-    0,
-    1,
-    5
-  ],
   "VehicleIcon":  "dragonrise_reforge:textures/vehicle_icon/wlhgzu23_icon.png",
   "ContainerIcon":  "superbwarfare:textures/gui/vehicle/type/civilian.png",
   "Type":  "Car",
   "EngineSound":  "superbwarfare:lav_150_engine",
   "HornSound":  "superbwarfare:truck_horn",
-  "TerrainCompat":  [
-    [
-      1.1875,
-      0,
-      3.1875
-    ],
-    [
-      -1.1875,
-      0,
-      3.1875
-    ],
-    [
-      1.1875,
-      0,
-      -1.0625
-    ],
-    [
-      -1.1875,
-      0,
-      -1.0625
-    ]
+  "Wheels": [
+    {"Side": "Left", "Index": 0, "Name": "wheelL0Turn", "Position": [1.159581, 0.457603, 3.265672], "Radius": 0.457603, "Width": 0.139211},
+    {"Side": "Left", "Index": 1, "Name": "wheelL1", "Position": [1.159581, 0.457603, -1.103377], "Radius": 0.457603, "Width": 0.139211},
+    {"Side": "Right", "Index": 0, "Name": "wheelR0Turn", "Position": [-1.161276, 0.457603, 3.265672], "Radius": 0.457603, "Width": 0.139211},
+    {"Side": "Right", "Index": 1, "Name": "wheelR1", "Position": [-1.161276, 0.457603, -1.103377], "Radius": 0.457603, "Width": 0.139211}
   ],
-  "InertiaRotateRate":  2.9,
-  "Models":  [
+  "Physics": {
+    "Transmission": {
+      "DriveKind": "Wheeled",
+      "IdleRpm": 800,
+      "RedlineRpm": 7000,
+      "ForwardGears": [5.0, 2.5, 1.666667, 1.25, 1.0],
+      "ReverseGears": [1.4],
+      "MaxForwardSpeedMps": 19.6,
+      "MaxReverseSpeedMps": 14.0
+    }
+  },
+  "PartHealth": {
+    "LeftWheel": 60.0,
+    "RightWheel": 60.0,
+    "MainEngine": 100.0,
+    "SubEngine": 100.0
+  },
+  "Turrets": [
     {
-      "Model":  "dragonrise_reforge:models/bedrock/vehicle/wlhgzu23.geo.json",
-      "Texture":  "dragonrise_reforge:textures/entity/wlhgzu23.png"
+      "Id": "main",
+      "YawBone": "turret",
+      "PitchBone": "barrel",
+      "TurnSpeed": [
+        12,
+        11.5
+      ],
+      "BarrelPitchRange": [
+        -3,
+        45
+      ],
+      "MaxHealth": 80.0
     }
   ]
 }

@@ -24,24 +24,14 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * 座位级 HUD 覆盖贴图加载器：把 {@link VehicleBackgroundOverlay} 从硬编码改成<b>数据包驱动</b>。
  *
- * <p>字段位置：载具数据包（{@code data/<ns>/sbw/vehicles/*.json}）的 {@code Seats} 数组，
- * 每个座位对象里插一个字符串字段（和 {@code Transform} / {@code Weapons} 同级）：</p>
+ * <p>SBW 0.8.10 在 EngineInfo.SeatOverlays 中按从零开始的座位序号配置贴图。
+ * 读取旧数据包时仍接受 Seats 中的 OverlayTexture。</p>
  * <pre>
- *   "Seats": [
- *     {
- *       "HidePassenger": true,
- *       "CameraPos": { ... },
- *       "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
- *       "Transform": "Turret",
- *       "Position": [0.0, -1.010193, 1.811999],
- *       "Weapons": ["Cannon", "MachineGun"],
- *       "CanRotateHead": false,
- *       "MinPitch": -5,
- *       "MaxPitch": 25,
- *       "Sensitivity": [0.42, 0.7, 0.9],
- *       "HasThermalImaging": true
- *     }
- *   ]
+ * "EngineInfo": {
+ *   "SeatOverlays": {
+ *     "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
+ *   }
+ * }
  * </pre>
  *
  * <p>取值三种写法：</p>
@@ -53,7 +43,7 @@ import java.util.concurrent.ConcurrentHashMap;
  *       （写出来是为了让"这个座位故意不要叠层"一眼可见；不写字段效果一样，都是没有叠层）</li>
  * </ul>
  *
- * <p><b>没有默认规则</b>：只有写了 {@code OverlayTexture} 的座位才会显示叠层，新载具必须手填字段，
+ * <p><b>没有默认规则</b>：只有显式配置贴图的座位才会显示叠层，新载具必须手填字段，
  * 不填 = 没有。常用两张：{@code normalcroos1.png}（第 1 武器位圆镜）、{@code testcroos2.png}（第 2 武器位观察窗）。</p>
  *
  * <p>数据在哪一侧：{@code data/} 属于<b>服务端</b>资源包，客户端资源管理器只看 {@code assets/}，
@@ -142,6 +132,9 @@ public final class SeatOverlayTextureLoader extends SimpleJsonResourceReloadList
             ResourceLocation fileId = entry.getKey();
             ResourceLocation idField = vehicleId(json, fileId);
 
+            JsonElement engine = json.get("EngineInfo");
+            JsonElement overlays = engine != null && engine.isJsonObject()
+                    ? engine.getAsJsonObject().get("SeatOverlays") : null;
             Map<Integer, String> perSeat = new HashMap<>();
             int index = 0;
             for (JsonObject seatObject : seatArray) {
@@ -149,7 +142,9 @@ public final class SeatOverlayTextureLoader extends SimpleJsonResourceReloadList
                 if (seatObject == null) {
                     continue;
                 }
-                String raw = text(seatObject, FIELD_ALIASES);
+                String raw = overlays != null && overlays.isJsonObject()
+                        ? text(overlays.getAsJsonObject(), Integer.toString(seatIndex)) : null;
+                if (raw == null) raw = text(seatObject, FIELD_ALIASES);
                 if (raw == null) {
                     continue;
                 }

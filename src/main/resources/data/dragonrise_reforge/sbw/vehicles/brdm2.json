@@ -1,133 +1,261 @@
 {
-  "Animation": "dragonrise_reforge:animations/bedrock/vehicle/cv90.animation.json",
-  "ID": "dragonrise_reforge:cv90",
-  "InertiaRotateRate": 1,
+  "ID": "dragonrise_reforge:brdm2",
   "MaxHealth": 300,
   "MaxEnergy": 5000000,
   "OBB": [
     {
-      "Size": [1.442,0.419,2.852],
-      "Position": [0.0,1.445,-0.585]
+      "Size": [
+        1.442,
+        0.419,
+        2.852
+      ],
+      "Position": [
+        0.0,
+        1.445,
+        -0.585
+      ]
     },
     {
-      "Size": [1.442,0.419,0.414],
-      "Position": [0.0,1.352,2.558],
-      "CustomRotate": [15.0,0.0,0.0]
+      "Size": [
+        1.442,
+        0.419,
+        0.414
+      ],
+      "Position": [
+        0.0,
+        1.352,
+        2.558
+      ],
+      "CustomRotate": [
+        15.0,
+        0.0,
+        0.0
+      ]
     },
     {
-      "Size": [1.036,0.45,0.227],
-      "Position": [-0.031,1.215,2.952],
-      "CustomRotate": [45.0,0.0,0.0]
+      "Size": [
+        1.036,
+        0.45,
+        0.227
+      ],
+      "Position": [
+        -0.031,
+        1.215,
+        2.952
+      ],
+      "CustomRotate": [
+        45.0,
+        0.0,
+        0.0
+      ]
     },
     {
-      "Size": [1.036,0.138,0.32],
-      "Position": [-0.031,1.543,3.262],
-      "CustomRotate": [10.0,0.0,0.0]
+      "Size": [
+        1.036,
+        0.138,
+        0.32
+      ],
+      "Position": [
+        -0.031,
+        1.543,
+        3.262
+      ],
+      "CustomRotate": [
+        10.0,
+        0.0,
+        0.0
+      ]
     },
     {
-      "Size": [1.442,0.669,1.07],
-      "Position": [0.0,1.195,0.008]
+      "Size": [
+        1.442,
+        0.669,
+        1.07
+      ],
+      "Position": [
+        0.0,
+        1.195,
+        0.008
+      ]
     },
     {
-      "Size": [0.942,0.294,1.414],
-      "Position": [0.0,2.133,0.665]
+      "Size": [
+        0.942,
+        0.294,
+        1.414
+      ],
+      "Position": [
+        0.0,
+        2.133,
+        0.665
+      ]
     },
     {
-      "Size": [0.942,0.294,1.414],
-      "Position": [0.0,1.974,-2.121],
-      "CustomRotate": [-6.5,0.0,0.0]
+      "Size": [
+        0.942,
+        0.294,
+        1.414
+      ],
+      "Position": [
+        0.0,
+        1.974,
+        -2.121
+      ],
+      "CustomRotate": [
+        -6.5,
+        0.0,
+        0.0
+      ]
     },
     {
-      "Size": [0.755,0.263,0.508],
-      "Position": [0.0,1.851,2.259],
-      "CustomRotate": [40.0,0.0,0.0]
+      "Size": [
+        0.755,
+        0.263,
+        0.508
+      ],
+      "Position": [
+        0.0,
+        1.851,
+        2.259
+      ],
+      "CustomRotate": [
+        40.0,
+        0.0,
+        0.0
+      ]
     },
     {
-      "Size": [1.473,1.419,3.383],
-      "Position": [0.0,1.508,0.008],
-      "Part": "Collision"
-    },
-    {
-      "Size": [0.666,0.633,1.094],
-      "Position": [0.0,1.264,-2.369],
+      "Size": [
+        0.666,
+        0.633,
+        1.094
+      ],
+      "Position": [
+        0.0,
+        1.264,
+        -2.369
+      ],
       "Part": "MainEngine"
     },
     {
-      "Size": [0.225,0.609,0.609],
-      "Position": [-1.077,0.616,1.791],
+      "Size": [
+        0.225,
+        0.609,
+        0.609
+      ],
+      "Position": [
+        -1.077,
+        0.616,
+        1.791
+      ],
       "Part": "WheelLeft"
     },
     {
-      "Size": [0.225,0.609,0.609],
-      "Position": [1.077,0.616,1.791],
+      "Size": [
+        0.225,
+        0.609,
+        0.609
+      ],
+      "Position": [
+        1.077,
+        0.616,
+        1.791
+      ],
       "Part": "WheelRight"
     },
     {
-      "Size": [0.734,0.217,0.734],
-      "Position": [-0.164,2.642,-0.028],
+      "Size": [
+        0.734,
+        0.217,
+        0.734
+      ],
+      "Position": [
+        -0.164,
+        2.642,
+        -0.028
+      ],
       "Part": "Turret",
-      "Transform": "Turret",
-      "Rotation": "Turret"
+      "Transform": "Turret:main",
+      "Rotation": "Turret:main",
+      "Turret": "main"
     }
   ],
   "Seats": [
     {
       "HidePassenger": true,
-      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
-      "Transform": "Turret",
-      "Position": [0.117,1.323,0.104],
+      "Position": "dummy_dr_seat0",
       "CanRotateHead": false,
       "MinPitch": -6,
       "MaxPitch": 60,
       "CameraPos": {
-        "UseFixedCameraPos": false,
-        "Position": [-0.62339375,1.38475,0.2983375],
-        "Transform": "Turret",
-        "ZoomPosition": [0.117,2.933,0.104],
-        "Direction": "Barrel"
+        "Position": "dummy_dr_seat0_eye",
+        "ZoomPosition": "dummy_dr_seat0_aim",
+        "Direction": "Barrel:main",
+        "HasFirstPersonFreeCamera": true
       },
       "Weapons": [
         "Cannon1",
         "Cannon2"
       ],
-      "Sensitivity": [0.53,0.71,0.9],
-      "HasThermalImaging": true
+      "Sensitivity": [
+        0.53,
+        0.71,
+        0.9
+      ],
+      "HasThermalImaging": true,
+      "Turrets": [
+        "main"
+      ],
+      "ThirdPersonCameraPos": [
+        0,
+        1,
+        3
+      ]
     },
     {
       "HidePassenger": false,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [-0.366,0.892,2.137],
+      "Position": "dummy_dr_seat1",
       "CameraPos": {
-        "UseFixedCameraPos": false,
-        "Transform": "Turret",
-        "Direction": "Barrel",
-        "ZoomPosition": [-0.366,2.502,2.137]
-      }
+        "Direction": "Barrel:main",
+        "ZoomPosition": "dummy_dr_seat1_aim",
+        "HasFirstPersonFreeCamera": true
+      },
+      "ThirdPersonCameraPos": [
+        0,
+        1,
+        3
+      ]
     },
     {
       "HidePassenger": false,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [-0.366,0.892,2.137],
+      "Position": "dummy_dr_seat1",
       "CameraPos": {
-        "UseFixedCameraPos": false,
-        "Transform": "Turret",
-        "Direction": "Barrel",
-        "ZoomPosition": [-0.366,2.502,2.137]
-      }
+        "Direction": "Barrel:main",
+        "ZoomPosition": "dummy_dr_seat1_aim",
+        "HasFirstPersonFreeCamera": true
+      },
+      "ThirdPersonCameraPos": [
+        0,
+        1,
+        3
+      ]
     },
     {
       "HidePassenger": false,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [-0.366,0.892,2.137],
+      "Position": "dummy_dr_seat1",
       "CameraPos": {
-        "UseFixedCameraPos": false,
-        "Transform": "Turret",
-        "Direction": "Barrel",
-        "ZoomPosition": [-0.366,2.502,2.137]
-      }
+        "Direction": "Barrel:main",
+        "ZoomPosition": "dummy_dr_seat1_aim",
+        "HasFirstPersonFreeCamera": true
+      },
+      "ThirdPersonCameraPos": [
+        0,
+        1,
+        3
+      ]
     }
   ],
   "Weapons": {
@@ -142,9 +270,7 @@
       "Damage": 40,
       "HeatPerShoot": 3.2,
       "NaturalCooldown": 1,
-      "RecoilTime": 31,
       "RecoilForce": 0.1,
-      "ShootAnimationTime": 3,
       "Spread": 0.167,
       "ProjectileLife": 40,
       "Crosshair": "@VehicleUsApc",
@@ -169,10 +295,11 @@
       "Magazine": 200,
       "EmptyReloadTime": 100,
       "ShootPos": {
-        "Transform": "Barrel",
-        "Positions": [[0.054187, -0.00525, 1.5175]],
+        "Positions": [
+          "dummy_dr_Cannon1_muzzle0"
+        ],
         "Directions": [
-          "Barrel"
+          "Barrel:main"
         ]
       }
     },
@@ -189,19 +316,18 @@
       "BypassesArmor": 0.2,
       "Velocity": 28.4333,
       "Gravity": 0.05,
-      "RecoilTime": 16,
       "RecoilForce": 0.05,
       "Magazine": 100,
       "EmptyReloadTime": 100,
       "HeatPerShoot": 2.5,
       "NaturalCooldown": 1,
-      "ShootAnimationTime": 1,
       "AmmoType": "@RifleAmmo",
       "ShootPos": {
-        "Transform": "Barrel",
-        "Positions": [[-0.133313, 0.010375, 0.42375]],
+        "Positions": [
+          "dummy_dr_Cannon2_muzzle0"
+        ],
         "Directions": [
-          "Barrel"
+          "Barrel:main"
         ]
       },
       "Crosshair": "@VehicleCommonGun",
@@ -234,15 +360,12 @@
     "Increment": 0.015,
     "Decrement": 0.02,
     "SteeringSpeed": 0.1,
-    "EngineSoundVolume": 0.6
+    "EngineSoundVolume": 0.6,
+    "SeatOverlays": {
+      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
+    }
   },
-  "TurretPos": [0.164,0.0,0.063],
-  "TurretTurnSpeed": [6.125,3.295],
-  "TurretPitchRange": [-6,60],
-  "BarrelPos": [-0.226,2.599,0.482],
   "HasDecoy": true,
-  "UpStep": 2.25,
-  "RotateOffsetHeight": 0.5,
   "Mass": 22.9,
   "DamageModifiers": [
     "All - 7",
@@ -272,10 +395,8 @@
     "@superbwarfare:gun_grenade * 1.5",
     "@superbwarfare:javelin_missile * 0.8"
   ],
-  "ThirdPersonCameraPos": [0,1,3],
   "VehicleContainerType": "Medium",
   "DestroyInfo": {
-    "ParticleType": "Huge",
     "ExplosionDamage": 160,
     "ExplosionRadius": 8
   },
@@ -304,20 +425,36 @@
   },
   "EngineSound": "superbwarfare:bmp_2_engine",
   "HudType": "@Land",
-  "TerrainCompat": [
-    [1.094,0.038,1.797],
-    [-1.044,0.038,-1.797],
-    [-1.044,0.038,1.734],
-    [1.094,0.038,-1.797]
+  "Wheels": [
+    {"Side": "Left", "Index": 0, "Name": "wheelL0Turn", "Position": [0.892845, 0.653125, 1.770312], "Radius": 0.653125, "Width": 0.26125},
+    {"Side": "Left", "Index": 1, "Name": "wheelL1", "Position": [1.142845, 0.653125, -1.792188], "Radius": 0.653125, "Width": 0.26125},
+    {"Side": "Right", "Index": 0, "Name": "wheelR0Turn", "Position": [-0.892845, 0.653125, 1.770312], "Radius": 0.653125, "Width": 0.26125},
+    {"Side": "Right", "Index": 1, "Name": "wheelR1", "Position": [-1.142845, 0.653125, -1.792188], "Radius": 0.653125, "Width": 0.26125}
   ],
-  "Model": {
-    "Model": "dragonrise_reforge:models/bedrock/vehicle/brdm2.geo.json",
-    "Texture": "dragonrise_reforge:textures/entity/brdm2.png"
+  "Physics": {
+    "Transmission": {
+      "DriveKind": "Wheeled",
+      "IdleRpm": 800,
+      "RedlineRpm": 7000,
+      "ForwardGears": [5.0, 2.5, 1.666667, 1.25, 1.0],
+      "ReverseGears": [1.75],
+      "MaxForwardSpeedMps": 14.0,
+      "MaxReverseSpeedMps": 8.0
+    }
   },
-  "Models": [
+  "Turrets": [
     {
-      "Model": "dragonrise_reforge:models/bedrock/vehicle/brdm2.geo.json",
-      "Texture": "dragonrise_reforge:textures/entity/brdm2.png"
+      "Id": "main",
+      "YawBone": "turret",
+      "PitchBone": "barrel",
+      "TurnSpeed": [
+        6.125,
+        3.295
+      ],
+      "BarrelPitchRange": [
+        -6,
+        60
+      ]
     }
   ]
 }

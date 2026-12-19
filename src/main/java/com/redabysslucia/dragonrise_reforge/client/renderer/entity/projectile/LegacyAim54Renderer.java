@@ -5,5 +5,5 @@ import com.redabysslucia.dragonrise_reforge.entities.projectile.LegacyAim54Entit
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 
 public class LegacyAim54Renderer extends BasicProjectileRenderer<LegacyAim54Entity> {
-    public LegacyAim54Renderer(EntityRendererProvider.Context context) { super(context); }
+    public LegacyAim54Renderer(EntityRendererProvider.Context context) { super(context, 1f); }
 }

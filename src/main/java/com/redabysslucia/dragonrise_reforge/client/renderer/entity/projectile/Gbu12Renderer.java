@@ -10,6 +10,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 public class Gbu12Renderer extends BasicProjectileRenderer<Gbu12Entity> {
 
     public Gbu12Renderer(EntityRendererProvider.Context context) {
-        super(context);
+        super(context, 1f);
     }
 }

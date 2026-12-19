@@ -13,11 +13,6 @@ public final class WarbirdRenderer extends GeoVehicleRenderer<WarbirdEntity> {
         super(context);
     }
 
-    @Override
-    public void rotateVehicleAxis(WarbirdEntity entity, PoseStack stack, float yaw, float partialTicks) {
-        stack.translate(0, entity.wheelGroundOffset(partialTicks), 0);
-        super.rotateVehicleAxis(entity, stack, yaw, partialTicks);
-    }
 
     @Override
     public void transformCustomModelPart(WarbirdEntity entity, VehicleModelInstance instance,
@@ -45,8 +40,8 @@ public final class WarbirdRenderer extends GeoVehicleRenderer<WarbirdEntity> {
         if (rear == null) return;
 
         // Undo GeoVehicleRenderer.rotateVehicleAxis. The mesh already faces the tail (+Z).
-        float pitch = entity.getPitch(partialTicks) + Mth.lerp(partialTicks, entity.getFakePitchO(), entity.getFakePitch());
-        float roll = entity.getRoll(partialTicks) + Mth.lerp(partialTicks, entity.getFakeRollO(), entity.getFakeRoll());
+        float pitch = entity.getPitch(partialTicks);
+        float roll = entity.getRoll(partialTicks);
         var view = passenger.getViewVector(partialTicks).toVector3f();
         new Quaternionf().rotationYXZ((180f - yaw) * Mth.DEG_TO_RAD, -pitch * Mth.DEG_TO_RAD,
                 -roll * Mth.DEG_TO_RAD).transformInverse(view);

@@ -1,25 +1,21 @@
 package com.redabysslucia.dragonrise_reforge.mixin;
 
-import com.atsuishio.superbwarfare.init.ModItems;
+import com.redabysslucia.dragonrise_reforge.util.R6Monitor;
 import com.redabysslucia.dragonrise_reforge.entities.special.R6DroneEntity;
 import net.minecraft.client.Camera;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import java.util.UUID;
 
 /**
  * 侦察无人车视角绑定 —— 实现方式参考 superbwarfare 的 CameraMixin：
@@ -46,13 +42,9 @@ public abstract class R6DroneCameraMixin {
         if (player == null) return;
 
         ItemStack stack = player.getMainHandItem();
-        if (!stack.is(ModItems.MONITOR.get())) return;
-
-        CompoundTag tag = stack.getOrCreateTag();
-        if (!tag.getBoolean("Using") || !tag.getBoolean("Linked")) return;
-
+        if (!R6Monitor.isUsing(stack)) return;
         R6DroneEntity drone = com.redabysslucia.dragonrise_reforge.client.R6DroneClientLookup
-                .findDrone(player.level(), tag.getString("LinkedDrone"));
+                .findDrone(player.level(), stack.getOrCreateTag().getString(R6Monitor.LINKED_DRONE));
         if (drone == null) return;
 
         // 相机旋转 = 控制者玩家视角（原生即时，无 SBW 的平滑/滞后）

@@ -1,6 +1,6 @@
 # 载具数据完整性报告
 
-生成时间：2026-12-18 23:09:32
+生成时间：2026-12-19 22:28:13
 
 前提：仅统计**模型含 Build 骨骼**的载具（防止误报/覆盖已完成载具）；本报告只读，不修改任何数据。
 
@@ -19,7 +19,7 @@
 
 ## 二、核心字段齐全的载具
 
-a6m2, aav7a1, amx_10p, amx_30b, bf109g2, bf109g6, bkan1c, cav, ch53e, challenger_1_mk3, chieftain_mk10, chonmaho5, il2m3, ju87b2, ju87_pod, k1a1, kozak5, kv2, lcm, leopard2a7, leopard_1, luchs_a1, lvt, m109g, m3a3, m48ga2_448_edge, mcv_80_warrior, p51d, shuangweixie, silverhand_mk_iv, spitfire_mk9, t26b, yak3
+a6m2, aav7a1, amx_10p, amx_30b, bf109g2, bf109g6, bkan1c, cav, ch53e, challenger_1_mk3, chieftain_mk10, chonmaho5, eitan, il2m3, ju87b2, ju87_pod, k1a1, kozak5, kv2, lcm, leopard2a7, leopard_1, luchs_a1, lvt, m109g, m3a3, m48ga2_448_edge, mcv_80_warrior, merkava_mk1, merkava_mk2, merkava_mk3, namer_30, p51d, shuangweixie, silverhand_mk_iv, spitfire_mk9, spyder_aio, t26b, vn20, yak3
 
 ## 三、跳过（模型缺失或无 Build 骨骼）
 

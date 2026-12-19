@@ -44,20 +44,8 @@ public class RemoteSeatSwitchMessage {
             if (player == null) {
                 return;
             }
-            ItemStack stack = player.getMainHandItem();
-            if (!stack.is(ModItems.MONITOR.get())) {
-                return;
-            }
-            var tag = stack.getOrCreateTag();
-            if (!tag.getBoolean(MonitorItem.USING) || !tag.getBoolean(MonitorItem.LINKED)) {
-                return;
-            }
-
-            var drone = EntityFindUtil.findDrone(player.level(), tag.getString(MonitorItem.LINKED_DRONE));
-            if (!(drone instanceof AbstractRemotePilotDrone aircraft)) {
-                return;
-            }
-
+            var aircraft = com.redabysslucia.dragonrise_reforge.util.RemotePilotHelper.remoteAircraft(player);
+            if (aircraft == null) return;
             int authoritative = aircraft.dr$switchRemoteSeat(player, msg.index);
             ModNetwork.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> player),
                     new RemoteSeatSyncMessage(authoritative));

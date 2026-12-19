@@ -3,6 +3,7 @@ package com.redabysslucia.dragonrise_reforge.client.gui;
 import com.atsuishio.superbwarfare.data.vehicle.DefaultVehicleData;
 import com.atsuishio.superbwarfare.data.vehicle.VehicleData;
 import com.atsuishio.superbwarfare.item.container.ContainerBlockItem;
+import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
 import com.redabysslucia.dragonrise_reforge.init.ModTabs;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -20,10 +21,12 @@ import net.minecraftforge.registries.RegistryObject;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.loading.FMLPaths;
 
 import javax.annotation.Nullable;
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -34,8 +37,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * 创意物品栏左侧的国家筛选侧栏。
@@ -76,9 +77,6 @@ public final class VehicleCountryTabs {
             new Country("ru", "俄罗斯", 128, 80),
             new Country("eu", "欧洲", 128, 80)
     );
-
-    private static final Pattern CONTAINER_ICON =
-            Pattern.compile("\"ContainerIcon\"\\s*:\\s*\"([^\"]+)\"");
 
     private static final Map<String, Set<String>> BY_ENTITY = new HashMap<>();
 
@@ -358,32 +356,43 @@ public final class VehicleCountryTabs {
 
     @Nullable
     private static ResourceLocation readIconFromJson(String entityId) {
+        ResourceLocation id = ResourceLocation.tryParse(entityId);
+        if (id == null || id.getPath().contains("..")) return null;
+        String path = "sbw/vehicles/" + id.getPath() + ".json";
+
+        // 兼容仍把 ContainerIcon 放在客户端清单中的旧资源包。
         try {
-            ResourceLocation id = new ResourceLocation(entityId);
-            ResourceLocation file = new ResourceLocation(
-                    id.getNamespace(), "sbw/vehicles/" + id.getPath() + ".json");
+            ResourceLocation file = new ResourceLocation(id.getNamespace(), path);
             Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(file);
-            if (resource.isEmpty()) {
-                return null;
-            }
-            String text;
-            try (BufferedReader reader = resource.get().openAsReader()) {
-                StringBuilder sb = new StringBuilder(4096);
-                char[] buf = new char[4096];
-                int n;
-                while ((n = reader.read(buf)) > 0) {
-                    sb.append(buf, 0, n);
+            if (resource.isPresent()) {
+                try (BufferedReader reader = resource.get().openAsReader()) {
+                    ResourceLocation icon = parseContainerIcon(reader);
+                    if (icon != null) return icon;
                 }
-                text = sb.toString();
             }
-            Matcher matcher = CONTAINER_ICON.matcher(text);
-            if (matcher.find()) {
-                return new ResourceLocation(matcher.group(1));
-            }
-        } catch (Throwable ignored) {
-            // 读不到就当杂项
+        } catch (IOException | RuntimeException ignored) {
+            // 资源包损坏时仍可读取模组自带的配置。
         }
-        return null;
+
+        // 0.8.10 的 ContainerIcon 只属于载具数据，客户端资源管理器不暴露 data/。
+        if (!Dragonrise_reforge.MODID.equals(id.getNamespace())) return null;
+        try {
+            var mod = ModList.get().getModFileById(id.getNamespace());
+            if (mod == null) return null;
+            Path data = mod.getFile().findResource("data", id.getNamespace(), path);
+            if (!Files.isRegularFile(data)) return null;
+            try (BufferedReader reader = Files.newBufferedReader(data, StandardCharsets.UTF_8)) {
+                return parseContainerIcon(reader);
+            }
+        } catch (IOException | RuntimeException ignored) {
+            return null;
+        }
+    }
+
+    @Nullable
+    private static ResourceLocation parseContainerIcon(BufferedReader reader) {
+        var icon = JsonParser.parseReader(reader).getAsJsonObject().get("ContainerIcon");
+        return icon != null && icon.isJsonPrimitive() ? ResourceLocation.tryParse(icon.getAsString()) : null;
     }
 
     /** {@code textures/gui/vehicle/type/cn_land.png} -> {@code cn} */

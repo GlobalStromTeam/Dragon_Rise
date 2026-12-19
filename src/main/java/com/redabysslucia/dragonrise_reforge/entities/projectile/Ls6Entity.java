@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 public class Ls6Entity extends GuidedBombEntity {
 
     private final BasicProjectileAnimationInstance<?> anim =
-            this.level().isClientSide ? new BasicProjectileAnimationInstance<>(this, false) : null;
+            this.level().isClientSide ? new BasicProjectileAnimationInstance<>(this, false, "animation.projectile.idle") : null;
 
     public Ls6Entity(EntityType<? extends Ls6Entity> type, Level level) {
         super(type, level);

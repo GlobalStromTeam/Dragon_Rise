@@ -8,6 +8,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 public class JdamErRenderer extends BasicProjectileRenderer<JdamErEntity> {
 
     public JdamErRenderer(EntityRendererProvider.Context context) {
-        super(context);
+        super(context, 1f);
     }
 }

@@ -5,21 +5,11 @@
   "MaxHealth": 270,
   "MaxEnergy": 8608696,
   "Mass": 13.0,
-  "UpStep": 1.44,
-  "RotateOffsetHeight": 1.2876,
-  "InertiaRotateRate": 1.2,
-  "ThirdPersonCameraPos": [0.0,4.08,9.12],
   "EngineSound": "dragonrise_reforge:wheel_loop1",
   "HornSound": "superbwarfare:truck_horn",
   "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/fr_land.png",
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/vab_icon.png",
   "VehicleContainerType": "Huge",
-  "EngineAudio": {
-    "idle_rpm": 700,
-    "max_rpm": 2200,
-    "forward_gears": 5,
-    "reverse_gears": 3
-  },
   "EngineInfo": {
     "Buoyancy": 0.049166667,
     "EnergyCostRate": 11,
@@ -30,175 +20,207 @@
     "Increment": 0.01015,
     "Decrement": 0.021,
     "SteeringSpeed": 0.094,
-    "EngineSoundVolume": 0.6
+    "EngineSoundVolume": 0.6,
+    "EngineAudio": {
+      "idle_rpm": 700,
+      "max_rpm": 2200,
+      "forward_gears": 5,
+      "reverse_gears": 3
+    }
   },
   "PassengerRenderScale": 0.75,
   "Seats": [
     {
-      "Transform": "Vehicle",
       "IsEnclosed": true,
       "BanHand": true,
       "RotateWithVehicle": true,
       "CameraPos": {
-        "UseFixedCameraPos": true,
-        "Transform": "Vehicle",
-        "Position": [0.386,2.325,1.509],
-        "ZoomPosition": [0.386,2.325,1.509]
+        "Position": "dummy_dr_seat0_eye",
+        "ZoomPosition": "dummy_dr_seat0_eye",
+        "HasFirstPersonFreeCamera": false
       },
-      "Position": [0.471,0.96,1.71]
+      "Position": "dummy_dr_seat0",
+      "ThirdPersonCameraPos": [
+        0.0,
+        4.08,
+        9.12
+      ]
     },
     {
-      "Transform": "Vehicle",
       "IsEnclosed": true,
       "BanHand": true,
       "RotateWithVehicle": true,
       "CameraPos": {
-        "UseFixedCameraPos": true,
-        "Transform": "Vehicle",
-        "Position": [-0.386,2.325,1.509],
-        "ZoomPosition": [-0.386,2.325,1.509]
+        "Position": "dummy_dr_seat1_eye",
+        "ZoomPosition": "dummy_dr_seat1_eye",
+        "HasFirstPersonFreeCamera": false
       },
-      "Position": [-0.471,0.96,1.71]
+      "Position": "dummy_dr_seat1",
+      "ThirdPersonCameraPos": [
+        0.0,
+        4.08,
+        9.12
+      ]
     },
     {
-      "Transform": "Vehicle",
       "IsEnclosed": true,
       "BanHand": true,
       "RotateWithVehicle": true,
       "CameraPos": {
-        "UseFixedCameraPos": true,
-        "Transform": "Vehicle",
-        "Position": [0.488,2.159,-0.229],
-        "ZoomPosition": [0.488,2.159,-0.229]
+        "Position": "dummy_dr_seat2_eye",
+        "ZoomPosition": "dummy_dr_seat2_eye",
+        "HasFirstPersonFreeCamera": false
       },
-      "Position": [0.586,0.988,-0.229],
-      "Orientation": 90.0
+      "Position": "dummy_dr_seat2",
+      "ThirdPersonCameraPos": [
+        0.0,
+        4.08,
+        9.12
+      ]
     },
     {
-      "Transform": "Vehicle",
       "IsEnclosed": true,
       "BanHand": true,
       "RotateWithVehicle": true,
       "CameraPos": {
-        "UseFixedCameraPos": true,
-        "Transform": "Vehicle",
-        "Position": [-0.487,2.159,-0.229],
-        "ZoomPosition": [-0.487,2.159,-0.229]
+        "Position": "dummy_dr_seat3_eye",
+        "ZoomPosition": "dummy_dr_seat3_eye",
+        "HasFirstPersonFreeCamera": false
       },
-      "Position": [-0.586,0.988,-0.229],
-      "Orientation": -90.0
+      "Position": "dummy_dr_seat3",
+      "ThirdPersonCameraPos": [
+        0.0,
+        4.08,
+        9.12
+      ]
     },
     {
-      "Transform": "Vehicle",
       "IsEnclosed": true,
       "BanHand": true,
       "RotateWithVehicle": true,
       "CameraPos": {
-        "UseFixedCameraPos": true,
-        "Transform": "Vehicle",
-        "Position": [0.488,2.159,-0.818],
-        "ZoomPosition": [0.488,2.159,-0.818]
+        "Position": "dummy_dr_seat4_eye",
+        "ZoomPosition": "dummy_dr_seat4_eye",
+        "HasFirstPersonFreeCamera": false
       },
-      "Position": [0.586,0.988,-0.818],
-      "Orientation": 90.0
+      "Position": "dummy_dr_seat4",
+      "ThirdPersonCameraPos": [
+        0.0,
+        4.08,
+        9.12
+      ]
     },
     {
-      "Transform": "Vehicle",
       "IsEnclosed": true,
       "BanHand": true,
       "RotateWithVehicle": true,
       "CameraPos": {
-        "UseFixedCameraPos": true,
-        "Transform": "Vehicle",
-        "Position": [-0.487,2.159,-0.818],
-        "ZoomPosition": [-0.487,2.159,-0.818]
+        "Position": "dummy_dr_seat5_eye",
+        "ZoomPosition": "dummy_dr_seat5_eye",
+        "HasFirstPersonFreeCamera": false
       },
-      "Position": [-0.586,0.988,-0.818],
-      "Orientation": -90.0
+      "Position": "dummy_dr_seat5",
+      "ThirdPersonCameraPos": [
+        0.0,
+        4.08,
+        9.12
+      ]
     },
     {
-      "Transform": "Vehicle",
       "IsEnclosed": true,
       "BanHand": true,
       "RotateWithVehicle": true,
       "CameraPos": {
-        "UseFixedCameraPos": true,
-        "Transform": "Vehicle",
-        "Position": [0.488,2.159,-1.407],
-        "ZoomPosition": [0.488,2.159,-1.407]
+        "Position": "dummy_dr_seat6_eye",
+        "ZoomPosition": "dummy_dr_seat6_eye",
+        "HasFirstPersonFreeCamera": false
       },
-      "Position": [0.586,0.988,-1.407],
-      "Orientation": 90.0
+      "Position": "dummy_dr_seat6",
+      "ThirdPersonCameraPos": [
+        0.0,
+        4.08,
+        9.12
+      ]
     },
     {
-      "Transform": "Vehicle",
       "IsEnclosed": true,
       "BanHand": true,
       "RotateWithVehicle": true,
       "CameraPos": {
-        "UseFixedCameraPos": true,
-        "Transform": "Vehicle",
-        "Position": [-0.487,2.159,-1.407],
-        "ZoomPosition": [-0.487,2.159,-1.407]
+        "Position": "dummy_dr_seat7_eye",
+        "ZoomPosition": "dummy_dr_seat7_eye",
+        "HasFirstPersonFreeCamera": false
       },
-      "Position": [-0.586,0.988,-1.407],
-      "Orientation": -90.0
+      "Position": "dummy_dr_seat7",
+      "ThirdPersonCameraPos": [
+        0.0,
+        4.08,
+        9.12
+      ]
     },
     {
-      "Transform": "Vehicle",
       "IsEnclosed": true,
       "BanHand": true,
       "RotateWithVehicle": true,
       "CameraPos": {
-        "UseFixedCameraPos": true,
-        "Transform": "Vehicle",
-        "Position": [0.488,2.159,-1.996],
-        "ZoomPosition": [0.488,2.159,-1.996]
+        "Position": "dummy_dr_seat8_eye",
+        "ZoomPosition": "dummy_dr_seat8_eye",
+        "HasFirstPersonFreeCamera": false
       },
-      "Position": [0.586,0.988,-1.996],
-      "Orientation": 90.0
+      "Position": "dummy_dr_seat8",
+      "ThirdPersonCameraPos": [
+        0.0,
+        4.08,
+        9.12
+      ]
     },
     {
-      "Transform": "Vehicle",
       "IsEnclosed": true,
       "BanHand": true,
       "RotateWithVehicle": true,
       "CameraPos": {
-        "UseFixedCameraPos": true,
-        "Transform": "Vehicle",
-        "Position": [-0.487,2.159,-1.996],
-        "ZoomPosition": [-0.487,2.159,-1.996]
+        "Position": "dummy_dr_seat9_eye",
+        "ZoomPosition": "dummy_dr_seat9_eye",
+        "HasFirstPersonFreeCamera": false
       },
-      "Position": [-0.586,0.988,-1.996],
-      "Orientation": -90.0
+      "Position": "dummy_dr_seat9",
+      "ThirdPersonCameraPos": [
+        0.0,
+        4.08,
+        9.12
+      ]
     },
     {
-      "Transform": "Vehicle",
       "IsEnclosed": true,
       "BanHand": true,
       "RotateWithVehicle": true,
       "CameraPos": {
-        "UseFixedCameraPos": true,
-        "Transform": "Vehicle",
-        "Position": [0.488,2.159,-2.585],
-        "ZoomPosition": [0.488,2.159,-2.585]
+        "Position": "dummy_dr_seat10_eye",
+        "ZoomPosition": "dummy_dr_seat10_eye",
+        "HasFirstPersonFreeCamera": false
       },
-      "Position": [0.586,0.988,-2.585],
-      "Orientation": 90.0
+      "Position": "dummy_dr_seat10",
+      "ThirdPersonCameraPos": [
+        0.0,
+        4.08,
+        9.12
+      ]
     },
     {
-      "Transform": "Vehicle",
       "IsEnclosed": true,
       "BanHand": true,
       "RotateWithVehicle": true,
       "CameraPos": {
-        "UseFixedCameraPos": true,
-        "Transform": "Vehicle",
-        "Position": [-0.487,2.159,-2.585],
-        "ZoomPosition": [-0.487,2.159,-2.585]
+        "Position": "dummy_dr_seat11_eye",
+        "ZoomPosition": "dummy_dr_seat11_eye",
+        "HasFirstPersonFreeCamera": false
       },
-      "Position": [-0.586,0.988,-2.585],
-      "Orientation": -90.0
+      "Position": "dummy_dr_seat11",
+      "ThirdPersonCameraPos": [
+        0.0,
+        4.08,
+        9.12
+      ]
     }
   ],
   "DamageModifiers": [
@@ -228,29 +250,13 @@
     "$entity.getSourceAngle(source, 0.05) * damage"
   ],
   "DestroyInfo": {
-    "ParticleType": "Huge",
     "ExplosionDamage": 80,
     "ExplosionRadius": 8
-  },
-  "Models": [
-    {
-      "Model": "dragonrise_reforge:models/bedrock/vehicle/runtime/vab.geo.json",
-      "Texture": "dragonrise_reforge:textures/entity/vab.png"
-    }
-  ],
-  "Model": {
-    "Model": "dragonrise_reforge:models/bedrock/vehicle/runtime/vab.geo.json",
-    "Texture": "dragonrise_reforge:textures/entity/vab.png"
   },
   "OBB": [
     {
       "Position": [0.0,1.6815,0.022128],
       "Size": [1.371,0.8925,3.502872]
-    },
-    {
-      "Position": [0.0,1.287,0.022128],
-      "Size": [1.341,1.287,3.502872],
-      "Part": "Collision"
     },
     {
       "Position": [1.208244,0.770244,1.664256],
@@ -273,10 +279,21 @@
       "Part": "WheelRight"
     }
   ],
-  "TerrainCompat": [
-    [1.208244,0.0,1.664256],
-    [-1.208244,0.0,1.664256],
-    [1.208244,0.0,-1.9185],
-    [-1.208244,0.0,-1.9185]
-  ]
+  "Wheels": [
+    {"Side": "Left", "Index": 0, "Name": "wheelL1", "Position": [1.20825, 0.77025, 1.66425], "Radius": 0.77025, "Width": 0.3081},
+    {"Side": "Left", "Index": 1, "Name": "wheelL2", "Position": [1.20825, 0.77025, -1.9185], "Radius": 0.77025, "Width": 0.3081},
+    {"Side": "Right", "Index": 0, "Name": "wheelR1", "Position": [-1.20825, 0.77025, 1.66425], "Radius": 0.77025, "Width": 0.3081},
+    {"Side": "Right", "Index": 1, "Name": "wheelR2", "Position": [-1.20825, 0.77025, -1.9185], "Radius": 0.77025, "Width": 0.3081}
+  ],
+  "Physics": {
+    "Transmission": {
+      "DriveKind": "Wheeled",
+      "IdleRpm": 700,
+      "RedlineRpm": 2200,
+      "ForwardGears": [5.0, 2.5, 1.666667, 1.25, 1.0],
+      "ReverseGears": [28.125, 14.0625, 9.375],
+      "MaxForwardSpeedMps": 45,
+      "MaxReverseSpeedMps": 4.8
+    }
+  }
 }

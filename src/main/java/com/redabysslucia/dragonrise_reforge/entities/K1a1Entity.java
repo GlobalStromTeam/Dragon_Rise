@@ -20,19 +20,4 @@ public class K1a1Entity extends DragonriseVehicleBase {
     public int getTrackAnimationLength() {
         return 80;
     }
-
-    @Override
-    public float getTurretMaxHealth() {
-        return 150;
-    }
-
-    @Override
-    public float getWheelMaxHealth() {
-        return 130;
-    }
-
-    @Override
-    public float getEngineMaxHealth() {
-        return 160;
-    }
 }

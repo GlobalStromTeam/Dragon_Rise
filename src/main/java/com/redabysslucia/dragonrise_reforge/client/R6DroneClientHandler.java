@@ -2,7 +2,7 @@ package com.redabysslucia.dragonrise_reforge.client;
 
 import com.atsuishio.superbwarfare.init.ModItems;
 import com.atsuishio.superbwarfare.init.ModKeyMappings;
-import com.atsuishio.superbwarfare.item.misc.MonitorItem;
+import com.redabysslucia.dragonrise_reforge.util.R6Monitor;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
 import com.redabysslucia.dragonrise_reforge.client.sound.R6DroneLoopSoundInstance;
 import com.redabysslucia.dragonrise_reforge.entities.special.R6DroneEntity;
@@ -54,8 +54,8 @@ public class R6DroneClientHandler {
         ItemStack stack = mc.player.getMainHandItem();
         if (!stack.is(ModItems.MONITOR.get())) return;
         var tag = stack.getTag();
-        if (tag == null || !tag.getBoolean(MonitorItem.USING) || !tag.getBoolean(MonitorItem.LINKED)) return;
-        if (R6DroneClientLookup.findDrone(mc.level, tag.getString(MonitorItem.LINKED_DRONE)) == null) return;
+        if (tag == null || !tag.getBoolean(R6Monitor.USING) || !tag.getBoolean(R6Monitor.LINKED)) return;
+        if (R6DroneClientLookup.findDrone(mc.level, tag.getString(R6Monitor.LINKED_DRONE)) == null) return;
         if (event.getButton() == 0) {
             attackHeld = event.getAction() != 0; // 1=按下, 0=释放
             event.setCanceled(true); // 拦截原版攻击，避免挥动手臂/破坏方块
@@ -80,12 +80,12 @@ public class R6DroneClientHandler {
             return;
         }
         CompoundTag tag = stack.getTag();
-        if (tag == null || !tag.getBoolean(MonitorItem.USING) || !tag.getBoolean(MonitorItem.LINKED)) {
+        if (tag == null || !tag.getBoolean(R6Monitor.USING) || !tag.getBoolean(R6Monitor.LINKED)) {
             lastKeys = -1;
             stopLoop(mc);
             return;
         }
-        R6DroneEntity drone = R6DroneClientLookup.findDrone(mc.level, tag.getString(MonitorItem.LINKED_DRONE));
+        R6DroneEntity drone = R6DroneClientLookup.findDrone(mc.level, tag.getString(R6Monitor.LINKED_DRONE));
         if (drone == null) {
             lastKeys = -1;
             stopLoop(mc);

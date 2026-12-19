@@ -9480,7 +9480,25 @@
 					"name": "Build",
 					"parent": "Obb",
 					"pivot": [-0.098, 92.44636, -9.58979]
-				}
+				},
+				{"name": "dummy_dr_main_yaw", "pivot": [0, 0, 0]},
+				{"name": "dummy_dr_main_pitch", "parent": "dummy_dr_main_yaw", "pivot": [0, 0, 0]},
+				{"name": "dummy_dr_seat0", "pivot": [10.608, 27.392, -97.408]},
+				{"name": "dummy_dr_seat1", "pivot": [-10.592, 27.392, -97.408]},
+				{"name": "dummy_dr_seat2", "pivot": [13.52, 23.36, -45.2]},
+				{"name": "dummy_dr_seat3", "pivot": [13.52, 23.36, -32.208]},
+				{"name": "dummy_dr_seat4", "pivot": [13.52, 23.36, -19.2]},
+				{"name": "dummy_dr_seat5", "pivot": [13.52, 23.36, -6.208]},
+				{"name": "dummy_dr_seat6", "pivot": [13.52, 23.36, 6.8]},
+				{"name": "dummy_dr_seat7", "pivot": [13.52, 23.36, 19.792]},
+				{"name": "dummy_dr_seat8", "pivot": [13.52, 23.36, 32.8]},
+				{"name": "dummy_dr_seat9", "pivot": [-13.52, 23.36, -45.2]},
+				{"name": "dummy_dr_seat10", "pivot": [-13.52, 23.36, -32.208]},
+				{"name": "dummy_dr_seat11", "pivot": [-13.52, 23.36, -19.2]},
+				{"name": "dummy_dr_seat12", "pivot": [-13.52, 23.36, -6.208]},
+				{"name": "dummy_dr_seat13", "pivot": [-13.52, 23.36, 6.8]},
+				{"name": "dummy_dr_seat14", "pivot": [-13.52, 23.36, 19.792]},
+				{"name": "dummy_dr_seat15", "pivot": [-13.52, 23.36, 32.8]}
 			]
 		}
 	]

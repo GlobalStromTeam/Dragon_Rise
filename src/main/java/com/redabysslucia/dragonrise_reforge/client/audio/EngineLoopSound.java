@@ -1,23 +1,24 @@
 package com.redabysslucia.dragonrise_reforge.client.audio;
 
+import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
+import com.atsuishio.superbwarfare.init.ModSounds;
+import com.redabysslucia.dragonrise_reforge.client.driving.VehicleRpm;
+import com.redabysslucia.dragonrise_reforge.powertrain.PowertrainSpec;
+import com.redabysslucia.dragonrise_reforge.powertrain.VehiclePowertrain;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.Nullable;
 
-/**
- * 引擎循环音（单层）。
- *
- * <p>只做一件事：把 {@link VehicleRpm} 算出来的转速换成音高播出去。
- * 履带默认素材 {@code dragonrise_reforge:tank_engine_high}：
- * 1000 转 = 音高 0.8、3000 转 = 音高 2.0，中间线性。
- *
- * <p>实例常驻：不该响的时候只把目标音量压到 0，不 stop 再重建
- * （重建要从最小音量淡入约 1 秒，换挡/减速时会听出"断一下"）。
- */
+/** 按载具配置解析引擎音，依据转速和转向负载调整音高、音量。 */
 public class EngineLoopSound extends AbstractTickableSoundInstance {
 
+    private static final float DEFAULT_VOLUME = 0.6f;
+    private static final float STEER_VOLUME_GAIN = 0.12f;
     private static final float VOLUME_LERP = 0.25f;
     /** 最小非零音量：0 会被 SoundEngine 直接丢弃（"Skipped playing sound ..., volume was zero."） */
     private static final float MIN_VOLUME = 0.002f;
@@ -40,6 +41,46 @@ public class EngineLoopSound extends AbstractTickableSoundInstance {
         this.z = vehicle.getZ();
     }
 
+    static float pitch(PowertrainSpec spec, float rpm) {
+        float t = Mth.clamp((rpm - spec.idleRpm()) / (spec.maxRpm() - spec.idleRpm()), -0.20f, 1f);
+        return Mth.clamp(spec.pitchIdle() + t * (spec.pitchMax() - spec.pitchIdle()), 0.5f, 2f);
+    }
+
+    static float volume(VehicleEntity vehicle, VehicleRpm rpm) {
+        if (rpm.isStalled()) return 0f;
+        float throttle = Mth.clamp(Math.abs(rpm.power()), 0f, 1f);
+        return Math.min(1f, staticVolume(vehicle) * (0.85f + 0.15f * throttle)
+                * (1f + STEER_VOLUME_GAIN * rpm.steer()));
+    }
+
+    /** 载具 JSON 里 {@code EngineInfo.EngineSoundVolume} 的静态值（不随油门缩放）；缺失时用默认值。 */
+    static float staticVolume(VehicleEntity vehicle) {
+        return Math.max(0f, VehiclePowertrain.engineNumber(vehicle, "EngineSoundVolume", DEFAULT_VOLUME));
+    }
+
+    @Nullable
+    static SoundEvent resolveSound(VehicleEntity vehicle) {
+        String configured = VehicleRpm.of(vehicle).spec().sound();
+        if (configured != null) {
+            ResourceLocation id = ResourceLocation.tryParse(configured);
+            SoundEvent event = id == null ? null : ForgeRegistries.SOUND_EVENTS.getValue(id);
+            if (event != null) {
+                return event;
+            }
+        }
+        if (vehicle.computed().getEngineType() == EngineType.TRACK) {
+            return ForgeRegistries.SOUND_EVENTS.getValue(
+                    new ResourceLocation("dragonrise_reforge", "tank_engine_high"));
+        }
+        SoundEvent fromData = vehicle.getEngineSound();
+        if (fromData != null) {
+            return fromData;
+        }
+        SoundEvent own = ForgeRegistries.SOUND_EVENTS.getValue(
+                new ResourceLocation("dragonrise_reforge", "wheel_loop1"));
+        return own != null ? own : ModSounds.WHEEL_VEHICLE_STEP.get();
+    }
+
     @Override
     public boolean canStartSilent() {
         return true;
@@ -56,14 +97,14 @@ public class EngineLoopSound extends AbstractTickableSoundInstance {
         boolean audible = VehicleAudioManager.shouldBeHeard(this.vehicle)
                 && VehicleAudioManager.isInBudget(this.vehicle.getId());
 
-        this.targetVolume = audible ? rpm.volume() : 0f;
+        this.targetVolume = audible ? volume(this.vehicle, rpm) : 0f;
         this.volumeNow = Mth.lerp(VOLUME_LERP, this.volumeNow, this.targetVolume);
         if (this.volumeNow < MIN_VOLUME) {
             this.volumeNow = MIN_VOLUME;
         }
 
         this.volume = this.volumeNow;
-        this.pitch = rpm.pitchLerp(0f);
+        this.pitch = pitch(rpm.spec(), rpm.rpmLerp(0f));
         this.pitchNow = this.pitch;
 
         this.x = this.vehicle.getX();

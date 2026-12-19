@@ -3,12 +3,13 @@ package com.redabysslucia.dragonrise_reforge.client.audio;
 import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
-import com.redabysslucia.dragonrise_reforge.util.VehiclePowertrain;
+import com.redabysslucia.dragonrise_reforge.client.driving.VehicleRpm;
+import com.redabysslucia.dragonrise_reforge.powertrain.AdvancedDriving;
+import com.redabysslucia.dragonrise_reforge.powertrain.PowertrainSpecLoader;
+import com.redabysslucia.dragonrise_reforge.powertrain.VehiclePowertrain;
 import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
-import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -21,11 +22,10 @@ import java.util.Set;
 /**
  * 客户端载具音效实例管理器：负责「谁该响、用哪条素材、什么时候回收」。
  *
- * <p>引擎层每辆车一个 {@link EngineLoopSound}，素材与音高全部由 {@link VehicleRpm} 决定；
- * 行走层（履带/轮滚）由 {@link MovementLoopSound} 负责，履带默认关闭。
+ * <p>引擎层每辆车一个 {@link EngineLoopSound}，换挡音由 {@link ShiftSound} 负责；
+ * 行走层（履带/轮滚）由 {@link MovementLoopSound} 负责，默认只启用履带。
  *
- * <p>SBW 自己的三条循环音（engine / track / swim）已被
- * {@code SoundInstancesTakeoverMixin} 接管到这里。
+ * <p>服务端仅抑制与这两个图层重复的地面循环音。调度由客户端 DrivingClientTicker 驱动。
  */
 public final class VehicleAudioManager {
 
@@ -47,45 +47,16 @@ public final class VehicleAudioManager {
 
     private static final Map<Integer, EngineLoopSound> ENGINES = new HashMap<>();
     private static final Map<Integer, MovementLoopSound> MOVEMENT = new HashMap<>();
-    /** 每辆车上一个 tick 的物理挡位 key，用来触发换挡咔哒 */
-    private static final Map<Integer, Integer> LAST_GEAR_KEY = new HashMap<>();
 
     private static final Set<Integer> BUDGET = new HashSet<>();
     private static int budgetCooldown;
     private static int diagCooldown = DIAG_INTERVAL_TICKS;
-    private static boolean takeoverLogged;
 
     private VehicleAudioManager() {
     }
 
-    public static void playEngine(VehicleEntity vehicle) {
-        if (!takeoverLogged) {
-            takeoverLogged = true;
-            Dragonrise_reforge.LOGGER.info("{} 已接管 SBW 引擎循环音", LOG_TAG);
-        }
-        ensure(vehicle);
-    }
-
-    public static void playTrack(VehicleEntity vehicle) {
-        ensure(vehicle);
-    }
-
-    /**
-     * 无状态发声判定：只有"有人在车上"或"油门还在给"才响。
-     *
-     * <p>**故意不看车速**：无人载具被撞、被推、溜坡时照样会有 {@code DeltaMovement}，
-     * 但它没有在烧油，不该有发动机声——之前就是靠"速度 > 0.02"这条把静止的无人车也点燃了。
-     * 玩家自己在车里松油门滑行的情况由第一条（骑乘）覆盖，不会漏掉。
-     */
     public static boolean shouldBeHeard(VehicleEntity vehicle) {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player != null && mc.player.getVehicle() == vehicle) {
-            return true;
-        }
-        if (!vehicle.getPassengers().isEmpty()) {
-            return true;
-        }
-        return Math.abs(vehicle.getPower()) > 0.01f;
+        return VehiclePowertrain.engineRunning(vehicle) && !VehiclePowertrain.isStalled(vehicle);
     }
 
     public static boolean isInBudget(int entityId) {
@@ -109,7 +80,7 @@ public final class VehicleAudioManager {
         for (Integer id : BUDGET) {
             if (mc.level.getEntity(id) instanceof VehicleEntity vehicle) {
                 ensure(vehicle);
-                tickShiftSound(vehicle);
+                ShiftSound.tick(vehicle);
             }
         }
 
@@ -127,32 +98,9 @@ public final class VehicleAudioManager {
         MOVEMENT.values().forEach(MovementLoopSound::stopNow);
         ENGINES.clear();
         MOVEMENT.clear();
-        LAST_GEAR_KEY.clear();
+        ShiftSound.clear();
+        budgetCooldown = 0;
         BUDGET.clear();
-    }
-
-    /** 换挡咔哒：物理挡位一变就播一次，事件里配了 3 个 sample，游戏自己随机挑一个。 */
-    private static void tickShiftSound(VehicleEntity vehicle) {
-        int id = vehicle.getId();
-        int gearKey = VehiclePowertrain.gearKey(vehicle);
-        Integer previous = LAST_GEAR_KEY.put(id, gearKey);
-        if (previous == null || previous == gearKey) {
-            return;
-        }
-        playOneShot(vehicle, "gearbox_shift", 0.55f, 0.92f + vehicle.level().getRandom().nextFloat() * 0.16f);
-    }
-
-    private static void playOneShot(VehicleEntity vehicle, String eventPath, float volume, float pitch) {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) {
-            return;
-        }
-        var event = ForgeRegistries.SOUND_EVENTS.getValue(
-                new ResourceLocation("dragonrise_reforge", eventPath));
-        if (event == null) {
-            return;
-        }
-        mc.getSoundManager().play(new VehicleOneShotSound(vehicle, event, volume, pitch));
     }
 
     private static void pruneOutOfBudget() {
@@ -170,14 +118,14 @@ public final class VehicleAudioManager {
         Set<Integer> next = new HashSet<>();
 
         if (mc.player != null) {
-            if (mc.player.getVehicle() instanceof VehicleEntity driven && isGroundVehicle(driven)) {
+            if (mc.player.getVehicle() instanceof VehicleEntity driven && AdvancedDriving.ground(driven)) {
                 next.add(driven.getId());
             }
 
             List<VehicleEntity> candidates = new ArrayList<>();
             for (Entity entity : mc.level.entitiesForRendering()) {
                 if (!(entity instanceof VehicleEntity vehicle)) continue;
-                if (!isGroundVehicle(vehicle)) continue;
+                if (!AdvancedDriving.ground(vehicle)) continue;
                 if (next.contains(vehicle.getId())) continue;
                 candidates.add(vehicle);
             }
@@ -191,13 +139,14 @@ public final class VehicleAudioManager {
 
         BUDGET.clear();
         BUDGET.addAll(next);
+        ShiftSound.retain(BUDGET);
     }
 
     private static void ensure(VehicleEntity vehicle) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || vehicle.level() == null) return;
         if (!BUDGET.contains(vehicle.getId())) return;
-        if (!isGroundVehicle(vehicle)) return;
+        if (!AdvancedDriving.ground(vehicle)) return;
 
         ensureEngineLayer(mc, vehicle);
         ensureMovementLayer(mc, vehicle);
@@ -210,7 +159,7 @@ public final class VehicleAudioManager {
 
         if (!shouldBeHeard(vehicle)) return;
 
-        SoundEvent event = VehicleRpm.of(vehicle).sound();
+        SoundEvent event = EngineLoopSound.resolveSound(vehicle);
         if (event == null) {
             Dragonrise_reforge.LOGGER.warn("{} id={} 解析不到引擎音效事件", LOG_TAG, id);
             return;
@@ -243,7 +192,7 @@ public final class VehicleAudioManager {
 
         boolean relevant = vehicle.getDeltaMovement().horizontalDistance() > MOVING_EPSILON
                 || !vehicle.getPassengers().isEmpty()
-                || Math.abs(vehicle.getPower()) > 0.01f;
+                || Math.abs(VehiclePowertrain.throttle(vehicle)) > 0.01f;
         if (!relevant) return;
 
         movement = new MovementLoopSound(vehicle);
@@ -251,15 +200,10 @@ public final class VehicleAudioManager {
         mc.getSoundManager().play(movement);
     }
 
-    private static boolean isGroundVehicle(VehicleEntity vehicle) {
-        EngineType type = vehicle.computed().getEngineType();
-        return type == EngineType.TRACK || type == EngineType.WHEEL;
-    }
-
     private static void logDiagnostics(Minecraft mc) {
         if (BUDGET.isEmpty()) {
             Dragonrise_reforge.LOGGER.info("{} budget=0 engines={} movement={} spec={}revision",
-                    LOG_TAG, ENGINES.size(), MOVEMENT.size(), VehicleAudioSpecLoader.revision());
+                    LOG_TAG, ENGINES.size(), MOVEMENT.size(), PowertrainSpecLoader.revision());
             return;
         }
         StringBuilder sb = new StringBuilder();
@@ -274,13 +218,13 @@ public final class VehicleAudioManager {
                     .append(':').append(vehicle.getType().toShortString())
                     .append(" type=").append(vehicle.computed().getEngineType())
                     .append(" top=").append(String.format("%.0f", rpm.topKmh()))
-                    .append(" gear=").append(rpm.gearName()).append('/').append(rpm.forwardGearCount())
+                    .append(" gear=").append(rpm.gearName()).append('/').append(rpm.spec().forwardGears())
                     .append(" rpm=").append(String.format("%.0f", rpm.rpm()))
-                    .append(" pitch=").append(String.format("%.2f", rpm.pitch()))
+                    .append(" pitch=").append(String.format("%.2f", EngineLoopSound.pitch(rpm.spec(), rpm.rpm())))
                     .append(" steer=").append(String.format("%.2f", rpm.steer()))
-                    .append(" power=").append(String.format("%.2f", vehicle.getPower()))
-                    .append(" vol=").append(String.format("%.2f", rpm.volume()))
-                    .append("(base ").append(String.format("%.2f", rpm.volumeBase())).append(")")
+                    .append(" power=").append(String.format("%.2f", VehiclePowertrain.throttle(vehicle)))
+                    .append(" vol=").append(String.format("%.2f", EngineLoopSound.volume(vehicle, rpm)))
+                    .append("(base ").append(String.format("%.2f", EngineLoopSound.staticVolume(vehicle))).append(")")
                     .append(" | snd=").append(describe(ENGINES.get(id)))
                     .append("; ");
         }

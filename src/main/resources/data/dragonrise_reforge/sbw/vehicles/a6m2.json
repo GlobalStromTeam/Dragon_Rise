@@ -5,7 +5,6 @@
   "MaxHealth": 150,
   "MaxEnergy": 10000000,
   "Mass": 2.4,
-  "UpStep": 1.0,
   "PassengerRenderScale": 0.68,
   "MouseSensitivity": 0.25,
   "AllowFreeCam": true,
@@ -40,30 +39,25 @@
     "@superbwarfare:gun_grenade * 1.5",
     "@#superbwarfare:at_rocket * 3"
   ],
-  "RotateOffsetHeight": 2.16375,
   "DestroyInfo": {
-    "ParticleType": "Giant",
     "ExplosionDamage": 800,
     "ExplosionRadius": 16,
     "CrashPassengers": true
   },
   "Seats": [
     {
-      "Transform": "Vehicle",
-      "Position": [0,1.99497,1.72875],
+      "Position": "dummy_dr_seat0",
       "IsEnclosed": true,
       "BanHand": true,
       "CanRotateHead": false,
       "CameraPos": {
-        "Transform": "Vehicle",
-        "Position": [0,3.22275,1.43925],
-        "UseFixedCameraPos": true,
-        "UseAircraftCamera": true,
-        "AircraftCameraPos": [0,3.81872,-14.96664]
+        "Position": "dummy_dr_seat0_eye",
+        "HasFirstPersonFreeCamera": false,
+        "ThirdPersonPosition": "dummy_dr_seat0_third",
+        "HasThirdPersonFreeCamera": false
       },
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [1.22,1.87824,1.72875],
+        "Position": "dummy_dr_seat0_exit",
         "CanEject": false
       },
       "Weapons": [
@@ -138,11 +132,6 @@
       "Position": [-1.65267,1.70177,1.77]
     }
   ],
-  "TerrainCompat": [
-    [0,1.4336543,-3.5220697],
-    [1.91025,0.005448,3.0167047],
-    [-1.91025,0.005448,3.0167047]
-  ],
   "EngineInfo": {
     "HasGear": true,
     "EnergyCostRate": 320,
@@ -159,13 +148,6 @@
     "EngineSoundVolume": 0.8
   },
   "EngineSound": "dragonrise_reforge:plane_loop",
-  "Animation": "dragonrise_reforge:animations/bedrock/vehicle/a6m2.animation.json",
-  "Models": [
-    {
-      "Model": "dragonrise_reforge:models/bedrock/vehicle/a6m2.geo.json",
-      "Texture": "dragonrise_reforge:textures/entity/a6m2.png"
-    }
-  ],
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/a6m2_icon.png",
   "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/jp_aircraft.png",
   "HudType": "@OldAircraft",
@@ -186,9 +168,7 @@
       "HeatPerShoot": 6,
       "NaturalCooldown": 2,
       "Spread": 0.5,
-      "RecoilTime": 29,
       "RecoilForce": 0.08,
-      "ShootAnimationTime": 3,
       "Name": "dragonrise_reforge:type99_mk1",
       "SoundInfo": {
         "Fire1P": "dragonrise_reforge:cannon_25mm_fire_1p",
@@ -199,16 +179,15 @@
       },
       "SoundRadius": 24,
       "ShootPos": {
-        "Transform": "Vehicle",
-        "ShootPositionForHud": [0,3.22275,1.43925],
-        "ShootDirectionForHud": [0,0,1],
+        "ShootPositionForHud": "dummy_dr_seat0_eye",
+        "ShootDirectionForHud": "Default",
         "Directions": [
-          [-0.006,0.004,1],
-          [0.006,0.004,1]
+          "dummy_dr_Cannon_axis0",
+          "dummy_dr_Cannon_axis1"
         ],
         "Positions": [
-          [3.844,1.906,3.219],
-          [-3.844,1.906,3.219]
+          "dummy_dr_Cannon_muzzle0",
+          "dummy_dr_Cannon_muzzle1"
         ]
       }
     },
@@ -226,7 +205,6 @@
       "HeatPerShoot": 1.2,
       "NaturalCooldown": 0.5,
       "Spread": 0.5,
-      "RecoilTime": 20,
       "RecoilForce": 0.08,
       "Name": "dragonrise_reforge:type97_air_mg",
       "SoundInfo": {
@@ -238,22 +216,25 @@
       },
       "SoundRadius": 24,
       "ShootPos": {
-        "Transform": "Vehicle",
-        "ShootPositionForHud": [0,3.22275,1.43925],
-        "ShootDirectionForHud": [0,0,1],
+        "ShootPositionForHud": "dummy_dr_seat0_eye",
+        "ShootDirectionForHud": "Default",
         "Directions": [
-          [-0.004,0.008,1],
-          [0.004,0.008,1]
+          "dummy_dr_MachineGun_axis0",
+          "dummy_dr_MachineGun_axis1"
         ],
         "Positions": [
-          [0.28,2.86,3.85],
-          [-0.28,2.86,3.85]
+          "dummy_dr_MachineGun_muzzle0",
+          "dummy_dr_MachineGun_muzzle1"
         ]
       }
     }
   },
-  "Model": {
-    "Model": "dragonrise_reforge:models/bedrock/vehicle/a6m2.geo.json",
-    "Texture": "dragonrise_reforge:textures/entity/a6m2.png"
+  "Wheels": [
+    {"Side": "Left", "Index": 0, "Position": [0, 1.566, -3.5220697], "Radius": 0.1323457, "Width": 0.039704},
+    {"Side": "Left", "Index": 1, "Position": [1.91025, 0.39375, 3.0167047], "Radius": 0.388302, "Width": 0.116491},
+    {"Side": "Right", "Index": 0, "Position": [-1.91025, 0.39375, 3.0167047], "Radius": 0.388302, "Width": 0.116491}
+  ],
+  "Physics": {
+    "Air": {}
   }
 }

@@ -62,20 +62,8 @@ public class SantanaEntity extends DragonriseVehicleBase {
     // Forge 的 RuntimeDistCleaner 会直接抛
     // "Attempted to load class ... for invalid dist DEDICATED_SERVER"。
 
-    @Override
-    public float getTurretMaxHealth() {
-        return 20;
-    }
 
-    @Override
-    public float getWheelMaxHealth() {
-        return 30;
-    }
 
-    @Override
-    public float getEngineMaxHealth() {
-        return 50;
-    }
 
     /* ==================== 速度敏感转向（已停用，留档，仅 1201 停用） ==================== */
     //

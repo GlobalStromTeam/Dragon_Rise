@@ -1,14 +1,8 @@
 {
   "ID": "dragonrise_reforge:ik_fightcat",
-  "Animation": "dragonrise_reforge:animations/bedrock/vehicle/ik_fightcat.animation.json",
   "MaxHealth": 300,
   "MaxEnergy": 10000000,
   "Gravity": 0.06,
-  "PassengerWeaponStationPos": [0.0,1.2693875,2.77618125],
-  "PassengerWeaponStationBarrelPos": [0.0,1.2693875,2.77618125],
-  "PassengerWeaponStationTurnSpeed": [100,100],
-  "PassengerWeaponStationPitchRange": [10,-85],
-  "PassengerWeaponStationYawRange": [-60,60],
   "OBB": [
     {
       "Size": [1.692,0.966,2.383],
@@ -82,11 +76,6 @@
       "CustomRotate": [-67.5,0.0,10.0]
     },
     {
-      "Size": [1.973, 0.88187853, 2.383],
-      "Position": [0.0, 0.79512147, 1.696],
-      "Part": "Collision"
-    },
-    {
       "Size": [1.228,1.258,1.531],
       "Position": [-5.312,1.827,0.069],
       "Part": "MainEngine"
@@ -100,14 +89,15 @@
   "Seats": [
     {
       "HidePassenger": true,
-      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
-      "Transform": "Vehicle",
-      "Position": [0.0,0.406,5.484],
-      "Sensitivity": [0,0,0],
+      "Position": "dummy_dr_seat0",
+      "Sensitivity": [
+        0,
+        0,
+        0
+      ],
       "CameraPos": {
-        "Transform": "Vehicle",
-        "UseAircraftCamera": true,
-        "AircraftCameraPos": [0,3.5,-15]
+        "ThirdPersonPosition": "dummy_dr_seat0_third",
+        "HasThirdPersonFreeCamera": false
       },
       "CanRotateHead": false,
       "MinPitch": -80,
@@ -118,10 +108,14 @@
         "Cannon"
       ],
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [-2.5,0.5,2.5]
+        "Position": "dummy_dr_seat0_exit"
       },
-      "HasThermalImaging": true
+      "HasThermalImaging": true,
+      "ThirdPersonCameraPos": [
+        2.7,
+        4,
+        12
+      ]
     }
   ],
   "Weapons": {
@@ -141,7 +135,6 @@
       "NaturalCooldown": 1,
       "Magazine": 350,
       "EmptyReloadTime": 160,
-      "RecoilTime": 31,
       "RecoilForce": 0.62,
       "Spread": 0.25,
       "Name": "dragonrise_reforge:23mm",
@@ -150,20 +143,19 @@
         "Fire3P": "superbwarfare:bmp_2_cannon_fire_3p",
         "Fire3PFar": "superbwarfare:mi_28_cannon_far",
         "Fire3PVeryFar": "superbwarfare:mi_28_cannon_veryfar",
-        "Change":  "dragonrise_reforge:change_weapon"
+        "Change": "dragonrise_reforge:change_weapon"
       },
       "Crosshair": "@VehicleCommonGunDynamic",
       "CrosshairColor": "0xFFC700",
       "SoundRadius": 24,
       "AmmoType": "superbwarfare:small_shell_ap",
       "ShootPos": {
-        "Transform": "Vehicle",
         "Positions": [
-          [2.307,2.089,6.0],
-          [-2.307,2.089,6.0]
+          "dummy_dr_Cannon_muzzle0",
+          "dummy_dr_Cannon_muzzle1"
         ],
         "Directions": [
-          "Vehicle"
+          "Default"
         ]
       }
     }
@@ -181,12 +173,12 @@
     "Resistance": 1.2,
     "HasGear": true,
     "EngineStartSound": "dragonrise_reforge:jet_engine_start",
-    "EngineSoundVolume": 2
+    "EngineSoundVolume": 2,
+    "SeatOverlays": {
+      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
+    }
   },
   "EngineSound": "dragonrise_reforge:jet_engine",
-  "ThirdPersonCameraPos": [2.7,4,12],
-  "UpStep": 1.1,
-  "RotateOffsetHeight": 1.8,
   "Mass": 8.2,
   "AllowFreeCam": true,
   "HasDecoy": true,
@@ -222,7 +214,6 @@
     "@#superbwarfare:aerial_bomb * 2"
   ],
   "DestroyInfo": {
-    "ParticleType": "Giant",
     "ExplosionDamage": 400,
     "ExplosionRadius": 14,
     "CrashPassengers": true
@@ -233,21 +224,14 @@
   "VehicleContainerType": "Small",
   "Type": "Airplane",
   "HudType": "@Helicopter",
-  "TerrainCompat": [
-    [0.0,0.0,3.438],
-    [-2.481,0.0,0.328],
-    [2.481,0.0,0.328]
+  "Wheels": [
+    {"Side": "Left", "Index": 0, "Position": [0.0, 0.16, 3.438], "Radius": 0.16, "Width": 0.048},
+    {"Side": "Right", "Index": 0, "Position": [-2.481, 0.16, 0.328], "Radius": 0.16, "Width": 0.048},
+    {"Side": "Left", "Index": 1, "Position": [2.481, 0.16, 0.328], "Radius": 0.16, "Width": 0.048}
   ],
-  "TerrainCompatRotateRate": 0,
-  "Models": [
-    {
-      "Model": "dragonrise_reforge:models/bedrock/vehicle/ik_fightcat.geo.json",
-      "Texture": "dragonrise_reforge:textures/entity/ik_fightcat.png"
+  "Physics": {
+    "Air": {
+      "ReferenceComFoot": [0.0, 0.79512147, 1.696]
     }
-  ],
-  "TurretCustomPitch": -4.5,
-  "Model": {
-    "Model": "dragonrise_reforge:models/bedrock/vehicle/ik_locust.geo.json",
-    "Texture": "dragonrise_reforge:textures/entity/ik_locust.png"
   }
 }

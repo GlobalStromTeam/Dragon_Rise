@@ -29,11 +29,11 @@ public class M270BallisticOverlay implements IGuiOverlay {
 
         if (!(player.getVehicle() instanceof M270Entity m270)) return;
 
-        double elevation = -m270.getTurretXRot();
+        double elevation = -m270.getTurretPitch(0);
 
         Vec3 lookVec = m270.getLookAngle();
         float vehicleYaw = (float) Math.toDegrees(Math.atan2(-lookVec.x, lookVec.z));
-        float turretWorldYaw = vehicleYaw + m270.getTurretYRot();
+        float turretWorldYaw = vehicleYaw + m270.getTurretYaw(0);
         float worldAzimuth = (turretWorldYaw + 180f) % 360f;
         if (worldAzimuth < 0) worldAzimuth += 360f;
 

@@ -1,7 +1,8 @@
 package com.redabysslucia.dragonrise_reforge.util;
 
-import com.redabysslucia.dragonrise_reforge.client.audio.VehicleAudioSpec;
-import com.redabysslucia.dragonrise_reforge.client.audio.VehicleAudioSpecLoader;
+import com.redabysslucia.dragonrise_reforge.powertrain.VehiclePowertrain;
+import com.redabysslucia.dragonrise_reforge.powertrain.PowertrainSpec;
+import com.redabysslucia.dragonrise_reforge.powertrain.PowertrainSpecLoader;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 
@@ -11,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * 齿比表：转速 = k × 车速 × 齿比。
+ * 旧齿比模型，仅保留原有接口。当前选挡和转速计算统一使用 powertrain 包的 VehicleGearTable。
  *
  * <p>这是从 MachineMax 抄过来的核心模型 —— 转速不再是"人造的挡内进度曲线"，而是齿比的直接结果：
  * <ul>
@@ -23,10 +24,11 @@ import java.util.Map;
  * <p>齿比来源优先级：
  * <ol>
  *   <li>载具 JSON 的 {@code EngineAudio.ratios}（可选 {@code final_ratio}）；</li>
- *   <li>按 {@link VehicleAudioSpec#forwardGears()} 自动生成等比齿比，末挡对齐该车顶速。</li>
+ *   <li>按 {@link PowertrainSpec#forwardGears()} 自动生成等比齿比，末挡对齐该车顶速。</li>
  * </ol>
  * 等比兜底默认 {@link #DEFAULT_STEP} = 1.35（相邻挡掉转 26%）。
  */
+@Deprecated(forRemoval = false)
 public final class VehicleGearRatio {
 
     /** 兜底等比间隔：1.35 → 升挡掉转 26% */
@@ -65,11 +67,11 @@ public final class VehicleGearRatio {
     }
 
     private static float[] fromJson(ResourceLocation id) {
-        return VehicleAudioSpecLoader.ratios(id);
+        return PowertrainSpecLoader.ratios(id);
     }
 
     /** 等比兜底：末挡 = 1.0，往前每挡 ×1.35。 */
-    public static float[] fallback(VehicleAudioSpec spec) {
+    public static float[] fallback(PowertrainSpec spec) {
         int gears = Math.max(1, spec.forwardGears());
         float[] ratios = new float[gears];
         float value = 1f;
@@ -85,7 +87,7 @@ public final class VehicleGearRatio {
      * <pre>k = maxRpm / (topKmh × ratios[last])</pre>
      */
     public static float k(VehicleEntity vehicle) {
-        VehicleAudioSpec spec = VehiclePowertrain.specFor(vehicle);
+        PowertrainSpec spec = VehiclePowertrain.specFor(vehicle);
         float[] ratios = of(vehicle);
         float top = (float) Math.max(1.0, VehiclePowertrain.topKmh(vehicle));
         float last = Math.max(MIN_RATIO, Math.min(MAX_RATIO, ratios[ratios.length - 1]));
@@ -94,7 +96,7 @@ public final class VehicleGearRatio {
 
     /** 第 {@code gear} 挡的顶速（km/h）：红线转速对应的车速。 */
     public static double topSpeedOf(VehicleEntity vehicle, int gear) {
-        VehicleAudioSpec spec = VehiclePowertrain.specFor(vehicle);
+        PowertrainSpec spec = VehiclePowertrain.specFor(vehicle);
         float[] ratios = of(vehicle);
         int index = Math.max(0, Math.min(ratios.length - 1, gear));
         float k = k(vehicle);
@@ -121,7 +123,7 @@ public final class VehicleGearRatio {
         // 等分边界是纯算术，只有车速一个输入，最多跨一挡，永远不会跳。
         //
         // 转速仍然走齿比（换挡落差真实），只是"什么时候换挡"用等分判断。
-        VehicleAudioSpec spec = VehiclePowertrain.specFor(vehicle);
+        PowertrainSpec spec = VehiclePowertrain.specFor(vehicle);
         int gears = Math.max(1, spec.forwardGears());
         double span = Math.max(1.0, VehiclePowertrain.topKmh(vehicle)) / gears;
         int gear = (int) Math.floor(Math.max(0.0, absKmh) / span);
@@ -130,7 +132,7 @@ public final class VehicleGearRatio {
 
     /** 当前挡位对应的转速（不含怠速/油门修正，钳在 [怠速, 红线]）。 */
     public static float rpmAt(VehicleEntity vehicle, double absKmh, int gear) {
-        VehicleAudioSpec spec = VehiclePowertrain.specFor(vehicle);
+        PowertrainSpec spec = VehiclePowertrain.specFor(vehicle);
         return Math.max(spec.idleRpm(), Math.min(spec.maxRpm(), rpmRaw(vehicle, absKmh, gear)));
     }
 
@@ -139,7 +141,7 @@ public final class VehicleGearRatio {
      * 拖挡判定就靠它 —— 挂高挡跑低速时它会远低于怠速，说明发动机被负载拽住了。
      */
     public static float rpmRaw(VehicleEntity vehicle, double absKmh, int gear) {
-        VehicleAudioSpec spec = VehiclePowertrain.specFor(vehicle);
+        PowertrainSpec spec = VehiclePowertrain.specFor(vehicle);
         float[] ratios = of(vehicle);
         int index = Math.max(0, Math.min(ratios.length - 1, gear));
         float ratio = Math.max(MIN_RATIO, Math.min(MAX_RATIO, ratios[index]));

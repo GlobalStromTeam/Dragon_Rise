@@ -46,7 +46,14 @@ public class ModWreckageLootProvider extends SbwWreckageLootProvider {
         add(ModEntities.AMX_30B.get(), createTankLoot(6, 1));
         add(ModEntities.LEOPARD_1.get(), createTankLoot(6, 1));
         add(ModEntities.M48GA2_448_EDGE.get(), createTankLoot(6, 1));
-        add(ModEntities.M109G.get(), createArtilleryLoot(8, 1));
+        add(ModEntities.SPYDER_AIO.get(), createArmamentLoot(6, ModItems.MEDIUM_ARMAMENT_MODULE.get(), 2, ModItems.WHEEL.get()));
+        add(ModEntities.VN20.get(), createTankLoot(7, 1));
+        add(ModEntities.EITAN.get(), createLightVehicleLoot(4, ModItems.WHEEL.get(), ModItems.LARGE_MOTOR.get()));
+        add(ModEntities.MERKAVA_MK1.get(), createTankLoot(6, 1));
+        add(ModEntities.MERKAVA_MK2.get(), createTankLoot(6, 1));
+        add(ModEntities.MERKAVA_MK3.get(), createTankLoot(8, 1));
+        add(ModEntities.NAMER_30.get(), createTankLoot(8, 1));
+        add(ModEntities.M109G.get(), createArmamentLoot(7, ModItems.MEDIUM_ARMAMENT_MODULE.get(), 1, ModItems.TRACK.get()));
 
         // 轻型坦克/装甲车
         add(ModEntities.ZTQ15.get(), createLightTankLoot(4));
@@ -246,12 +253,16 @@ public class ModWreckageLootProvider extends SbwWreckageLootProvider {
     }
 
     private WreckageLootData.Builder createArtilleryLoot(int steelAmount, int cores) {
+        return createArmamentLoot(steelAmount, ModItems.CANNON_CORE.get(), cores, ModItems.TRACK.get());
+    }
+
+    private WreckageLootData.Builder createArmamentLoot(int steelAmount, Item armament, int count, Item drivePart) {
         var builder = new WreckageLootData.Builder();
         var pool1 = new WreckageLootData.Pool.Builder(1, "@Default", WreckageLootData.Pool.Type.COMPLETE);
         pool1.source(ModDamageTypes.REPAIR_TOOL);
         pool1.addEntry(new WreckageLootData.Entry(ModItems.STEEL_BLOCK.get(), steelAmount, 1.0));
-        pool1.addEntry(new WreckageLootData.Entry(ModItems.CANNON_CORE.get(), cores, 0.5));
-        pool1.addEntry(new WreckageLootData.Entry(ModItems.TRACK.get(), 1, 0.5));
+        pool1.addEntry(new WreckageLootData.Entry(armament, count, 0.5));
+        pool1.addEntry(new WreckageLootData.Entry(drivePart, 1, 0.5));
         pool1.addEntry(new WreckageLootData.Entry(ModItems.LARGE_MOTOR.get(), 1, 0.5));
         
         var pool2 = new WreckageLootData.Pool.Builder(1, "@Default", WreckageLootData.Pool.Type.COMPLETE);

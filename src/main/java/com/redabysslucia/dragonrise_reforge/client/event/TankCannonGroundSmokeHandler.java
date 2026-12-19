@@ -221,7 +221,7 @@ public final class TankCannonGroundSmokeHandler {
             return true;
         }
         return switch (type) {
-            case AIRPLANE, HELICOPTER, AIRSHIP, DRONE, BOAT -> false;
+            case AIRPLANE, HELICOPTER, AIRSHIP, RC, BOAT -> false;
             default -> true;
         };
     }
@@ -237,7 +237,7 @@ public final class TankCannonGroundSmokeHandler {
         if (projectile == null) {
             return false;
         }
-        String projectileId = projectile.getItemId();
+        String projectileId = projectile.getId();
         return projectileId != null && projectileId.contains(SHELL_PROJECTILE_KEYWORD);
     }
 

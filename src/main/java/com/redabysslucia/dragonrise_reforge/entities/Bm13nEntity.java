@@ -20,19 +20,4 @@ public class Bm13nEntity extends DragonriseVehicleBase {
     public Bm13nEntity(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
-
-    @Override
-    public float getTurretMaxHealth() {
-        return 40;
-    }
-
-    @Override
-    public float getWheelMaxHealth() {
-        return 45;
-    }
-
-    @Override
-    public float getEngineMaxHealth() {
-        return 60;
-    }
 }

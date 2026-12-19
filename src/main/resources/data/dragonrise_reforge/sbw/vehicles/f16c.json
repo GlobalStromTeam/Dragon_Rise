@@ -1,9 +1,8 @@
 {
-    "Animation":  "dragonrise_reforge:animations/bedrock/vehicle/f16c.animation.json",
-    "ID":  "dragonrise_reforge:f16c",
-    "MaxHealth":  250,
-    "MaxEnergy":  10000000,
-    "OBB":  [
+  "ID":  "dragonrise_reforge:f16c",
+  "MaxHealth":  250,
+  "MaxEnergy":  10000000,
+  "OBB":  [
                 {
                     "Size":  [
                                  0.9375,
@@ -148,801 +147,673 @@
                                      2.15625,
                                      -5.59375
                                  ]
-                },
-                {
-                  "Part": "Collision",
-                  "Size": [1.4375, 1.66883476, 7.71875],
-                  "Position": [0.0, 1.51866524, 0.09375]
                 }
             ],
-    "Seats":  [
-      {
-        "IsEnclosed": true,
-        "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
-        "Transform": "Vehicle",
-        "Position": [
-          0.0,
-          1.625,
-          4.125
+  "Seats":  [
+    {
+      "IsEnclosed": true,
+      "Position": "dummy_dr_seat0",
+      "CanRotateHead": false,
+      "Sensitivity": [
+        5,
+        5,
+        5
+      ],
+      "CameraPos": {
+        "Position": "dummy_dr_seat0_eye",
+        "ZoomPosition": "dummy_dr_seat0_aim",
+        "HasFirstPersonFreeCamera": false,
+        "ThirdPersonPosition": "dummy_dr_seat0_third",
+        "HasThirdPersonFreeCamera": false
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat0_exit",
+        "CanEject": true,
+        "EjectPosition": "dummy_dr_seat0_eject",
+        "EjectForce": 4
+      },
+      "Weapons": [
+        "Cannon",
+        "Missile",
+        "Missile2",
+        "Bomb",
+        "SeekMissile"
+      ]
+    }
+  ],
+  "HudType":  "@Aircraft",
+  "Weapons":  {
+    "Cannon": {
+      "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_20mm.png",
+      "DefaultFireMode": "Auto",
+      "AvailableFireModes": "Auto",
+      "AmmoType": "superbwarfare:small_shell_ap",
+      "Projectile": "superbwarfare:small_cannon_shell",
+      "DefaultZoom": 2,
+      "RPM": 1200,
+      "Velocity": 38.1667,
+      "Gravity": 0.05,
+      "Damage": 35,
+      "ExplosionDamage": 10,
+      "ExplosionRadius": 4,
+      "HeatPerShoot": 1.5,
+      "NaturalCooldown": 0.5,
+      "Spread": 0.5,
+      "Name": "dragonrise_reforge:m61a1",
+      "SoundInfo": {
+        "FireSoundInstances": "dragonrise_reforge:fire_sound_30mm",
+        "Change": "dragonrise_reforge:change_weapon"
+      },
+      "Crosshair": "@AirCraftCommon",
+      "CrosshairColor": "0x66FF00",
+      "ShootPos": {
+        "Positions": [
+          "dummy_dr_Cannon_muzzle0"
         ],
-        "CanRotateHead": false,
-        "Sensitivity": [
-          5,
-          5,
-          5
+        "Directions": [
+          "dummy_dr_Cannon_axis0"
         ],
-        "CameraPos": {
-          "Transform": "Vehicle",
-          "Position": [
-            0.0,
-            3.1875,
-            4.125
-          ],
-          "ZoomPosition": [
-            -0.65438125,
-            0.9902625,
-            3.73305
-          ],
-          "UseFixedCameraPos": true,
-          "UseAircraftCamera": true,
-          "AircraftCameraPos": [
-            0,
-            2.75,
-            -14
-          ]
+        "ShootDirectionForHud": "dummy_dr_Cannon_hud_axis"
+      }
+    },
+    "Bomb": {
+      "AmmoType": [
+        {
+          "Ammo": "superbwarfare:medium_aerial_bomb",
+          "ShouldUnload": false
         },
-        "DismountInfo": {
-          "Transform": "Vehicle",
-          "Position": [
-            1.6,
-            0.5,
-            3.8
-          ],
-          "CanEject": true,
-          "EjectPosition": [
-            0,
-            4.2,
-            3.7
-          ],
-          "EjectDirection": "Up",
-          "EjectForce": 4
+        {
+          "Ammo": "superbwarfare:medium_aerial_bomb",
+          "ShouldUnload": false,
+          "Override": {
+            "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/500kg.png",
+            "DefaultZoom": 2,
+            "DefaultFireMode": "Semi",
+            "AvailableFireModes": "Semi",
+            "Magazine": 2,
+            "EmptyReloadTime": 200,
+            "Projectile": "dragonrise_reforge:gb_500",
+            "Name": "dragonrise_reforge:gb_500",
+            "Damage": 275,
+            "ExplosionDamage": 400,
+            "ExplosionRadius": 10,
+            "AddShooterDeltaMovement": true,
+            "Velocity": 0.6333,
+            "ProjectileLife": 3600,
+            "SeekWeaponInfo": {
+              "SeekDirection": "ClientCamera",
+              "SeekRange": 2048,
+              "SeekAngle": 20,
+              "SeekTime": 2,
+              "MinTargetSize": 0.1,
+              "OnlyLockBlock": true
+            },
+            "ShootPos": {
+              "ShootPositionForHud": "dummy_dr_Bomb_1_hud",
+              "ShootDirectionForHud": "Bomb",
+              "BoundUpWithAmmoAmount": true,
+              "Directions": [
+                "DeltaMovement"
+              ],
+              "Positions": [
+                "dummy_dr_Bomb_1_muzzle0",
+                "dummy_dr_Bomb_1_muzzle1"
+              ]
+            },
+            "SoundInfo": {
+              "Fire1P": "superbwarfare:bomb_release",
+              "Fire3P": "superbwarfare:bomb_release",
+              "VehicleReload3p": "superbwarfare:bomb_reload",
+              "VehicleReloadSoundTime": 11,
+              "Change": "dragonrise_reforge:change_weapon",
+              "Locking": "superbwarfare:missile_locking",
+              "Locked": "superbwarfare:missile_locked"
+            },
+            "Crosshair": "@AirBomb",
+            "CrosshairZooming": "@AirCraftNacelle",
+            "CrosshairColor": "0x66FF00",
+            "SoundRadius": 8,
+            "ProjectileDummyInfo": {
+              "Offset": [
+                0.0032282,
+                -0.5895,
+                -1.2710938
+              ],
+              "Rotate": [
+                0,
+                0,
+                0
+              ],
+              "Scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "Gravity": 0.06,
+            "UseNacelleCamera": true,
+            "CameraPos": {
+              "ZoomPosition": "dummy_dr_Bomb_1_sight",
+              "ZoomDirection": "Passenger"
+            }
+          }
+        }
+      ],
+      "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/500kg.png",
+      "DefaultZoom": 2,
+      "DefaultFireMode": "Auto",
+      "AvailableFireModes": "Semi",
+      "Magazine": 2,
+      "EmptyReloadTime": 200,
+      "Projectile": "dragonrise_reforge:gbu_24",
+      "Gravity": 0.05,
+      "Spread": 0.5,
+      "Name": "dragonrise_reforge:gbu24",
+      "ExplosionDamage": 450,
+      "ExplosionRadius": 10,
+      "AddShooterDeltaMovement": true,
+      "Velocity": 0.6333,
+      "ShootPos": {
+        "ShootPositionForHud": "dummy_dr_Bomb_hud",
+        "ShootDirectionForHud": "Bomb",
+        "Positions": [
+          "dummy_dr_Bomb_muzzle0",
+          "dummy_dr_Bomb_muzzle1"
+        ],
+        "BoundUpWithAmmoAmount": true,
+        "Directions": [
+          "DeltaMovement"
+        ]
+      },
+      "SoundInfo": {
+        "Fire1P": "superbwarfare:bomb_release",
+        "Fire3P": "superbwarfare:bomb_release",
+        "VehicleReload3p": "superbwarfare:bomb_reload",
+        "VehicleReloadSoundTime": 11,
+        "Change": "dragonrise_reforge:change_weapon"
+      },
+      "Crosshair": "@AirBomb",
+      "CrosshairColor": "0x66FF00",
+      "SoundRadius": 8,
+      "ProjectileDummyInfo": {
+        "Offset": [
+          -8.93e-05,
+          -0.390211,
+          -0.183395
+        ],
+        "Rotate": [
+          0,
+          0,
+          0
+        ],
+        "Scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "ProjectileLife": 400,
+      "UseNacelleCamera": false,
+      "CrosshairZooming": "@Empty",
+      "SeekWeaponInfo": {},
+      "CameraPos": {
+        "ZoomPosition": "dummy_dr_Bomb_1_sight",
+        "ZoomDirection": "Bomb"
+      }
+    },
+    "SeekMissile": {
+      "AmmoType": [
+        {
+          "Ammo": "superbwarfare:large_anti_ground_missile",
+          "ShouldUnload": false
         },
-        "Weapons": [
-          "Cannon",
-          "Missile",
-          "Missile2",
-          "Bomb",
-          "SeekMissile"
+        {
+          "Ammo": "superbwarfare:large_anti_ground_missile",
+          "ShouldUnload": false,
+          "Override": {
+            "Name": "dragonrise_reforge:aasmg",
+            "SeekWeaponInfo": {
+              "SeekDirection": "ClientCamera",
+              "SeekRange": 384,
+              "SeekAngle": 20,
+              "SeekTime": 20,
+              "MaxTargetHeight": 32,
+              "MinTargetSize": 0.9,
+              "OnlyLockBlock": true
+            },
+            "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/agm_65.png",
+            "DefaultZoom": 3,
+            "DefaultFireMode": "Semi",
+            "Magazine": 2,
+            "EmptyReloadTime": 260,
+            "Projectile": "superbwarfare:kh_39",
+            "Damage": 1100,
+            "ExplosionDamage": 180,
+            "ExplosionRadius": 12,
+            "Velocity": 10,
+            "Gravity": 0.05,
+            "ShootPos": {
+              "ShootPositionForHud": "dummy_dr_SeekMissile_1_hud",
+              "Positions": [
+                "dummy_dr_SeekMissile_1_muzzle0",
+                "dummy_dr_SeekMissile_1_muzzle1"
+              ],
+              "BoundUpWithAmmoAmount": true
+            },
+            "SoundInfo": {
+              "Fire1P": "superbwarfare:bomb_release",
+              "Fire3P": "superbwarfare:bomb_release",
+              "VehicleReload3p": "minecraft:intentionally_empty",
+              "VehicleReloadSoundTime": 0,
+              "Change": "dragonrise_reforge:change_weapon",
+              "Locking": "superbwarfare:javelin_locking",
+              "Locked": "superbwarfare:javelin_locked",
+              "VehicleReload": "minecraft:intentionally_empty"
+            },
+            "CrosshairColor": "0xFFC700",
+            "Crosshair": "@VehicleCommonSeekMissile",
+            "SoundRadius": 8,
+            "AvailableFireModes": [
+              "Semi"
+            ],
+            "ProjectileDummyInfo": {
+              "Offset": [
+                -0.0,
+                -0.5791474,
+                -1.7746447
+              ],
+              "Rotate": [
+                0,
+                0,
+                0
+              ],
+              "Scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "AddShooterDeltaMovement": false,
+            "ProjectileLife": 400,
+            "UseNacelleCamera": false,
+            "CrosshairZooming": "@Empty",
+            "CameraPos": {
+              "ZoomPosition": "dummy_dr_Bomb_1_sight"
+            }
+          }
+        },
+        {
+          "Ammo": "superbwarfare:medium_aerial_bomb",
+          "ShouldUnload": false,
+          "Override": {
+            "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/500kg.png",
+            "DefaultZoom": 2,
+            "DefaultFireMode": "Semi",
+            "AvailableFireModes": "Semi",
+            "Magazine": 2,
+            "EmptyReloadTime": 200,
+            "Projectile": "dragonrise_reforge:gb_500",
+            "Name": "dragonrise_reforge:gb_500",
+            "Damage": 275,
+            "ExplosionDamage": 400,
+            "ExplosionRadius": 10,
+            "AddShooterDeltaMovement": true,
+            "Velocity": 0.6333,
+            "ProjectileLife": 3600,
+            "SeekWeaponInfo": {
+              "SeekDirection": "ClientCamera",
+              "SeekRange": 2048,
+              "SeekAngle": 20,
+              "SeekTime": 2,
+              "MinTargetSize": 0.1,
+              "OnlyLockBlock": true
+            },
+            "ShootPos": {
+              "ShootPositionForHud": "dummy_dr_Bomb_1_hud",
+              "ShootDirectionForHud": "Bomb",
+              "BoundUpWithAmmoAmount": true,
+              "Directions": [
+                "DeltaMovement"
+              ],
+              "Positions": [
+                "dummy_dr_SeekMissile_2_muzzle0",
+                "dummy_dr_SeekMissile_2_muzzle1"
+              ]
+            },
+            "SoundInfo": {
+              "Fire1P": "superbwarfare:bomb_release",
+              "Fire3P": "superbwarfare:bomb_release",
+              "VehicleReload3p": "superbwarfare:bomb_reload",
+              "VehicleReloadSoundTime": 11,
+              "Change": "dragonrise_reforge:change_weapon",
+              "Locking": "superbwarfare:missile_locking",
+              "Locked": "superbwarfare:missile_locked"
+            },
+            "Crosshair": "@AirBomb",
+            "CrosshairZooming": "@AirCraftNacelle",
+            "CrosshairColor": "0x66FF00",
+            "SoundRadius": 8,
+            "ProjectileDummyInfo": {
+              "Offset": [
+                0.0032282,
+                -0.5895,
+                -1.2710938
+              ],
+              "Rotate": [
+                0,
+                0,
+                0
+              ],
+              "Scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "Gravity": 0.06,
+            "UseNacelleCamera": true,
+            "CameraPos": {
+              "ZoomPosition": "dummy_dr_Bomb_1_sight",
+              "ZoomDirection": "Passenger"
+            }
+          }
+        }
+      ],
+      "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/agm_65.png",
+      "DefaultZoom": 3,
+      "DefaultFireMode": "Semi",
+      "Magazine": 2,
+      "EmptyReloadTime": 260,
+      "Projectile": "superbwarfare:kh_39",
+      "Name": "weapon.superbwarfare.agm_65_missile_entity",
+      "Damage": 1100,
+      "ExplosionDamage": 180,
+      "ExplosionRadius": 12,
+      "Velocity": 10,
+      "Gravity": 0.05,
+      "SeekWeaponInfo": {
+        "SeekDirection": "ClientCamera",
+        "SeekRange": 384,
+        "SeekAngle": 20,
+        "SeekTime": 20,
+        "MaxTargetHeight": 32,
+        "MinTargetSize": 0.9,
+        "OnlyLockEntity": true
+      },
+      "ShootPos": {
+        "ShootPositionForHud": "dummy_dr_SeekMissile_1_hud",
+        "Positions": [
+          "dummy_dr_SeekMissile_1_muzzle0",
+          "dummy_dr_SeekMissile_1_muzzle1"
+        ],
+        "BoundUpWithAmmoAmount": true
+      },
+      "SoundInfo": {
+        "Fire1P": "superbwarfare:bomb_release",
+        "Fire3P": "superbwarfare:bomb_release",
+        "VehicleReload3p": "minecraft:intentionally_empty",
+        "VehicleReloadSoundTime": 0,
+        "Change": "dragonrise_reforge:change_weapon",
+        "Locking": "superbwarfare:javelin_locking",
+        "Locked": "superbwarfare:javelin_locked",
+        "VehicleReload": "minecraft:intentionally_empty"
+      },
+      "CrosshairColor": "0xFFC700",
+      "Crosshair": "@VehicleCommonSeekMissile",
+      "SoundRadius": 8,
+      "AvailableFireModes": [
+        "Semi"
+      ],
+      "ProjectileDummyInfo": {
+        "Offset": [
+          -0.0,
+          -0.5791474,
+          -1.7746447
+        ],
+        "Rotate": [
+          0,
+          0,
+          0
+        ],
+        "Scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "AddShooterDeltaMovement": false,
+      "ProjectileLife": 400,
+      "UseNacelleCamera": false,
+      "CrosshairZooming": "@Empty",
+      "CameraPos": {
+        "ZoomPosition": "dummy_dr_Bomb_1_sight"
+      }
+    },
+    "Missile": {
+      "AmmoType": [
+        {
+          "Ammo": "superbwarfare:medium_anti_air_missile",
+          "ShouldUnload": false
+        }
+      ],
+      "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_aim9.png",
+      "DefaultZoom": 2,
+      "DefaultFireMode": "Semi",
+      "AvailableFireModes": "Semi",
+      "Magazine": 2,
+      "EmptyReloadTime": 260,
+      "Projectile": "dragonrise_reforge:aim9",
+      "Name": "dragonrise_reforge:aim9",
+      "Damage": 260,
+      "ExplosionDamage": 90,
+      "ExplosionRadius": 6,
+      "Velocity": 10,
+      "Gravity": 0.05,
+      "SeekWeaponInfo": {
+        "SeekDirection": "ClientCamera",
+        "SeekRange": 384,
+        "SeekAngle": 20,
+        "SeekTime": 20,
+        "MinTargetHeight": 5,
+        "MinTargetSize": 0.1,
+        "OnlyLockEntity": true
+      },
+      "ShootPos": {
+        "ShootPositionForHud": "dummy_dr_SeekMissile_1_hud",
+        "Positions": [
+          "dummy_dr_Missile_muzzle0",
+          "dummy_dr_Missile_muzzle1"
+        ],
+        "BoundUpWithAmmoAmount": true
+      },
+      "SoundInfo": {
+        "Fire1P": "superbwarfare:bomb_release",
+        "Fire3P": "superbwarfare:bomb_release",
+        "VehicleReload3p": "minecraft:intentionally_empty",
+        "VehicleReloadSoundTime": 0,
+        "Change": "dragonrise_reforge:change_weapon",
+        "Locking": "superbwarfare:javelin_locking",
+        "Locked": "superbwarfare:javelin_locking",
+        "VehicleReload": "minecraft:intentionally_empty"
+      },
+      "CrosshairColor": "0xFFC700",
+      "Crosshair": "@VehicleCommonSeekMissile",
+      "SoundRadius": 8,
+      "ProjectileDummyInfo": {
+        "Offset": [
+          0.0031884,
+          -0.4930635,
+          -1.4441541
+        ],
+        "Rotate": [
+          0,
+          0,
+          0
+        ],
+        "Scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "AddShooterDeltaMovement": false,
+      "ProjectileLife": 400,
+      "UseNacelleCamera": false,
+      "CrosshairZooming": "@Empty"
+    },
+    "Missile2": {
+      "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_aim120.png",
+      "DefaultZoom": 2,
+      "DefaultFireMode": "Semi",
+      "AvailableFireModes": "Semi",
+      "Magazine": 2,
+      "EmptyReloadTime": 200,
+      "Projectile": "dragonrise_reforge:aim120",
+      "Name": "dragonrise_reforge:aim120",
+      "Damage": 1100,
+      "ExplosionDamage": 180,
+      "ExplosionRadius": 12,
+      "AddShooterDeltaMovement": true,
+      "Velocity": 3.75,
+      "Gravity": 0.05,
+      "SeekWeaponInfo": {
+        "SeekDirection": "ClientCamera",
+        "MaxGuidedRange": 48000,
+        "MaxTargetHeight": 32,
+        "SeekRange": 1536,
+        "SeekAngle": 20,
+        "SeekTime": 10,
+        "MinTargetSize": 0.9,
+        "OnlyLockEntity": true
+      },
+      "AmmoType": [
+        {
+          "Ammo": "superbwarfare:medium_anti_air_missile",
+          "ShouldUnload": false
+        },
+        {
+          "Ammo": "superbwarfare:medium_anti_air_missile",
+          "ShouldUnload": false,
+          "Override": {
+            "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_pl10.png",
+            "DefaultZoom": 2,
+            "DefaultFireMode": "Semi",
+            "AvailableFireModes": "Semi",
+            "Magazine": 2,
+            "EmptyReloadTime": 260,
+            "Projectile": "dragonrise_reforge:aim9",
+            "Name": "dragonrise_reforge:aim9",
+            "Damage": 260,
+            "ExplosionDamage": 90,
+            "ExplosionRadius": 6,
+            "Velocity": 10,
+            "Gravity": 0.05,
+            "SeekWeaponInfo": {
+              "SeekDirection": "ClientCamera",
+              "SeekRange": 512,
+              "SeekAngle": 20,
+              "SeekTime": 5,
+              "MinTargetHeight": 10,
+              "MinTargetSize": 0.1,
+              "OnlyLockEntity": true
+            },
+            "ShootPos": {
+              "ShootPositionForHud": "dummy_dr_SeekMissile_1_hud",
+              "Positions": [
+                "dummy_dr_Missile2_1_muzzle0",
+                "dummy_dr_Missile2_1_muzzle1"
+              ],
+              "BoundUpWithAmmoAmount": true
+            },
+            "SoundInfo": {
+              "Fire1P": "superbwarfare:bomb_release",
+              "Fire3P": "superbwarfare:bomb_release",
+              "VehicleReload3p": "minecraft:intentionally_empty",
+              "VehicleReloadSoundTime": 0,
+              "Change": "dragonrise_reforge:change_weapon",
+              "Locking": "superbwarfare:javelin_locking",
+              "Locked": "superbwarfare:javelin_locking",
+              "VehicleReload": "minecraft:intentionally_empty"
+            },
+            "CrosshairColor": "0xFFC700",
+            "Crosshair": "@VehicleCommonSeekMissile",
+            "SoundRadius": 8,
+            "ProjectileDummyInfo": {
+              "Offset": [
+                0.0031884,
+                -0.4930635,
+                -1.4441541
+              ],
+              "Rotate": [
+                0,
+                0,
+                0
+              ],
+              "Scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "AddShooterDeltaMovement": false,
+            "ProjectileLife": 400,
+            "UseNacelleCamera": false,
+            "CrosshairZooming": "@Empty",
+            "CameraPos": {
+              "ZoomDirection": "Default"
+            }
+          }
+        }
+      ],
+      "ShootPos": {
+        "ShootPositionForHud": "dummy_dr_Missile2_hud",
+        "Positions": [
+          "dummy_dr_Missile2_muzzle0",
+          "dummy_dr_Missile2_muzzle1"
+        ],
+        "BoundUpWithAmmoAmount": true
+      },
+      "SoundInfo": {
+        "Fire1P": "superbwarfare:bomb_release",
+        "Fire3P": "superbwarfare:bomb_release",
+        "VehicleReload3p": "minecraft:intentionally_empty",
+        "VehicleReloadSoundTime": 0,
+        "Change": "dragonrise_reforge:change_weapon",
+        "Locking": "superbwarfare:missile_locking",
+        "Locked": "superbwarfare:missile_locked",
+        "VehicleReload": "minecraft:intentionally_empty"
+      },
+      "Crosshair": "@AirCraftMissile",
+      "CrosshairColor": "0x66FF00",
+      "SoundRadius": 8,
+      "ProjectileLife": 3600,
+      "CrosshairZooming": "@AirCraftCommon",
+      "UseNacelleCamera": false,
+      "ProjectileDummyInfo": {
+        "Offset": [
+          -0.0,
+          -0.486458,
+          -1.8809659
+        ],
+        "Rotate": [
+          0,
+          0,
+          0
+        ],
+        "Scale": [
+          1.0,
+          1.0,
+          1.0
         ]
       }
-    ],
-    "HudType":  "@Aircraft",
-    "Weapons":  {
-                    "Cannon":  {
-                                   "Icon":  "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_20mm.png",
-                                   "DefaultFireMode":  "Auto",
-                                   "AvailableFireModes":  "Auto",
-                                   "AmmoType":  "superbwarfare:small_shell_ap",
-                                   "Projectile":  "superbwarfare:small_cannon_shell",
-                                   "DefaultZoom":  2,
-                                   "RPM":  1200,
-                                   "Velocity":  38.1667,
-                                   "Gravity":  0.05,
-                                   "Damage":  35,
-                                   "ExplosionDamage":  10,
-                                   "ExplosionRadius":  4,
-                                   "HeatPerShoot":  1.5,
-                                   "NaturalCooldown":  0.5,
-                                   "Spread":  0.5,
-                                   "Name":  "dragonrise_reforge:m61a1",
-                                   "SoundInfo":  {
-                                                     "FireSoundInstances":  "dragonrise_reforge:fire_sound_30mm",
-                                                     "Change":  "dragonrise_reforge:change_weapon"
-                                                 },
-                                   "Crosshair":  "@AirCraftCommon",
-                                   "CrosshairColor":  "0x66FF00",
-                                   "ShootPos":  {
-                                                    "Transform":  "Vehicle",
-                                                    "Positions":  [[0.776164, 2.416511, 2.994462]],
-                                                    "Directions":  [
-                                                                       [
-                                                                           0,
-                                                                           -0.02,
-                                                                           1
-                                                                       ]
-                                                                   ],
-                                                    "ShootDirectionForHud":  [
-                                                                                 0,
-                                                                                 -0.03,
-                                                                                 1
-                                                                             ]
-                                                }
-                               },
-                    "Bomb":  {
-                                 "AmmoType":  [
-                                   {
-                                     "Ammo": "superbwarfare:medium_aerial_bomb",
-                                     "ShouldUnload": false
-                                   },
-                                   {
-                                     "Ammo": "superbwarfare:medium_aerial_bomb",
-                                     "ShouldUnload": false,
-                                     "Override": {
-                                       "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/500kg.png",
-                                       "DefaultZoom": 2,
-                                       "DefaultFireMode": "Semi",
-                                       "AvailableFireModes": "Semi",
-                                       "Magazine": 2,
-                                       "EmptyReloadTime": 200,
-                                       "Projectile": "dragonrise_reforge:gb_500",
-                                       "Name": "dragonrise_reforge:gb_500",
-                                       "Damage": 275,
-                                       "ExplosionDamage": 400,
-                                       "ExplosionRadius": 10,
-                                       "AddShooterDeltaMovement": true,
-                                       "Velocity": 0.6333,
-                                       "ProjectileLife": 3600,
-                                       "SeekWeaponInfo": {
-                                         "SeekDirection": "ClientCamera",
-                                         "SeekRange": 2048,
-                                         "SeekAngle": 20,
-                                         "SeekTime": 2,
-                                         "MinTargetSize": 0.1,
-                                         "OnlyLockBlock": true
-                                       },
-                                       "ShootPos": {
-                                         "Transform": "Vehicle",
-                                         "ShootPositionForHud": [
-                                           0,
-                                           1.406,
-                                           -1.562
-                                         ],
-                                         "ShootDirectionForHud": "Bomb",
-                                         "BoundUpWithAmmoAmount": true,
-                                         "Directions": [
-                                           "DeltaMovement"
-                                         ],
-                                         "ViewPosition": [
-                                           -0.94704375,
-                                           0.3360875,
-                                           0.9743625
-                                         ],
-                                         "ViewDirection": "Passenger",
-                                         "Positions": [
-                                           [
-                                             2.0525536,
-                                             1.4295833,
-                                             -1.5761569
-                                           ],
-                                           [
-                                             -2.0460973,
-                                             1.4295833,
-                                             -1.5761569
-                                           ]
-                                         ]
-                                       },
-                                       "SoundInfo": {
-                                         "Fire1P": "superbwarfare:bomb_release",
-                                         "Fire3P": "superbwarfare:bomb_release",
-                                         "VehicleReload3p": "superbwarfare:bomb_reload",
-                                         "VehicleReloadSoundTime": 11,
-                                         "Change": "dragonrise_reforge:change_weapon",
-                                         "Locking": "superbwarfare:missile_locking",
-                                         "Locked": "superbwarfare:missile_locked"
-                                       },
-                                       "Crosshair": "@AirBomb",
-                                       "CrosshairZooming": "@AirCraftNacelle",
-                                       "CrosshairColor": "0x66FF00",
-                                       "SoundRadius": 8,
-                                       "ProjectileDummyInfo": {
-                                         "Offset": [
-                                           0.0032282,
-                                           -0.5895,
-                                           -1.2710938
-                                         ],
-                                         "Rotate": [
-                                           0,
-                                           0,
-                                           0
-                                         ],
-                                         "Scale": [
-                                           1.0,
-                                           1.0,
-                                           1.0
-                                         ]
-                                       },
-                                       "Gravity": 0.06,
-                                       "UseNacelleCamera": true
-                                     }
-                                   }
-                                 ],
-                                 "Icon":  "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/500kg.png",
-                                 "DefaultZoom":  2,
-                                 "DefaultFireMode":  "Auto",
-                                 "AvailableFireModes":  "Semi",
-                                 "Magazine":  2,
-                                 "EmptyReloadTime":  200,
-                                 "Projectile":  "dragonrise_reforge:gbu_24",
-                                 "Gravity":  0.05,
-                                 "Spread":  0.5,
-                                 "Name":  "dragonrise_reforge:gbu24",
-                                 "ExplosionDamage":  450,
-                                 "ExplosionRadius":  10,
-                                 "AddShooterDeltaMovement":  true,
-                                 "Velocity":  0.6333,
-                                 "ShootPos":  {
-                                                  "Transform":  "Vehicle",
-                                                  "ShootPositionForHud":  [
-                                                                              0,
-                                                                              1.171875,
-                                                                              0.0625
-                                                                          ],
-                                                  "ShootDirectionForHud":  "Bomb",
-                                                  "Positions":  [[2.0492361, 1.6288723, -0.4884581], [-2.0494147, 1.6288723, -0.4884581]],
-                                                  "BoundUpWithAmmoAmount":  true,
-                                                  "Directions":  [
-                                                                     "DeltaMovement"
-                                                                 ],
-                                                  "ViewPosition":  [
-                                                                       -0.94704375,
-                                                                       0.3360875,
-                                                                       0.9743625
-                                                                   ],
-                                                  "ViewDirection":  "Bomb"
-                                              },
-                                 "SoundInfo":  {
-                                                   "Fire1P":  "superbwarfare:bomb_release",
-                                                   "Fire3P":  "superbwarfare:bomb_release",
-                                                   "VehicleReload3p":  "superbwarfare:bomb_reload",
-                                                   "VehicleReloadSoundTime":  11,
-                                                   "Change":  "dragonrise_reforge:change_weapon"
-                                               },
-                                 "Crosshair":  "@AirBomb",
-                                 "CrosshairColor":  "0x66FF00",
-                                 "SoundRadius":  8,
-                                 "ProjectileDummyInfo": {
-                                   "Offset": [
-                                     -8.93e-05,
-                                     -0.390211,
-                                     -0.183395
-                                   ],
-                                   "Rotate": [
-                                     0,
-                                     0,
-                                     0
-                                   ],
-                                   "Scale": [
-                                     1.0,
-                                     1.0,
-                                     1.0
-                                   ]
-                                 },
-                                 "ProjectileLife": 400,
-                                 "UseNacelleCamera": false,
-                                 "CrosshairZooming": "@Empty",
-                                 "SeekWeaponInfo": {}
-                             },
-                    "SeekMissile":  {
-                                        "AmmoType":  [
-                                                         {
-                                                             "Ammo":  "superbwarfare:large_anti_ground_missile",
-                                                             "ShouldUnload":  false
-                                                         },
-                                                         {
-                                                             "Ammo":  "superbwarfare:large_anti_ground_missile",
-                                                             "ShouldUnload":  false,
-                                                             "Override":  {
-                                                                              "Name":  "dragonrise_reforge:aasmg",
-                                                                              "SeekWeaponInfo":  {
-                                                                                                     "SeekDirection":  "ClientCamera",
-                                                                                                     "SeekRange":  384,
-                                                                                                     "SeekAngle":  20,
-                                                                                                     "SeekTime":  20,
-                                                                                                     "MaxTargetHeight":  32,
-                                                                                                     "MinTargetSize":  0.9,
-                                                                                                     "OnlyLockBlock":  true
-                                                                                                 },
-                                                                              "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/agm_65.png",
-                                                                              "DefaultZoom": 3,
-                                                                              "DefaultFireMode": "Semi",
-                                                                              "Magazine": 2,
-                                                                              "EmptyReloadTime": 260,
-                                                                              "Projectile": "superbwarfare:kh_39",
-                                                                              "Damage": 1100,
-                                                                              "ExplosionDamage": 180,
-                                                                              "ExplosionRadius": 12,
-                                                                              "Velocity": 10,
-                                                                              "Gravity": 0.05,
-                                                                              "ShootPos": {
-                                                                                "Transform": "Vehicle",
-                                                                                "ShootPositionForHud": [
-                                                                                  0,
-                                                                                  1.0625,
-                                                                                  5.625
-                                                                                ],
-                                                                                "Positions": [
-                                                                                  [
-                                                                                    3.4249456,
-                                                                                    1.3670645,
-                                                                                    -2.4175101
-                                                                                  ],
-                                                                                  [
-                                                                                    -3.4249456,
-                                                                                    1.3670645,
-                                                                                    -2.4175101
-                                                                                  ]
-                                                                                ],
-                                                                                "ViewPosition": [
-                                                                                  -0.94704375,
-                                                                                  0.3360875,
-                                                                                  0.9743625
-                                                                                ],
-                                                                                "BoundUpWithAmmoAmount": true
-                                                                              },
-                                                                              "SoundInfo": {
-                                                                                "Fire1P": "superbwarfare:bomb_release",
-                                                                                "Fire3P": "superbwarfare:bomb_release",
-                                                                                "VehicleReload3p": "minecraft:intentionally_empty",
-                                                                                "VehicleReloadSoundTime": 0,
-                                                                                "Change": "dragonrise_reforge:change_weapon",
-                                                                                "Locking": "superbwarfare:javelin_locking",
-                                                                                "Locked": "superbwarfare:javelin_locked",
-                                                                                "VehicleReload": "minecraft:intentionally_empty"
-                                                                              },
-                                                                              "CrosshairColor": "0xFFC700",
-                                                                              "Crosshair": "@VehicleCommonSeekMissile",
-                                                                              "SoundRadius": 8,
-                                                                              "AvailableFireModes": [
-                                                                                "Semi"
-                                                                              ],
-                                                                              "ProjectileDummyInfo": {
-                                                                                "Offset": [
-                                                                                  -0.0,
-                                                                                  -0.5791474,
-                                                                                  -1.7746447
-                                                                                ],
-                                                                                "Rotate": [
-                                                                                  0,
-                                                                                  0,
-                                                                                  0
-                                                                                ],
-                                                                                "Scale": [
-                                                                                  1.0,
-                                                                                  1.0,
-                                                                                  1.0
-                                                                                ]
-                                                                              },
-                                                                              "AddShooterDeltaMovement": false,
-                                                                              "ProjectileLife": 400,
-                                                                              "UseNacelleCamera": false,
-                                                                              "CrosshairZooming": "@Empty"
-                                                                          }
-                                                         },
-                                                         {
-                                                           "Ammo": "superbwarfare:medium_aerial_bomb",
-                                                           "ShouldUnload": false,
-                                                           "Override": {
-                                                             "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/500kg.png",
-                                                             "DefaultZoom": 2,
-                                                             "DefaultFireMode": "Semi",
-                                                             "AvailableFireModes": "Semi",
-                                                             "Magazine": 2,
-                                                             "EmptyReloadTime": 200,
-                                                             "Projectile": "dragonrise_reforge:gb_500",
-                                                             "Name": "dragonrise_reforge:gb_500",
-                                                             "Damage": 275,
-                                                             "ExplosionDamage": 400,
-                                                             "ExplosionRadius": 10,
-                                                             "AddShooterDeltaMovement": true,
-                                                             "Velocity": 0.6333,
-                                                             "ProjectileLife": 3600,
-                                                             "SeekWeaponInfo": {
-                                                               "SeekDirection": "ClientCamera",
-                                                               "SeekRange": 2048,
-                                                               "SeekAngle": 20,
-                                                               "SeekTime": 2,
-                                                               "MinTargetSize": 0.1,
-                                                               "OnlyLockBlock": true
-                                                             },
-                                                             "ShootPos": {
-                                                               "Transform": "Vehicle",
-                                                               "ShootPositionForHud": [
-                                                                 0,
-                                                                 1.406,
-                                                                 -1.562
-                                                               ],
-                                                               "ShootDirectionForHud": "Bomb",
-                                                               "BoundUpWithAmmoAmount": true,
-                                                               "Directions": [
-                                                                 "DeltaMovement"
-                                                               ],
-                                                               "ViewPosition": [
-                                                                 -0.94704375,
-                                                                 0.3360875,
-                                                                 0.9743625
-                                                               ],
-                                                               "ViewDirection": "Passenger",
-                                                               "Positions": [
-                                                                 [
-                                                                   3.4281737,
-                                                                   1.3567118,
-                                                                   -1.9139592
-                                                                 ],
-                                                                 [
-                                                                   -3.4217174,
-                                                                   1.3567118,
-                                                                   -1.9139592
-                                                                 ]
-                                                               ]
-                                                             },
-                                                             "SoundInfo": {
-                                                               "Fire1P": "superbwarfare:bomb_release",
-                                                               "Fire3P": "superbwarfare:bomb_release",
-                                                               "VehicleReload3p": "superbwarfare:bomb_reload",
-                                                               "VehicleReloadSoundTime": 11,
-                                                               "Change": "dragonrise_reforge:change_weapon",
-                                                               "Locking": "superbwarfare:missile_locking",
-                                                               "Locked": "superbwarfare:missile_locked"
-                                                             },
-                                                             "Crosshair": "@AirBomb",
-                                                             "CrosshairZooming": "@AirCraftNacelle",
-                                                             "CrosshairColor": "0x66FF00",
-                                                             "SoundRadius": 8,
-                                                             "ProjectileDummyInfo": {
-                                                               "Offset": [
-                                                                 0.0032282,
-                                                                 -0.5895,
-                                                                 -1.2710938
-                                                               ],
-                                                               "Rotate": [
-                                                                 0,
-                                                                 0,
-                                                                 0
-                                                               ],
-                                                               "Scale": [
-                                                                 1.0,
-                                                                 1.0,
-                                                                 1.0
-                                                               ]
-                                                             },
-                                                             "Gravity": 0.06,
-                                                             "UseNacelleCamera": true
-                                                           }
-                                                         }
-                                                     ],
-                                        "Icon":  "superbwarfare:textures/overlay/vehicle/weapon/icons/agm_65.png",
-                                        "DefaultZoom":  3,
-                                        "DefaultFireMode":  "Semi",
-                                        "Magazine":  2,
-                                        "EmptyReloadTime":  260,
-                                        "Projectile":  "superbwarfare:kh_39",
-                                        "Name":  "weapon.superbwarfare.agm_65_missile_entity",
-                                        "Damage":  1100,
-                                        "ExplosionDamage":  180,
-                                        "ExplosionRadius":  12,
-                                        "Velocity":  10,
-                                        "Gravity":  0.05,
-                                        "SeekWeaponInfo":  {
-                                                               "SeekDirection":  "ClientCamera",
-                                                               "SeekRange":  384,
-                                                               "SeekAngle":  20,
-                                                               "SeekTime":  20,
-                                                               "MaxTargetHeight":  32,
-                                                               "MinTargetSize":  0.9,
-                                                               "OnlyLockEntity":  true
-                                                           },
-                                        "ShootPos":  {
-                                                         "Transform":  "Vehicle",
-                                                         "ShootPositionForHud":  [
-                                                                                     0,
-                                                                                     1.0625,
-                                                                                     5.625
-                                                                                 ],
-                                                         "Positions":  [[3.4249456, 1.3670645, -2.4175101], [-3.4249456, 1.3670645, -2.4175101]],
-                                                         "ViewPosition":  [
-                                                                              -0.94704375,
-                                                                              0.3360875,
-                                                                              0.9743625
-                                                                          ],
-                                                         "BoundUpWithAmmoAmount":  true
-                                                     },
-                                        "SoundInfo":  {
-                                                          "Fire1P":  "superbwarfare:bomb_release",
-                                                          "Fire3P":  "superbwarfare:bomb_release",
-                                                          "VehicleReload3p":  "minecraft:intentionally_empty",
-                                                          "VehicleReloadSoundTime":  0,
-                                                          "Change":  "dragonrise_reforge:change_weapon",
-                                                          "Locking":  "superbwarfare:javelin_locking",
-                                                          "Locked":  "superbwarfare:javelin_locked",
-                                                          "VehicleReload": "minecraft:intentionally_empty"
-                                                      },
-                                        "CrosshairColor":  "0xFFC700",
-                                        "Crosshair":  "@VehicleCommonSeekMissile",
-                                        "SoundRadius":  8,
-                                        "AvailableFireModes":  [
-                                                                   "Semi"
-                                                               ],
-                                        "ProjectileDummyInfo": {
-                                          "Offset": [
-                                            -0.0,
-                                            -0.5791474,
-                                            -1.7746447
-                                          ],
-                                          "Rotate": [
-                                            0,
-                                            0,
-                                            0
-                                          ],
-                                          "Scale": [
-                                            1.0,
-                                            1.0,
-                                            1.0
-                                          ]
-                                        },
-                                        "AddShooterDeltaMovement": false,
-                                        "ProjectileLife": 400,
-                                        "UseNacelleCamera": false,
-                                        "CrosshairZooming": "@Empty"
-                                    },
-                    "Missile":  {
-                                    "AmmoType":  [
-                                      {
-                                        "Ammo": "superbwarfare:medium_anti_air_missile",
-                                        "ShouldUnload": false
-                                      }
-                                    ],
-                                    "Icon":  "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_aim9.png",
-                                    "DefaultZoom":  2,
-                                    "DefaultFireMode":  "Semi",
-                                    "AvailableFireModes":  "Semi",
-                                    "Magazine":  2,
-                                    "EmptyReloadTime":  260,
-                                    "Projectile":  "dragonrise_reforge:aim9",
-                                    "Name":  "dragonrise_reforge:aim9",
-                                    "Damage":  260,
-                                    "ExplosionDamage":  90,
-                                    "ExplosionRadius":  6,
-                                    "Velocity":  10,
-                                    "Gravity":  0.05,
-                                    "SeekWeaponInfo":  {
-                                                           "SeekDirection":  "ClientCamera",
-                                                           "SeekRange":  384,
-                                                           "SeekAngle":  20,
-                                                           "SeekTime":  20,
-                                                           "MinTargetHeight":  5,
-                                                           "MinTargetSize":  0.1,
-                                                           "OnlyLockEntity":  true
-                                                       },
-                                    "ShootPos":  {
-                                                     "Transform":  "Vehicle",
-                                                     "ShootPositionForHud":  [
-                                                                                 0,
-                                                                                 1.0625,
-                                                                                 5.625
-                                                                             ],
-                                                     "Positions":  [[5.3412694, 2.0339941, -3.2831508], [-5.3348927, 2.0339941, -3.2831508]],
-                                                     "BoundUpWithAmmoAmount":  true
-                                                 },
-                                    "SoundInfo":  {
-                                                      "Fire1P":  "superbwarfare:bomb_release",
-                                                      "Fire3P":  "superbwarfare:bomb_release",
-                                                      "VehicleReload3p":  "minecraft:intentionally_empty",
-                                                      "VehicleReloadSoundTime":  0,
-                                                      "Change":  "dragonrise_reforge:change_weapon",
-                                                      "Locking":  "superbwarfare:javelin_locking",
-                                                      "Locked":  "superbwarfare:javelin_locking",
-                                                      "VehicleReload": "minecraft:intentionally_empty"
-                                                  },
-                                    "CrosshairColor":  "0xFFC700",
-                                    "Crosshair":  "@VehicleCommonSeekMissile",
-                                    "SoundRadius":  8,
-                                    "ProjectileDummyInfo": {
-                                      "Offset": [
-                                        0.0031884,
-                                        -0.4930635,
-                                        -1.4441541
-                                      ],
-                                      "Rotate": [
-                                        0,
-                                        0,
-                                        0
-                                      ],
-                                      "Scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                      ]
-                                    },
-                                    "AddShooterDeltaMovement": false,
-                                    "ProjectileLife": 400,
-                                    "UseNacelleCamera": false,
-                                    "CrosshairZooming": "@Empty"
-                                },
-                    "Missile2":  {
-                                     "Icon":  "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_aim120.png",
-                                     "DefaultZoom":  2,
-                                     "DefaultFireMode":  "Semi",
-                                     "AvailableFireModes":  "Semi",
-                                     "Magazine":  2,
-                                     "EmptyReloadTime":  200,
-                                     "Projectile":  "dragonrise_reforge:aim120",
-                                     "Name":  "dragonrise_reforge:aim120",
-                                     "Damage":  1100,
-                                     "ExplosionDamage":  180,
-                                     "ExplosionRadius":  12,
-                                     "AddShooterDeltaMovement":  true,
-                                     "Velocity":  3.75,
-                                     "Gravity":  0.05,
-                                     "SeekWeaponInfo":  {
-                                       "SeekDirection": "ClientCamera",
-                                       "MaxGuidedRange": 48000,
-                                       "MaxTargetHeight": 32,
-                                       "SeekRange": 1536,
-                                       "SeekAngle": 20,
-                                       "SeekTime": 10,
-                                       "MinTargetSize": 0.9,
-                                       "OnlyLockEntity": true
-                                     },
-                                     "AmmoType":  [
-                                                      {
-                                                          "Ammo":  "superbwarfare:medium_anti_air_missile",
-                                                          "ShouldUnload":  false
-                                                      },
-                                                      {
-                                                        "Ammo": "superbwarfare:medium_anti_air_missile",
-                                                        "ShouldUnload": false,
-                                                        "Override": {
-                                                          "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_pl10.png",
-                                                          "DefaultZoom": 2,
-                                                          "DefaultFireMode": "Semi",
-                                                          "AvailableFireModes": "Semi",
-                                                          "Magazine": 2,
-                                                          "EmptyReloadTime": 260,
-                                                          "Projectile": "dragonrise_reforge:aim9",
-                                                          "Name": "dragonrise_reforge:aim9",
-                                                          "Damage": 260,
-                                                          "ExplosionDamage": 90,
-                                                          "ExplosionRadius": 6,
-                                                          "Velocity": 10,
-                                                          "Gravity": 0.05,
-                                                          "SeekWeaponInfo": {
-                                                            "SeekDirection": "ClientCamera",
-                                                            "SeekRange": 512,
-                                                            "SeekAngle": 20,
-                                                            "SeekTime": 5,
-                                                            "MinTargetHeight": 10,
-                                                            "MinTargetSize": 0.1,
-                                                            "OnlyLockEntity": true
-                                                          },
-                                                          "ShootPos": {
-                                                            "Transform": "Vehicle",
-                                                            "ViewDirection": "Default",
-                                                            "ShootPositionForHud": [
-                                                              0,
-                                                              1.0625,
-                                                              5.625
-                                                            ],
-                                                            "Positions": [
-                                                              [
-                                                                4.503138,
-                                                                1.5145273,
-                                                                -2.8152961
-                                                              ],
-                                                              [
-                                                                -4.4967617,
-                                                                1.5145277,
-                                                                -2.8152961
-                                                              ]
-                                                            ],
-                                                            "BoundUpWithAmmoAmount": true
-                                                          },
-                                                          "SoundInfo": {
-                                                            "Fire1P": "superbwarfare:bomb_release",
-                                                            "Fire3P": "superbwarfare:bomb_release",
-                                                            "VehicleReload3p": "minecraft:intentionally_empty",
-                                                            "VehicleReloadSoundTime": 0,
-                                                            "Change": "dragonrise_reforge:change_weapon",
-                                                            "Locking": "superbwarfare:javelin_locking",
-                                                            "Locked": "superbwarfare:javelin_locking",
-                                                            "VehicleReload": "minecraft:intentionally_empty"
-                                                          },
-                                                          "CrosshairColor": "0xFFC700",
-                                                          "Crosshair": "@VehicleCommonSeekMissile",
-                                                          "SoundRadius": 8,
-                                                          "ProjectileDummyInfo": {
-                                                            "Offset": [
-                                                              0.0031884,
-                                                              -0.4930635,
-                                                              -1.4441541
-                                                            ],
-                                                            "Rotate": [
-                                                              0,
-                                                              0,
-                                                              0
-                                                            ],
-                                                            "Scale": [
-                                                              1.0,
-                                                              1.0,
-                                                              1.0
-                                                            ]
-                                                          },
-                                                          "AddShooterDeltaMovement": false,
-                                                          "ProjectileLife": 400,
-                                                          "UseNacelleCamera": false,
-                                                          "CrosshairZooming": "@Empty"
-                                                        }
-                                                      }
-                                                  ],
-                                     "ShootPos":  {
-                                                      "Transform":  "Vehicle",
-                                                      "ShootPositionForHud":  [
-                                                                                  0,
-                                                                                  1.53,
-                                                                                  0
-                                                                              ],
-                                                      "Positions":  [[4.4999496, 1.5211328, -3.2521079], [-4.49995, 1.5211332, -3.2521079]],
-                                                      "BoundUpWithAmmoAmount":  true
-                                                  },
-                                     "SoundInfo":  {
-                                                       "Fire1P":  "superbwarfare:bomb_release",
-                                                       "Fire3P":  "superbwarfare:bomb_release",
-                                                       "VehicleReload3p":  "minecraft:intentionally_empty",
-                                                       "VehicleReloadSoundTime":  0,
-                                                       "Change":  "dragonrise_reforge:change_weapon",
-                                                       "Locking":  "superbwarfare:missile_locking",
-                                                       "Locked":  "superbwarfare:missile_locked",
-                                                       "VehicleReload": "minecraft:intentionally_empty"
-                                                   },
-                                     "Crosshair":  "@AirCraftMissile",
-                                     "CrosshairColor":  "0x66FF00",
-                                     "SoundRadius":  8,
-                                     "ProjectileLife": 3600,
-                                     "CrosshairZooming": "@AirCraftCommon",
-                                     "UseNacelleCamera": false,
-                                     "ProjectileDummyInfo": {
-                                       "Offset": [
-                                         -0.0,
-                                         -0.486458,
-                                         -1.8809659
-                                       ],
-                                       "Rotate": [
-                                         0,
-                                         0,
-                                         0
-                                       ],
-                                       "Scale": [
-                                         1.0,
-                                         1.0,
-                                         1.0
-                                       ]
-                                     }
-                                 }
-                },
-    "TurretPos":  [
-                      -0.94,
-                      0.336,
-                      0.9743
-                  ],
-    "BarrelPos":  [
-                      0,
-                      0,
-                      0
-                  ],
-    "TurretTurnSpeed":  [
-                            5,
-                            5
-                        ],
-    "TurretPitchRange":  [
-                             -90,
-                             10
-                         ],
-    "UpStep":  1.1,
-    "Mass":  20,
-    "AllowFreeCam":  true,
-    "HasDecoy":  true,
+    }
+  },
+  "Mass":  20,
+  "AllowFreeCam":  true,
+  "HasDecoy":  true,
   "SmokeDecoy": false,
-    "SendHitParticles":  false,
-    "DamageModifiers":  [
+  "SendHitParticles":  false,
+  "DamageModifiers":  [
                             "minecraft:arrow * 1.5",
                             "minecraft:trident * 1.5",
                             "minecraft:mob_attack * 2.5",
@@ -971,53 +842,41 @@
                             "@#superbwarfare:at_rocket * 3",
                             "$entity.getSourceAngle(source, 0.25) * damage * (entity.getHealth() > 0.1 ? 0.4 : 0.05)"
                         ],
-    "RotateOffsetHeight":  2.375,
-    "DestroyInfo":  {
-                        "ParticleType":  "Giant",
-                        "ExplosionDamage":  800,
-                        "ExplosionRadius":  16,
-                        "CrashPassengers":  true
-                    },
-    "VehicleIcon":  "dragonrise_reforge:textures/vehicle_icon/f16c_icon.png",
-    "ContainerIcon":  "dragonrise_reforge:textures/gui/vehicle/type/us_aircraft.png",
-    "Type":  "Airplane",
-    "EngineType":  "Aircraft",
-    "EngineInfo":  {
-                       "HasGear":  true,
-                       "EnergyCostRate":  512,
-                       "Increment":  0.5,
-                       "Decrement":  0.5,
-                       "PitchSpeed":  1.25,
-                       "YawSpeed":  1.25,
-                       "RollSpeed":  1.25,
-                       "LiftSpeed":  1.25,
-                       "SpeedRate":  1.2,
-                       "GearRotateAngle":  85,
-                       "EngineStartSound":  "dragonrise_reforge:jet_engine_start",
-                       "EngineSoundVolume":  0.8
-                   },
-    "TerrainCompat":  [
-                          [
-                              -0.243,
-                              0,
-                              4.63
-                          ],
-                          [
-                              -2.58,
-                              0,
-                              -0.74
-                          ],
-                          [
-                              2.58,
-                              0,
-                              -0.74
-                          ]
-                      ],
-    "EngineSound":  "dragonrise_reforge:jet_engine",
-    "Models":  [
-                   {
-                       "Model":  "dragonrise_reforge:models/bedrock/vehicle/f16c.geo.json",
-                       "Texture":  "dragonrise_reforge:textures/entity/f16c.png"
-                   }
-               ]
+  "DestroyInfo":  {
+    "ExplosionDamage": 800,
+    "ExplosionRadius": 16,
+    "CrashPassengers": true
+  },
+  "VehicleIcon":  "dragonrise_reforge:textures/vehicle_icon/f16c_icon.png",
+  "ContainerIcon":  "dragonrise_reforge:textures/gui/vehicle/type/us_aircraft.png",
+  "Type":  "Airplane",
+  "EngineType":  "Aircraft",
+  "EngineInfo":  {
+    "HasGear": true,
+    "EnergyCostRate": 512,
+    "Increment": 0.5,
+    "Decrement": 0.5,
+    "PitchSpeed": 1.25,
+    "YawSpeed": 1.25,
+    "RollSpeed": 1.25,
+    "LiftSpeed": 1.25,
+    "SpeedRate": 1.2,
+    "GearRotateAngle": 85,
+    "EngineStartSound": "dragonrise_reforge:jet_engine_start",
+    "EngineSoundVolume": 0.8,
+    "SeatOverlays": {
+      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
+    }
+  },
+  "EngineSound":  "dragonrise_reforge:jet_engine",
+  "Wheels": [
+    {"Side": "Right", "Index": 0, "Position": [-0.243, 0.2685, 4.63], "Radius": 0.2685, "Width": 0.08055},
+    {"Side": "Right", "Index": 1, "Position": [-2.58, 0.2685, -0.74], "Radius": 0.2685, "Width": 0.08055},
+    {"Side": "Left", "Index": 0, "Position": [2.58, 0.2685, -0.74], "Radius": 0.2685, "Width": 0.08055}
+  ],
+  "Physics": {
+    "Air": {
+      "ReferenceComFoot": [0.0, 1.51866524, 0.09375]
+    }
+  }
 }

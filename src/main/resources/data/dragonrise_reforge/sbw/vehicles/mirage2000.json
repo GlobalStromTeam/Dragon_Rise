@@ -1,24 +1,8 @@
 {
-  "Animation": "dragonrise_reforge:animations/bedrock/vehicle/mirage2000.animation.json",
   "ID": "dragonrise_reforge:mirage2000",
   "MaxHealth": 250,
   "MaxEnergy": 10000000,
   "OBB": [
-    {
-      "Part": "Collision",
-      "Position": [
-        -0.003125,
-        1.3731407,
-        0.8732524
-      ],
-      "Size": [
-        1.7459231,
-        1.4730915,
-        7.5145463
-      ],
-      "Transform": "Vehicle",
-      "Rotation": "Vehicle"
-    },
     {
       "Part": "Body",
       "Position": [
@@ -368,13 +352,7 @@
   "Seats": [
     {
       "IsEnclosed": true,
-      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
-      "Transform": "Vehicle",
-      "Position": [
-        0.0,
-        0.9625,
-        4.375
-      ],
+      "Position": "dummy_dr_seat0",
       "CanRotateHead": false,
       "Sensitivity": [
         0,
@@ -382,34 +360,15 @@
         0
       ],
       "CameraPos": {
-        "Transform": "Vehicle",
-        "Position": [
-          0.0,
-          2.5625,
-          4.375
-        ],
-        "UseFixedCameraPos": true,
-        "UseAircraftCamera": true,
-        "AircraftCameraPos": [
-          0,
-          3,
-          -14
-        ]
+        "Position": "dummy_dr_seat0_eye",
+        "HasFirstPersonFreeCamera": false,
+        "ThirdPersonPosition": "dummy_dr_seat0_third",
+        "HasThirdPersonFreeCamera": false
       },
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [
-          2.0,
-          0.0,
-          4.375
-        ],
+        "Position": "dummy_dr_seat0_exit",
         "CanEject": true,
-        "EjectPosition": [
-          0.0,
-          4.0625,
-          4.375
-        ],
-        "EjectDirection": "Up",
+        "EjectPosition": "dummy_dr_seat0_eject",
         "EjectForce": 4
       },
       "Weapons": [
@@ -448,31 +407,14 @@
       "Crosshair": "@AirCraftCommon",
       "CrosshairColor": "0x66FF00",
       "ShootPos": {
-        "Transform": "Vehicle",
         "Positions": [
-          [
-            -0.2195561,
-            1.2733502,
-            2.6501645
-          ],
-          [
-            0.2195561,
-            1.2733502,
-            2.6501645
-          ]
+          "dummy_dr_Cannon_muzzle0",
+          "dummy_dr_Cannon_muzzle1"
         ],
         "Directions": [
-          [
-            0,
-            0,
-            1
-          ]
+          "Default"
         ],
-        "ShootDirectionForHud": [
-          0,
-          0,
-          1
-        ]
+        "ShootDirectionForHud": "Default"
       }
     },
     "Pylon1": {
@@ -499,32 +441,14 @@
         "OnlyLockEntity": true
       },
       "ShootPos": {
-        "Transform": "Vehicle",
-        "ViewDirection": "Default",
         "Positions": [
-          [
-            3.4673461,
-            0.537668,
-            -4.7994822
-          ],
-          [
-            -3.4703114,
-            0.537668,
-            -4.7994822
-          ]
+          "dummy_dr_Pylon1_muzzle0",
+          "dummy_dr_Pylon1_muzzle1"
         ],
         "BoundUpWithAmmoAmount": true,
-        "ShootPositionForHud": [
-          3.4673461,
-          0.537668,
-          -4.7994822
-        ],
+        "ShootPositionForHud": "dummy_dr_Pylon1_muzzle0",
         "Directions": [
-          [
-            0,
-            0,
-            1
-          ]
+          "Default"
         ]
       },
       "SoundInfo": {
@@ -612,32 +536,14 @@
               ]
             },
             "ShootPos": {
-              "Transform": "Vehicle",
-              "ViewDirection": "Default",
               "Positions": [
-                [
-                  3.4666706,
-                  0.6367342,
-                  -4.3476664
-                ],
-                [
-                  -3.4709869,
-                  0.6367342,
-                  -4.3476664
-                ]
+                "dummy_dr_Pylon1_1_muzzle0",
+                "dummy_dr_Pylon1_1_muzzle1"
               ],
               "BoundUpWithAmmoAmount": true,
-              "ShootPositionForHud": [
-                3.4666706,
-                0.6367342,
-                -4.3476664
-              ],
+              "ShootPositionForHud": "dummy_dr_Pylon1_1_muzzle0",
               "Directions": [
-                [
-                  0,
-                  0,
-                  1
-                ]
+                "Default"
               ]
             },
             "SoundInfo": {
@@ -655,10 +561,16 @@
             "CrosshairColor": "0x66FF00",
             "SoundRadius": 8,
             "Gravity": 0.05,
-            "UseNacelleCamera": false
+            "UseNacelleCamera": false,
+            "CameraPos": {
+              "ZoomDirection": "Default"
+            }
           }
         }
-      ]
+      ],
+      "CameraPos": {
+        "ZoomDirection": "Default"
+      }
     },
     "Pylon2": {
       "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_pl12.png",
@@ -703,32 +615,14 @@
         ]
       },
       "ShootPos": {
-        "Transform": "Vehicle",
-        "ViewDirection": "Default",
         "Positions": [
-          [
-            2.4363581,
-            0.6039217,
-            -3.2681351
-          ],
-          [
-            -2.4406744,
-            0.6039217,
-            -3.2681351
-          ]
+          "dummy_dr_Pylon2_muzzle0",
+          "dummy_dr_Pylon2_muzzle1"
         ],
         "BoundUpWithAmmoAmount": true,
-        "ShootPositionForHud": [
-          2.4363581,
-          0.6039217,
-          -3.2681351
-        ],
+        "ShootPositionForHud": "dummy_dr_Pylon2_muzzle0",
         "Directions": [
-          [
-            0,
-            0,
-            1
-          ]
+          "Default"
         ]
       },
       "SoundInfo": {
@@ -779,32 +673,14 @@
               "OnlyLockEntity": true
             },
             "ShootPos": {
-              "Transform": "Vehicle",
-              "ViewDirection": "Default",
               "Positions": [
-                [
-                  2.4370336,
-                  0.5048555,
-                  -3.7199509
-                ],
-                [
-                  -2.4399989,
-                  0.5048555,
-                  -3.7199509
-                ]
+                "dummy_dr_Pylon2_1_muzzle0",
+                "dummy_dr_Pylon2_1_muzzle1"
               ],
               "BoundUpWithAmmoAmount": true,
-              "ShootPositionForHud": [
-                2.4370336,
-                0.5048555,
-                -3.7199509
-              ],
+              "ShootPositionForHud": "dummy_dr_Pylon2_1_muzzle0",
               "Directions": [
-                [
-                  0,
-                  0,
-                  1
-                ]
+                "Default"
               ]
             },
             "SoundInfo": {
@@ -840,10 +716,16 @@
             "AddShooterDeltaMovement": false,
             "ProjectileLife": 400,
             "UseNacelleCamera": false,
-            "CrosshairZooming": "@Empty"
+            "CrosshairZooming": "@Empty",
+            "CameraPos": {
+              "ZoomDirection": "Default"
+            }
           }
         }
-      ]
+      ],
+      "CameraPos": {
+        "ZoomDirection": "Default"
+      }
     },
     "Pylon3": {
       "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_pl12.png",
@@ -888,32 +770,14 @@
         ]
       },
       "ShootPos": {
-        "Transform": "Vehicle",
-        "ViewDirection": "Default",
         "Positions": [
-          [
-            0.9790613,
-            0.5796945,
-            -4.2878051
-          ],
-          [
-            -0.9833775,
-            0.5796945,
-            -4.2878051
-          ]
+          "dummy_dr_Pylon3_muzzle0",
+          "dummy_dr_Pylon3_muzzle1"
         ],
         "BoundUpWithAmmoAmount": true,
-        "ShootPositionForHud": [
-          0.9790613,
-          0.5796945,
-          -4.2878051
-        ],
+        "ShootPositionForHud": "dummy_dr_Pylon3_muzzle0",
         "Directions": [
-          [
-            0,
-            0,
-            1
-          ]
+          "Default"
         ]
       },
       "SoundInfo": {
@@ -937,28 +801,12 @@
           "Ammo": "superbwarfare:medium_anti_air_missile",
           "ShouldUnload": false
         }
-      ]
+      ],
+      "CameraPos": {
+        "ZoomDirection": "Default"
+      }
     }
   },
-  "TurretPos": [
-    0,
-    0,
-    0
-  ],
-  "BarrelPos": [
-    0,
-    0,
-    0
-  ],
-  "TurretTurnSpeed": [
-    5,
-    5
-  ],
-  "TurretPitchRange": [
-    -90,
-    90
-  ],
-  "UpStep": 1.1,
   "Mass": 20,
   "AllowFreeCam": true,
   "HasDecoy": true,
@@ -993,9 +841,7 @@
     "@#superbwarfare:at_rocket * 3",
     "$entity.getSourceAngle(source, 0.25) * damage * (entity.getHealth() > 0.1 ? 0.4 : 0.05)"
   ],
-  "RotateOffsetHeight": 1.5375,
   "DestroyInfo": {
-    "ParticleType": "Giant",
     "ExplosionDamage": 800,
     "ExplosionRadius": 16,
     "CrashPassengers": true
@@ -1015,47 +861,21 @@
     "SpeedRate": 1.2,
     "GearRotateAngle": 85,
     "EngineStartSound": "dragonrise_reforge:jet_engine_start",
-    "EngineSoundVolume": 0.8
-  },
-  "TerrainCompat": [
-    [
-      1.7427981,
-      -0.0999509,
-      -0.8417138
-    ],
-    [
-      -1.7490481,
-      -0.0999509,
-      -0.8417138
-    ],
-    [
-      -0.0,
-      -0.0732239,
-      4.4611992
-    ]
-  ],
-  "EngineSound": "dragonrise_reforge:jet_engine",
-  "Models": [
-    {
-      "Model": "dragonrise_reforge:models/bedrock/vehicle/mirage2000.geo.json",
-      "Texture": "dragonrise_reforge:textures/entity/mirage2000.png"
+    "EngineSoundVolume": 0.8,
+    "SeatOverlays": {
+      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
     }
+  },
+  "EngineSound": "dragonrise_reforge:jet_engine",
+  "MouseSensitivity": 0.25,
+  "Wheels": [
+    {"Side": "Left", "Index": 0, "Position": [1.7427981, 0.1651951, -0.8417138], "Radius": 0.265146, "Width": 0.079544},
+    {"Side": "Right", "Index": 0, "Position": [-1.7490481, 0.1651951, -0.8417138], "Radius": 0.265146, "Width": 0.079544},
+    {"Side": "Left", "Index": 1, "Position": [-0.0, 0.1919221, 4.4611992], "Radius": 0.265146, "Width": 0.079544}
   ],
-  "TurretControllerIndex": 0,
-  "PassengerWeaponStationControllerIndex": 0,
-  "PassengerWeaponStationPitchRange": [
-    -90,
-    90
-  ],
-  "PassengerWeaponStationPos": [
-    -0.7708738,
-    0.8986262,
-    3.0886456
-  ],
-  "PassengerWeaponStationBarrelPos": [
-    0,
-    0,
-    0
-  ],
-  "MouseSensitivity": 0.25
+  "Physics": {
+    "Air": {
+      "ReferenceComFoot": [-0.003125, 1.3731407, 0.8732524]
+    }
+  }
 }

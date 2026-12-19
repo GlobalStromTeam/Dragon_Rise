@@ -16,19 +16,4 @@ public class MausEntity extends SyncCameraVehicle {
     public int getTrackAnimationLength() {
         return 80;
     }
-
-    @Override
-    public float getTurretMaxHealth() {
-        return 180;
-    }
-
-    @Override
-    public float getWheelMaxHealth() {
-        return 150;
-    }
-
-    @Override
-    public float getEngineMaxHealth() {
-        return 220;
-    }
 }

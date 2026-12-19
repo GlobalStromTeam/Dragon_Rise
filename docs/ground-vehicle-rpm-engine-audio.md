@@ -1,5 +1,7 @@
 # 地面载具「发动机转速 + 音效」落地方案
 
+> 本文保留各阶段的设计记录。SBW 0.8.10 将附属的音效与换挡扩展放在 `EngineInfo.EngineAudio`。根层的旧写法会被新版数据校验拒绝。当前驾驶模式、手动倒车、逐挡参数和发动机磨损规则请看[地面载具换挡](ground-vehicle-shifting.md)。
+
 版本：2026-XX（针对 `Dragon_Rise_1201`，Forge 1.20.1 / SBW `superb-warfare-1218165:8689629` / superbwarfare-0.8.9.1-snapshot）
 
 本文只解决**地面载具（EngineType = Track / Wheel）的发动机转速表现与行驶音效**，不涉及武器开火音（那部分遵循 [vehicle-audio-standard.md](vehicle-audio-standard.md)）。
@@ -944,7 +946,7 @@ HIGH gain =      cross  × level;           // 两层之和恒等于 level
 | 类 | 职责 |
 |---|---|
 | `client/audio/VehicleAudioSpec` | 纯数据 + 纯函数：顶速换算、挡位分配、转速曲线、转速→音高。不引 MC 类型，可离线单测 |
-| `client/audio/VehicleAudioSpecLoader` | 扫 `data/<ns>/sbw/vehicles/*.json` 的 `EngineAudio` 块，覆盖默认值 |
+| `client/audio/VehicleAudioSpecLoader` | 扫 `data/<ns>/sbw/vehicles/*.json` 的 `EngineInfo.EngineAudio` 块，覆盖默认值 |
 | `client/audio/VehicleRpm` | 每 tick 状态机：读油门/车速 → 出转速、挡位、音高、音量；持 `SoundEvent` |
 | `client/audio/EngineLoopSound` | 单层循环音，只把转速换成音高播出去 |
 | `client/audio/VehicleAudioManager` | 实例预算（最近 8 辆）、发声判定、回收、诊断日志 |
@@ -1061,7 +1063,7 @@ ZTZ99A（顶速 52.02，挡宽 8.67 km/h）：
 产物：7.50 s，73 KB，mean −13.0 dB / max −0.6 dB
 ```
 
-加了轮式之后，**载具数据里的 `EngineSound` 对两种传动都不再生效**（只有在 JSON 里写 `EngineAudio.sound` 才能覆盖）。
+加了轮式之后，**载具数据里的 `EngineSound` 对两种传动都不再生效**（只有在 JSON 里写 `EngineInfo.EngineAudio.sound` 才能覆盖）。
 
 ### 11.5.1 行走层（履带滚滚 / 轮胎压地）已关闭
 
@@ -1071,7 +1073,7 @@ ZTZ99A（顶速 52.02，挡宽 8.67 km/h）：
 
 ### 11.6 载具 JSON 接口
 
-与 `EngineInfo` 同级，全部可选（不写就是该传动类型的默认值）：
+以下字段写在载具的 `EngineInfo` 对象内，全部可选。
 
 ```json
 "EngineAudio": {
@@ -1542,10 +1544,14 @@ HUD 显示 N 的这 0.6 s 里，音效这边也把转速拉回怠速（`VehicleR
 所以哪辆车是燃气轮机，就写在它自己的 JSON 里：
 
 ```json
-"EngineType": "Track",
-"EngineAudio": {
-  "sound": "dragonrise_reforge:gas_turbine_engine"
-},
+{
+  "EngineType": "Track",
+  "EngineInfo": {
+    "EngineAudio": {
+      "sound": "dragonrise_reforge:gas_turbine_engine"
+    }
+  }
+}
 ```
 
 目前写了的 6 辆：
@@ -1556,7 +1562,7 @@ HUD 显示 N 的这 0.6 s 里，音效这边也把转速拉回怠速（`VehicleR
 | `t80` / `t80b` | GTD-1000 / GTD-1250 |
 | `project640` | 计划装 GTD-1250 |
 
-`EngineAudio` 里的其它字段都可以不写：`VehicleAudioSpecLoader` 会先用该车 `EngineType` 的默认参数
+`EngineInfo.EngineAudio` 里的其他字段都可以省略。`PowertrainSpecLoader` 会先用该车 `EngineType` 的默认参数
 （Track → 1000~3000 转、6 前 1 倒、0.7~1.2 音高）打底，再用你写的那几个键覆盖，
 所以只写 `sound` 就等于"曲线不变，只换素材"。
 
@@ -1618,6 +1624,8 @@ return vehicle.getDeltaMovement().horizontalDistance() > MOVING_EPSILON;   // �
 
 
 ### 11.19 载具操作高级模式（手动换挡）
+
+> 以下为早期实现。现版手动挡可逐级切入 N 和 R，并增加了进阶模式及 `FORCE_HARDCORE` 策略，详见[地面载具换挡](ground-vehicle-shifting.md)。
 
 #### 配置
 

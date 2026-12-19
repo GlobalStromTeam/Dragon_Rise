@@ -21,19 +21,4 @@ public class WLHGZU23Entity extends SyncCameraVehicle {
     public int getTrackAnimationLength() {
         return 80;
     }
-
-    @Override
-    public float getTurretMaxHealth() {
-        return 80;
-    }
-
-    @Override
-    public float getWheelMaxHealth() {
-        return 60;
-    }
-
-    @Override
-    public float getEngineMaxHealth() {
-        return 100;
-    }
 }

@@ -31,6 +31,7 @@ public class ModTabs {
                         output.accept(ContainerBlockItem.createInstance(ModEntities.ZTZ96A.get()));
                         //中国 装甲车辆
                         output.accept(ContainerBlockItem.createInstance(ModEntities.ZBD04A.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.VN20.get()));
                         //中国 装甲车辆（ZSD-89A 两种构型）
                         output.accept(ContainerBlockItem.createInstance(ModEntities.ZSD89A.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.ZSD89A_COVERED.get()));
@@ -202,6 +203,14 @@ public class ModTabs {
 
                         //以色列 坦克
                         output.accept(ContainerBlockItem.createInstance(ModEntities.MERKAVA_MK4.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.MERKAVA_MK1.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.MERKAVA_MK2.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.MERKAVA_MK3.get()));
+                        //以色列 装甲车辆
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.EITAN.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.NAMER_30.get()));
+                        //以色列 防空
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.SPYDER_AIO.get()));
 
                         //虚构/特殊
                         output.accept(ContainerBlockItem.createInstance(ModEntities.TJGC.get()));

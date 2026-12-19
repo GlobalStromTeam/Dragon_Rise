@@ -23,16 +23,8 @@ public class EngineChangeModeMessage {
             var player = ctx.get().getSender();
             if (player == null) return;
             var vehicle = player.getVehicle();
-            if (vehicle instanceof VariableEngineVehicle vtol) {
-                // Toggle VTOL mode logic here
-                // For example, switch between "VTOL" and "FIXED" modes
-                // This is a placeholder; actual implementation depends on VTOLEntity methods
-                // String currentMode = vtol.getFlyMode();
-                // if (currentMode.equals("VTOL")) {
-                //     vtol.setFlyMode("FIXED");
-                // } else {
-                //     vtol.setFlyMode("VTOL");
-                // }
+            if (vehicle instanceof VariableEngineVehicle vtol && player.isAlive()
+                    && vtol.isAlive() && !vtol.isWreck() && vtol.getActiveDriver() == player) {
                 vtol.toggleChangeMode();
             }
         });

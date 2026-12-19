@@ -1,7 +1,7 @@
 package com.redabysslucia.dragonrise_reforge.client;
 
 import com.redabysslucia.dragonrise_reforge.config.DragonriseConfig;
-import com.redabysslucia.dragonrise_reforge.util.AdvancedDriving;
+import com.redabysslucia.dragonrise_reforge.powertrain.AdvancedDriving;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -163,12 +163,12 @@ public class DragonriseClientConfigScreen extends Screen {
             switch (clientMode()) {
                 case 2 -> drawHint(gui,
                         "进阶：手动换挡（Shift 升 / Ctrl 降），换挡更严、会拖挡熄火。",
-                        "熄火扣 50% 最大血量；超过该挡最佳换挡转速会持续掉血；覆盖原版 Ctrl 加力。");
+                        "带载熄火扣 50% 耐久，持续高转或超转也会损伤发动机。");
                 case 1 -> drawHint(gui,
                         "高级：手动换挡（Shift 升 / Ctrl 降），不磨损发动机。",
                         "开启后会覆盖原版 Ctrl 加力与 sbw_addition 的慢速模式。");
                 default -> drawHint(gui,
-                        "简单：原版 SBW 自动换挡，不做任何干预。",
+                        "简单：按车速自动换挡，上坡时自动降挡。",
                         "Ctrl 加力、Shift 慢速模式照常可用。");
             }
         }

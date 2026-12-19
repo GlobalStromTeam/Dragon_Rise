@@ -37,21 +37,15 @@ import java.util.concurrent.CompletableFuture;
  */
 public class VehicleDataCompletenessChecker implements DataProvider {
 
-    /** DefaultVehicleData 的全部序列化字段（对照 superbwarfare 源码） */
-    private static final List<String> ALL_FIELDS = List.of(
-            "MaxHealth", "RepairCooldown", "RepairAmount", "SelfHurtPercent", "SelfHurtAmount", "MaxEnergy", "OBB",
-            "Seats", "Radar", "UpStep", "TrackDistanceMultiply", "KeepChunkLoaded", "MouseSensitivity",
-            "PassengerRenderScale", "AllowFreeCam", "HasDecoy", "SmokeDecoy", "ApplyDefaultDamageModifiers",
-            "SendHitParticles", "DamageModifiers", "Mass", "TowForceFactor", "DecoyMagazineSize", "DecoyReloadTime",
-            "DestroyInfo", "SeekInfo", "VehicleContainerType", "HasUpgradeSlots", "VehicleIcon", "ContainerIcon",
-            "HUDColor", "LaserColor", "LaserScale", "Type", "EngineType", "EngineInfo", "EngineSound", "HornSound",
-            "ThirdPersonCameraPos", "HasLowHealthWarning", "ForwardTowed", "RotateOffsetHeight", "Weapons",
-            "CollisionLevel", "TurretPos", "TurretTurnSpeed", "TurretYawRange", "TurretPitchRange",
-            "TurretControllerIndex", "TurretCustomPitch", "HudType", "BarrelPos", "PassengerWeaponStationPos",
-            "PassengerWeaponStationBarrelPos", "PassengerWeaponStationTurnSpeed", "PassengerWeaponStationYawRange",
-            "PassengerWeaponStationPitchRange", "PassengerWeaponStationControllerIndex",
-            "UsePassengerCreativeAmmoBox", "Gravity", "TerrainCompat", "TerrainCompatRotateRate", "InertiaRotateRate"
-    );
+    /** 与当前 SBW 序列化器保持一致，避免提示已移除或仅供客户端使用的字段。 */
+    private static final List<String> ALL_FIELDS = vehicleFields();
+
+    private static List<String> vehicleFields() {
+        var type = com.atsuishio.superbwarfare.data.vehicle.DefaultVehicleData.Companion.serializer().getDescriptor();
+        List<String> fields = new ArrayList<>();
+        for (int i = 0; i < type.getElementsCount(); i++) fields.add(type.getElementName(i));
+        return List.copyOf(fields);
+    }
 
     /** 核心字段：只关注 EngineInfo（性能）与 Weapons（武器），其他字段不参与"缺失判定" */
     private static final List<String> CORE_FIELDS = List.of(
@@ -77,9 +71,9 @@ public class VehicleDataCompletenessChecker implements DataProvider {
               "Projectile": "superbwarfare:cannon_shell", "ShellType": "AP",
               "Magazine": 1, "EmptyReloadTime": 100, "Velocity": 20, "ProjectileLife": 50,
               "Damage": 700, "ExplosionDamage": 80, "ExplosionRadius": 4, "Spread": 0.02,
-              "DefaultZoom": 3, "Gravity": 0.03, "RecoilTime": 42, "ShootAnimationTime": 20,
+              "DefaultZoom": 3, "Gravity": 0.03,
               "AmmoType": ["superbwarfare:large_shell_ap", {"Ammo": "superbwarfare:large_shell_he", "Override": {"ShellType": "HE", "Damage": 250, "ExplosionRadius": 10}}],
-              "ShootPos": { "Transform": "Barrel", "Positions": [[0,0.13,4.7]], "Directions": ["Barrel"] },
+              "ShootPos": { "Positions": ["CannonPos1"], "Directions": ["Barrel:main"] },
               "Name": "weapon.superbwarfare.cannon_ap"
             }
             ```
@@ -91,7 +85,7 @@ public class VehicleDataCompletenessChecker implements DataProvider {
               "RPM": 1200, "Velocity": 24, "ProjectileLife": 60, "Damage": 35,
               "ExplosionDamage": 10, "ExplosionRadius": 3, "Spread": 0.5, "DefaultZoom": 2,
               "HeatPerShoot": 1.5, "NaturalCooldown": 0.5,
-              "ShootPos": { "Transform": "Vehicle", "Positions": [[0.1,1.36,5.9]], "Directions": [[0,-0.02,1]] },
+              "ShootPos": { "Positions": ["CannonPos1"] },
               "Name": "weapon.superbwarfare.30mm_gau_8_a"
             }
             ```
@@ -102,7 +96,7 @@ public class VehicleDataCompletenessChecker implements DataProvider {
               "AmmoType": "@RifleAmmo", "Projectile": "superbwarfare:projectile",
               "RPM": 600, "Damage": 9.5, "BypassesArmor": 0.3, "Velocity": 30, "Spread": 0.5,
               "DefaultZoom": 3, "HeatPerShoot": 4, "NaturalCooldown": 1,
-              "ShootPos": { "Transform": "Barrel", "Positions": [[-0.139,0.245,0.982]], "Directions": ["Barrel"] },
+              "ShootPos": { "Positions": ["MachineGunPos1"], "Directions": ["Barrel:main"] },
               "Name": "weapon.superbwarfare.7_62mm_coax"
             }
             ```
@@ -115,7 +109,7 @@ public class VehicleDataCompletenessChecker implements DataProvider {
               "AddShooterDeltaMovement": true, "Velocity": 1.05, "ProjectileLife": 3600,
               "SeekWeaponInfo": { "SeekDirection": "ClientCamera", "SeekRange": 1024, "SeekAngle": 20, "SeekTime": 10, "MaxTargetHeight": 32, "MinTargetSize": 0.9 },
               "AmmoType": ["superbwarfare:large_anti_ground_missile"],
-              "ShootPos": { "Transform": "Vehicle", "Positions": [[4.97,1.19,0]], "BoundUpWithAmmoAmount": true },
+              "ShootPos": { "Positions": ["dummy_0_1_0"], "BoundUpWithAmmoAmount": true },
               "Crosshair": "@AirCraftMissile", "Name": "weapon.superbwarfare.agm_65_missile"
             }
             ```
@@ -123,11 +117,11 @@ public class VehicleDataCompletenessChecker implements DataProvider {
             ```json
             "Rocket": {
               "AmmoType": "superbwarfare:small_rocket", "Projectile": "superbwarfare:small_rocket",
-              "DefaultFireMode": "Auto", "AvailableFireModes": "Semi",
+              "DefaultFireMode": "Auto", "AvailableFireModes": "Auto",
               "Magazine": 28, "EmptyReloadTime": 160, "RPM": 450, "Spread": 0.4,
               "Damage": 80, "ExplosionDamage": 40, "ExplosionRadius": 5,
               "Gravity": 0.001, "ProjectileLife": 60, "Velocity": 11,
-              "ShootPos": { "Transform": "Vehicle", "Positions": [[2.95,1.2,0.1]], "Directions": [[0,-0.03,1]] },
+              "ShootPos": { "Positions": ["RocketPos1"] },
               "Name": "weapon.superbwarfare.70mm_rocket"
             }
             ```
@@ -210,7 +204,7 @@ public class VehicleDataCompletenessChecker implements DataProvider {
             try {
                 String workingDir = System.getProperty("user.dir").replace("\\run-data", "").replace("/run-data", "");
                 Path dataDir = Path.of(workingDir).resolve("src/main/resources/data/dragonrise_reforge/sbw/vehicles");
-                Path modelDir = Path.of(workingDir).resolve("src/main/resources/assets/dragonrise_reforge/models/bedrock/vehicle");
+                Path assets = Path.of(workingDir).resolve("src/main/resources/assets");
                 Path reportFile = Path.of(workingDir).resolve("datagen_vehicle_report.md");
                 Path promptDir = Path.of(workingDir).resolve("datagen_ai_prompts");
 
@@ -238,7 +232,7 @@ public class VehicleDataCompletenessChecker implements DataProvider {
                     for (Path f : stream) {
                         String id = f.getFileName().toString().replace(".json", "");
                         // 前提：模型存在且含 Build 骨骼
-                        Path modelFile = modelDir.resolve(id + ".geo.json");
+                        Path modelFile = modelFile(assets, id);
                         if (!Files.exists(modelFile) || !hasBuildBone(Files.readString(modelFile))) {
                             skippedVehicles.add(id);
                             continue;
@@ -274,7 +268,7 @@ public class VehicleDataCompletenessChecker implements DataProvider {
                 report.append("生成时间：").append(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))).append("\n\n");
                 report.append("前提：仅统计**模型含 Build 骨骼**的载具（防止误报/覆盖已完成载具）；本报告只读，不修改任何数据。\n\n");
                 report.append("字段清单：superbwarfare `DefaultVehicleData` 共 ").append(ALL_FIELDS.size()).append(" 个字段，其中核心必填 ")
-                        .append(CORE_FIELDS.size()).append(" 个（MaxHealth/MaxEnergy/OBB/Seats/Weapons/Engine*/HudType/ContainerType/Icon）。\n\n");
+                        .append(CORE_FIELDS.size()).append(" 个（EngineInfo、Weapons）。\n\n");
 
                 report.append("## 一、缺少核心字段的载具（需要 AI/人工填充）\n\n");
                 if (missingByVehicle.isEmpty()) {
@@ -314,7 +308,7 @@ public class VehicleDataCompletenessChecker implements DataProvider {
                 for (Map.Entry<String, List<String>> e : missingByVehicle.entrySet()) {
                     String id = e.getKey();
                     Path vehicleJson = dataDir.resolve(id + ".json");
-                    Path modelFile = modelDir.resolve(id + ".geo.json");
+                    Path modelFile = modelFile(assets, id);
                     String prompt = buildPrompt(id, Files.readString(vehicleJson),
                             Files.exists(modelFile) ? Files.readString(modelFile) : "", e.getValue());
                     Files.writeString(promptDir.resolve(id + ".md"), prompt);
@@ -325,6 +319,32 @@ public class VehicleDataCompletenessChecker implements DataProvider {
                 throw new RuntimeException("Failed to check vehicle data completeness", e);
             }
         });
+    }
+
+    /** 读取 SBW 使用的第一档模型。兼容同名模型、共享模型和 runtime/ 下的渲染变体。 */
+    private static Path modelFile(Path assets, String id) throws java.io.IOException {
+        Path namespace = assets.resolve("dragonrise_reforge");
+        Path fallback = namespace.resolve("models/bedrock/vehicle/" + id + ".geo.json");
+        Path manifest = namespace.resolve("sbw/vehicles/" + id + ".json");
+        if (!Files.isRegularFile(manifest)) return fallback;
+        JsonObject resource = JsonParser.parseString(Files.readString(manifest)).getAsJsonObject();
+        JsonElement models = resource.has("Models") ? resource.get("Models") : resource.get("Model");
+        if (models == null) return fallback;
+        JsonObject first = null;
+        int minDistance = Integer.MAX_VALUE;
+        for (JsonElement entry : models.isJsonArray() ? models.getAsJsonArray() : List.of(models)) {
+            JsonObject model = entry.getAsJsonObject();
+            int distance = model.has("LODDistance") ? model.get("LODDistance").getAsInt() : 0;
+            if (model.has("Model") && distance < minDistance) {
+                first = model;
+                minDistance = distance;
+            }
+        }
+        if (first == null) return fallback;
+        String ref = first.get("Model").getAsString();
+        Path resolved = assets.resolve(ref.replace(':', '/')).normalize();
+        if (!resolved.startsWith(assets)) throw new IllegalArgumentException("Invalid model path " + ref);
+        return resolved;
     }
 
     /** 构建单个载具的 AI 填充提示词。 */
@@ -346,6 +366,7 @@ public class VehicleDataCompletenessChecker implements DataProvider {
         }
         sb.append("```\n\n");
 
+        sb.append("模型和动画放在 assets/dragonrise_reforge/sbw/vehicles/ 的同名清单中。引擎音频用 EngineInfo.EngineAudio。座位、相机、下车点和武器发射位置均使用实际模型骨骼名。\n\n");
         sb.append(buildTypeGuide(typeCategory)).append("\n\n");
 
         String officialRef = OFFICIAL_REFS.get(typeCategory);
@@ -369,8 +390,8 @@ public class VehicleDataCompletenessChecker implements DataProvider {
                         int obbCount = 0;
                         for (JsonElement b : geometry.getAsJsonArray("bones")) {
                             String name = b.getAsJsonObject().has("name") ? b.getAsJsonObject().get("name").getAsString() : "";
-                            if (name.matches("^(CannonPos|MachineGunPos|MissilePos).*")) weaponBones.add(name);
-                            else if (name.startsWith("SeatsPos")) seatBones.add(name);
+                            if (name.matches("^(CannonPos|MachineGunPos|MissilePos|RocketPos|BombPos|dummy_[0-9]+_).*") || name.contains("_muzzle")) weaponBones.add(name);
+                            else if (name.startsWith("SeatsPos") || name.matches("dummy_dr_.*seat[0-9]+.*")) seatBones.add(name);
                             else if (name.startsWith("TerrainCompatPos")) terrainBones.add(name);
                             if (name.toLowerCase().contains("obb")) obbCount++;
                         }
@@ -394,7 +415,7 @@ public class VehicleDataCompletenessChecker implements DataProvider {
         sb.append("- **注意**：`Weapons` 非必填——**如果该载具不应该有武器**（纯运输车/无武装车辆/模型没有 `CannonPos`/`MachineGunPos`/`MissilePos` 射击点骨骼），**省略 `Weapons` 字段**即可，不要硬填。\n");
         sb.append("- **武器键名（key）**：根据模型射击点骨骼命名（见上方模型信息），如 `CannonPos*` → `Cannon`、`MachineGunPos*` → `MachineGun`、`MissilePos*` → `Missile`；多个射击点可用 `Cannon1`/`Cannon2`。\n");
         sb.append("- **每把武器的字段结构**（superbwarfare 标准）：\n");
-        sb.append("```json\n\"<武器名>\": {\n  \"AmmoType\": \"<弹药ID>\",\n  \"Projectile\": \"<抛射物ID>\",\n  \"RPM\": 射速,\n  \"Velocity\": 初速,\n  \"Damage\": 伤害,\n  \"ExplosionDamage\": 爆炸伤害,\n  \"ExplosionRadius\": 爆炸半径,\n  \"Magazine\": 弹夹容量,\n  \"EmptyReloadTime\": 装填tick,\n  \"Spread\": 散布,\n  \"DefaultZoom\": 默认缩放,\n  \"ShootPos\": { \"Positions\": [[x,y,z]], \"Transform\": \"Vehicle\" },\n  \"SoundInfo\": {},\n  \"Name\": \"weapon.dragonrise_reforge.<名字>\"\n}\n```\n");
+        sb.append("```json\n\"<武器名>\": {\n  \"AmmoType\": \"<弹药ID>\",\n  \"Projectile\": \"<抛射物ID>\",\n  \"RPM\": 射速,\n  \"Velocity\": 初速,\n  \"Damage\": 伤害,\n  \"ExplosionDamage\": 爆炸伤害,\n  \"ExplosionRadius\": 爆炸半径,\n  \"Magazine\": 弹夹容量,\n  \"EmptyReloadTime\": 装填tick,\n  \"Spread\": 散布,\n  \"DefaultZoom\": 默认缩放,\n  \"ShootPos\": { \"Positions\": [\"<模型发射骨骼名>\"] },\n  \"SoundInfo\": {},\n  \"Name\": \"weapon.dragonrise_reforge.<名字>\"\n}\n```\n");
         sb.append("- 只给出**武器键名与字段结构**即可，弹药/抛射物 ID 可填占位或参考 superbwarfare 原版 ID（如 `superbwarfare:xxx`）。\n\n");
 
         sb.append("### 3. 武器完整配置示例（官方实测，填机枪/机炮/坦克炮/导弹/火箭参照）\n\n");
@@ -416,7 +437,7 @@ public class VehicleDataCompletenessChecker implements DataProvider {
         sb.append("  - 特别字段：`Spread` 大、`Magazine`（火箭巢管数）、`RPM` 低、`DefaultZoom`\n");
         sb.append("- **航弹（投放/自由落体）**：`superbwarfare:mk_82`/`mk_84`（美制）、`sc_50`/`sc_250`（德制）、`melon_bomb`、`bor_57`\n");
         sb.append("  - 特点：自由落体投放，`Velocity` 低、`Gravity` 有值\n");
-        sb.append("  - **特别字段（必填）**：`AddShooterDeltaMovement: true`、`ShootPos.Directions: [\"DeltaMovement\"]`、`ShootDirectionForHud: \"Bomb\"`、`ViewDirection: \"Bomb\"`、`BoundUpWithAmmoAmount`（按弹数挂载）\n");
+        sb.append("  - **特别字段（必填）**：`AddShooterDeltaMovement: true`、`ShootPos.Directions: [\"DeltaMovement\"]`、`ShootPos.ShootDirectionForHud: \"Bomb\"`、`ShootPos.BoundUpWithAmmoAmount`（按弹数挂载）\n");
         sb.append("- **制导导弹**：`superbwarfare:wire_guide_missile`（线导/TOW）、`agm_65`（小牛空地）、`fim_92_missile`（毒刺防空）、`kh_39`、`ru_3m14`/`ru_9m100`/`ru_9m336`（俄制各型）\n");
         sb.append("  - 特点：需制导/寻的，`Velocity` 中速、可 `SeekMissile`/`@Missile` 武器类型\n");
         sb.append("  - 特别字段：武器 key 用 `Missile`/`SeekMissile`/`DriverAAMissile`（防空）等、`DefaultZoom`、`Magazine`、`Spread` 小\n");
@@ -540,9 +561,10 @@ public class VehicleDataCompletenessChecker implements DataProvider {
                 g.append("- `HudType`：`@Land`\n");
                 g.append("- `EngineType`：`Track`（履带）；`EngineSound` 填音效 ID\n");
                 g.append("- `EngineInfo` 应包含：`Buoyancy`, `EnergyCostRate`, `WheelRotSpeed`, `WheelDifferential`, `TrackRotSpeed`, `TrackDifferential`, `MaxForwardSpeedRate`, `MaxBackwardSpeedRate`, `Increment`, `Decrement`, `SteeringSpeed`, `EngineSoundVolume`\n");
-                g.append("- 建议补：`TrackDistanceMultiply`（履带动画速度）、`InertiaRotateRate`（转向惯性）\n");
-                g.append("- 炮塔：`TurretPos`/`BarrelPos`（若模型有 turret/barrel 骨骼）、`TurretTurnSpeed`（如 `1.5 1.5`）、`TurretYawRange`（如 `-75 75`）、`TurretPitchRange`（如 `-9 20`）、`TurretControllerIndex`\n");
-                g.append("- 地形：`TerrainCompat`（履带接地位置数组）\n");
+                g.append("- 建议补：`TrackDistanceMultiply`（履带动画速度）\n");
+
+                g.append("- 在 `Turrets` 中按模型填写 `Id`、`YawBone`、`PitchBone`、`TurnSpeed` 和 `BarrelPitchRange`。座位用 `Turrets` 引用对应 Id。\n");
+                g.append("- 根据模型轮轴填写 `Wheels`，为动态履带补全 `Physics.Tracked` 和 `Physics.Transmission`。\n");
                 g.append("- 武器典型：`Cannon`（主炮）+ `MachineGun`/`Coax`（同轴机枪）\n");
                 g.append("- 无需字段：`PitchSpeed`/`YawSpeed`/`RollSpeed`/`LiftSpeed`/`HasGear`（那是飞行器用的）\n");
             }
@@ -551,8 +573,9 @@ public class VehicleDataCompletenessChecker implements DataProvider {
                 g.append("- `HudType`：`@Land`\n");
                 g.append("- `EngineType`：`Wheel`（轮式）；`EngineSound` 填音效 ID\n");
                 g.append("- `EngineInfo` 应包含：`Buoyancy`, `EnergyCostRate`, `WheelRotSpeed`, `WheelDifferential`, `MaxForwardSpeedRate`, `MaxBackwardSpeedRate`, `Increment`, `Decrement`, `SteeringSpeed`, `EngineSoundVolume`\n");
-                g.append("- 炮塔：`TurretPos`/`BarrelPos`（若模型有）、`TurretTurnSpeed`/`TurretYawRange`/`TurretPitchRange`\n");
-                g.append("- 地形：`TerrainCompat`\n");
+
+                g.append("- 在 `Turrets` 中按模型填写 `Id`、`YawBone`、`PitchBone`、`TurnSpeed` 和 `BarrelPitchRange`。座位用 `Turrets` 引用对应 Id。\n");
+                g.append("- 在 `Wheels` 填写轮心位置、半径和半宽，每侧至少两个支撑轮。挡位配置放在 `Physics.Transmission`。\n");
                 g.append("- 武器典型：`Cannon`/`MachineGun`/`Missile`（按模型射击点骨骼）\n");
                 g.append("- 无需字段：飞行器的 `PitchSpeed`/`YawSpeed`/`RollSpeed`/`LiftSpeed`/`HasGear`\n");
             }
@@ -561,24 +584,24 @@ public class VehicleDataCompletenessChecker implements DataProvider {
                 g.append("- `HudType`：`@Aircraft`\n");
                 g.append("- `EngineType`：`Aircraft`；`EngineSound` 填喷气/螺旋桨音效\n");
                 g.append("- `EngineInfo` 应包含：`HasGear`, `EnergyCostRate`, `Increment`, `Decrement`, `PitchSpeed`, `YawSpeed`, `RollSpeed`, `LiftSpeed`, `SpeedRate`, `GearRotateAngle`, `EngineStartSound`, `EngineSoundVolume`\n");
-                g.append("- 建议补：`HasDecoy: true`（诱饵/热焰弹）、`ThirdPersonCameraPos`、`RotateOffsetHeight`\n");
+                g.append("- 建议补：`HasDecoy: true`（诱饵/热焰弹）、`Seats[].ThirdPersonCameraPos`\n");
                 g.append("- 武器典型：`Cannon`（机炮）+ `Missile`（空空/空地）+ `Rocket` + `Bomb`（按模型 `CannonPos`/`MissilePos` 骨骼）\n");
-                g.append("- 无需字段：陆地车的 `TerrainCompat` 可不填；`TrackDistanceMultiply` 不需要\n");
+                g.append("- 在 `Wheels` 中填写起落架轮心，轮心高度为接地点高度加轮胎半径。\n");
             }
             case "HELI" -> {
                 g.append("- `MaxHealth`：**100-300**（飞行器）\n");
                 g.append("- `HudType`：`@Helicopter`\n");
                 g.append("- `EngineType`：`Helicopter`；`EngineSound` 填旋翼音效\n");
                 g.append("- `EngineInfo` 应包含：`EnergyCostRate`, `Increment`, `Decrement`, `PitchSpeed`, `YawSpeed`, `RollSpeed`, `LiftSpeed`, `Speed`, `EngineStartSound`, `EngineSoundVolume`\n");
-                g.append("- 建议补：`HasDecoy: true`、`ThirdPersonCameraPos`、`RotateOffsetHeight`\n");
+                g.append("- 建议补：`HasDecoy: true`、`Seats[].ThirdPersonCameraPos`\n");
                 g.append("- 武器典型：`Cannon`（机炮，可旋转）+ `Rocket` + `Missile`（含 `@Missile` 等，按模型骨骼）\n");
-                g.append("- 无需字段：`HasGear`/`SpeedRate`（固定翼特有）、`TrackDistanceMultiply`\n");
+                g.append("- 在 `Wheels` 填写起落架或滑橇的支撑位置，轮心高度为接地点高度加半径。\n");
             }
             case "SHIP" -> {
                 g.append("- `HudType`：`@Boat`（如无则 `@Land`）\n");
                 g.append("- `EngineType`：`Boat`；`EngineSound` 填引擎音效\n");
                 g.append("- `EngineInfo` 应包含浮力相关：`Buoyancy`, `EnergyCostRate`, `Increment`, `Decrement`, `SteeringSpeed`, `EngineSoundVolume` 等\n");
-                g.append("- 建议补：`waterMask` 水面遮罩；`TerrainCompat` 可省略\n");
+                g.append("- 建议补：`waterMask` 水面遮罩\n");
             }
             case "AIRSHIP" -> {
                 g.append("- `MaxHealth`：**100-300**（飞行器）\n");
@@ -587,21 +610,21 @@ public class VehicleDataCompletenessChecker implements DataProvider {
                 g.append("- `EngineType`：`AirShip`；`EngineSound` 填飞艇引擎音效\n");
                 g.append("- `EngineInfo` 应包含（kirov 原版键）：`Buoyancy`, `EnergyCostRate`, `MaxForwardSpeedRate`, `MaxBackwardSpeedRate`, `MaxUpSpeedRate`, `MaxDownSpeedRate`, `Increment`, `Decrement`, `SteeringSpeed`, `EngineSoundVolume`, `FloatHeight`, `SprintMultiply`\n");
                 g.append("- 特有字段：`FloatHeight`（悬浮高度，kirov 为 3.5）、`Buoyancy`（浮力，kirov 为 0.1）、`MaxUpSpeedRate`/`MaxDownSpeedRate`（垂直爬升/下降速度）\n");
-                g.append("- 建议补：`HasDecoy: true`、`ThirdPersonCameraPos`（如 `[0, 11, 44]`）、`RotateOffsetHeight`、`VehicleContainerType: Huge`\n");
-                g.append("- 武器典型：`Bomb`（航弹投放——`AddShooterDeltaMovement: true`、`ShootPos.Directions: [\"DeltaMovement\"]`、`ShootDirectionForHud: \"Bomb\"`、`Velocity: 1.0`），也可带 `Missile`\n");
-                g.append("- 无需字段：陆地车的 `TerrainCompat`、`TrackDistanceMultiply` 不需要\n");
+                g.append("- 建议补：`HasDecoy: true`、`Seats[].ThirdPersonCameraPos`（如 `[0, 11, 44]`）、`VehicleContainerType: Huge`\n");
+                g.append("- 武器典型：`Bomb`（航弹投放——`AddShooterDeltaMovement: true`、`ShootPos.Directions: [\"DeltaMovement\"]`、`ShootPos.ShootDirectionForHud: \"Bomb\"`、`Velocity: 1.0`），也可带 `Missile`\n");
+                g.append("- 飞艇无需地面传动或履带参数。\n");
             }
             default -> {
                 g.append("- 陆地载具默认：`HudType: @Land`，`EngineType` 按模型（`Track`/`Wheel`）\n");
                 g.append("- `EngineInfo` 参考：`EnergyCostRate`, `MaxForwardSpeedRate`, `MaxBackwardSpeedRate`, `Increment`, `Decrement`, `SteeringSpeed`, `EngineSoundVolume`（履带再加 `TrackRotSpeed`/`TrackDifferential`，轮式加 `WheelRotSpeed`/`WheelDifferential`）\n");
-                g.append("- 有炮塔补 `TurretPos`/`BarrelPos`/`TurretTurnSpeed`/`TurretYawRange`/`TurretPitchRange`\n");
+
+                g.append("- 在 `Turrets` 中按模型填写 `Id`、`YawBone`、`PitchBone`、`TurnSpeed` 和 `BarrelPitchRange`。座位用 `Turrets` 引用对应 Id。\n");
             }
         }
         g.append("\n## 速度参考（所有载具统一）\n\n");
         g.append("- `MaxEnergy`：**默认 100000**（所有载具）\n");
         g.append("- `Increment`/`Decrement`：前进/倒车**加速度**，**建议统一填 `0.01`**\n");
-        g.append("- `MaxForwardSpeedRate`（最大前进速度）：填 `1` 时最快 80 km/h → 每 `0.01` = 0.8 km/h。按目标速度换算：目标km/h ÷ 0.8 × 0.01（例：60 km/h → 60 ÷ 0.8 × 0.01 = 0.75；40 km/h → 0.5）\n");
-        g.append("- `MaxBackwardSpeedRate`（最大倒车速度）：填 `1` 时最快 64 km/h → 每 `0.01` = 0.64 km/h。按目标速度换算：目标km/h ÷ 0.64 × 0.01（例：32 km/h → 32 ÷ 0.64 × 0.01 = 0.5；16 km/h → 0.25）\n");
+        g.append("- 轮式和履带载具在 `Physics.Transmission` 中用 `MaxForwardSpeedMps` 和 `MaxReverseSpeedMps` 指定前进和倒车极速，单位为米每秒（km/h ÷ 3.6）。\n");
         g.append("\n## HudType 可选值（供选择）\n\n");
         g.append("- `@Land`：陆地载具（坦克/装甲车/汽车）\n");
         g.append("- `@Aircraft`：固定翼飞行器\n");

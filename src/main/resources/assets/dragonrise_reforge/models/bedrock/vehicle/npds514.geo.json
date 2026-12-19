@@ -4493,7 +4493,11 @@
 					"cubes": [
 						{"origin": [-48, 0, -48], "size": [96, 0.01, 96], "uv": [0, 0]}
 					]
-				}
+				},
+				{"name": "dummy_dr_seat0", "pivot": [0, 0, 0]},
+				{"name": "dummy_dr_seat0_eye", "parent": "turret", "pivot": [0.97496, 51.52345, 2.32829]},
+				{"name": "dummy_dr_Main_muzzle0", "parent": "barrel", "pivot": [-13.09424, 35.055384, -94.895184]},
+				{"name": "dummy_dr_Main_muzzle1", "parent": "barrel", "pivot": [13.247168, 35.055384, -94.895184]}
 			]
 		}
 	]

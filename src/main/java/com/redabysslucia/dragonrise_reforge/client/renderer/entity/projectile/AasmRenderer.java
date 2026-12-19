@@ -5,5 +5,5 @@ import com.redabysslucia.dragonrise_reforge.entities.projectile.AasmEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 
 public class AasmRenderer extends BasicProjectileRenderer<AasmEntity> {
-    public AasmRenderer(EntityRendererProvider.Context context) { super(context); }
+    public AasmRenderer(EntityRendererProvider.Context context) { super(context, 1f); }
 }

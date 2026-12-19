@@ -22,7 +22,7 @@ public class SilverhandMkIvRenderer extends AnimatedTrackedVehicleRenderer<Silve
         var yaw = instance.getBone("passengerWeaponStationYaw");
         if (yaw != null) {
             yaw.rotation.rotationY(Mth.lerp(partialTicks,
-                    entity.getGunYRotO(), entity.getGunYRot()) * Mth.DEG_TO_RAD);
+                    entity.getTurretYawO(1), entity.getTurretYaw(1)) * Mth.DEG_TO_RAD);
         }
     }
 }

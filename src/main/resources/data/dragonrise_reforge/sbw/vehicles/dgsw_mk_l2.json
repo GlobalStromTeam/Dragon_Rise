@@ -1,5 +1,4 @@
 {
-  "Animation": "dragonrise_reforge:animations/bedrock/vehicle/dgsw_mk_l2.animation.json",
   "ID": "dragonrise_reforge:dgsw_mk_l2",
   "MaxHealth": 60,
   "MaxEnergy": 20000,
@@ -13,47 +12,21 @@
     "MouseToBarrel": 0.5,
     "LockBodyPitch": true,
     "CameraFollowBarrel": true,
-    "ThirdPersonHud": true
+    "ThirdPersonHud": true,
+    "SeatOverlays": {
+      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
+    }
   },
-  "Type": "Drone",
+  "Type": "RC",
   "HudType": "@Aircraft",
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/dgsw_mk_l2_icon.png",
   "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/cn_aircraft.png",
-  "ThirdPersonCameraPos": [
-    0,
-    1.2,
-    3
-  ],
   "UsePassengerCreativeAmmoBox": true,
-  "BarrelPos": [
-    0.0189,
-    0.9685,
-    0.7247
-  ],
-  "TurretPitchRange": [
-    -60,
-    0
-  ],
-  "TurretTurnSpeed": [
-    6,
-    12
-  ],
-  "TurretYawRange": [
-    0,
-    0
-  ],
-  "TurretControllerIndex": 0,
   "Seats": [
     {
       "IsEnclosed": true,
       "HidePassenger": true,
-      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
-      "Transform": "Vehicle",
-      "Position": [
-        0,
-        0.97,
-        0.3
-      ],
+      "Position": "dummy_dr_seat0",
       "CanRotateHead": false,
       "Sensitivity": [
         0,
@@ -61,32 +34,23 @@
         0
       ],
       "CameraPos": {
-        "Transform": "Barrel",
-        "Position": [
-          0,
-          0.02,
-          0.88
-        ],
-        "UseFixedCameraPos": true,
-        "UseAircraftCamera": true,
-        "AircraftCameraPos": [
-          0,
-          2.75,
-          -14
-        ]
+        "Position": "dummy_dr_seat0_eye",
+        "HasFirstPersonFreeCamera": false,
+        "ThirdPersonPosition": "dummy_dr_seat0_third",
+        "HasThirdPersonFreeCamera": false
       },
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [
-          0,
-          0.9,
-          0
-        ],
+        "Position": "dummy_dr_seat0_exit",
         "CanEject": false
       },
       "Weapons": [
         "Cannon",
         "Grenade"
+      ],
+      "ThirdPersonCameraPos": [
+        0,
+        1.2,
+        3
       ]
     }
   ],
@@ -103,9 +67,7 @@
       "ExplosionRadius": 16,
       "HeatPerShoot": 4,
       "NaturalCooldown": 1,
-      "RecoilTime": 31,
       "RecoilForce": 0.62,
-      "ShootAnimationTime": 3,
       "Spread": 1,
       "ProjectileLife": 40,
       "Crosshair": "@AirCraftCommon",
@@ -124,18 +86,13 @@
         "superbwarfare:small_shell_ap"
       ],
       "ShootPos": {
-        "Transform": "Barrel",
         "Positions": [
-          [
-            0,
-            -1.14,
-            2.3631
-          ]
+          "dummy_dr_Cannon_muzzle0"
         ],
         "Directions": [
-          "Barrel"
+          "Barrel:main"
         ],
-        "ShootDirectionForHud": "Barrel"
+        "ShootDirectionForHud": "Barrel:main"
       }
     },
     "Grenade": {
@@ -153,9 +110,7 @@
       "ExplosionRadius": 5,
       "HeatPerShoot": 6,
       "NaturalCooldown": 1,
-      "RecoilTime": 31,
       "RecoilForce": 1.62,
-      "ShootAnimationTime": 3,
       "Spread": 1.2,
       "Crosshair": "@VehicleCommonGun",
       "CrosshairColor": "0xFFC700",
@@ -171,35 +126,17 @@
       "AmmoType": "superbwarfare:grenade_40mm",
       "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/grenade.png",
       "ShootPos": {
-        "Transform": "Barrel",
         "Positions": [
-          [
-            0,
-            -1.14,
-            2.3631
-          ]
+          "dummy_dr_Cannon_muzzle0"
         ],
         "Directions": [
-          "Barrel"
+          "Barrel:main"
         ],
-        "ShootDirectionForHud": "Barrel"
+        "ShootDirectionForHud": "Barrel:main"
       }
     }
   },
   "OBB": [
-    {
-      "Part": "Collision",
-      "Size": [
-        1.4187,
-        0.9685,
-        1.989
-      ],
-      "Position": [
-        0,
-        0.9685,
-        0.472
-      ]
-    },
     {
       "Size": [
         1.4594,
@@ -275,14 +212,24 @@
       ]
     }
   ],
-  "Model": {
-    "Model": "dragonrise_reforge:models/bedrock/vehicle/dgsw_mk_l2.geo.json",
-    "Texture": "dragonrise_reforge:textures/entity/dgsw_mk_l2.png"
-  },
-  "Models": [
+  "EngineType": "Drone",
+  "Turrets": [
     {
-      "Model": "dragonrise_reforge:models/bedrock/vehicle/dgsw_mk_l2.geo.json",
-      "Texture": "dragonrise_reforge:textures/entity/dgsw_mk_l2.png"
+      "Id": "main",
+      "YawBone": "dummy_dr_main_yaw",
+      "PitchBone": "barrel",
+      "TurnSpeed": [
+        6,
+        12
+      ],
+      "BarrelPitchRange": [
+        -60,
+        0
+      ],
+      "TurretYawRange": [
+        0,
+        0
+      ]
     }
   ]
 }

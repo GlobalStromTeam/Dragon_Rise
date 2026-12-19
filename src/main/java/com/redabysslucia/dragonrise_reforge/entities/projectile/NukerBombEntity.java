@@ -323,9 +323,10 @@ public class NukerBombEntity extends DestroyableProjectile implements GeoEntity 
         // ============== MW REMASTERED STYLE NUKE ==============
         
         // EPIC SOUNDS - very loud and far
-        SoundTool.playDistantSound(level, ModSounds.HUGE_EXPLOSION_CLOSE.get(), new Vec3(x, y, z), 32, 1, null);
-        SoundTool.playDistantSound(level, ModSounds.HUGE_EXPLOSION_FAR.get(), new Vec3(x, y, z), 96, 1, null);
-        SoundTool.playDistantSound(level, ModSounds.HUGE_EXPLOSION_VERY_FAR.get(), new Vec3(x, y, z), 600, 1, null);
+        Vec3 origin = new Vec3(x, y, z);
+        SoundTool.playDistantSound(level, ModSounds.HUGE_EXPLOSION_CLOSE.get(), origin, 32f, 1f, null, null);
+        SoundTool.playDistantSound(level, ModSounds.HUGE_EXPLOSION_FAR.get(), origin, 96f, 1f, null, null);
+        SoundTool.playDistantSound(level, ModSounds.HUGE_EXPLOSION_VERY_FAR.get(), origin, 600f, 1f, null, null);
 
         // MASSIVE SCREEN SHAKE - very long duration like MW
         ShakeClientMessage.sendToNearbyPlayers(level, x, y, z, 1500, 100, 80);

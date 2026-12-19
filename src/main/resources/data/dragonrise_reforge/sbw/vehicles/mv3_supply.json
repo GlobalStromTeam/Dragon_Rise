@@ -1,6 +1,5 @@
 {
   "ID": "dragonrise_reforge:mv3_supply",
-  "TurretControllerIndex": 20,
   "OBB": [
     {
       "Size": [0.098,0.481,2.07],
@@ -61,11 +60,6 @@
       "Position": [0.016,2.57,-1.648]
     },
     {
-      "Size": [1.223,0.95,3.695],
-      "Position": [0.0,0.883,0.04],
-      "Part": "Collision"
-    },
-    {
       "Size": [0.225,0.58,0.547],
       "Position": [-1.014,0.586,2.353],
       "Part": "WheelLeft"
@@ -100,63 +94,49 @@
     {
       "IsEnclosed": false,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [0.659,0.935,1.542]
+      "Position": "dummy_dr_seat0"
     },
     {
       "IsEnclosed": false,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [-0.659,0.935,1.542]
+      "Position": "dummy_dr_seat1"
     },
     {
       "IsEnclosed": false,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [-0.659,0.935,0.73]
+      "Position": "dummy_dr_seat2"
     },
     {
       "IsEnclosed": false,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [0.659,0.935,0.73]
+      "Position": "dummy_dr_seat3"
     },
     {
       "IsEnclosed": false,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [0.0,0.935,0.73]
+      "Position": "dummy_dr_seat4"
     },
     {
       "IsEnclosed": false,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [-0.847,1.123,-2.958],
-      "Orientation": 90.0
+      "Position": "dummy_dr_seat5"
     },
     {
       "IsEnclosed": false,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [-0.847,1.123,-3.833],
-      "Orientation": 90.0
+      "Position": "dummy_dr_seat6"
     },
     {
       "IsEnclosed": false,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [0.847,1.123,-2.958],
-      "Orientation": -90.0
+      "Position": "dummy_dr_seat7"
     },
     {
       "IsEnclosed": false,
       "BanHand": true,
-      "Transform": "Vehicle",
-      "Position": [0.847,1.123,-3.833],
-      "Orientation": -90.0
+      "Position": "dummy_dr_seat8"
     }
   ],
-  "UpStep": 1.5,
   "MaxHealth": 250,
   "MaxEnergy": 100000,
   "HudType": "@Land",
@@ -202,22 +182,23 @@
     "@superbwarfare:hand_grenade * 1.25",
     "@superbwarfare:mortar_shell * 1"
   ],
-  "TerrainCompat": [
-    [1.031,0.038,2.359],
-    [-1.044,0.038,-2.984],
-    [-1.044,0.038,2.359],
-    [1.031,0.038,-2.922],
-    [-1.044,0.038,-1.547],
-    [1.031,0.038,-1.484]
+  "Wheels": [
+    {"Side": "Left", "Index": 0, "Name": "wheelL0Turn", "Position": [0.994499, 0.59375, 2.359375], "Radius": 0.59375, "Width": 0.2375},
+    {"Side": "Left", "Index": 1, "Name": "wheelL2", "Position": [0.994499, 0.59375, -1.515625], "Radius": 0.59375, "Width": 0.2375},
+    {"Side": "Left", "Index": 2, "Name": "wheelL3", "Position": [0.994499, 0.59375, -2.953125], "Radius": 0.59375, "Width": 0.2375},
+    {"Side": "Right", "Index": 0, "Name": "wheelR0Turn", "Position": [-0.994499, 0.59375, 2.359375], "Radius": 0.59375, "Width": 0.2375},
+    {"Side": "Right", "Index": 1, "Name": "wheelR2", "Position": [-0.994499, 0.59375, -1.515625], "Radius": 0.59375, "Width": 0.2375},
+    {"Side": "Right", "Index": 2, "Name": "wheelR3", "Position": [-0.994499, 0.59375, -2.953125], "Radius": 0.59375, "Width": 0.2375}
   ],
-  "Model": {
-    "Model": "dragonrise_reforge:models/bedrock/vehicle/mv3_supply.geo.json",
-    "Texture": "dragonrise_reforge:textures/entity/mv3_supply.png"
-  },
-  "Models": [
-    {
-      "Model": "dragonrise_reforge:models/bedrock/vehicle/mv3_supply.geo.json",
-      "Texture": "dragonrise_reforge:textures/entity/mv3_supply.png"
+  "Physics": {
+    "Transmission": {
+      "DriveKind": "Wheeled",
+      "IdleRpm": 800,
+      "RedlineRpm": 7000,
+      "ForwardGears": [5.0, 2.5, 1.666667, 1.25, 1.0],
+      "ReverseGears": [2.7],
+      "MaxForwardSpeedMps": 27.0,
+      "MaxReverseSpeedMps": 10.0
     }
-  ]
+  }
 }

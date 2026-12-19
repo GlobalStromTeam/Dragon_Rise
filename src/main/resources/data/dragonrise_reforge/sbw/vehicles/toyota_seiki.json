@@ -1,8 +1,8 @@
 {
-    "ID":  "dragonrise_reforge:toyota_seiki",
-    "MaxHealth":  150,
-    "MaxEnergy":  5000000,
-    "OBB":  [
+  "ID":  "dragonrise_reforge:toyota_seiki",
+  "MaxHealth":  150,
+  "MaxEnergy":  5000000,
+  "OBB":  [
                 {
                     "Size":  [
                                  1.375,
@@ -26,94 +26,81 @@
                                      1.53125,
                                      0.375
                                  ]
-                },
-                {
-                  "Part": "Collision",
-                  "Size": [
-                    1.375,
-                    0.945312,
-                    3.65625
-                  ],
-                  "Position": [
-                    0.0,
-                    0.929688,
-                    0.65625
-                  ]
                 }
             ],
-    "Seats":  [
-                  {
-                      "IsEnclosed":  false,
-                      "BanHand":  true,
-                      "Transform":  "Vehicle",
-                      "Position":  [
-                                       0.54,
-                                       0.0,
-                                       0.92
-                                   ],
-                      "MinPitch":  -60,
-                      "MaxPitch":  60,
-                      "MinYaw":  -95,
-                      "MaxYaw":  95
-                  },
-                  {
-                      "IsEnclosed":  false,
-                      "Transform":  "Vehicle",
-                      "Position":  [
-                                       -0.54,
-                                       0.0,
-                                       0.92
-                                   ],
-                      "MinPitch":  -60,
-                      "MaxPitch":  60,
-                      "MinYaw":  -95,
-                      "MaxYaw":  95
-                  },
-                  {
-                      "IsEnclosed":  false,
-                      "Transform":  "Vehicle",
-                      "Position":  [
-                                       0.54,
-                                       0.0,
-                                       -0.5
-                                   ],
-                      "CanRotateBody":  true,
-                      "MinPitch":  -5,
-                      "MaxPitch":  45,
-                      "MinYaw":  -30,
-                      "MaxYaw":  30
-                  },
-                  {
-                      "IsEnclosed":  false,
-                      "Transform":  "Vehicle",
-                      "Position":  [
-                                       -0.54,
-                                       0.0,
-                                       -0.5
-                                   ],
-                      "CanRotateBody":  true,
-                      "MinPitch":  -5,
-                      "MaxPitch":  45,
-                      "MinYaw":  -30,
-                      "MaxYaw":  30
-                  },
-                  {
-                      "IsEnclosed":  false,
-                      "Transform":  "Vehicle",
-                      "Position":  [
-                                       0,
-                                       0.0,
-                                       -0.5
-                                   ],
-                      "CanRotateBody":  true,
-                      "MinPitch":  -5,
-                      "MaxPitch":  45,
-                      "MinYaw":  -30,
-                      "MaxYaw":  30
-                  }
-              ],
-    "EngineType":  "Wheel",
-    "EngineInfo":  {
+  "Seats":  [
+    {
+      "IsEnclosed": false,
+      "BanHand": true,
+      "Position": "dummy_dr_seat0",
+      "MinPitch": -60,
+      "MaxPitch": 60,
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "ThirdPersonCameraPos": [
+        0,
+        1,
+        5
+      ]
+    },
+    {
+      "IsEnclosed": false,
+      "Position": "dummy_dr_seat1",
+      "MinPitch": -60,
+      "MaxPitch": 60,
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "ThirdPersonCameraPos": [
+        0,
+        1,
+        5
+      ]
+    },
+    {
+      "IsEnclosed": false,
+      "Position": "dummy_dr_seat2",
+      "CanRotateBody": true,
+      "MinPitch": -5,
+      "MaxPitch": 45,
+      "MinYaw": -30,
+      "MaxYaw": 30,
+      "ThirdPersonCameraPos": [
+        0,
+        1,
+        5
+      ]
+    },
+    {
+      "IsEnclosed": false,
+      "Position": "dummy_dr_seat3",
+      "CanRotateBody": true,
+      "MinPitch": -5,
+      "MaxPitch": 45,
+      "MinYaw": -30,
+      "MaxYaw": 30,
+      "ThirdPersonCameraPos": [
+        0,
+        1,
+        5
+      ]
+    },
+    {
+      "IsEnclosed": false,
+      "Position": "dummy_dr_seat4",
+      "CanRotateBody": true,
+      "MinPitch": -5,
+      "MaxPitch": 45,
+      "MinYaw": -30,
+      "MaxYaw": 30,
+      "ThirdPersonCameraPos": [
+        0,
+        1,
+        5
+      ]
+    }
+  ],
+  "EngineType":  "Wheel",
+  "EngineInfo":  {
                        "Buoyancy":  0,
                        "EnergyCostRate":  64,
                        "WheelRotSpeed":  1.25,
@@ -125,10 +112,8 @@
                        "SteeringSpeed":  0.12,
                        "EngineSoundVolume":  0.6
                    },
-    "UpStep":  1.5,
-    "Mass":  114514,
-    "RotateOffsetHeight":  0.5,
-    "DamageModifiers":  [
+  "Mass":  114514,
+  "DamageModifiers":  [
                             "minecraft:arrow * 0.2",
                             "minecraft:trident * 0.4",
                             "minecraft:mob_attack * 0.4",
@@ -155,49 +140,31 @@
                             "All * 0.01",
                             "$entity.getSourceAngle(source, 0.05) * damage"
                         ],
-    "VehicleContainerType":  "Huge",
-    "DestroyInfo":  {
-                        "ParticleType":  "Huge",
-                        "ExplosionDamage":  40,
-                        "ExplosionRadius":  5
-                    },
-    "ThirdPersonCameraPos":  [
-                                 0,
-                                 1,
-                                 5
-                             ],
-    "VehicleIcon":  "dragonrise_reforge:textures/vehicle_icon/toyota_seiki_icon.png",
-    "ContainerIcon":  "superbwarfare:textures/gui/vehicle/type/civilian.png",
-    "Type":  "Car",
-    "EngineSound":  "superbwarfare:lav_150_engine",
-    "HornSound":  "superbwarfare:truck_horn",
-    "TerrainCompat":  [
-                          [
-                              1.1875,
-                              0,
-                              3.1875
-                          ],
-                          [
-                              -1.1875,
-                              0,
-                              3.1875
-                          ],
-                          [
-                              1.1875,
-                              0,
-                              -1.0625
-                          ],
-                          [
-                              -1.1875,
-                              0,
-                              -1.0625
-                          ]
-                      ],
-    "InertiaRotateRate":  0.9,
-    "Models":  [
-                   {
-                       "Model":  "dragonrise_reforge:models/bedrock/vehicle/toyota_seiki.geo.json",
-                       "Texture":  "dragonrise_reforge:textures/entity/toyota_seiki.png"
-                   }
-               ]
+  "VehicleContainerType":  "Huge",
+  "DestroyInfo":  {
+    "ExplosionDamage": 40,
+    "ExplosionRadius": 5
+  },
+  "VehicleIcon":  "dragonrise_reforge:textures/vehicle_icon/toyota_seiki_icon.png",
+  "ContainerIcon":  "superbwarfare:textures/gui/vehicle/type/civilian.png",
+  "Type":  "Car",
+  "EngineSound":  "superbwarfare:lav_150_engine",
+  "HornSound":  "superbwarfare:truck_horn",
+  "Wheels": [
+    {"Side": "Left", "Index": 0, "Name": "wheelL0Turn", "Position": [1.383594, 0.415625, 3.175781], "Radius": 0.415625, "Width": 0.14375},
+    {"Side": "Left", "Index": 1, "Name": "wheelL1", "Position": [1.383594, 0.415625, -1.136719], "Radius": 0.415625, "Width": 0.14375},
+    {"Side": "Right", "Index": 0, "Name": "wheelR0Turn", "Position": [-1.383594, 0.415625, 3.175781], "Radius": 0.415625, "Width": 0.14375},
+    {"Side": "Right", "Index": 1, "Name": "wheelR1", "Position": [-1.383594, 0.415625, -1.136719], "Radius": 0.415625, "Width": 0.14375}
+  ],
+  "Physics": {
+    "Transmission": {
+      "DriveKind": "Wheeled",
+      "IdleRpm": 800,
+      "RedlineRpm": 7000,
+      "ForwardGears": [5.0, 2.5, 1.666667, 1.25, 1.0],
+      "ReverseGears": [1.4],
+      "MaxForwardSpeedMps": 19.6,
+      "MaxReverseSpeedMps": 14.0
+    }
+  }
 }

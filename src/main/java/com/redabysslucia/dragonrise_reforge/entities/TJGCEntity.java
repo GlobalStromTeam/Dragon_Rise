@@ -88,7 +88,7 @@ public class TJGCEntity extends VariableEngineVehicle {
 
     public void hitBlock(Vec3 pos, GunData gunData, Entity shooter) {
         if (level() instanceof ServerLevel serverLevel) {
-            if (gunData.compute().getExplosionRadius() > 0) {
+            if (gunData.getDefault().getExplosionRadius() > 0) {
                 findNearEntity(pos, gunData, shooter);
                 sendParticle(serverLevel, ParticleTypes.END_ROD, pos.x, pos.y, pos.z, 24, 0, 0, 0, 0.2, true);
                 sendParticle(serverLevel, ParticleTypes.LAVA, pos.x, pos.y, pos.z, 8, 0, 0, 0, 0.4, true);
@@ -101,7 +101,7 @@ public class TJGCEntity extends VariableEngineVehicle {
 
     public void hitEntity(Vec3 pos, GunData gunData, Entity shooter) {
         if (this.level() instanceof ServerLevel serverLevel) {
-            if (gunData.compute().getExplosionRadius() > 0) {
+            if (gunData.getDefault().getExplosionRadius() > 0) {
                 findNearEntity(pos, gunData, shooter);
                 sendParticle(serverLevel, ParticleTypes.END_ROD, pos.x, pos.y, pos.z, 24, 0, 0, 0, 0.2, true);
                 sendParticle(serverLevel, ParticleTypes.LAVA, pos.x, pos.y, pos.z, 8, 0, 0, 0, 0.4, true);
@@ -113,8 +113,8 @@ public class TJGCEntity extends VariableEngineVehicle {
     }
 
     public void findNearEntity(Vec3 vec, GunData gunData, Entity shooter) {
-        double aoeDamage = gunData.compute().getExplosionDamage();
-        double range = gunData.compute().getExplosionRadius();
+        double aoeDamage = gunData.getDefault().getExplosionDamage();
+        double range = gunData.getDefault().getExplosionRadius();
 
         if (level() instanceof ServerLevel serverLevel) {
             List<Entity> entities = new SeekTool.Builder(this)
@@ -151,20 +151,12 @@ public class TJGCEntity extends VariableEngineVehicle {
     }
 
 
-    @Override
-    public float getWheelMaxHealth() {
-        return 100;
-    }
 
-    @Override
-    public float getEngineMaxHealth() {
-        return 150;
-    }
 
     @OnlyIn(Dist.CLIENT)
     @Override
     public Component firstPersonAmmoComponent(GunData data, Player player) {
-        var name = data.compute().getName();
+        var name = data.getDefault().getName();
         if (name == null || name.isBlank()) return Component.empty();
 
         return Component.translatable(name, (int) (25 + data.heat.get()) + " " + "°C");
@@ -196,6 +188,4 @@ public class TJGCEntity extends VariableEngineVehicle {
     public double getMouseSensitivity() {
         return zoomVehicle ? 0.1 : 0.25;
     }
-
-
 }

@@ -20,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
 public class Ls6IrEntity extends GuidedBombEntity {
 
     private final BasicProjectileAnimationInstance<?> anim =
-            this.level().isClientSide ? new BasicProjectileAnimationInstance<>(this, false) : null;
+            this.level().isClientSide ? new BasicProjectileAnimationInstance<>(this, false, "animation.projectile.idle") : null;
 
     public Ls6IrEntity(EntityType<? extends Ls6IrEntity> type, Level level) {
         super(type, level);

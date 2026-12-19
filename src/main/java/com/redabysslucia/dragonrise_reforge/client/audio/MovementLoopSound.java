@@ -3,19 +3,15 @@ package com.redabysslucia.dragonrise_reforge.client.audio;
 import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.atsuishio.superbwarfare.init.ModSounds;
+import com.redabysslucia.dragonrise_reforge.client.driving.VehicleRpm;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraftforge.registries.ForgeRegistries;
 
-/**
- * 行走系循环音：履带用 SBW 的 {@code track_vehicle_step}，轮式用 {@code wheel_vehicle_step}。
- *
- * <p>音量跟车速（静止淡出，物理正确），但**实例常驻 + 平滑**，不会因为一帧速度为 0 就 stop/重建。
- * 静音超过 5 秒才真正停止。
- */
+/** 履带或车轮的行驶循环音。速度决定音高与音量，实例由 VehicleAudioManager 回收。 */
 public class MovementLoopSound extends AbstractTickableSoundInstance {
 
     private static final float BASE_VOLUME = 0.9f;
@@ -66,7 +62,7 @@ public class MovementLoopSound extends AbstractTickableSoundInstance {
 
         VehicleRpm rpm = VehicleRpm.of(this.vehicle);
         boolean inBudget = VehicleAudioManager.isInBudget(this.vehicle.getId());
-        this.targetVolume = inBudget ? BASE_VOLUME * rpm.movementGain() : 0f;
+        this.targetVolume = inBudget ? BASE_VOLUME * Mth.clamp(rpm.speedNorm() * 1.6f, 0f, 1f) : 0f;
         this.volumeNow = Mth.lerp(VOLUME_LERP, this.volumeNow, this.targetVolume);
 
         if (this.volumeNow < MIN_VOLUME) {
@@ -74,7 +70,7 @@ public class MovementLoopSound extends AbstractTickableSoundInstance {
         }
 
         this.volume = this.volumeNow;
-        this.pitch = rpm.movementPitch();
+        this.pitch = Mth.lerp(rpm.speedNorm(), 0.92f, 1.55f);
 
         this.x = this.vehicle.getX();
         this.y = this.vehicle.getY();

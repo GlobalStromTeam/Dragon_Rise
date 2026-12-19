@@ -1,0 +1,194 @@
+package com.redabysslucia.dragonrise_reforge.powertrain;
+
+import com.atsuishio.superbwarfare.physics.ground.GroundTransmission;
+import com.atsuishio.superbwarfare.physics.ground.GroundTransmissionInput;
+import com.atsuishio.superbwarfare.physics.ground.GroundTransmissionResolver;
+import com.redabysslucia.dragonrise_reforge.util.AdvancedDrivingHooks;
+import com.redabysslucia.dragonrise_reforge.client.driving.DrivingDisplayTest;
+import com.redabysslucia.dragonrise_reforge.network.message.DrivingSyncMessage;
+import com.redabysslucia.dragonrise_reforge.network.message.ManualGearMessage;
+
+import static com.redabysslucia.dragonrise_reforge.powertrain.Transmission.*;
+import static com.redabysslucia.dragonrise_reforge.powertrain.DrivingState.Mode.*;
+
+public final class PowertrainTest {
+    public static void main(String[] args) throws java.io.IOException {
+        distinctSlotsAndLimits();
+        sbwNativeGearbox();
+        manualInputBits();
+        fallbackShiftHysteresis();
+        clutchAndDirection();
+        engineResponseAndGearLimits();
+        DrivingDisplayTest.run();
+        unloadedNeutralAndReverseNeverDamage();
+        stallRequiresLoadAndCannotRepeatAcrossSpeedThreshold();
+        heatAndOverspeedAreExclusiveAndModeSpecific();
+        networkRoundTrip();
+        PowertrainProfilesTest.run();
+        System.out.println("Gearbox regression passed (powertrain, display, protocol 2, vehicle data)");
+    }
+
+    private static void networkRoundTrip() {
+        var buf = new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+        try {
+            var request = new ManualGearMessage(42, HARDCORE, -1);
+            ManualGearMessage.encode(request, buf);
+            // 直接按协议 2 的字段顺序读取，避免编解码一起改错时回环测试仍然通过。
+            buf.markReaderIndex();
+            assert buf.readVarInt() == 42 && buf.readVarInt() == 2 && buf.readByte() == -1;
+            assert !buf.isReadable();
+            buf.resetReaderIndex();
+            assert request.equals(ManualGearMessage.decode(buf));
+            var update = new DrivingSyncMessage(42, java.util.UUID.randomUUID(), new DrivingState(13, HARDCORE, -3, false));
+            DrivingSyncMessage.encode(update, buf);
+            buf.markReaderIndex();
+            assert buf.readVarInt() == 42 && buf.readUUID().equals(update.uuid());
+            assert buf.readVarInt() == 13 && buf.readVarInt() == 2;
+            assert buf.readVarInt() == -3 && !buf.readBoolean() && !buf.isReadable();
+            buf.resetReaderIndex();
+            assert update.equals(DrivingSyncMessage.decode(buf));
+            assert !buf.isReadable();
+        } finally {
+            buf.release();
+        }
+    }
+
+    private static void distinctSlotsAndLimits() {
+        assert !reverse(NONE);
+        assert !reverse(NEUTRAL);
+        assert 0 != NEUTRAL;
+        assert 6 == clamp(7, 7, 1);
+        assert NEUTRAL == clamp(REVERSE, 5, 0);
+        assert -4 == clamp(-5, 5, 3);
+        assert 2 == index(-4);
+        assert reverse(-4);
+    }
+
+    private static void fallbackShiftHysteresis() {
+        assert 1 == automatic(0, 1, 8.01f, 8, 60, false);
+        assert 1 == automatic(1, 0, 7.84f, 8, 1, false);
+        assert 1 == automatic(1, 0, 8.01f * 0.84f, 8, 30, false);
+        assert 0 == automatic(1, 0, 6.3f, 8, 30, false);
+        assert 0 == automatic(1, 0, 7, 8, 30, true);
+        assert REVERSE == automatic(1, REVERSE, 5, 8, 1, false);
+        assert -3 == automatic(-3, -2, 7, 8, 15, false);
+    }
+
+    private static void clutchAndDirection() {
+        for (var mode : DrivingState.Mode.values()) {
+            for (boolean backward : new boolean[]{false, true}) {
+                assert Clutch.drive(NEUTRAL, mode, false, backward) == Clutch.Drive.DISCONNECTED;
+                assert Clutch.drive(0, mode, true, backward) == Clutch.Drive.DISCONNECTED;
+                int engaged = backward ? REVERSE : 0;
+                assert Clutch.drive(engaged, mode, false, backward) == Clutch.Drive.ENGAGED;
+                assert Clutch.drive(engaged, mode, false, !backward)
+                        == (mode == AUTO ? Clutch.Drive.BRAKING : Clutch.Drive.DISCONNECTED);
+            }
+        }
+        assert downshift(1, 0) && !downshift(0, 1);
+        assert downshift(-4, -3) && !downshift(-3, -4);
+        assert climbDownShift(0.10) == 0 && climbDownShift(0.25) == 1 && climbDownShift(0.40) == 2;
+    }
+
+    private static void engineResponseAndGearLimits() {
+        var spec = new PowertrainSpec(1000f, 3000f, 3, 3, 0.7f, 1.2f, 600f,
+                1500f, 225f, 0.35f, 0.25f, "test:engine");
+        var table = new VehicleGearTable.Entry[]{
+                new VehicleGearTable.Entry(10f, 2000f, 1.5f, 1f),
+                new VehicleGearTable.Entry(20f, 2500f, 1f, 1f),
+                new VehicleGearTable.Entry(30f, 3000f, 1f, 1f)};
+        assert Engine.rpm(spec, table, NEUTRAL, MANUAL, 60f, .5f) == 2000f;
+        assert Engine.rpm(spec, table, 2, MANUAL, 0f, 0f) == spec.idleRpm();
+        assert Engine.rpm(spec, table, 0, MANUAL, 0f, 1f) == 1300f;
+        assert Engine.rpm(spec, table, 1, MANUAL, 0f, 1f) == 325f;
+        assert Engine.rpm(spec, table, 1, HARDCORE, 0f, 1f) == 162.5f;
+        assert Engine.rpm(spec, table, -3, HARDCORE, 10f, 0f) == 1250f;
+        assert Engine.rpm(spec, table, 0, AUTO, 12f, 0f) == 2400f;
+        assert Engine.rpm(spec, table, 0, AUTO, 50f, 0f) == spec.maxRpm();
+    }
+
+    private static void manualInputBits() {
+        // 保留转向、开火、诱饵及 SBW 额外轴数据。Shift 和 Ctrl 只发换挡包。
+        short keep = (short) 0xFEC3;
+        assert AdvancedDrivingHooks.manualKeys((short) (keep | 32 | 256), 0, false) == keep;
+        assert AdvancedDrivingHooks.manualKeys((short) 4, REVERSE, false) == 8;
+        assert AdvancedDrivingHooks.manualKeys((short) 4, NEUTRAL, false) == 4;
+        assert AdvancedDrivingHooks.manualKeys((short) 8, REVERSE, false) == 16;
+        assert AdvancedDrivingHooks.manualKeys((short) 8, 0, true) == 32;
+        assert AdvancedDrivingHooks.manualKeys((short) (4 | 8), REVERSE, true) == (8 | 32);
+    }
+
+    private static void sbwNativeGearbox() {
+        assert toSbw(NONE) == 0 && toSbw(NEUTRAL) == 0;
+        assert fromSbw(-1) == REVERSE && fromSbw(1) == 0;
+        for (int slot = -8; slot <= 15; slot++) assert fromSbw(toSbw(slot)) == slot;
+        for (boolean tracked : new boolean[]{false, true}) {
+            var spec = GroundTransmissionResolver.resolve(null, 8000, .45, tracked, false,
+                    20.0, 6.0, null, null, null, null, 9.81);
+            var tx = new GroundTransmission(spec);
+            var stale = new GroundTransmissionInput(1, 1, false, true, 3, .2, 1, 1.0 / 60);
+            var kind = spec.getDriveKind();
+            assert GroundDrive.filter(stale, NONE, false, kind) == stale;
+            assert GroundDrive.filter(stale, 0, false, kind) == stale;
+            var neutral = GroundDrive.filter(stale, NEUTRAL, false, kind);
+            assert neutral.getThrottle() == 0 && neutral.getSteer() == (tracked ? 0 : 1);
+            assert neutral.getPowered() && neutral.getForwardSpeedMps() == 3 && neutral.getForwardSlopeSin() == .2;
+            assert GroundDrive.filter(stale, 0, true, kind).getSteer() == 0;
+            assert GroundDrive.filter(stale, REVERSE, false, kind).getThrottle() == 0;
+            assert GroundDrive.filter(input(-1, 0), REVERSE, false, kind).getThrottle() == -1;
+            var forward = tx.step(input(1, 0));
+            assert forward.getGear() == 1 && forward.getMaxDriveForceN() > 0;
+            assert spec.gearRedlineSpeedMps(1) > 0 && spec.gearRedlineSpeedMps(-1) > 0;
+            var reversing = tx.step(input(-1, 8));
+            assert reversing.getReversingBrake() && reversing.getEffectiveThrottle() == 0;
+            var reverse = tx.step(input(-1, 0));
+            assert reverse.getGear() == -1 && reverse.getDirectionalMaxSpeedMps() == spec.getMaxReverseSpeedMps();
+            assert tx.step(input(0, 0)).getGear() == 0;
+        }
+    }
+
+    private static GroundTransmissionInput input(double throttle, double speed) {
+        return new GroundTransmissionInput(throttle, 0, false, true, speed, 0, 1, 1.0 / 60);
+    }
+
+    private static void unloadedNeutralAndReverseNeverDamage() {
+        for (var slot : new int[]{0, 5, NEUTRAL, REVERSE, -3}) {
+            var engine = new Engine();
+            for (int i = 0; i < 240; i++) {
+                assert 0f == engine.tick(HARDCORE, slot, slot < 0, i % 2 == 0, true, true);
+                assert !engine.stalled();
+            }
+        }
+    }
+
+    private static void stallRequiresLoadAndCannotRepeatAcrossSpeedThreshold() {
+        var engine = new Engine();
+        for (int i = 0; i < 5; i++) assert 0f == engine.tick(HARDCORE, 5, true, true, false, false);
+        assert .5f == engine.tick(HARDCORE, 5, true, true, false, false);
+        assert engine.stalled();
+        for (int i = 0; i < 9; i++) {
+            assert 0f == engine.tick(HARDCORE, 5, false, i % 2 == 0, false, false);
+            assert engine.stalled();
+        }
+        engine.tick(HARDCORE, 5, false, false, false, false);
+        assert !engine.stalled();
+        for (int i = 0; i < 6; i++) assert 0f == engine.tick(HARDCORE, 5, true, true, false, false);
+        assert engine.stalled();
+        engine.tick(HARDCORE, NEUTRAL, false, false, false, false);
+        assert !engine.stalled();
+    }
+
+    private static void heatAndOverspeedAreExclusiveAndModeSpecific() {
+        for (DrivingState.Mode mode : DrivingState.Mode.values()) {
+            var engine = new Engine();
+            for (int i = 1; i <= 300; i++) {
+                float loss = engine.tick(mode, 0, true, false, true, true);
+                assert (mode == HARDCORE && i % 60 == 0 ? .25f : 0f) == loss;
+            }
+            for (int i = 1; i <= 100; i++) {
+                float loss = engine.tick(mode, 0, true, false, true, false);
+                assert (mode == HARDCORE && i == 100 ? .25f : 0f) == loss;
+            }
+        }
+    }
+}

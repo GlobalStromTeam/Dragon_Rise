@@ -1,24 +1,8 @@
 {
-  "Animation": "dragonrise_reforge:animations/bedrock/vehicle/jh7.animation.json",
   "ID": "dragonrise_reforge:jh7",
   "MaxHealth": 350,
   "MaxEnergy": 10000000,
   "OBB": [
-    {
-      "Size": [
-        1.793338,
-        1.064959,
-        4.159998
-      ],
-      "Position": [
-        0.0,
-        0.935041,
-        1.754486
-      ],
-      "Part": "Collision",
-      "Transform": "Vehicle",
-      "Rotation": "Vehicle"
-    },
     {
       "Size": [
         0.610538,
@@ -523,13 +507,7 @@
   "Seats": [
     {
       "IsEnclosed": true,
-      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
-      "Transform": "Vehicle",
-      "Position": [
-        0.003125,
-        1.5275,
-        6.209375
-      ],
+      "Position": "dummy_dr_seat0",
       "CanRotateHead": false,
       "Sensitivity": [
         0,
@@ -537,34 +515,15 @@
         0
       ],
       "CameraPos": {
-        "Transform": "Vehicle",
-        "Position": [
-          0.003125,
-          3.1275,
-          6.209375
-        ],
-        "UseFixedCameraPos": true,
-        "UseAircraftCamera": true,
-        "AircraftCameraPos": [
-          0,
-          3,
-          -14
-        ]
+        "Position": "dummy_dr_seat0_eye",
+        "HasFirstPersonFreeCamera": false,
+        "ThirdPersonPosition": "dummy_dr_seat0_third",
+        "HasThirdPersonFreeCamera": false
       },
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [
-          1.8,
-          0.5,
-          6.209375
-        ],
+        "Position": "dummy_dr_seat0_exit",
         "CanEject": true,
-        "EjectPosition": [
-          0,
-          4.5,
-          6.209375
-        ],
-        "EjectDirection": "Up",
+        "EjectPosition": "dummy_dr_seat0_eject",
         "EjectForce": 4
       },
       "Weapons": [
@@ -576,13 +535,7 @@
     },
     {
       "IsEnclosed": true,
-      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png",
-      "Transform": "Vehicle",
-      "Position": [
-        0.003125,
-        1.7475,
-        4.553125
-      ],
+      "Position": "dummy_dr_seat1",
       "CanRotateHead": true,
       "Sensitivity": [
         0.59,
@@ -590,40 +543,15 @@
         0.9
       ],
       "CameraPos": {
-        "Transform": "Vehicle",
-        "Position": [
-          0.003125,
-          3.3475,
-          4.553125
-        ],
-        "UseFixedCameraPos": true,
-        "UseAircraftCamera": false,
-        "AircraftCameraPos": [
-          0,
-          3,
-          -14
-        ],
-        "ZoomPosition": [
-          0.584832,
-          1.124521,
-          3.257802
-        ],
-        "ZoomDirection": "Passenger"
+        "Position": "dummy_dr_seat1_eye",
+        "ZoomPosition": "dummy_dr_seat1_aim",
+        "ZoomDirection": "Passenger",
+        "HasFirstPersonFreeCamera": false
       },
       "DismountInfo": {
-        "Transform": "Vehicle",
-        "Position": [
-          1.8,
-          0.5,
-          4.553125
-        ],
+        "Position": "dummy_dr_seat1_exit",
         "CanEject": true,
-        "EjectPosition": [
-          0,
-          4.5,
-          4.553125
-        ],
-        "EjectDirection": "Up",
+        "EjectPosition": "dummy_dr_seat1_eject",
         "EjectForce": 4
       },
       "Weapons": [
@@ -665,31 +593,14 @@
       "Crosshair": "@AirCraftCommon",
       "CrosshairColor": "0x66FF00",
       "ShootPos": {
-        "Transform": "Vehicle",
         "Positions": [
-          [
-            -0.639321,
-            1.592987,
-            2.698596
-          ],
-          [
-            -0.693861,
-            1.665363,
-            2.698596
-          ]
+          "dummy_dr_Cannon_muzzle0",
+          "dummy_dr_Cannon_muzzle1"
         ],
         "Directions": [
-          [
-            0,
-            0,
-            1
-          ]
+          "Default"
         ],
-        "ShootDirectionForHud": [
-          0,
-          0,
-          1
-        ]
+        "ShootDirectionForHud": "Default"
       }
     },
     "Pylon1": {
@@ -719,43 +630,16 @@
         "OnlyLockBlock": true
       },
       "ShootPos": {
-        "Transform": "Vehicle",
         "Positions": [
-          [
-            -2.577939,
-            1.87434,
-            -3.044635
-          ],
-          [
-            2.579223,
-            1.87434,
-            -3.044635
-          ]
+          "dummy_dr_Pylon1_muzzle0",
+          "dummy_dr_Pylon1_muzzle1"
         ],
-        "ShootPositionForHud": [
-          0.000642,
-          1.87434,
-          -3.044635
-        ],
+        "ShootPositionForHud": "dummy_dr_Pylon1_hud",
         "BoundUpWithAmmoAmount": true,
-        "ViewDirection": "Passenger",
-        "ViewPosition": [
-          0.584832,
-          1.124521,
-          3.257802
-        ],
         "Directions": [
-          [
-            0,
-            0,
-            1
-          ]
+          "Default"
         ],
-        "ShootDirectionForHud": [
-          0,
-          -0.02,
-          1
-        ]
+        "ShootDirectionForHud": "dummy_dr_Pylon1_hud_axis"
       },
       "SoundInfo": {
         "Fire1P": "superbwarfare:bomb_release",
@@ -821,31 +705,12 @@
               "OnlyLockBlock": true
             },
             "ShootPos": {
-              "Transform": "Vehicle",
               "Positions": [
-                [
-                  -2.58259,
-                  2.138264,
-                  -1.124574
-                ],
-                [
-                  2.574572,
-                  2.138264,
-                  -1.124574
-                ]
+                "dummy_dr_Pylon1_1_muzzle0",
+                "dummy_dr_Pylon1_1_muzzle1"
               ],
-              "ShootPositionForHud": [
-                -0.004009,
-                2.138264,
-                -1.124574
-              ],
+              "ShootPositionForHud": "dummy_dr_Pylon1_1_hud",
               "BoundUpWithAmmoAmount": true,
-              "ViewDirection": "Passenger",
-              "ViewPosition": [
-                0.584832,
-                1.124521,
-                3.257802
-              ],
               "Directions": [
                 "DeltaMovement"
               ],
@@ -882,7 +747,11 @@
               ]
             },
             "Gravity": 0.06,
-            "UseNacelleCamera": true
+            "UseNacelleCamera": true,
+            "CameraPos": {
+              "ZoomPosition": "dummy_dr_seat1_aim",
+              "ZoomDirection": "Passenger"
+            }
           }
         },
         {
@@ -912,31 +781,12 @@
               "OnlyLockBlock": true
             },
             "ShootPos": {
-              "Transform": "Vehicle",
               "Positions": [
-                [
-                  -2.575325,
-                  2.239272,
-                  -0.989476
-                ],
-                [
-                  2.581837,
-                  2.239272,
-                  -0.989476
-                ]
+                "dummy_dr_Pylon1_2_muzzle0",
+                "dummy_dr_Pylon1_2_muzzle1"
               ],
-              "ShootPositionForHud": [
-                0.003256,
-                2.239272,
-                -0.989476
-              ],
+              "ShootPositionForHud": "dummy_dr_Pylon1_2_hud",
               "BoundUpWithAmmoAmount": true,
-              "ViewDirection": "Passenger",
-              "ViewPosition": [
-                0.584832,
-                1.124521,
-                3.257802
-              ],
               "Directions": [
                 "DeltaMovement"
               ],
@@ -973,7 +823,11 @@
               ]
             },
             "Gravity": 0.04,
-            "UseNacelleCamera": true
+            "UseNacelleCamera": true,
+            "CameraPos": {
+              "ZoomPosition": "dummy_dr_seat1_aim",
+              "ZoomDirection": "Passenger"
+            }
           }
         },
         {
@@ -1004,31 +858,12 @@
               "OnlyLockBlock": true
             },
             "ShootPos": {
-              "Transform": "Vehicle",
               "Positions": [
-                [
-                  -2.575813,
-                  2.237942,
-                  -0.977963
-                ],
-                [
-                  2.581349,
-                  2.237942,
-                  -0.977963
-                ]
+                "dummy_dr_Pylon1_3_muzzle0",
+                "dummy_dr_Pylon1_3_muzzle1"
               ],
-              "ShootPositionForHud": [
-                0.002768,
-                2.237942,
-                -0.977963
-              ],
+              "ShootPositionForHud": "dummy_dr_Pylon1_3_hud",
               "BoundUpWithAmmoAmount": true,
-              "ViewDirection": "Passenger",
-              "ViewPosition": [
-                0.584832,
-                1.124521,
-                3.257802
-              ],
               "Directions": [
                 "DeltaMovement"
               ],
@@ -1065,11 +900,19 @@
               ]
             },
             "Gravity": 0.04,
-            "UseNacelleCamera": true
+            "UseNacelleCamera": true,
+            "CameraPos": {
+              "ZoomPosition": "dummy_dr_seat1_aim",
+              "ZoomDirection": "Passenger"
+            }
           }
         }
       ],
-      "Gravity": 0.05
+      "Gravity": 0.05,
+      "CameraPos": {
+        "ZoomPosition": "dummy_dr_seat1_aim",
+        "ZoomDirection": "Passenger"
+      }
     },
     "Pylon2": {
       "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/500kg.png",
@@ -1095,31 +938,12 @@
         "OnlyLockBlock": true
       },
       "ShootPos": {
-        "Transform": "Vehicle",
         "Positions": [
-          [
-            -5.32009,
-            2.277398,
-            -3.949231
-          ],
-          [
-            5.312072,
-            2.277398,
-            -3.949231
-          ]
+          "dummy_dr_Pylon2_muzzle0",
+          "dummy_dr_Pylon2_muzzle1"
         ],
-        "ShootPositionForHud": [
-          -0.004009,
-          2.277398,
-          -3.949231
-        ],
+        "ShootPositionForHud": "dummy_dr_Pylon2_hud",
         "BoundUpWithAmmoAmount": true,
-        "ViewDirection": "Passenger",
-        "ViewPosition": [
-          0.584832,
-          1.124521,
-          3.257802
-        ],
         "Directions": [
           "DeltaMovement"
         ],
@@ -1189,26 +1013,12 @@
               "OnlyLockEntity": true
             },
             "ShootPos": {
-              "Transform": "Vehicle",
               "Positions": [
-                [
-                  -5.317232,
-                  2.119663,
-                  -5.568452
-                ],
-                [
-                  5.31493,
-                  2.119663,
-                  -5.568452
-                ]
+                "dummy_dr_Pylon2_1_muzzle0",
+                "dummy_dr_Pylon2_1_muzzle1"
               ],
-              "ShootPositionForHud": [
-                -0.001151,
-                2.119663,
-                -5.568452
-              ],
-              "BoundUpWithAmmoAmount": true,
-              "ViewDirection": "Default"
+              "ShootPositionForHud": "dummy_dr_Pylon2_1_hud",
+              "BoundUpWithAmmoAmount": true
             },
             "SoundInfo": {
               "Fire1P": "superbwarfare:bomb_release",
@@ -1243,10 +1053,17 @@
             "AddShooterDeltaMovement": false,
             "ProjectileLife": 400,
             "UseNacelleCamera": false,
-            "CrosshairZooming": "@Empty"
+            "CrosshairZooming": "@Empty",
+            "CameraPos": {
+              "ZoomDirection": "Default"
+            }
           }
         }
-      ]
+      ],
+      "CameraPos": {
+        "ZoomPosition": "dummy_dr_seat1_aim",
+        "ZoomDirection": "Passenger"
+      }
     },
     "Pylon3": {
       "AmmoType": "superbwarfare:medium_anti_air_missile",
@@ -1273,26 +1090,12 @@
         "OnlyLockEntity": true
       },
       "ShootPos": {
-        "Transform": "Vehicle",
         "Positions": [
-          [
-            -6.432857,
-            2.187105,
-            -6.277739
-          ],
-          [
-            6.430555,
-            2.187105,
-            -6.277739
-          ]
+          "dummy_dr_Pylon3_muzzle0",
+          "dummy_dr_Pylon3_muzzle1"
         ],
-        "ShootPositionForHud": [
-          -0.001151,
-          2.187105,
-          -6.277739
-        ],
-        "BoundUpWithAmmoAmount": true,
-        "ViewDirection": "Default"
+        "ShootPositionForHud": "dummy_dr_Pylon3_hud",
+        "BoundUpWithAmmoAmount": true
       },
       "SoundInfo": {
         "Fire1P": "superbwarfare:bomb_release",
@@ -1327,7 +1130,10 @@
       "AddShooterDeltaMovement": false,
       "ProjectileLife": 400,
       "UseNacelleCamera": false,
-      "CrosshairZooming": "@Empty"
+      "CrosshairZooming": "@Empty",
+      "CameraPos": {
+        "ZoomDirection": "Default"
+      }
     },
     "Pylon4": {
       "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/500kg.png",
@@ -1353,31 +1159,12 @@
         "OnlyLockBlock": true
       },
       "ShootPos": {
-        "Transform": "Vehicle",
         "Positions": [
-          [
-            -4.07009,
-            2.043063,
-            -2.883948
-          ],
-          [
-            4.062072,
-            2.043063,
-            -2.883948
-          ]
+          "dummy_dr_Pylon4_muzzle0",
+          "dummy_dr_Pylon4_muzzle1"
         ],
-        "ShootPositionForHud": [
-          -0.004009,
-          2.043063,
-          -2.883948
-        ],
+        "ShootPositionForHud": "dummy_dr_Pylon4_hud",
         "BoundUpWithAmmoAmount": true,
-        "ViewDirection": "Passenger",
-        "ViewPosition": [
-          0.584832,
-          1.124521,
-          3.257802
-        ],
         "Directions": [
           "DeltaMovement"
         ],
@@ -1450,43 +1237,16 @@
               "OnlyLockBlock": true
             },
             "ShootPos": {
-              "Transform": "Vehicle",
               "Positions": [
-                [
-                  -4.065439,
-                  1.779139,
-                  -4.804008
-                ],
-                [
-                  4.066723,
-                  1.779139,
-                  -4.804008
-                ]
+                "dummy_dr_Pylon4_1_muzzle0",
+                "dummy_dr_Pylon4_1_muzzle1"
               ],
-              "ShootPositionForHud": [
-                0.000642,
-                1.779139,
-                -4.804008
-              ],
+              "ShootPositionForHud": "dummy_dr_Pylon4_1_hud",
               "BoundUpWithAmmoAmount": true,
-              "ViewDirection": "Passenger",
-              "ViewPosition": [
-                0.584832,
-                1.124521,
-                3.257802
-              ],
               "Directions": [
-                [
-                  0,
-                  0,
-                  1
-                ]
+                "Default"
               ],
-              "ShootDirectionForHud": [
-                0,
-                -0.02,
-                1
-              ]
+              "ShootDirectionForHud": "dummy_dr_Pylon1_hud_axis"
             },
             "SoundInfo": {
               "Fire1P": "superbwarfare:bomb_release",
@@ -1520,7 +1280,11 @@
               ]
             },
             "UseNacelleCamera": true,
-            "Gravity": 0.05
+            "Gravity": 0.05,
+            "CameraPos": {
+              "ZoomPosition": "dummy_dr_seat1_aim",
+              "ZoomDirection": "Passenger"
+            }
           }
         },
         {
@@ -1550,31 +1314,12 @@
               "OnlyLockBlock": true
             },
             "ShootPos": {
-              "Transform": "Vehicle",
               "Positions": [
-                [
-                  -4.062825,
-                  2.14407,
-                  -2.74885
-                ],
-                [
-                  4.069337,
-                  2.14407,
-                  -2.74885
-                ]
+                "dummy_dr_Pylon4_2_muzzle0",
+                "dummy_dr_Pylon4_2_muzzle1"
               ],
-              "ShootPositionForHud": [
-                0.003256,
-                2.14407,
-                -2.74885
-              ],
+              "ShootPositionForHud": "dummy_dr_Pylon4_2_hud",
               "BoundUpWithAmmoAmount": true,
-              "ViewDirection": "Passenger",
-              "ViewPosition": [
-                0.584832,
-                1.124521,
-                3.257802
-              ],
               "Directions": [
                 "DeltaMovement"
               ],
@@ -1611,7 +1356,11 @@
               ]
             },
             "Gravity": 0.04,
-            "UseNacelleCamera": true
+            "UseNacelleCamera": true,
+            "CameraPos": {
+              "ZoomPosition": "dummy_dr_seat1_aim",
+              "ZoomDirection": "Passenger"
+            }
           }
         },
         {
@@ -1642,31 +1391,12 @@
               "OnlyLockBlock": true
             },
             "ShootPos": {
-              "Transform": "Vehicle",
               "Positions": [
-                [
-                  -4.063313,
-                  2.142741,
-                  -2.737337
-                ],
-                [
-                  4.068849,
-                  2.142741,
-                  -2.737337
-                ]
+                "dummy_dr_Pylon4_3_muzzle0",
+                "dummy_dr_Pylon4_3_muzzle1"
               ],
-              "ShootPositionForHud": [
-                0.002768,
-                2.142741,
-                -2.737337
-              ],
+              "ShootPositionForHud": "dummy_dr_Pylon4_3_hud",
               "BoundUpWithAmmoAmount": true,
-              "ViewDirection": "Passenger",
-              "ViewPosition": [
-                0.584832,
-                1.124521,
-                3.257802
-              ],
               "Directions": [
                 "DeltaMovement"
               ],
@@ -1703,13 +1433,20 @@
               ]
             },
             "Gravity": 0.04,
-            "UseNacelleCamera": true
+            "UseNacelleCamera": true,
+            "CameraPos": {
+              "ZoomPosition": "dummy_dr_seat1_aim",
+              "ZoomDirection": "Passenger"
+            }
           }
         }
-      ]
+      ],
+      "CameraPos": {
+        "ZoomPosition": "dummy_dr_seat1_aim",
+        "ZoomDirection": "Passenger"
+      }
     }
   },
-  "UpStep": 1.1,
   "Mass": 20,
   "AllowFreeCam": true,
   "HasDecoy": true,
@@ -1746,9 +1483,7 @@
     "All - 7",
     "$entity.getSourceAngle(source, 0.25) * damage * (entity.getHealth() > 0.1 ? 0.4 : 0.05)"
   ],
-  "RotateOffsetHeight": 2.5375,
   "DestroyInfo": {
-    "ParticleType": "Giant",
     "ExplosionDamage": 800,
     "ExplosionRadius": 16,
     "CrashPassengers": true
@@ -1768,30 +1503,21 @@
     "SpeedRate": 1.2,
     "GearRotateAngle": 85,
     "EngineStartSound": "dragonrise_reforge:jet_engine_start",
-    "EngineSoundVolume": 0.8
-  },
-  "TerrainCompat": [
-    [
-      0.0,
-      -0.108274,
-      5.52245
-    ],
-    [
-      1.386805,
-      -0.129918,
-      -1.932488
-    ],
-    [
-      -1.386805,
-      -0.129918,
-      -1.932488
-    ]
-  ],
-  "EngineSound": "dragonrise_reforge:jet_engine",
-  "Models": [
-    {
-      "Model": "dragonrise_reforge:models/bedrock/vehicle/jh7.geo.json",
-      "Texture": "dragonrise_reforge:textures/entity/jh7.png"
+    "EngineSoundVolume": 0.8,
+    "SeatOverlays": {
+      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
+      "1": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png"
     }
-  ]
+  },
+  "EngineSound": "dragonrise_reforge:jet_engine",
+  "Wheels": [
+    {"Side": "Left", "Index": 0, "Position": [0.0, 0.264473, 5.52245], "Radius": 0.372747, "Width": 0.111824},
+    {"Side": "Left", "Index": 1, "Position": [1.386805, 0.242829, -1.932488], "Radius": 0.372747, "Width": 0.111824},
+    {"Side": "Right", "Index": 0, "Position": [-1.386805, 0.242829, -1.932488], "Radius": 0.372747, "Width": 0.111824}
+  ],
+  "Physics": {
+    "Air": {
+      "ReferenceComFoot": [0.0, 0.935041, 1.754486]
+    }
+  }
 }

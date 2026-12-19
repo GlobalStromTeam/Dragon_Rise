@@ -1,6 +1,5 @@
 {
   "ID": "dragonrise_reforge:ural4320",
-  "TurretControllerIndex": 20,
   "OBB": [
     {
       "Size": [0.056,0.471,2.364],
@@ -79,11 +78,6 @@
       "CustomRotate": [0.0,12.5,0.0]
     },
     {
-      "Size": [1.658,1.385,4.263],
-      "Position": [0.0,1.469,0.045],
-      "Part": "Collision"
-    },
-    {
       "Size": [0.749,0.431,0.879],
       "Position": [0.0,1.657,3.248],
       "CustomRotate": [7.5,0.0,0.0],
@@ -123,166 +117,191 @@
   "Seats": [
     {
       "HidePassenger": false,
-      "Transform": "Vehicle",
-      "Position": [0.668,0.846,1.594],
+      "Position": "dummy_dr_seat0",
       "CanRotateHead": true,
       "MinPitch": -10,
       "MaxPitch": 20,
-      "Sensitivity": [0.52,0.75,0.9],
+      "Sensitivity": [
+        0.52,
+        0.75,
+        0.9
+      ],
       "HasThermalImaging": false,
       "MaxYaw": 60,
       "MinYaw": -60
     },
     {
       "HidePassenger": false,
-      "Transform": "Vehicle",
-      "Position": [-0.48,0.846,1.594],
+      "Position": "dummy_dr_seat1",
       "CanRotateHead": true,
-      "Sensitivity": [0.57,0.75,0.9],
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
       "HasThermalImaging": false,
       "MaxYaw": 60,
       "MinYaw": -60
     },
     {
       "HidePassenger": false,
-      "Transform": "Vehicle",
-      "Position": [0.828,1.119,-0.257],
+      "Position": "dummy_dr_seat2",
       "CanRotateHead": true,
-      "Sensitivity": [0.57,0.75,0.9],
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
       "HasThermalImaging": false,
-      "Orientation": 90.0,
       "MaxYaw": 60,
       "MinYaw": -60
     },
     {
       "HidePassenger": false,
-      "Transform": "Vehicle",
-      "Position": [0.828,1.119,-1.07],
+      "Position": "dummy_dr_seat3",
       "CanRotateHead": true,
-      "Sensitivity": [0.57,0.75,0.9],
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
       "HasThermalImaging": false,
-      "Orientation": 90.0,
       "MaxYaw": 60,
       "MinYaw": -60
     },
     {
       "HidePassenger": false,
-      "Transform": "Vehicle",
-      "Position": [0.828,1.119,-1.57],
+      "Position": "dummy_dr_seat4",
       "CanRotateHead": true,
-      "Sensitivity": [0.57,0.75,0.9],
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
       "HasThermalImaging": false,
-      "Orientation": 90.0,
       "MaxYaw": 60,
       "MinYaw": -60
     },
     {
       "HidePassenger": false,
-      "Transform": "Vehicle",
-      "Position": [0.828,1.119,-2.195],
+      "Position": "dummy_dr_seat5",
       "CanRotateHead": true,
-      "Sensitivity": [0.57,0.75,0.9],
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
       "HasThermalImaging": false,
-      "Orientation": 90.0,
       "MaxYaw": 60,
       "MinYaw": -60
     },
     {
       "HidePassenger": false,
-      "Transform": "Vehicle",
-      "Position": [0.828,1.119,-2.757],
+      "Position": "dummy_dr_seat6",
       "CanRotateHead": true,
-      "Sensitivity": [0.57,0.75,0.9],
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
       "HasThermalImaging": false,
-      "Orientation": 90.0,
       "MaxYaw": 60,
       "MinYaw": -60
     },
     {
       "HidePassenger": false,
-      "Transform": "Vehicle",
-      "Position": [0.828,1.119,-3.507],
+      "Position": "dummy_dr_seat7",
       "CanRotateHead": true,
-      "Sensitivity": [0.57,0.75,0.9],
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
       "HasThermalImaging": false,
-      "Orientation": 90.0,
       "MaxYaw": 60,
       "MinYaw": -60
     },
     {
       "HidePassenger": false,
-      "Transform": "Vehicle",
-      "Position": [-0.828,1.119,-0.257],
+      "Position": "dummy_dr_seat8",
       "CanRotateHead": true,
-      "Sensitivity": [0.57,0.75,0.9],
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
       "HasThermalImaging": false,
-      "Orientation": -90.0,
       "MaxYaw": 60,
       "MinYaw": -60
     },
     {
       "HidePassenger": false,
-      "Transform": "Vehicle",
-      "Position": [-0.828,1.119,-1.07],
+      "Position": "dummy_dr_seat9",
       "CanRotateHead": true,
-      "Sensitivity": [0.57,0.75,0.9],
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
       "HasThermalImaging": false,
-      "Orientation": -90.0,
       "MaxYaw": 60,
       "MinYaw": -60
     },
     {
       "HidePassenger": false,
-      "Transform": "Vehicle",
-      "Position": [-0.828,1.119,-1.57],
+      "Position": "dummy_dr_seat10",
       "CanRotateHead": true,
-      "Sensitivity": [0.57,0.75,0.9],
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
       "HasThermalImaging": false,
-      "Orientation": -90.0,
       "MaxYaw": 60,
       "MinYaw": -60
     },
     {
       "HidePassenger": false,
-      "Transform": "Vehicle",
-      "Position": [-0.828,1.119,-2.195],
+      "Position": "dummy_dr_seat11",
       "CanRotateHead": true,
-      "Sensitivity": [0.57,0.75,0.9],
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
       "HasThermalImaging": false,
-      "Orientation": -90.0,
       "MaxYaw": 60,
       "MinYaw": -60
     },
     {
       "HidePassenger": false,
-      "Transform": "Vehicle",
-      "Position": [-0.828,1.119,-2.757],
+      "Position": "dummy_dr_seat12",
       "CanRotateHead": true,
-      "Sensitivity": [0.57,0.75,0.9],
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
       "HasThermalImaging": false,
-      "Orientation": -90.0,
       "MaxYaw": 60,
       "MinYaw": -60
     },
     {
       "HidePassenger": false,
-      "Transform": "Vehicle",
-      "Position": [-0.828,1.119,-3.507],
+      "Position": "dummy_dr_seat13",
       "CanRotateHead": true,
-      "Sensitivity": [0.57,0.75,0.9],
+      "Sensitivity": [
+        0.57,
+        0.75,
+        0.9
+      ],
       "HasThermalImaging": false,
-      "Orientation": -90.0,
       "MaxYaw": 60,
       "MinYaw": -60
     }
   ],
-  "UpStep": 1.5,
   "MaxHealth": 300,
   "MaxEnergy": 100000,
-  "TurretPos": [0.0,2.083,-1.995],
-  "BarrelPos": [0.0,0.566,0.324],
-  "TurretTurnSpeed": [3.0,3.0],
-  "TurretPitchRange": [-6,40],
   "HudType": "@Land",
   "Type": "Car",
   "EngineType": "Wheel",
@@ -318,11 +337,9 @@
       "ExplosionRadius": 1,
       "ProjectileLife": 20,
       "Spread": 0.75,
-      "RecoilTime": 31,
       "RecoilForce": 0.2,
       "HeatPerShoot": 1.8,
       "NaturalCooldown": 0.75,
-      "ShootAnimationTime": 3,
       "Crosshair": "@VehicleCommonGunDynamic",
       "CrosshairColor": "0x66FF00",
       "Name": "dragonrise_reforge:cannon_23mm_aa",
@@ -340,13 +357,12 @@
       "Magazine": 120,
       "EmptyReloadTime": 100,
       "ShootPos": {
-        "Transform": "Barrel",
         "Positions": [
-          [-0.14,0.281133,3.025064],
-          [0.14,0.281133,3.025064]
+          "dummy_dr_Cannon_muzzle0",
+          "dummy_dr_Cannon_muzzle1"
         ],
         "Directions": [
-          "Barrel"
+          "Barrel:main"
         ]
       }
     }
@@ -375,20 +391,38 @@
     "@superbwarfare:hand_grenade * 1.25",
     "@superbwarfare:mortar_shell * 1"
   ],
-  "TerrainCompat": [
-    [1.23,0.042,2.709],
-    [-1.174,0.042,-2.584],
-    [-1.174,0.042,2.701],
-    [1.23,0.042,-2.584]
+  "Wheels": [
+    {"Side": "Left", "Index": 0, "Name": "wheelL0Turn", "Position": [1.103949, 0.605469, 2.724609], "Radius": 0.605469, "Width": 0.242188},
+    {"Side": "Left", "Index": 1, "Name": "wheelL1", "Position": [1.103949, 0.605469, -1.142578], "Radius": 0.605469, "Width": 0.242188},
+    {"Side": "Left", "Index": 2, "Name": "wheelL2", "Position": [1.103949, 0.605469, -2.619141], "Radius": 0.605469, "Width": 0.242188},
+    {"Side": "Right", "Index": 0, "Name": "wheelR0Turn", "Position": [-1.103949, 0.605469, 2.724609], "Radius": 0.605469, "Width": 0.242188},
+    {"Side": "Right", "Index": 1, "Name": "wheelR1", "Position": [-1.103949, 0.605469, -1.142578], "Radius": 0.605469, "Width": 0.242188},
+    {"Side": "Right", "Index": 2, "Name": "wheelR2", "Position": [-1.103949, 0.605469, -2.619141], "Radius": 0.605469, "Width": 0.242188}
   ],
-  "Model": {
-    "Model": "dragonrise_reforge:models/bedrock/vehicle/ural4320.geo.json",
-    "Texture": "dragonrise_reforge:textures/entity/ural4320.png"
+  "Physics": {
+    "Transmission": {
+      "DriveKind": "Wheeled",
+      "IdleRpm": 800,
+      "RedlineRpm": 7000,
+      "ForwardGears": [5.0, 2.5, 1.666667, 1.25, 1.0],
+      "ReverseGears": [2.272727],
+      "MaxForwardSpeedMps": 25.0,
+      "MaxReverseSpeedMps": 11.0
+    }
   },
-  "Models": [
+  "Turrets": [
     {
-      "Model": "dragonrise_reforge:models/bedrock/vehicle/ural4320.geo.json",
-      "Texture": "dragonrise_reforge:textures/entity/ural4320.png"
+      "Id": "main",
+      "YawBone": "dummy_dr_main_yaw",
+      "PitchBone": "dummy_dr_main_pitch",
+      "TurnSpeed": [
+        3.0,
+        3.0
+      ],
+      "BarrelPitchRange": [
+        -6,
+        40
+      ]
     }
   ]
 }

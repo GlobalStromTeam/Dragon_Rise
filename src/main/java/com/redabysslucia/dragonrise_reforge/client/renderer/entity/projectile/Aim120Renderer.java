@@ -13,6 +13,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 public class Aim120Renderer extends BasicProjectileRenderer<Aim120Entity> {
 
     public Aim120Renderer(EntityRendererProvider.Context context) {
-        super(context);
+        super(context, 1f);
     }
 }

@@ -18,7 +18,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
 import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 
-import static com.atsuishio.superbwarfare.client.RenderHelper.preciseBlit;
+import com.atsuishio.superbwarfare.client.RenderHelper;
 
 @OnlyIn(Dist.CLIENT)
 public class HJ8Overlay implements IGuiOverlay {
@@ -54,7 +54,7 @@ public class HJ8Overlay implements IGuiOverlay {
             float k = ((screenWidth - i) / 2);
             float l = ((screenHeight - j) / 2);
             float w = i * 21 / 9;
-            preciseBlit(guiGraphics, SPYGLASS, k - (2 * w / 7), l, 0, 0, w, j, w, j);
+            RenderHelper.INSTANCE.blit(guiGraphics.pose(), SPYGLASS, k - (2 * w / 7), l, w, j, -1, 0f);
             poseStack.popPose();
         } else {
             scopeScale = 1;

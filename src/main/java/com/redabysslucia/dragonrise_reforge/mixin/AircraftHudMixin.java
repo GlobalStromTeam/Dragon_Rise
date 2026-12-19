@@ -42,7 +42,7 @@ public class AircraftHudMixin {
         if (!"@AirBomb".equals(data.get(GunProp.CROSSHAIR))) return;
 
         Object projectile = data.get(GunProp.PROJECTILE);
-        if (projectile instanceof ProjectileInfo info && info.getItemId().startsWith("dragonrise_reforge:")) {
+        if (projectile instanceof ProjectileInfo info && info.getId().startsWith("dragonrise_reforge:")) {
             ci.cancel();
         }
     }
@@ -52,13 +52,8 @@ public class AircraftHudMixin {
             VehicleEntity vehicle, Player player, ForgeGui gui,
             GuiGraphics guiGraphics, float partialTick, int screenWidth, int screenHeight,
             CallbackInfo ci) {
-        // 仅后座（非一号位）：一号位由官方 HUD 渲染，此处跳过
-        if (player == vehicle.getFirstPassenger()) return;
-
-        // Remote-pilot guard: a remote operator is not a real rear-seat passenger.
-        // Without this, the white weapon name is drawn centered under the crosshair,
-        // duplicating the bottom-right weapon HUD we now show for remote pilots.
-        if (player.getVehicle() != vehicle) return;
+        // 遥控座位在附属内部切换，SBW 始终将操作者挂载在首位。
+        if (player.getVehicle() != vehicle || player == vehicle.getFirstPassenger()) return;
         // 仅本包双座飞机（不影响 AC-130 等官方多座载具的炮手 HUD）
         if (!"dragonrise_reforge".equals(net.minecraft.world.entity.EntityType.getKey(vehicle.getType()).getNamespace())) return;
         // 吊舱视角（UseNacelleCamera + 缩放）时不显示武器名称

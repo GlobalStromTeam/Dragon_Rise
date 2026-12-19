@@ -1,5 +1,29 @@
 package com.redabysslucia.dragonrise_reforge.init;
 
+import com.redabysslucia.dragonrise_reforge.entities.Vn20Entity;
+
+
+import com.redabysslucia.dragonrise_reforge.entities.SpyderAioEntity;
+
+
+import com.redabysslucia.dragonrise_reforge.entities.Namer30Entity;
+
+
+import com.redabysslucia.dragonrise_reforge.entities.MerkavaMk3Entity;
+
+
+import com.redabysslucia.dragonrise_reforge.entities.MerkavaMk2Entity;
+
+
+import com.redabysslucia.dragonrise_reforge.entities.MerkavaMk1Entity;
+
+
+import com.redabysslucia.dragonrise_reforge.entities.M48ga2448EdgeEntity;
+
+
+import com.redabysslucia.dragonrise_reforge.entities.EitanEntity;
+
+
 import com.redabysslucia.dragonrise_reforge.entities.Sba60k2Entity;
 import com.redabysslucia.dragonrise_reforge.entities.RoadTransportEntity;
 
@@ -1358,7 +1382,7 @@ public class ModEntities {
     );
 
     public static final RegistryObject<EntityType<NukerBombEntity>> NUKERBOMB = register("nukerbomb",
-            EntityType.Builder.of(NukerBombEntity::new, MobCategory.MONSTER)
+            EntityType.Builder.of(NukerBombEntity::new, MobCategory.MISC)
                     .setTrackingRange(64)
                     .setUpdateInterval(3)
                     .sized(0.6f, 2f)
@@ -1954,6 +1978,29 @@ public class ModEntities {
             register("leopard_1", transport(4.0f, 3.0f, 0.0));
     public static final RegistryObject<EntityType<RoadTransportEntity>> M48GA2_448_EDGE =
             register("m48ga2_448_edge", transport(4.1f, 3.1f, 0.0));
+
+    // 2026-12-19 以色列/出口装甲包
+    public static final RegistryObject<EntityType<EitanEntity>> EITAN = register("eitan",
+            EntityType.Builder.of(EitanEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.7f, 3.9f));
+    public static final RegistryObject<EntityType<MerkavaMk1Entity>> MERKAVA_MK1 = register("merkava_mk1",
+            EntityType.Builder.of(MerkavaMk1Entity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.0f, 3.3f));
+    public static final RegistryObject<EntityType<MerkavaMk2Entity>> MERKAVA_MK2 = register("merkava_mk2",
+            EntityType.Builder.of(MerkavaMk2Entity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.0f, 3.3f));
+    public static final RegistryObject<EntityType<MerkavaMk3Entity>> MERKAVA_MK3 = register("merkava_mk3",
+            EntityType.Builder.of(MerkavaMk3Entity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.1f, 3.3f));
+    public static final RegistryObject<EntityType<Namer30Entity>> NAMER_30 = register("namer_30",
+            EntityType.Builder.of(Namer30Entity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.3f, 3.6f));
+    public static final RegistryObject<EntityType<SpyderAioEntity>> SPYDER_AIO = register("spyder_aio",
+            EntityType.Builder.of(SpyderAioEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.2f, 4.2f));
+    public static final RegistryObject<EntityType<Vn20Entity>> VN20 = register("vn20",
+            EntityType.Builder.of(Vn20Entity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.15f, 3.3f));
 
     private static EntityType.Builder<RoadTransportEntity> transport(float width, float height, double swimKmh) {
         return EntityType.Builder.<RoadTransportEntity>of(

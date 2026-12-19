@@ -10,6 +10,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 public class Agm65CustomRenderer extends BasicProjectileRenderer<Agm65CustomEntity> {
 
     public Agm65CustomRenderer(EntityRendererProvider.Context context) {
-        super(context);
+        super(context, 1f);
     }
 }

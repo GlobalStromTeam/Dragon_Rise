@@ -229,19 +229,4 @@ public class HYR0Entity extends VehicleEntity {
     public int getTrackAnimationLength() {
         return 80;
     }
-
-    @Override
-    public float getTurretMaxHealth() {
-        return 100;
-    }
-
-    @Override
-    public float getWheelMaxHealth() {
-        return 100;
-    }
-
-    @Override
-    public float getEngineMaxHealth() {
-        return 150;
-    }
 }
