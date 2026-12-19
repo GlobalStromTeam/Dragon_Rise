@@ -1,11 +1,12 @@
 {
   "type": "superbwarfare:vehicle_assembling",
-  "category": "civilian",
+  "category": "land",
   "inputs": [
-    "5 superbwarfare:steel_block",
+    "3 #forge:storage_blocks/steel",
     "superbwarfare:light_armament_module",
+    "2 superbwarfare:small_battery_pack",
     "4 superbwarfare:wheel",
-    "superbwarfare:motor"
+    "superbwarfare:large_motor"
   ],
   "result": {
     "entity": "dragonrise_reforge:fav_a"

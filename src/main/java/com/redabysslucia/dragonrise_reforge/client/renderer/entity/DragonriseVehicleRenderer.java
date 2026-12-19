@@ -92,9 +92,15 @@ public class DragonriseVehicleRenderer<T extends VehicleEntity> extends GeoVehic
         }
 
         String vehicleId = net.minecraft.world.entity.EntityType.getKey(entity.getType()).getPath();
-        ResourceLocation modelPath = new ResourceLocation(Dragonrise_reforge.MODID,
-                "models/bedrock/vehicle/" + vehicleId + "_" + skinId + ".geo.json");
-        var baked = VehicleModelReloadListener.INSTANCE.getModel(modelPath);
+        // 带可跑履带的变体模型在 runtime/ 下；旧的无履带涂装模型仍在根目录。
+        ResourceLocation runtimeModelPath = new ResourceLocation(Dragonrise_reforge.MODID,
+                "models/bedrock/vehicle/runtime/" + vehicleId + "_" + skinId + ".geo.json");
+        var baked = VehicleModelReloadListener.INSTANCE.getModel(runtimeModelPath);
+        if (baked == null) {
+            ResourceLocation legacyModelPath = new ResourceLocation(Dragonrise_reforge.MODID,
+                    "models/bedrock/vehicle/" + vehicleId + "_" + skinId + ".geo.json");
+            baked = VehicleModelReloadListener.INSTANCE.getModel(legacyModelPath);
+        }
 
         CachedSkinModel cached = SKIN_MODEL_CACHE.get(entity);
         if (cached != null && cached.skinId.equals(skinId) && cached.baked == baked) {

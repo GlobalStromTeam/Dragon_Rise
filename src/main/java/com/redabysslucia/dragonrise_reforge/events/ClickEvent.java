@@ -51,7 +51,8 @@ public class ClickEvent {
             // }
 
             if(player.getVehicle() instanceof VariableEngineVehicle entity){
-                if (ModKeyMappings.ENGINE_CHANGE_MODE_TOGGLE.isPressed()) {
+                if (mc.screen == null && ModKeyMappings.ENGINE_CHANGE_MODE_TOGGLE.getKeybind()
+                        .matches(key, event.getScanCode())) {
                     //entity.nextMode();
                     ModNetwork.PACKET_HANDLER.sendToServer(new EngineChangeModeMessage());
                 }

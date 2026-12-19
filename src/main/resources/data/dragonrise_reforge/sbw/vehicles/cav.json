@@ -22,7 +22,7 @@
     "Decrement": 0.01,
     "SteeringSpeed": 0.3
   },
-  "DamageModifiers":  [
+  "DamageModifiers": [
     "All - 100",
     "minecraft:lava + 13",
     "minecraft:lava * 10",
@@ -149,7 +149,9 @@
       "RecoilForce": 0.05,
       "ShootPos": {
         "Transform": "Barrel",
-        "Directions": ["Barrel"],
+        "Directions": [
+          "Barrel"
+        ],
         "Positions": [
           [-0.722,0.068,0.597]
         ]
@@ -328,13 +330,10 @@
       "HidePassenger": true,
       "BanHand": true,
       "Transform": "Vehicle",
-      "Position": [0,1.022,-3.425],
-      "CameraPos":  {
-        "UseSimulate3P":  true,
-        "Simulate3PPos":  [
-          6,
-          1
-        ]
+      "Position": [-0.03,0.522,1.2],
+      "CameraPos": {
+        "UseSimulate3P": true,
+        "Simulate3PPos": [6,1]
       }
     },
     {
@@ -342,12 +341,9 @@
       "BanHand": true,
       "Transform": "Vehicle",
       "Position": [0,1.022,-3.425],
-      "CameraPos":  {
-        "UseSimulate3P":  true,
-        "Simulate3PPos":  [
-          6,
-          1
-        ]
+      "CameraPos": {
+        "UseSimulate3P": true,
+        "Simulate3PPos": [6,1]
       }
     },
     {
@@ -355,12 +351,9 @@
       "BanHand": true,
       "Transform": "Vehicle",
       "Position": [0,1.022,-3.425],
-      "CameraPos":  {
-        "UseSimulate3P":  true,
-        "Simulate3PPos":  [
-          6,
-          1
-        ]
+      "CameraPos": {
+        "UseSimulate3P": true,
+        "Simulate3PPos": [6,1]
       }
     },
     {
@@ -368,12 +361,9 @@
       "BanHand": true,
       "Transform": "Vehicle",
       "Position": [0,1.022,-3.425],
-      "CameraPos":  {
-        "UseSimulate3P":  true,
-        "Simulate3PPos":  [
-          6,
-          1
-        ]
+      "CameraPos": {
+        "UseSimulate3P": true,
+        "Simulate3PPos": [6,1]
       }
     }
   ],

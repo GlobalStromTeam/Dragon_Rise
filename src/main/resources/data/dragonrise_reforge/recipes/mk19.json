@@ -2,9 +2,11 @@
   "type": "superbwarfare:vehicle_assembling",
   "category": "defense",
   "inputs": [
-    "1 superbwarfare:steel_block"
+    "3 #forge:storage_blocks/steel",
+    "superbwarfare:light_armament_module",
+    "minecraft:piston"
   ],
   "result": {
-    "entity": "dragonrise_reforge:mk19"
+    "item": "dragonrise_reforge:mk19"
   }
 }

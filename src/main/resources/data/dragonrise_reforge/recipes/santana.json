@@ -1,11 +1,12 @@
 {
   "type": "superbwarfare:vehicle_assembling",
-  "category": "land",
+  "category": "civilian",
   "inputs": [
-    "2 superbwarfare:steel_block",
-    "superbwarfare:motor",
+    "2 #forge:storage_blocks/steel",
+    "superbwarfare:small_battery_pack",
     "4 superbwarfare:wheel",
-    "superbwarfare:light_armament_module"
+    "superbwarfare:motor",
+    "2 minecraft:glass"
   ],
   "result": {
     "entity": "dragonrise_reforge:santana"

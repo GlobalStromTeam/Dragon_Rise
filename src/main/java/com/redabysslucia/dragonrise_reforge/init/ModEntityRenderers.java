@@ -238,6 +238,7 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.Z20.get(), Z20Renderer::new);
                 event.registerEntityRenderer(ModEntities.Z10ME.get(), Z10MERenderer::new);
                 event.registerEntityRenderer(ModEntities.ZBL08.get(), ZBL08Renderer::new);
+                event.registerEntityRenderer(ModEntities.TYPE92B.get(), Type92BRenderer::new);
                 event.registerEntityRenderer(ModEntities.CM34.get(), CM34Renderer::new);
                 event.registerEntityRenderer(ModEntities.motuo.get(), motuoRenderer::new);
                 event.registerEntityRenderer(ModEntities.ZLT_11.get(), ZLT11Renderer::new);
@@ -302,7 +303,9 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.R2S25M.get(), R2S25MRenderer::new);
                 event.registerEntityRenderer(ModEntities.R9M133.get(), R9M133Renderer::new);
                 event.registerEntityRenderer(ModEntities.M4A2.get(), M4A2Renderer::new);
+                event.registerEntityRenderer(ModEntities.EMB314.get(), Emb314Renderer::new);
                 event.registerEntityRenderer(ModEntities.F4U.get(), F4URenderer::new);
+                ModEntities.WARBIRDS.forEach(type -> event.registerEntityRenderer(type.get(), WarbirdRenderer::new));
                 event.registerEntityRenderer(ModEntities.M4A2105.get(), M4A2105Renderer::new);
                 event.registerEntityRenderer(ModEntities.M3Stuart.get(), M3StuartRenderer::new);
                 event.registerEntityRenderer(ModEntities.LVT.get(), LVTRenderer::new);
@@ -335,6 +338,7 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.ANTI_TOP_WIRE_GUIDE_MISSILE.get(), AntiTopWireGuideMissileRenderer::new);
                 event.registerEntityRenderer(ModEntities.L1A2.get(), L1A2Renderer::new);
                 event.registerEntityRenderer(ModEntities.F16C.get(), F16CRenderer::new);
+                event.registerEntityRenderer(ModEntities.F35B.get(), F35BRenderer::new);
                 event.registerEntityRenderer(ModEntities.TJGC.get(), TJGCRenderer::new);
                 event.registerEntityRenderer(ModEntities.TERRORIST.get(), TerroristRenderer::new);
                 event.registerEntityRenderer(ModEntities.NUKERBOMB.get(), NukerBombRenderer::new);
@@ -422,5 +426,25 @@ public class ModEntityRenderers {
         event.registerEntityRenderer(ModEntities.MARDER_1A1_MILAN_F1.get(), Marder1a1Renderer::new);
         event.registerEntityRenderer(ModEntities.MARDER_1A2_MILAN_F1.get(),
                 context -> new AnimatedTrackedVehicleRenderer<>(context, "marder_1a2_milan_f1"));
+        event.registerEntityRenderer(ModEntities.TPZ1_FUCHS.get(), GeoVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.VAB.get(), GeoVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.AMX_10P.get(),
+                context -> new AnimatedTrackedVehicleRenderer<>(context, "amx_10p"));
+        event.registerEntityRenderer(ModEntities.MCV_80_WARRIOR.get(),
+                context -> new AnimatedTrackedVehicleRenderer<>(context, "mcv_80_warrior"));
+        // 2026-12-18 装甲包
+        event.registerEntityRenderer(ModEntities.LUCHS_A1.get(), GeoVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.M109G.get(),
+                context -> new AnimatedTrackedVehicleRenderer<>(context, "m109g"));
+        event.registerEntityRenderer(ModEntities.CHALLENGER_1_MK3.get(),
+                context -> new AnimatedTrackedVehicleRenderer<>(context, "challenger_1_mk3"));
+        event.registerEntityRenderer(ModEntities.CHIEFTAIN_MK10.get(),
+                context -> new AnimatedTrackedVehicleRenderer<>(context, "chieftain_mk10"));
+        event.registerEntityRenderer(ModEntities.AMX_30B.get(),
+                context -> new AnimatedTrackedVehicleRenderer<>(context, "amx_30b"));
+        event.registerEntityRenderer(ModEntities.LEOPARD_1.get(),
+                context -> new AnimatedTrackedVehicleRenderer<>(context, "leopard_1"));
+        event.registerEntityRenderer(ModEntities.M48GA2_448_EDGE.get(),
+                context -> new AnimatedTrackedVehicleRenderer<>(context, "m48ga2_448_edge"));
         }
 }

@@ -2,11 +2,12 @@
   "type": "superbwarfare:vehicle_assembling",
   "category": "aircraft",
   "inputs": [
-    "6 superbwarfare:steel_block",
+    "4 #forge:storage_blocks/steel",
     "superbwarfare:light_armament_module",
-    "2 superbwarfare:medium_battery_pack",
+    "superbwarfare:medium_battery_pack",
     "4 superbwarfare:propeller",
-    "4 superbwarfare:motor"
+    "4 superbwarfare:motor",
+    "minecraft:observer"
   ],
   "result": {
     "entity": "dragonrise_reforge:dgsw_mk_l2"

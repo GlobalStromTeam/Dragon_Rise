@@ -1,13 +1,13 @@
 {
   "type": "superbwarfare:vehicle_assembling",
-  "category": "land",
+  "category": "defense",
   "inputs": [
-    "4 superbwarfare:steel_block",
+    "3 #forge:storage_blocks/steel",
     "superbwarfare:light_armament_module",
     "superbwarfare:armor_plate",
-    "superbwarfare:motor"
+    "superbwarfare:cannon_core"
   ],
   "result": {
-    "entity": "dragonrise_reforge:spg9"
+    "item": "dragonrise_reforge:spg9"
   }
 }

@@ -1,6 +1,7 @@
 package com.redabysslucia.dragonrise_reforge.events;
 
 import com.atsuishio.superbwarfare.client.RenderHelper;
+import com.atsuishio.superbwarfare.client.overlay.VehicleCrosshairOverlay;
 import com.atsuishio.superbwarfare.data.gun.GunData;
 import com.atsuishio.superbwarfare.data.gun.GunProp;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
@@ -8,6 +9,7 @@ import com.atsuishio.superbwarfare.event.ClientEventHandler;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
+import com.redabysslucia.dragonrise_reforge.entities.WarbirdEntity;
 import com.redabysslucia.dragonrise_reforge.entities.projectile.GuidedBombEntity;
 import com.redabysslucia.dragonrise_reforge.entities.utils.SyncCameraVehicle;
 import net.minecraft.client.Camera;
@@ -181,6 +183,20 @@ public class ClientEvent {
                 mc.getWindow().getGuiScaledWidth() * (0.5 + ndcX * 0.5),
                 mc.getWindow().getGuiScaledHeight() * (0.5 - ndcY * 0.5),
                 depth);
+    }
+
+    // OldAircraftHud draws these pilot reticles itself. The generic vehicle overlay
+    // treats their names as missing textures. Keep it enabled for the passenger.
+    @SubscribeEvent
+    public static void onWarbirdPilotOverlay(RenderGuiOverlayEvent.Pre event) {
+        if (event.getOverlay().overlay() != VehicleCrosshairOverlay.INSTANCE) return;
+        var player = Minecraft.getInstance().player;
+        if (player == null || !(player.getVehicle() instanceof WarbirdEntity plane)
+                || plane.getSeatIndex(player) != 0 || !"@OldAircraft".equals(plane.computed().getHudType())) return;
+        var data = plane.getGunData(0);
+        if (data == null) return;
+        String crosshair = data.get(GunProp.CROSSHAIR);
+        if ("@GunDefault".equals(crosshair) || "@AirBomb".equals(crosshair)) event.setCanceled(true);
     }
 
     /** 投弹吊舱视角（UseNacelleCamera 缩放中）显示提前落点计算环 */

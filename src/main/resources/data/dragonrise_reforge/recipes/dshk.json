@@ -2,9 +2,11 @@
   "type": "superbwarfare:vehicle_assembling",
   "category": "defense",
   "inputs": [
-    "1 superbwarfare:steel_block"
+    "2 #forge:storage_blocks/steel",
+    "superbwarfare:light_armament_module",
+    "4 minecraft:iron_ingot"
   ],
   "result": {
-    "entity": "dragonrise_reforge:dshk"
+    "item": "dragonrise_reforge:dshk"
   }
 }

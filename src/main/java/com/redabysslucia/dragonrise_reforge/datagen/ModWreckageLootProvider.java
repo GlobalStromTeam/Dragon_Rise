@@ -6,8 +6,10 @@ import com.atsuishio.superbwarfare.init.ModItems;
 import com.redabysslucia.dragonrise_reforge.datagen.base.SbwWreckageLootProvider;
 import com.redabysslucia.dragonrise_reforge.init.ModEntities;
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.common.data.ExistingFileHelper;
+import org.jetbrains.annotations.Nullable;
 
 public class ModWreckageLootProvider extends SbwWreckageLootProvider {
 
@@ -37,6 +39,14 @@ public class ModWreckageLootProvider extends SbwWreckageLootProvider {
         add(ModEntities.M4A2105.get(), createTankLoot(3, 1));
         add(ModEntities.SILVERHAND_MK_IV.get(), createTankLoot(6, 1));
         add(ModEntities.K1A1.get(), createTankLoot(6, 1));
+        add(ModEntities.PROJECT640.get(), createTankLoot(4, 1));
+        add(ModEntities.HYR0.get(), createTankLoot(6, 2));
+        add(ModEntities.CHALLENGER_1_MK3.get(), createTankLoot(8, 1));
+        add(ModEntities.CHIEFTAIN_MK10.get(), createTankLoot(7, 1));
+        add(ModEntities.AMX_30B.get(), createTankLoot(6, 1));
+        add(ModEntities.LEOPARD_1.get(), createTankLoot(6, 1));
+        add(ModEntities.M48GA2_448_EDGE.get(), createTankLoot(6, 1));
+        add(ModEntities.M109G.get(), createArtilleryLoot(8, 1));
 
         // 轻型坦克/装甲车
         add(ModEntities.ZTQ15.get(), createLightTankLoot(4));
@@ -45,15 +55,21 @@ public class ModWreckageLootProvider extends SbwWreckageLootProvider {
         add(ModEntities.M1128.get(), createLightTankLoot(4));
         add(ModEntities.BA10.get(), createLightVehicleLoot(2));
         add(ModEntities.SBA60K2.get(), createLightVehicleLoot(3));
+        add(ModEntities.TPZ1_FUCHS.get(), createLightVehicleLoot(3));
+        add(ModEntities.VAB.get(), createLightVehicleLoot(3));
+        add(ModEntities.AMX_10P.get(), createLightVehicleLoot(3, ModItems.TRACK.get(), ModItems.LARGE_MOTOR.get()));
+        add(ModEntities.MCV_80_WARRIOR.get(), createLightVehicleLoot(4, ModItems.TRACK.get(), ModItems.LARGE_MOTOR.get()));
+        add(ModEntities.LUCHS_A1.get(), createLightVehicleLoot(3, ModItems.WHEEL.get(), ModItems.LARGE_MOTOR.get()));
         add(ModEntities.T26B.get(), createLightTankLoot(3));
         add(ModEntities.KV2.get(), createTankLoot(5, 1));
-        add(ModEntities.LCM.get(), createLightVehicleLoot(3));
+        add(ModEntities.LCM.get(), createLightVehicleLoot(3, ModItems.LARGE_PROPELLER.get(), ModItems.LARGE_MOTOR.get()));
         add(ModEntities.R2S25M.get(), createLightTankLoot(3));
         add(ModEntities.BMP3.get(), createLightTankLoot(3));
         add(ModEntities.BTR90.get(), createLightTankLoot(3));
         add(ModEntities.BMPT72.get(), createLightTankLoot(4));
         add(ModEntities.ZBD04A.get(), createLightTankLoot(3));
         add(ModEntities.ZBL08.get(), createLightTankLoot(3));
+        add(ModEntities.TYPE92B.get(), createLightTankLoot(3));
         add(ModEntities.CM34.get(), createLightTankLoot(3));
         add(ModEntities.CV90.get(), createLightTankLoot(3));
         add(ModEntities.M3A3.get(), createLightTankLoot(3));
@@ -64,13 +80,12 @@ public class ModWreckageLootProvider extends SbwWreckageLootProvider {
         add(ModEntities.ZLT_11.get(), createLightVehicleLoot(3));
         add(ModEntities.SD905.get(), createLightVehicleLoot(3));
 
-        // 自行火炮/防空
-        add(ModEntities.S2S38.get(), createArtilleryLoot(5));
-        add(ModEntities.ZSU234.get(), createArtilleryLoot(4));
-        add(ModEntities.AA625E.get(), createArtilleryLoot(4));
-        add(ModEntities.PROJECT640.get(), createArtilleryLoot(4));
-        add(ModEntities.WLHGZU23.get(), createArtilleryLoot(2));
-        add(ModEntities.WLSC.get(), createArtilleryLoot(3));
+        // 回收数量按配方用量封顶，轮式底盘不返还履带。
+        add(ModEntities.S2S38.get(), createArtilleryLoot(5, 1));
+        add(ModEntities.ZSU234.get(), createArtilleryLoot(4, 2));
+        add(ModEntities.AA625E.get(), createLightTankLoot(4));
+        add(ModEntities.WLHGZU23.get(), createLightTankLoot(2));
+        add(ModEntities.WLSC.get(), createLightVehicleLoot(3));
 
         // 轻型车辆
         add(ModEntities.SX1.get(), createLightVehicleLoot(2));
@@ -81,51 +96,69 @@ public class ModWreckageLootProvider extends SbwWreckageLootProvider {
         add(ModEntities.type97.get(), createLightVehicleLoot(2));
         add(ModEntities.type97Q.get(), createLightVehicleLoot(2));
         add(ModEntities.TOYOTASEIKI.get(), createLightVehicleLoot(1));
-        add(ModEntities.motuo.get(), createLightVehicleLoot(1));
-        add(ModEntities.SHIELD.get(), createLightVehicleLoot(1));
-        add(ModEntities.MK19.get(), createLightVehicleLoot(1));
-        add(ModEntities.ZU23.get(), createLightVehicleLoot(1));
-        add(ModEntities.DSHK.get(), createLightVehicleLoot(1));
-        add(ModEntities.SPG9.get(), createLightVehicleLoot(1));
-        add(ModEntities.M2.get(), createLightVehicleLoot(1));
-        add(ModEntities.qjz89.get(), createLightVehicleLoot(1));
+        add(ModEntities.motuo.get(), createLightVehicleLoot(1, ModItems.WHEEL.get(), ModItems.MOTOR.get()));
         add(ModEntities.AKM.get(), createLightVehicleLoot(1));
 
-        // 武装直升机
-        add(ModEntities.AH64.get(), createHelicopterLoot(4));
-        add(ModEntities.Z10A.get(), createHelicopterLoot(4));
-        add(ModEntities.Z10ME.get(), createHelicopterLoot(5));
-        add(ModEntities.EC665.get(), createHelicopterLoot(4));
-        add(ModEntities.KA50.get(), createHelicopterLoot(4));
-        add(ModEntities.Z9.get(), createHelicopterLoot(3));
-        add(ModEntities.NH90.get(), createHelicopterLoot(3));
-        add(ModEntities.Z20.get(), createHelicopterLoot(3));
-        add(ModEntities.UH60.get(), createHelicopterLoot(3));
+        // 固定部署物不使用车轮、电池和大型电机的通用回收表。
+        add(ModEntities.SHIELD.get(), createDefaultLoot());
+        add(ModEntities.MK19.get(), createDefaultLoot());
+        add(ModEntities.ZU23.get(), createDefaultLoot());
+        add(ModEntities.DSHK.get(), createDefaultLoot());
+        add(ModEntities.SPG9.get(), createDefaultLoot());
+        add(ModEntities.M2.get(), createDefaultLoot());
+        add(ModEntities.qjz89.get(), createDefaultLoot());
+
+        // 飞行器按装配所需模块和电池分档。运输型没有武装模块可回收。
+        var mediumPack = ModItems.MEDIUM_BATTERY_PACK.get();
+        var largePack = ModItems.LARGE_BATTERY_PACK.get();
+        var mediumModule = ModItems.MEDIUM_ARMAMENT_MODULE.get();
+        var heavyModule = ModItems.HEAVY_ARMAMENT_MODULE.get();
+        add(ModEntities.AH64.get(), createAircraftLoot(4, largePack, mediumModule));
+        add(ModEntities.Z10A.get(), createAircraftLoot(4, largePack, mediumModule));
+        add(ModEntities.Z10ME.get(), createAircraftLoot(5, largePack, mediumModule));
+        add(ModEntities.EC665.get(), createAircraftLoot(4, largePack, mediumModule));
+        add(ModEntities.KA50.get(), createAircraftLoot(4, largePack, mediumModule));
+        add(ModEntities.Z9.get(), createAircraftLoot(3, mediumPack, null));
+        add(ModEntities.NH90.get(), createAircraftLoot(3, mediumPack, null));
+        add(ModEntities.Z20.get(), createAircraftLoot(3, mediumPack, null));
+        add(ModEntities.UH60.get(), createAircraftLoot(3, mediumPack, null));
 
         // 固定翼飞机
-        add(ModEntities.J10.get(), createAircraftLoot(5));
-        add(ModEntities.J10C.get(), createAircraftLoot(6));
-        add(ModEntities.J11.get(), createAircraftLoot(5));
-        add(ModEntities.J15T.get(), createAircraftLoot(5));
-        add(ModEntities.J16.get(), createAircraftLoot(6));
-        add(ModEntities.MIG29M.get(), createAircraftLoot(6));
-        add(ModEntities.EF2000.get(), createAircraftLoot(6));
-        add(ModEntities.SU30SM.get(), createAircraftLoot(6));
-        add(ModEntities.JH7.get(), createAircraftLoot(6));
-        add(ModEntities.J20.get(), createAircraftLoot(8));
-        add(ModEntities.J20VTOL.get(), createAircraftLoot(8));
-        add(ModEntities.J35.get(), createAircraftLoot(5));
-        add(ModEntities.J8.get(), createAircraftLoot(4));
-        add(ModEntities.JF17.get(), createAircraftLoot(4));
-        add(ModEntities.JAS39E.get(), createAircraftLoot(5));
-        add(ModEntities.Q5.get(), createAircraftLoot(4));
-        add(ModEntities.F14.get(), createAircraftLoot(6));
-        add(ModEntities.F16C.get(), createAircraftLoot(5));
-        add(ModEntities.F4U.get(), createAircraftLoot(3));
-        add(ModEntities.REFALE.get(), createAircraftLoot(5));
-        add(ModEntities.AV8B.get(), createAircraftLoot(4));
-        add(ModEntities.syy651.get(), createAircraftLoot(4));
-        add(ModEntities.HYR0.get(), createAircraftLoot(6));
+        add(ModEntities.J10.get(), createAircraftLoot(5, largePack, mediumModule));
+        add(ModEntities.J10C.get(), createAircraftLoot(6, largePack, mediumModule));
+        add(ModEntities.J11.get(), createAircraftLoot(5, largePack, mediumModule));
+        add(ModEntities.J15T.get(), createAircraftLoot(5, largePack, mediumModule));
+        add(ModEntities.J16.get(), createAircraftLoot(6, largePack, heavyModule));
+        add(ModEntities.MIG29M.get(), createAircraftLoot(6, largePack, heavyModule));
+        add(ModEntities.EF2000.get(), createAircraftLoot(6, largePack, heavyModule));
+        add(ModEntities.SU30SM.get(), createAircraftLoot(6, largePack, heavyModule));
+        add(ModEntities.SU25.get(), createAircraftLoot(6, largePack, heavyModule));
+        add(ModEntities.MIRAGE2000.get(), createAircraftLoot(6, largePack, mediumModule));
+        add(ModEntities.JH7.get(), createAircraftLoot(6, largePack, heavyModule));
+        add(ModEntities.J20.get(), createAircraftLoot(8, largePack, heavyModule));
+        add(ModEntities.J20VTOL.get(), createAircraftLoot(8, largePack, heavyModule));
+        add(ModEntities.J35.get(), createAircraftLoot(5, largePack, heavyModule));
+        add(ModEntities.J8.get(), createAircraftLoot(4, largePack, mediumModule));
+        add(ModEntities.JF17.get(), createAircraftLoot(4, largePack, mediumModule));
+        add(ModEntities.JAS39E.get(), createAircraftLoot(5, largePack, mediumModule));
+        add(ModEntities.Q5.get(), createAircraftLoot(4, largePack, mediumModule));
+        add(ModEntities.F14.get(), createAircraftLoot(6, largePack, heavyModule));
+        add(ModEntities.F16C.get(), createAircraftLoot(5, largePack, mediumModule));
+        add(ModEntities.F35B.get(), createAircraftLoot(6, largePack, null));
+        add(ModEntities.EMB314.get(), createAircraftLoot(3, mediumPack, null));
+        add(ModEntities.P51D.get(), createAircraftLoot(3, mediumPack, null));
+        add(ModEntities.SPITFIRE_MK9.get(), createAircraftLoot(3, mediumPack, null));
+        add(ModEntities.YAK3.get(), createAircraftLoot(3, mediumPack, null));
+        add(ModEntities.BF109G6.get(), createAircraftLoot(3, mediumPack, null));
+        add(ModEntities.A6M2.get(), createAircraftLoot(3, mediumPack, null));
+        add(ModEntities.JU87B2.get(), createAircraftLoot(4, mediumPack, null));
+        add(ModEntities.JU87_POD.get(), createAircraftLoot(4, mediumPack, null));
+        add(ModEntities.BF109G2.get(), createAircraftLoot(3, mediumPack, null));
+        add(ModEntities.IL2M3.get(), createAircraftLoot(4, mediumPack, null));
+        add(ModEntities.F4U.get(), createAircraftLoot(3, mediumPack, mediumModule));
+        add(ModEntities.REFALE.get(), createAircraftLoot(5, largePack, mediumModule));
+        add(ModEntities.AV8B.get(), createAircraftLoot(4, largePack, mediumModule));
+        add(ModEntities.syy651.get(), createAircraftLoot(4, largePack, mediumModule));
 
         // 特种车辆
         add(ModEntities.CYBORG_TANK.get(), createSpecialLoot(8));
@@ -212,12 +245,12 @@ public class ModWreckageLootProvider extends SbwWreckageLootProvider {
         return builder;
     }
 
-    private WreckageLootData.Builder createArtilleryLoot(int steelAmount) {
+    private WreckageLootData.Builder createArtilleryLoot(int steelAmount, int cores) {
         var builder = new WreckageLootData.Builder();
         var pool1 = new WreckageLootData.Pool.Builder(1, "@Default", WreckageLootData.Pool.Type.COMPLETE);
         pool1.source(ModDamageTypes.REPAIR_TOOL);
         pool1.addEntry(new WreckageLootData.Entry(ModItems.STEEL_BLOCK.get(), steelAmount, 1.0));
-        pool1.addEntry(new WreckageLootData.Entry(ModItems.CANNON_CORE.get(), 2, 0.5));
+        pool1.addEntry(new WreckageLootData.Entry(ModItems.CANNON_CORE.get(), cores, 0.5));
         pool1.addEntry(new WreckageLootData.Entry(ModItems.TRACK.get(), 1, 0.5));
         pool1.addEntry(new WreckageLootData.Entry(ModItems.LARGE_MOTOR.get(), 1, 0.5));
         
@@ -229,33 +262,17 @@ public class ModWreckageLootProvider extends SbwWreckageLootProvider {
         return builder;
     }
 
-    private WreckageLootData.Builder createHelicopterLoot(int steelAmount) {
+    private WreckageLootData.Builder createAircraftLoot(int steelAmount, Item battery, @Nullable Item module) {
         var builder = new WreckageLootData.Builder();
         var pool1 = new WreckageLootData.Pool.Builder(1, "@Default", WreckageLootData.Pool.Type.COMPLETE);
         pool1.source(ModDamageTypes.REPAIR_TOOL);
         pool1.addEntry(new WreckageLootData.Entry(ModItems.STEEL_BLOCK.get(), steelAmount, 1.0));
-        pool1.addEntry(new WreckageLootData.Entry(ModItems.MEDIUM_ARMAMENT_MODULE.get(), 1, 0.5));
+        if (module != null) {
+            pool1.addEntry(new WreckageLootData.Entry(module, 1, 0.5));
+        }
         pool1.addEntry(new WreckageLootData.Entry(ModItems.LARGE_PROPELLER.get(), 1, 0.5));
         pool1.addEntry(new WreckageLootData.Entry(ModItems.LARGE_MOTOR.get(), 1, 0.5));
-        pool1.addEntry(new WreckageLootData.Entry(ModItems.LARGE_BATTERY_PACK.get(), 1, 0.5));
-        
-        var pool2 = new WreckageLootData.Pool.Builder(1, "@Default", WreckageLootData.Pool.Type.COMPLETE);
-        pool2.addEntry(new WreckageLootData.Entry(ModItems.STEEL_BLOCK.get(), steelAmount, 0.5));
-        
-        builder.addPool(pool1.build());
-        builder.addPool(pool2.build());
-        return builder;
-    }
-
-    private WreckageLootData.Builder createAircraftLoot(int steelAmount) {
-        var builder = new WreckageLootData.Builder();
-        var pool1 = new WreckageLootData.Pool.Builder(1, "@Default", WreckageLootData.Pool.Type.COMPLETE);
-        pool1.source(ModDamageTypes.REPAIR_TOOL);
-        pool1.addEntry(new WreckageLootData.Entry(ModItems.STEEL_BLOCK.get(), steelAmount, 1.0));
-        pool1.addEntry(new WreckageLootData.Entry(ModItems.HEAVY_ARMAMENT_MODULE.get(), 1, 0.5));
-        pool1.addEntry(new WreckageLootData.Entry(ModItems.LARGE_PROPELLER.get(), 1, 0.5));
-        pool1.addEntry(new WreckageLootData.Entry(ModItems.LARGE_MOTOR.get(), 1, 0.5));
-        pool1.addEntry(new WreckageLootData.Entry(ModItems.LARGE_BATTERY_PACK.get(), 1, 0.5));
+        pool1.addEntry(new WreckageLootData.Entry(battery, 1, 0.5));
         
         var pool2 = new WreckageLootData.Pool.Builder(1, "@Default", WreckageLootData.Pool.Type.COMPLETE);
         pool2.addEntry(new WreckageLootData.Entry(ModItems.STEEL_BLOCK.get(), steelAmount, 0.5));
@@ -287,12 +304,16 @@ public class ModWreckageLootProvider extends SbwWreckageLootProvider {
     }
 
     private WreckageLootData.Builder createLightVehicleLoot(int steelAmount) {
+        return createLightVehicleLoot(steelAmount, ModItems.WHEEL.get(), ModItems.LARGE_MOTOR.get());
+    }
+
+    private WreckageLootData.Builder createLightVehicleLoot(int steelAmount, Item drivePart, Item motor) {
         var builder = new WreckageLootData.Builder();
         var pool1 = new WreckageLootData.Pool.Builder(1, "@Default", WreckageLootData.Pool.Type.COMPLETE);
         pool1.source(ModDamageTypes.REPAIR_TOOL);
         pool1.addEntry(new WreckageLootData.Entry(ModItems.STEEL_BLOCK.get(), steelAmount, 1.0));
-        pool1.addEntry(new WreckageLootData.Entry(ModItems.WHEEL.get(), 1, 0.5));
-        pool1.addEntry(new WreckageLootData.Entry(ModItems.LARGE_MOTOR.get(), 1, 0.5));
+        pool1.addEntry(new WreckageLootData.Entry(drivePart, 1, 0.5));
+        pool1.addEntry(new WreckageLootData.Entry(motor, 1, 0.5));
         pool1.addEntry(new WreckageLootData.Entry(ModItems.SMALL_BATTERY_PACK.get(), 1, 0.2));
         
         var pool2 = new WreckageLootData.Pool.Builder(1, "@Default", WreckageLootData.Pool.Type.COMPLETE);

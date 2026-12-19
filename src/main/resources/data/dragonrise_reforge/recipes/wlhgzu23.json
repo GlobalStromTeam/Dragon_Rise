@@ -1,11 +1,14 @@
 {
   "type": "superbwarfare:vehicle_assembling",
-  "category": "civilian",
+  "category": "land",
   "inputs": [
-    "6 superbwarfare:steel_block",
+    "5 #forge:storage_blocks/steel",
     "superbwarfare:light_armament_module",
+    "superbwarfare:medium_battery_pack",
     "4 superbwarfare:wheel",
-    "superbwarfare:motor"
+    "superbwarfare:large_motor",
+    "superbwarfare:cannon_core",
+    "2 minecraft:chest"
   ],
   "result": {
     "entity": "dragonrise_reforge:wlhgzu23"

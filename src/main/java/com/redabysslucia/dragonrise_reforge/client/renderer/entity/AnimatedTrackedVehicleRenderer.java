@@ -1,7 +1,6 @@
 package com.redabysslucia.dragonrise_reforge.client.renderer.entity;
 
 import com.atsuishio.superbwarfare.client.model.entity.VehicleModelInstance;
-import com.atsuishio.superbwarfare.client.renderer.entity.GeoVehicleRenderer;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.redabysslucia.dragonrise_reforge.client.animation.VehicleTrackAnimation;
@@ -11,7 +10,7 @@ import java.util.WeakHashMap;
 import java.util.Map;
 
 /** Independent left/right running belts, with one or more closed loops on each side. */
-public class AnimatedTrackedVehicleRenderer<T extends VehicleEntity> extends GeoVehicleRenderer<T> {
+public class AnimatedTrackedVehicleRenderer<T extends VehicleEntity> extends DragonriseVehicleRenderer<T> {
     private final String profileId;
     private final Map<VehicleModelInstance, VehicleTrackAnimation.Rig> rigs = new WeakHashMap<>();
     private int generation = -1;

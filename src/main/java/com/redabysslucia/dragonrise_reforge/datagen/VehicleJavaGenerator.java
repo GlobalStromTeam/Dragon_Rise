@@ -19,10 +19,13 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.regex.Pattern;
 
 public class VehicleJavaGenerator implements DataProvider {
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    /** 纯涂装模型：不生成独立实体/注册/创造页条目。 */
+    private static final Set<String> SKIN_VARIANT_MODELS = Set.of("challenger_1_mk3_granby");
     private final PackOutput output;
     private final ExistingFileHelper existingFileHelper;
 
@@ -65,6 +68,9 @@ public class VehicleJavaGenerator implements DataProvider {
                 }
 
                 for (Path geoFile : inputFiles) {
+                    if (SKIN_VARIANT_MODELS.contains(geoFile.getFileName().toString().replace(".geo.json", ""))) {
+                        continue;
+                    }
                     processGeoFile(geoFile, workingDir);
                 }
             } catch (Exception e) {
@@ -94,6 +100,13 @@ public class VehicleJavaGenerator implements DataProvider {
             Path entitiesPath = javaSourcePath.resolve("entities");
             Path rendererPath = javaSourcePath.resolve("client/renderer/entity");
             Path initPath = javaSourcePath.resolve("init");
+
+            // A hand-written registration can share an entity and renderer across models.
+            // Generating a per-model class here would also register the same ID a second time.
+            Path registry = initPath.resolve("ModEntities.java");
+            if (Files.isRegularFile(registry) && usesSharedEntity(Files.readString(registry), baseName, entityClassName)) {
+                return;
+            }
 
             Files.createDirectories(entitiesPath);
             Files.createDirectories(rendererPath);
@@ -439,6 +452,14 @@ public class VehicleJavaGenerator implements DataProvider {
             i++;
         }
         return text.substring(lineStart, i);
+    }
+
+    private static boolean usesSharedEntity(String source, String id, String generatedClass) {
+        String code = source.replaceAll("(?s)/\\*.*?\\*/|//[^\\r\\n]*", "");
+        var registration = Pattern.compile(
+                "RegistryObject\\s*<\\s*EntityType\\s*<\\s*([\\w.]+)\\s*>\\s*>\\s*\\w+"
+                        + "\\s*=\\s*register\\s*\\(\\s*\"" + Pattern.quote(id) + "\"\\s*,").matcher(code);
+        return registration.find() && !registration.group(1).equals(generatedClass);
     }
 
     private String toPascalCase(String name) {

@@ -245,6 +245,8 @@ tasks.register('armorGeoFix', Exec) {
     onlyIf { nodeAvailable() }
 }
 
+apply from: 'gradle/vehicle-recipes.gradle'
+
 tasks.named('check') {
-    dependsOn 'armorGeoCheck'
+    dependsOn 'armorGeoCheck', 'vehicleRecipeCheck'
 }

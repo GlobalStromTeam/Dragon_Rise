@@ -27,6 +27,8 @@ import java.util.regex.Pattern;
 public class GeoOBBDataProvider implements DataProvider {
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    /** 纯涂装模型：由 DragonriseVehicleRenderer 按皮肤加载，不当作独立载具生成数据。 */
+    private static final Set<String> SKIN_VARIANT_MODELS = Set.of("challenger_1_mk3_granby");
     private final PackOutput output;
     private final ExistingFileHelper existingFileHelper;
 
@@ -72,6 +74,9 @@ public class GeoOBBDataProvider implements DataProvider {
                 }
 
                 for (Path geoFile : inputFiles) {
+                    if (SKIN_VARIANT_MODELS.contains(geoFile.getFileName().toString().replace(".geo.json", ""))) {
+                        continue;
+                    }
                     processGeoFile(geoFile, dragonriseOutputPath, superbwarfareOutputPath, dragonriseAssetOutputPath);
                 }
             } catch (Exception e) {

@@ -144,6 +144,7 @@ ussr_water.png
   "TurretPitchRange": [-5,30],
   "BarrelPos": [0.0,0.125,-0.199],
   "Seats": {
+    "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
     "Transform": "Turret",
     "Position": [0.338,-1.179,-0.009],
     "MinPitch": -10,

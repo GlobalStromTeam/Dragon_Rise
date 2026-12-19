@@ -2,11 +2,14 @@
   "type": "superbwarfare:vehicle_assembling",
   "category": "aircraft",
   "inputs": [
-    "10 superbwarfare:steel_block",
+    "11 #forge:storage_blocks/steel",
     "superbwarfare:medium_armament_module",
-    "2 superbwarfare:large_battery_pack",
+    "superbwarfare:large_battery_pack",
     "superbwarfare:large_propeller",
-    "3 superbwarfare:wheel"
+    "superbwarfare:large_motor",
+    "3 superbwarfare:wheel",
+    "3 minecraft:observer",
+    "minecraft:redstone_block"
   ],
   "result": {
     "entity": "dragonrise_reforge:j10c"

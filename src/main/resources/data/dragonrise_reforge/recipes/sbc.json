@@ -1,6 +1,14 @@
 {
   "type": "superbwarfare:vehicle_assembling",
-  "category": "land",
-  "inputs": ["2 superbwarfare:steel_block", "superbwarfare:motor", "4 superbwarfare:wheel", "superbwarfare:medium_battery_pack"],
-  "result": {"entity": "dragonrise_reforge:sbc"}
+  "category": "civilian",
+  "inputs": [
+    "2 #forge:storage_blocks/steel",
+    "2 superbwarfare:small_battery_pack",
+    "4 superbwarfare:wheel",
+    "superbwarfare:motor",
+    "minecraft:chest"
+  ],
+  "result": {
+    "entity": "dragonrise_reforge:sbc"
+  }
 }

@@ -2,12 +2,14 @@
   "type": "superbwarfare:vehicle_assembling",
   "category": "land",
   "inputs": [
-    "8 superbwarfare:steel_block",
-    "2 superbwarfare:medium_armament_module",
+    "8 #forge:storage_blocks/steel",
+    "superbwarfare:medium_armament_module",
     "superbwarfare:medium_battery_pack",
     "2 superbwarfare:track",
-    "superbwarfare:motor",
-    "superbwarfare:armor_plate"
+    "superbwarfare:large_motor",
+    "2 superbwarfare:armor_plate",
+    "superbwarfare:cannon_core",
+    "minecraft:observer"
   ],
   "result": {
     "entity": "dragonrise_reforge:2s38"
