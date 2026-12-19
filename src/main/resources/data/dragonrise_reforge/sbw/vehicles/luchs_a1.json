@@ -1,0 +1,373 @@
+{
+  "ID": "dragonrise_reforge:luchs_a1",
+  "Type": "APC",
+  "HudType": "@Land",
+  "EngineType": "Wheel",
+  "MaxHealth": 240,
+  "MaxEnergy": 9000000,
+  "Mass": 19.5,
+  "UpStep": 1.6,
+  "RotateOffsetHeight": 2.0,
+  "InertiaRotateRate": 1.2,
+  "ThirdPersonCameraPos": [0,4.5,10.0],
+  "EngineSound": "dragonrise_reforge:wheel_loop1",
+  "HornSound": "superbwarfare:truck_horn",
+  "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/gm_land.png",
+  "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/luchs_a1_icon.png",
+  "VehicleContainerType": "Huge",
+  "EngineAudio": {
+    "idle_rpm": 700,
+    "max_rpm": 2600,
+    "forward_gears": 6,
+    "reverse_gears": 2
+  },
+  "EngineInfo": {
+    "Buoyancy": 0.05,
+    "EnergyCostRate": 18,
+    "WheelRotSpeed": 0.9,
+    "WheelDifferential": -0.3,
+    "MaxForwardSpeedRate": 2.2151,
+    "MaxBackwardSpeedRate": 0.763,
+    "Increment": 0.012,
+    "Decrement": 0.022,
+    "SteeringSpeed": 0.105,
+    "EngineSoundVolume": 0.6
+  },
+  "Seats": [
+    {
+      "HidePassenger": true,
+      "Transform": "Turret",
+      "Position": [-0.15,-0.92,0.3],
+      "Weapons": [
+        "Cannon",
+        "MachineGun"
+      ],
+      "CameraPos": {
+        "UseFixedCameraPos": true,
+        "Transform": "Turret",
+        "Direction": "Barrel",
+        "ZoomDirection": "Barrel",
+        "Position": [-0.001,1.034,0.06],
+        "ZoomPosition": [-0.001,1.034,0.06]
+      },
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
+      "CanRotateHead": false,
+      "MinPitch": -10,
+      "MaxPitch": 60,
+      "Sensitivity": [0.54,0.75,0.9],
+      "HasThermalImaging": false
+    },
+    {
+      "HidePassenger": true,
+      "Transform": "WeaponStation",
+      "Position": [0.0,-0.94,0.0],
+      "Weapons": [
+        "PassengerMachineGun"
+      ],
+      "CameraPos": {
+        "Transform": "WeaponStation",
+        "Direction": "WeaponStationBarrel"
+      },
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png",
+      "CanRotateHead": false,
+      "MinPitch": -10,
+      "MaxPitch": 60,
+      "Sensitivity": [0.57,0.75,0.9],
+      "HasThermalImaging": false
+    },
+    {
+      "Transform": "Vehicle",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "HidePassenger": true,
+      "Position": [-0.55,0.86,3.344],
+      "CameraPos": {
+        "UseFixedCameraPos": false,
+        "Transform": "Turret",
+        "Direction": "Barrel",
+        "ZoomPosition": [-0.55,0.01,2.219]
+      }
+    },
+    {
+      "Transform": "Vehicle",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "HidePassenger": true,
+      "Position": [0.55,0.86,3.044],
+      "CameraPos": {
+        "UseFixedCameraPos": false,
+        "Transform": "Turret",
+        "Direction": "Barrel",
+        "ZoomPosition": [0.55,0.01,1.919]
+      }
+    }
+  ],
+  "Weapons": {
+    "Cannon": {
+      "DefaultFireMode": "Auto",
+      "AvailableFireModes": "Auto",
+      "DefaultZoom": 3,
+      "RPM": 900,
+      "Velocity": 35.0,
+      "Gravity": 0.05,
+      "Damage": 40,
+      "ExplosionDamage": 6,
+      "ExplosionRadius": 2,
+      "HeatPerShoot": 3.0,
+      "NaturalCooldown": 1,
+      "RecoilTime": 24,
+      "RecoilForce": 0.06,
+      "ShootAnimationTime": 3,
+      "Spread": 0.45,
+      "ProjectileLife": 50,
+      "Crosshair": "@VehicleUsApc",
+      "CrosshairColor": "0xFFC700",
+      "Name": "dragonrise_reforge:20mm_rh202_apds",
+      "Projectile": "superbwarfare:small_cannon_shell",
+      "SoundInfo": {
+        "Fire1P": "dragonrise_reforge:cannon_25mm_fire_1p",
+        "Fire3P": "dragonrise_reforge:cannon_25mm_fire_3p",
+        "Fire3PFar": "dragonrise_reforge:cannon_25mm_fire_3p_far",
+        "Fire3PVeryFar": "dragonrise_reforge:cannon_25mm_fire_3p_very_far",
+        "Change": "dragonrise_reforge:change_weapon"
+      },
+      "SoundRadius": 24,
+      "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_20mm_ap.png",
+      "AmmoType": [
+        "superbwarfare:small_shell_ap",
+        {
+          "Ammo": "superbwarfare:small_shell_he",
+          "Override": {
+            "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_20mm_he.png",
+            "Velocity": 32.0,
+            "Gravity": 0.05,
+            "Damage": 14,
+            "ExplosionDamage": 16,
+            "ExplosionRadius": 4,
+            "Name": "dragonrise_reforge:20mm_rh202_he"
+          }
+        }
+      ],
+      "Magazine": 400,
+      "EmptyReloadTime": 80,
+      "ShootPos": {
+        "Transform": "Barrel",
+        "Positions": [
+          [0.0,0.0,2.325]
+        ],
+        "Directions": [
+          "Barrel"
+        ]
+      }
+    },
+    "MachineGun": {
+      "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/gun_7_62mm.png",
+      "DefaultFireMode": "Auto",
+      "AvailableFireModes": "Auto",
+      "Spread": 0.25,
+      "CrosshairColor": "0x00ff66",
+      "Projectile": "superbwarfare:projectile",
+      "DefaultZoom": 3,
+      "RPM": 750,
+      "Damage": 10,
+      "BypassesArmor": 0.2,
+      "Velocity": 26.0,
+      "Gravity": 0.05,
+      "RecoilTime": 16,
+      "RecoilForce": 0.05,
+      "Magazine": 500,
+      "EmptyReloadTime": 160,
+      "HeatPerShoot": 3.75,
+      "NaturalCooldown": 1,
+      "ShootAnimationTime": 1,
+      "AmmoType": "@RifleAmmo",
+      "ShootPos": {
+        "Transform": "Barrel",
+        "Positions": [
+          [-0.18,-0.05,0.9]
+        ],
+        "Directions": [
+          "Barrel"
+        ]
+      },
+      "Crosshair": "@VehicleCommonGun",
+      "Name": "dragonrise_reforge:MG3",
+      "SoundInfo": {
+        "Fire1P": "dragonrise_reforge:m240_fire_1p",
+        "Fire3P": "dragonrise_reforge:m240_fire_3p",
+        "Fire3PFar": "dragonrise_reforge:m240_fire_3p_far",
+        "Fire3PVeryFar": "dragonrise_reforge:m240_fire_3p_very_far",
+        "Change": "dragonrise_reforge:change_weapon",
+        "VehicleReload": "dragonrise_reforge:coax_reload_8s",
+        "VehicleReload3p": "minecraft:intentionally_empty",
+        "VehicleReloadSoundTime": 0,
+        "CancellableSounds": [
+          "dragonrise_reforge:coax_reload_8s"
+        ]
+      },
+      "SoundRadius": 12
+    },
+    "PassengerMachineGun": {
+      "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/gun_7_62mm.png",
+      "DefaultFireMode": "Auto",
+      "AvailableFireModes": "Auto",
+      "Spread": 0.25,
+      "CrosshairColor": "0x00ff66",
+      "Projectile": "superbwarfare:projectile",
+      "DefaultZoom": 3,
+      "RPM": 750,
+      "Damage": 10,
+      "BypassesArmor": 0.2,
+      "Velocity": 26.0,
+      "Gravity": 0.05,
+      "RecoilTime": 16,
+      "RecoilForce": 0.05,
+      "Magazine": 400,
+      "EmptyReloadTime": 140,
+      "HeatPerShoot": 3.2,
+      "NaturalCooldown": 1,
+      "ShootAnimationTime": 1,
+      "AmmoType": "@RifleAmmo",
+      "ShootPos": {
+        "Transform": "WeaponStationBarrel",
+        "Positions": [
+          [0.0,0.0344,0.6225]
+        ],
+        "Directions": [
+          "WeaponStationBarrel"
+        ]
+      },
+      "Crosshair": "@VehicleCommonGun",
+      "Name": "dragonrise_reforge:MG3",
+      "SoundInfo": {
+        "Fire1P": "dragonrise_reforge:m240_fire_1p",
+        "Fire3P": "dragonrise_reforge:m240_fire_3p",
+        "Fire3PFar": "dragonrise_reforge:m240_fire_3p_far",
+        "Fire3PVeryFar": "dragonrise_reforge:m240_fire_3p_very_far",
+        "Change": "dragonrise_reforge:change_weapon",
+        "VehicleReload": "dragonrise_reforge:coax_reload_8s",
+        "VehicleReload3p": "minecraft:intentionally_empty",
+        "VehicleReloadSoundTime": 0,
+        "CancellableSounds": [
+          "dragonrise_reforge:coax_reload_8s"
+        ]
+      },
+      "SoundRadius": 12
+    }
+  },
+  "DamageModifiers": [
+    "All - 13",
+    "minecraft:lava + 13",
+    "minecraft:lava * 10",
+    "@minecraft:tnt * 3",
+    "@minecraft:tnt_minecart * 3",
+    "All * 0.2",
+    "minecraft:arrow * 1.5",
+    "minecraft:trident * 1.5",
+    "minecraft:mob_attack * 2.5",
+    "minecraft:mob_attack_no_aggro * 2",
+    "minecraft:mob_projectile * 1.5",
+    "minecraft:explosion * 6",
+    "minecraft:player_explosion * 6",
+    "superbwarfare:custom_explosion * 2",
+    "superbwarfare:projectile_explosion * 2",
+    "superbwarfare:mine * 0.7",
+    "superbwarfare:lunge_mine * 0.9",
+    "superbwarfare:projectile_hit * 1.35",
+    "superbwarfare:grapeshot_hit * 0.25",
+    "superbwarfare:laser * 1.25",
+    "@#superbwarfare:aerial_bomb * 3",
+    "@#superbwarfare:aa_missile * 0.5",
+    "#superbwarfare:projectile * 0.1",
+    "#superbwarfare:projectile_absolute * 0.7",
+    "@superbwarfare:mortar_shell * 1.1",
+    "@superbwarfare:gun_grenade * 1.5",
+    "@superbwarfare:javelin_missile * 0.8",
+    "$entity.getSourceAngle(source, 0.25) * damage"
+  ],
+  "DestroyInfo": {
+    "ParticleType": "Huge",
+    "ExplosionDamage": 140,
+    "ExplosionRadius": 8
+  },
+  "OBB": [
+    {
+      "Size": [1.657,0.882,4.444],
+      "Position": [0.0,1.578,0.15]
+    },
+    {
+      "Size": [1.702,1.23,4.57],
+      "Position": [0.008,1.23,0.024],
+      "Part": "Collision"
+    },
+    {
+      "Size": [1.259,0.697,1.067],
+      "Position": [0.0,1.675,-2.961],
+      "Part": "MainEngine"
+    },
+    {
+      "Size": [0.795,0.736,3.692],
+      "Position": [0.861,0.736,0.213],
+      "Part": "WheelLeft"
+    },
+    {
+      "Size": [0.795,0.736,3.692],
+      "Position": [-0.861,0.736,0.213],
+      "Part": "WheelRight"
+    },
+    {
+      "Size": [1.034,0.459,0.96],
+      "Position": [-0.001,0.45,0.06],
+      "Part": "Turret",
+      "Transform": "Turret",
+      "Rotation": "Turret"
+    }
+  ],
+  "TerrainCompat": [
+    [1.835,0.0,4.469],
+    [-1.819,0.0,4.469],
+    [1.835,0.0,-4.421],
+    [-1.819,0.0,-4.421]
+  ],
+  "TurretControllerIndex": 0,
+  "TurretPos": [0.0,2.46,1.125],
+  "BarrelPos": [0.038,0.343,0.795],
+  "TurretTurnSpeed": [20,14],
+  "TurretPitchRange": [-10,60],
+  "PassengerWeaponStationPos": [0.317,0.892,0.0],
+  "PassengerWeaponStationBarrelPos": [0.296,0.174,0.042],
+  "PassengerWeaponStationTurnSpeed": [15.75,8.47],
+  "PassengerWeaponStationPitchRange": [-10,60],
+  "HUDColor": "0xFFC700",
+  "HasDecoy": true,
+  "CollisionLevel": {
+    "Level": 3,
+    "PowerLimits": [
+      [
+        0,
+        0,
+        true
+      ],
+      [
+        0,
+        0,
+        true
+      ],
+      [
+        0.15,
+        0.09,
+        false
+      ]
+    ]
+  },
+  "Model": {
+    "Model": "dragonrise_reforge:models/bedrock/vehicle/luchs_a1.geo.json",
+    "Texture": "dragonrise_reforge:textures/entity/luchs_a1.png"
+  },
+  "Models": [
+    {
+      "Model": "dragonrise_reforge:models/bedrock/vehicle/luchs_a1.geo.json",
+      "Texture": "dragonrise_reforge:textures/entity/luchs_a1.png"
+    }
+  ]
+}

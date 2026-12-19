@@ -1,0 +1,21 @@
+{
+  "ID": "dragonrise_reforge:m109g",
+  "Model": {
+    "Model": "dragonrise_reforge:models/bedrock/vehicle/runtime/m109g.geo.json",
+    "Texture": "dragonrise_reforge:textures/entity/m109g.png"
+  },
+  "Models": [
+    {
+      "Model": "dragonrise_reforge:models/bedrock/vehicle/runtime/m109g.geo.json",
+      "Texture": "dragonrise_reforge:textures/entity/m109g.png"
+    }
+  ],
+  "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/gm_land.png",
+  "EngineType": "Track",
+  "EngineAudio": {
+    "idle_rpm": 700,
+    "max_rpm": 2400,
+    "forward_gears": 5,
+    "reverse_gears": 2
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "ID": "dragonrise_reforge:chieftain_mk10",
+  "Model": {
+    "Model": "dragonrise_reforge:models/bedrock/vehicle/runtime/chieftain_mk10.geo.json",
+    "Texture": "dragonrise_reforge:textures/entity/chieftain_mk10.png"
+  },
+  "Models": [
+    {
+      "Model": "dragonrise_reforge:models/bedrock/vehicle/runtime/chieftain_mk10.geo.json",
+      "Texture": "dragonrise_reforge:textures/entity/chieftain_mk10.png"
+    }
+  ],
+  "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/uk_land.png",
+  "EngineType": "Track",
+  "EngineAudio": {
+    "idle_rpm": 700,
+    "max_rpm": 2400,
+    "forward_gears": 5,
+    "reverse_gears": 2
+  }
+}

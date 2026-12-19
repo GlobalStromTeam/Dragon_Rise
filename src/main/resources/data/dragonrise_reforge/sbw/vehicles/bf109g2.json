@@ -1,0 +1,269 @@
+{
+  "ID": "dragonrise_reforge:bf109g2",
+  "Type": "Airplane",
+  "EngineType": "Aircraft",
+  "MaxHealth": 180,
+  "MaxEnergy": 10000000,
+  "Mass": 3.0,
+  "UpStep": 1.0,
+  "PassengerRenderScale": 0.68,
+  "MouseSensitivity": 0.25,
+  "AllowFreeCam": true,
+  "HasDecoy": true,
+  "SmokeDecoy": false,
+  "SendHitParticles": false,
+  "DamageModifiers": [
+    "minecraft:arrow * 1.5",
+    "minecraft:trident * 1.5",
+    "minecraft:mob_attack * 2.5",
+    "minecraft:mob_attack_no_aggro * 2",
+    "minecraft:mob_projectile * 1.5",
+    "minecraft:lava - -7",
+    "minecraft:lava * 2.66",
+    "@minecraft:tnt * 5",
+    "@minecraft:tnt_minecart * 5",
+    "minecraft:explosion * 6",
+    "minecraft:player_explosion * 6",
+    "superbwarfare:custom_explosion * 3.4",
+    "superbwarfare:projectile_explosion * 3",
+    "superbwarfare:mine * 1",
+    "superbwarfare:projectile_hit * 1.5",
+    "superbwarfare:grapeshot_hit * 0.75",
+    "superbwarfare:laser * 1",
+    "#superbwarfare:projectile * 1",
+    "#superbwarfare:projectile_absolute * 1",
+    "superbwarfare:vehicle_strike * 6",
+    "@superbwarfare:rgo_grenade * 5",
+    "@superbwarfare:hand_grenade * 5",
+    "@superbwarfare:mortar_shell * 5",
+    "@superbwarfare:igla_9k38_missile * 1.3",
+    "@superbwarfare:gun_grenade * 1.5",
+    "@#superbwarfare:at_rocket * 3"
+  ],
+  "RotateOffsetHeight": 2.119,
+  "DestroyInfo": {
+    "ParticleType": "Giant",
+    "ExplosionDamage": 800,
+    "ExplosionRadius": 16,
+    "CrashPassengers": true
+  },
+  "Seats": [
+    {
+      "Transform": "Vehicle",
+      "Position": [0,1.76497,0.27637],
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": false,
+      "CameraPos": {
+        "Transform": "Vehicle",
+        "Position": [0,2.98563,0.15625],
+        "UseFixedCameraPos": true,
+        "UseAircraftCamera": true,
+        "AircraftCameraPos": [0,3.49072,-12.40511]
+      },
+      "DismountInfo": {
+        "Transform": "Vehicle",
+        "Position": [1.22,1.89843,0.27637],
+        "CanEject": false
+      },
+      "Weapons": [
+        "Cannon",
+        "MachineGun"
+      ]
+    }
+  ],
+  "OBB": [
+    {
+      "Size": [0.3271,0.5888,0.8721],
+      "Position": [0,2.33243,-3.69877]
+    },
+    {
+      "Size": [0.4838,0.81794,0.9639],
+      "Position": [0,2.27087,-1.86277]
+    },
+    {
+      "Size": [0.55275,0.89587,1.3311],
+      "Position": [0,2.21462,0.43222]
+    },
+    {
+      "Size": [0.69356,0.73721,0.918],
+      "Position": [0.05831,2.08253,2.68132]
+    },
+    {
+      "Size": [0.61005,0.5982,0.5049],
+      "Position": [0,2.05581,4.10422]
+    },
+    {
+      "Size": [0.38613,0.38613,0.39225],
+      "Position": [0,2.119,5.01187]
+    },
+    {
+      "Size": [0.43125,0.33262,1.11375],
+      "Position": [0,2.87537,0.42788]
+    },
+    {
+      "Size": [0.10397,0.93938,0.56513],
+      "Position": [0,2.96537,-4.839]
+    },
+    {
+      "Size": [0.11325,0.87508,0.46237],
+      "Position": [0,2.98083,-3.8115]
+    },
+    {
+      "Size": [1.833,0.08062,0.8055],
+      "Position": [0,2.70375,-4.04288]
+    },
+    {
+      "Size": [0.2745,0.16838,0.6705],
+      "Position": [0,1.35362,3.24713]
+    },
+    {
+      "Size": [1.06903,0.28728,1.53],
+      "Position": [1.40653,1.75196,0.84413]
+    },
+    {
+      "Size": [1.01277,0.24135,1.05984],
+      "Position": [3.48834,1.95674,1.09489]
+    },
+    {
+      "Size": [0.73144,0.15759,0.74197],
+      "Position": [5.23255,2.13091,1.35276]
+    },
+    {
+      "Size": [0.73144,0.15759,0.74197],
+      "Position": [-5.23255,2.13091,1.35276]
+    },
+    {
+      "Size": [1.01277,0.24135,1.05984],
+      "Position": [-3.48834,1.95674,1.09489]
+    },
+    {
+      "Size": [1.06903,0.28728,1.53],
+      "Position": [-1.40653,1.75196,0.84413]
+    }
+  ],
+  "TerrainCompat": [
+    [0,1.2948688,-4.2854143],
+    [
+      1.19475,
+      1.9e-06,
+      2.3907506
+    ],
+    [
+      -1.19475,
+      1.9e-06,
+      2.3907506
+    ]
+  ],
+  "EngineInfo": {
+    "HasGear": true,
+    "EnergyCostRate": 460,
+    "Increment": 1.1,
+    "Decrement": 0.95,
+    "PitchSpeed": 1.3,
+    "YawSpeed": 1.2,
+    "RollSpeed": 1.3,
+    "LiftSpeed": 1.45,
+    "SpeedRate": 0.95,
+    "Resistance": 1.1,
+    "GearRotateAngle": 85,
+    "EngineStartSound": "dragonrise_reforge:plane_start1",
+    "EngineSoundVolume": 0.8
+  },
+  "EngineSound": "dragonrise_reforge:plane_loop",
+  "Animation": "dragonrise_reforge:animations/bedrock/vehicle/bf109g2.animation.json",
+  "Models": [
+    {
+      "Model": "dragonrise_reforge:models/bedrock/vehicle/bf109g2.geo.json",
+      "Texture": "dragonrise_reforge:textures/entity/bf109g2.png"
+    }
+  ],
+  "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/bf109g2_icon.png",
+  "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/gm_aircraft.png",
+  "HudType": "@OldAircraft",
+  "Weapons": {
+    "Cannon": {
+      "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_20mm.png",
+      "DefaultFireMode": "Auto",
+      "AvailableFireModes": "Auto",
+      "AmmoType": "superbwarfare:small_shell_ap",
+      "Projectile": "superbwarfare:small_cannon_shell",
+      "DefaultZoom": 2,
+      "RPM": 700,
+      "Velocity": 26,
+      "Gravity": 0.05,
+      "Damage": 45,
+      "ExplosionDamage": 12,
+      "ExplosionRadius": 1,
+      "HeatPerShoot": 6,
+      "NaturalCooldown": 2,
+      "Spread": 0.5,
+      "RecoilTime": 29,
+      "RecoilForce": 0.1,
+      "ShootAnimationTime": 3,
+      "Name": "dragonrise_reforge:mg151_20",
+      "SoundInfo": {
+        "Fire1P": "dragonrise_reforge:cannon_25mm_fire_1p",
+        "Fire3P": "dragonrise_reforge:cannon_25mm_fire_3p",
+        "Fire3PFar": "dragonrise_reforge:cannon_25mm_fire_3p_far",
+        "Fire3PVeryFar": "dragonrise_reforge:cannon_25mm_fire_3p_very_far",
+        "Change": "dragonrise_reforge:change_weapon"
+      },
+      "SoundRadius": 24,
+      "ShootPos": {
+        "Transform": "Vehicle",
+        "ShootPositionForHud": [0,2.98563,0.15625],
+        "ShootDirectionForHud": [0,0,1],
+        "Directions": [
+          [0.0,0.004,1]
+        ],
+        "Positions": [
+          [0.0,2.05,4.55]
+        ]
+      }
+    },
+    "MachineGun": {
+      "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/gun_7_92mm.png",
+      "DefaultFireMode": "Auto",
+      "AvailableFireModes": "Auto",
+      "AmmoType": "@RifleAmmo",
+      "Projectile": "superbwarfare:projectile",
+      "DefaultZoom": 2,
+      "RPM": 1200,
+      "Velocity": 25,
+      "Damage": 15,
+      "BypassesArmor": 0.8,
+      "HeatPerShoot": 1.2,
+      "NaturalCooldown": 0.5,
+      "Spread": 0.5,
+      "RecoilTime": 20,
+      "RecoilForce": 0.08,
+      "Name": "dragonrise_reforge:mg17",
+      "SoundInfo": {
+        "Fire1P": "superbwarfare:mg_17_fire_1p_inside",
+        "Fire3P": "superbwarfare:mg_17_fire_3p",
+        "Fire3PFar": "superbwarfare:mg_17_far",
+        "Fire3PVeryFar": "superbwarfare:mg_17_veryfar",
+        "Change": "superbwarfare:into_cannon"
+      },
+      "SoundRadius": 24,
+      "ShootPos": {
+        "Transform": "Vehicle",
+        "ShootPositionForHud": [0,2.98563,0.15625],
+        "ShootDirectionForHud": [0,0,1],
+        "Directions": [
+          [-0.004,0.006,1],
+          [0.004,0.006,1]
+        ],
+        "Positions": [
+          [0.3,2.52,3.9],
+          [-0.3,2.52,3.9]
+        ]
+      }
+    }
+  },
+  "Model": {
+    "Model": "dragonrise_reforge:models/bedrock/vehicle/bf109g2.geo.json",
+    "Texture": "dragonrise_reforge:textures/entity/bf109g2.png"
+  }
+}

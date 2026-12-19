@@ -1,0 +1,266 @@
+{
+  "ID": "dragonrise_reforge:tpz1_fuchs",
+  "Type": "APC",
+  "EngineType": "Wheel",
+  "MaxHealth": 300,
+  "MaxEnergy": 8777143,
+  "Mass": 16.2,
+  "UpStep": 1.5,
+  "RotateOffsetHeight": 1.4724,
+  "InertiaRotateRate": 1.2,
+  "ThirdPersonCameraPos": [0.0,4.08,10.2],
+  "EngineSound": "dragonrise_reforge:wheel_loop1",
+  "HornSound": "superbwarfare:truck_horn",
+  "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/gm_land.png",
+  "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/tpz1_fuchs_icon.png",
+  "VehicleContainerType": "Huge",
+  "EngineAudio": {
+    "idle_rpm": 700,
+    "max_rpm": 2500,
+    "forward_gears": 6,
+    "reverse_gears": 1
+  },
+  "EngineInfo": {
+    "Buoyancy": 0.043333333,
+    "EnergyCostRate": 16,
+    "WheelRotSpeed": 0.909533333,
+    "WheelDifferential": -0.3,
+    "MaxForwardSpeedRate": 2.584323,
+    "MaxBackwardSpeedRate": 0.24,
+    "Increment": 0.01185,
+    "Decrement": 0.021,
+    "SteeringSpeed": 0.084,
+    "EngineSoundVolume": 0.6
+  },
+  "PassengerRenderScale": 0.732,
+  "Seats": [
+    {
+      "Transform": "Vehicle",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "UseFixedCameraPos": true,
+        "Transform": "Vehicle",
+        "Position": [0.508,2.535,2.423],
+        "ZoomPosition": [0.508,2.535,2.423]
+      },
+      "Position": [0.508,1.385,2.479]
+    },
+    {
+      "Transform": "Vehicle",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "UseFixedCameraPos": true,
+        "Transform": "Vehicle",
+        "Position": [-0.508,2.535,2.423],
+        "ZoomPosition": [-0.508,2.535,2.423]
+      },
+      "Position": [-0.508,1.385,2.479]
+    },
+    {
+      "Transform": "Vehicle",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "UseFixedCameraPos": true,
+        "Transform": "Vehicle",
+        "Position": [0.488,2.573,-0.36],
+        "ZoomPosition": [0.488,2.573,-0.36]
+      },
+      "Position": [0.586,1.413,-0.36],
+      "Orientation": 90.0
+    },
+    {
+      "Transform": "Vehicle",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "UseFixedCameraPos": true,
+        "Transform": "Vehicle",
+        "Position": [-0.487,2.573,-0.36],
+        "ZoomPosition": [-0.487,2.573,-0.36]
+      },
+      "Position": [-0.586,1.413,-0.36],
+      "Orientation": -90.0
+    },
+    {
+      "Transform": "Vehicle",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "UseFixedCameraPos": true,
+        "Transform": "Vehicle",
+        "Position": [0.488,2.573,-1.215],
+        "ZoomPosition": [0.488,2.573,-1.215]
+      },
+      "Position": [0.586,1.413,-1.215],
+      "Orientation": 90.0
+    },
+    {
+      "Transform": "Vehicle",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "UseFixedCameraPos": true,
+        "Transform": "Vehicle",
+        "Position": [-0.487,2.573,-1.215],
+        "ZoomPosition": [-0.487,2.573,-1.215]
+      },
+      "Position": [-0.586,1.413,-1.215],
+      "Orientation": -90.0
+    },
+    {
+      "Transform": "Vehicle",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "UseFixedCameraPos": true,
+        "Transform": "Vehicle",
+        "Position": [0.488,2.573,-2.07],
+        "ZoomPosition": [0.488,2.573,-2.07]
+      },
+      "Position": [0.586,1.413,-2.07],
+      "Orientation": 90.0
+    },
+    {
+      "Transform": "Vehicle",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "UseFixedCameraPos": true,
+        "Transform": "Vehicle",
+        "Position": [-0.487,2.573,-2.07],
+        "ZoomPosition": [-0.487,2.573,-2.07]
+      },
+      "Position": [-0.586,1.413,-2.07],
+      "Orientation": -90.0
+    },
+    {
+      "Transform": "Vehicle",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "UseFixedCameraPos": true,
+        "Transform": "Vehicle",
+        "Position": [0.488,2.573,-2.925],
+        "ZoomPosition": [0.488,2.573,-2.925]
+      },
+      "Position": [0.586,1.413,-2.925],
+      "Orientation": 90.0
+    },
+    {
+      "Transform": "Vehicle",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "UseFixedCameraPos": true,
+        "Transform": "Vehicle",
+        "Position": [-0.487,2.573,-2.925],
+        "ZoomPosition": [-0.487,2.573,-2.925]
+      },
+      "Position": [-0.586,1.413,-2.925],
+      "Orientation": -90.0
+    }
+  ],
+  "DamageModifiers": [
+    "minecraft:arrow * 0.2",
+    "minecraft:trident * 0.4",
+    "minecraft:mob_attack * 0.4",
+    "minecraft:mob_attack_no_aggro * 0.4",
+    "minecraft:mob_projectile * 0.4",
+    "minecraft:player_attack * 0.4",
+    "minecraft:lava - -4",
+    "minecraft:lava * 4",
+    "@minecraft:tnt * 3",
+    "@minecraft:tnt_minecart * 3",
+    "minecraft:explosion * 4",
+    "minecraft:player_explosion * 4",
+    "superbwarfare:projectile_hit * 0.8",
+    "superbwarfare:grapeshot_hit * 0.2",
+    "@#superbwarfare:aerial_bomb * 1.4",
+    "#superbwarfare:projectile * 1.0",
+    "@superbwarfare:cannon_shell * 1.6",
+    "@superbwarfare:small_cannon_shell * 1.8",
+    "@superbwarfare:gun_grenade * 1.4",
+    "@superbwarfare:rgo_grenade * 3",
+    "@superbwarfare:hand_grenade * 2.5",
+    "@superbwarfare:mortar_shell * 2",
+    "All * 0.9",
+    "$entity.getSourceAngle(source, 0.05) * damage"
+  ],
+  "DestroyInfo": {
+    "ParticleType": "Huge",
+    "ExplosionDamage": 80,
+    "ExplosionRadius": 8
+  },
+  "Models": [
+    {
+      "Model": "dragonrise_reforge:models/bedrock/vehicle/runtime/tpz1_fuchs.geo.json",
+      "Texture": "dragonrise_reforge:textures/entity/tpz1_fuchs.png"
+    }
+  ],
+  "Model": {
+    "Model": "dragonrise_reforge:models/bedrock/vehicle/runtime/tpz1_fuchs.geo.json",
+    "Texture": "dragonrise_reforge:textures/entity/tpz1_fuchs.png"
+  },
+  "OBB": [
+    {
+      "Position": [0.0,1.857372,0.009756],
+      "Size": [1.796244,1.087872,4.0125]
+    },
+    {
+      "Position": [0.0,1.472628,0.009756],
+      "Size": [1.766256,1.472628,4.0125],
+      "Part": "Collision"
+    },
+    {
+      "Position": [1.542,0.732972,2.031744],
+      "Size": [0.2415,0.732972,0.696324],
+      "Part": "WheelLeft"
+    },
+    {
+      "Position": [1.542,0.732972,-0.092244],
+      "Size": [0.2415,0.732972,0.696324],
+      "Part": "WheelLeft"
+    },
+    {
+      "Position": [1.542,0.732972,-2.595],
+      "Size": [0.2415,0.732972,0.696324],
+      "Part": "WheelLeft"
+    },
+    {
+      "Position": [-1.542,0.732972,2.031744],
+      "Size": [0.2415,0.732972,0.696324],
+      "Part": "WheelRight"
+    },
+    {
+      "Position": [-1.542,0.732972,-0.092244],
+      "Size": [0.2415,0.732972,0.696324],
+      "Part": "WheelRight"
+    },
+    {
+      "Position": [-1.542,0.732972,-2.595],
+      "Size": [0.2415,0.732972,0.696324],
+      "Part": "WheelRight"
+    }
+  ],
+  "TerrainCompat": [
+    [1.542,0.0,2.031744],
+    [-1.542,0.0,2.031744],
+    [1.542,0.0,-0.092244],
+    [-1.542,0.0,-0.092244],
+    [1.542,0.0,-2.595],
+    [-1.542,0.0,-2.595]
+  ]
+}
