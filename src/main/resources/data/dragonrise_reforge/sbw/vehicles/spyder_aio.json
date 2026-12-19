@@ -266,161 +266,22 @@
     "SympatheticDetonationChance": 0.3
   },
   "OBB": [
-    {
-      "Size": [
-        1.463,
-        1.266,
-        1.663
-      ],
-      "Position": [
-        0.0,
-        1.859,
-        4.531
-      ]
-    },
-    {
-      "Size": [
-        1.788,
-        0.794,
-        0.584
-      ],
-      "Position": [
-        0.0,
-        2.075,
-        5.209
-      ]
-    },
-    {
-      "Size": [
-        1.366,
-        0.753,
-        0.688
-      ],
-      "Position": [
-        -0.009,
-        2.166,
-        3.006
-      ]
-    },
-    {
-      "Size": [
-        1.481,
-        0.613,
-        2.313
-      ],
-      "Position": [
-        0.0,
-        1.444,
-        0.063
-      ]
-    },
-    {
-      "Size": [
-        1.481,
-        0.613,
-        2.769
-      ],
-      "Position": [
-        0.0,
-        1.444,
-        -5.019
-      ]
-    },
-    {
-      "Size": [
-        1.306,
-        0.947,
-        0.959
-      ],
-      "Position": [
-        -0.031,
-        2.891,
-        -0.903
-      ]
-    },
-    {
-      "Size": [
-        1.075,
-        0.772,
-        0.956
-      ],
-      "Position": [
-        0.0,
-        2.716,
-        1.194
-      ]
-    },
-    {
-      "Size": [
-        1.319,
-        0.663,
-        1.256
-      ],
-      "Position": [
-        0.0,
-        1.219,
-        4.5
-      ],
-      "Part": "MainEngine"
-    },
-    {
-      "Size": [
-        0.275,
-        0.725,
-        5.084
-      ],
-      "Position": [
-        1.2,
-        0.719,
-        0.028
-      ],
-      "Part": "WheelLeft"
-    },
-    {
-      "Size": [
-        0.275,
-        0.725,
-        5.084
-      ],
-      "Position": [
-        -1.2,
-        0.719,
-        0.028
-      ],
-      "Part": "WheelRight"
-    },
-    {
-      "Size": [
-        1.331,
-        0.275,
-        1.531
-      ],
-      "Position": [
-        0.0,
-        0.258,
-        0.6
-      ],
-      "Part": "Turret",
-      "Transform": "Turret:main",
-      "Rotation": "Turret:main",
-      "Turret": "main"
-    },
-    {
-      "Size": [
-        1.35,
-        2.125,
-        1.603
-      ],
-      "Position": [
-        0.0,
-        2.339,
-        -1.316
-      ],
-      "Part": "Turret",
-      "Transform": "Turret:main",
-      "Rotation": "Turret:main",
-      "Turret": "main"
-    }
+    {"Bone": "obb_body", "Part": "Body", "Position": [0, 1.046875, -0.8875], "Size": [0.85, 0.421875, 6.8875]},
+    {"Bone": "obb_cab", "Part": "Body", "Position": [0, 2.29375, 4.53125], "Size": [1.4375, 0.825, 1.65625]},
+    {"Bone": "obb_engine", "Part": "MainEngine", "Position": [0, 1.6875, 2.21875], "Size": [1.3125, 0.75, 0.65625]},
+    {"Bone": "obb_platform", "Part": "Body", "Position": [0, 1.75625, -3.10625], "Size": [1.475, 0.2875, 4.66875]},
+    {"Bone": "obb_equipment0", "Part": "Body", "Position": [-0.031, 2.891, -0.903], "Size": [1.306, 0.947, 0.959]},
+    {"Bone": "obb_equipment1", "Part": "Body", "Position": [0, 2.716, 1.194], "Size": [1.075, 0.772, 0.956]},
+    {"Bone": "obb_turret1", "Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [0, 0.2585, 0.6], "Size": [1.33125, 0.275, 1.53125]},
+    {"Bone": "obb_barrel", "Part": "Turret", "Turret": "main", "Transform": "Barrel:main", "Rotation": "Barrel:main", "Position": [0, 2.054, -0.651875], "Size": [1.35, 2.125, 1.603125]},
+    {"Bone": "obb_wheel_left0", "Part": "WheelLeft", "Position": [1.175625, 0.72, 4.3875], "Size": [0.268, 0.72, 0.72]},
+    {"Bone": "obb_wheel_left1", "Part": "WheelLeft", "Position": [1.175625, 0.72, 1.96875], "Size": [0.268, 0.72, 0.72]},
+    {"Bone": "obb_wheel_left2", "Part": "WheelLeft", "Position": [1.175625, 0.72, -2.7], "Size": [0.268, 0.72, 0.72]},
+    {"Bone": "obb_wheel_left3", "Part": "WheelLeft", "Position": [1.175625, 0.72, -4.33125], "Size": [0.268, 0.72, 0.72]},
+    {"Bone": "obb_wheel_right0", "Part": "WheelRight", "Position": [-1.175625, 0.72, 4.3875], "Size": [0.268, 0.72, 0.72]},
+    {"Bone": "obb_wheel_right1", "Part": "WheelRight", "Position": [-1.175625, 0.72, 1.96875], "Size": [0.268, 0.72, 0.72]},
+    {"Bone": "obb_wheel_right2", "Part": "WheelRight", "Position": [-1.175625, 0.72, -2.7], "Size": [0.268, 0.72, 0.72]},
+    {"Bone": "obb_wheel_right3", "Part": "WheelRight", "Position": [-1.175625, 0.72, -4.33125], "Size": [0.268, 0.72, 0.72]}
   ],
   "HUDColor": "0xFFC700",
   "HasDecoy": false,
@@ -445,14 +306,14 @@
     ]
   },
   "Wheels": [
-    {"Side": "Left", "Index": 0, "Name": "wheelL1", "Position": [1.175625, 0.72, 4.3875], "Radius": 0.72, "Width": 0.288},
-    {"Side": "Left", "Index": 1, "Name": "wheelL2", "Position": [1.175625, 0.72, 1.96875], "Radius": 0.72, "Width": 0.288},
-    {"Side": "Left", "Index": 2, "Name": "wheelL3", "Position": [1.175625, 0.72, -2.7], "Radius": 0.72, "Width": 0.288},
-    {"Side": "Left", "Index": 3, "Name": "wheelL4", "Position": [1.175625, 0.72, -4.33125], "Radius": 0.72, "Width": 0.288},
-    {"Side": "Right", "Index": 0, "Name": "wheelR1", "Position": [-1.175625, 0.72, 4.3875], "Radius": 0.72, "Width": 0.288},
-    {"Side": "Right", "Index": 1, "Name": "wheelR2", "Position": [-1.175625, 0.72, 1.96875], "Radius": 0.72, "Width": 0.288},
-    {"Side": "Right", "Index": 2, "Name": "wheelR3", "Position": [-1.175625, 0.72, -2.7], "Radius": 0.72, "Width": 0.288},
-    {"Side": "Right", "Index": 3, "Name": "wheelR4", "Position": [-1.175625, 0.72, -4.33125], "Radius": 0.72, "Width": 0.288}
+    {"Side": "Left", "Index": 0, "Name": "wheelL0Turn", "Position": [1.175625, 0.72, 4.3875], "Radius": 0.72, "Width": 0.268},
+    {"Side": "Left", "Index": 1, "Name": "wheelL1", "Position": [1.175625, 0.72, 1.96875], "Radius": 0.72, "Width": 0.268},
+    {"Side": "Left", "Index": 2, "Name": "wheelL2", "Position": [1.175625, 0.72, -2.7], "Radius": 0.72, "Width": 0.268},
+    {"Side": "Left", "Index": 3, "Name": "wheelL3", "Position": [1.175625, 0.72, -4.33125], "Radius": 0.72, "Width": 0.268},
+    {"Side": "Right", "Index": 0, "Name": "wheelR0Turn", "Position": [-1.175625, 0.72, 4.3875], "Radius": 0.72, "Width": 0.268},
+    {"Side": "Right", "Index": 1, "Name": "wheelR1", "Position": [-1.175625, 0.72, 1.96875], "Radius": 0.72, "Width": 0.268},
+    {"Side": "Right", "Index": 2, "Name": "wheelR2", "Position": [-1.175625, 0.72, -2.7], "Radius": 0.72, "Width": 0.268},
+    {"Side": "Right", "Index": 3, "Name": "wheelR3", "Position": [-1.175625, 0.72, -4.33125], "Radius": 0.72, "Width": 0.268}
   ],
   "Physics": {
     "Transmission": {

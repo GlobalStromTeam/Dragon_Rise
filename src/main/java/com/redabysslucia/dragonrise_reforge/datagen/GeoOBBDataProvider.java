@@ -130,9 +130,15 @@ public class GeoOBBDataProvider implements DataProvider {
                     if ("main".equals(turret)) break;
                 }
             }
-            JsonArray turretPos = turret == null ? null : extractTurretPos(geoJson);
-            JsonArray obb = extractOBBList(geoJson, turretPos, extractTurretCustomPitch(geoJson), turret);
-            if (!obb.isEmpty()) vehicle.add("OBB", obb);
+            // 0.8.10 的 Bone 绑定以清单中的运行时模型为准。旧版源模型的 Obb 组
+            // 不包含这些挂点，重新提取会丢失炮塔、炮管和履带的部件归属。
+            boolean boneBound = asArray(vehicle.get("OBB")).asList().stream()
+                    .anyMatch(box -> box.isJsonObject() && box.getAsJsonObject().has("Bone"));
+            if (!boneBound) {
+                JsonArray turretPos = turret == null ? null : extractTurretPos(geoJson);
+                JsonArray obb = extractOBBList(geoJson, turretPos, extractTurretCustomPitch(geoJson), turret);
+                if (!obb.isEmpty()) vehicle.add("OBB", obb);
+            }
 
             // SBW 0.8.10 takes wheel hubs. Existing measured radii, suspension and track definitions win.
             String engine = vehicle.has("EngineType") ? vehicle.get("EngineType").getAsString() : "";

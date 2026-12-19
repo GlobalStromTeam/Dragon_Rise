@@ -1,6 +1,13 @@
 package com.redabysslucia.dragonrise_reforge;
 
 import com.atsuishio.superbwarfare.api.physics.VehiclePhysicsModel;
+import com.atsuishio.superbwarfare.client.model.entity.VehicleModelInstance;
+import com.atsuishio.superbwarfare.resource.model.VehicleModelReloadListener;
+import com.github.mcmodderanchor.simplebedrockmodel.v1.common.resource.GsonUtil;
+import com.github.mcmodderanchor.simplebedrockmodel.v1.common.resource.pojo.BedrockModelPOJO;
+import com.github.mcmodderanchor.simplebedrockmodel.v2.common.model.baked.BakedBedrockModel;
+import com.github.mcmodderanchor.simplebedrockmodel.v2.common.model.baked.BakerOptions;
+import com.redabysslucia.dragonrise_reforge.client.animation.VehicleTrackAnimation;
 import com.atsuishio.superbwarfare.data.DataLoader;
 import com.atsuishio.superbwarfare.data.vehicle.DefaultVehicleData;
 import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType;
@@ -9,6 +16,7 @@ import com.atsuishio.superbwarfare.resource.vehicle.DefaultVehicleResource;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.google.gson.JsonPrimitive;
 import kotlinx.serialization.json.JsonKt;
 import kotlin.Unit;
 import com.atsuishio.superbwarfare.physics.GroundVehicleLayouts;
@@ -22,6 +30,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.List;
 import java.util.HashSet;
 import java.util.Set;
@@ -113,7 +122,8 @@ public final class VehicleDataTest {
 
     private static void checkBindings(DefaultVehicleData data, JsonObject source, JsonObject manifest) throws Exception {
         var model = manifest.getAsJsonArray("Models").get(0).getAsJsonObject();
-        var skeleton = new VehicleSkeleton(asset(model.get("Model")),
+        var geometry = asset(model.get("Model"));
+        var skeleton = new VehicleSkeleton(geometry,
                 manifest.has("Animation") ? asset(manifest.get("Animation")) : null);
         Set<String> ids = new HashSet<>();
         for (var turret : data.getTurrets()) {
@@ -134,6 +144,74 @@ public final class VehicleDataTest {
                 && data.automationBindings().size() != data.getAutomation().getControllers().size())
             throw new IllegalStateException("Unresolved automation controller");
         checkReferences(source, skeleton, ids);
+        if (source.has("OBB") && source.getAsJsonArray("OBB").asList().stream()
+                .anyMatch(entry -> entry.getAsJsonObject().has("Bone"))) {
+            checkArmorModel(data, source, geometry, skeleton);
+            if (data.getId().equals("dragonrise_reforge:challenger_1_mk3")) {
+                var skin = asset(new JsonPrimitive(model.get("Model").getAsString()
+                        .replace(".geo.json", "_granby.geo.json")));
+                var skinSkeleton = new VehicleSkeleton(skin, null);
+                checkReferences(source, skinSkeleton, ids);
+                checkArmorModel(data, source, skin, skinSkeleton);
+            }
+        }
+    }
+
+    private static void checkArmorModel(DefaultVehicleData data, JsonObject source, JsonObject geometry,
+                                        VehicleSkeleton skeleton) {
+        var track = data.getPhysics().getTracked();
+        var patterns = new HashSet<>(VehicleModelReloadListener.INSTANCE.preservedBones(track));
+        // Standalone tests do not apply VehicleModelBonePatternMixin.
+        patterns.add(VehicleTrackAnimation.GUIDE_BONE_PATTERN);
+        var baked = BakedBedrockModel.bake(GsonUtil.CLIENT_GSON.fromJson(geometry, BedrockModelPOJO.class),
+                BakerOptions.defaults().withPreservedBoneRegexes(patterns));
+        var model = new VehicleModelInstance(baked);
+        model.resetPose();
+        for (var entry : source.getAsJsonArray("OBB")) {
+            var box = entry.getAsJsonObject();
+            if (!box.has("Bone")) continue;
+            String bone = box.get("Bone").getAsString();
+            var cubes = skeleton.bindCubes(bone);
+            if (cubes == null || cubes.isEmpty() || model.getBone(bone) == null || model.getBone(bone).visible)
+                throw new IllegalStateException("Missing or visible OBB bone " + bone);
+            var position = box.getAsJsonArray("Position");
+            var size = box.getAsJsonArray("Size");
+            var center = new org.joml.Vector3d(position.get(0).getAsDouble(),
+                    position.get(1).getAsDouble(), position.get(2).getAsDouble());
+            if (box.has("Turret")) {
+                var turret = data.getTurrets().stream()
+                        .filter(t -> t.getId().equals(box.get("Turret").getAsString())).findFirst().orElseThrow();
+                String parent = box.get("Transform").getAsString().startsWith("Barrel:")
+                        ? turret.getPitchBone() : turret.getYawBone();
+                if (!skeleton.isDescendantOf(bone, List.of(parent)))
+                    throw new IllegalStateException(bone + " must follow " + parent);
+                var pivot = skeleton.bindPivot(parent);
+                center.add(-pivot.x, pivot.y, -pivot.z);
+                skeleton.rotateYaw(turret.getYawBone(), 1.0f);
+                skeleton.rotatePitch(turret.getPitchBone(), 0.2f);
+                var posed = skeleton.posedCubes(bone).get(0);
+                if (Math.abs(posed.getRotation().dot(cubes.get(0).getRotation())) > .9999)
+                    throw new IllegalStateException("Stationary turret OBB " + bone);
+            }
+            // Numeric fallback uses the turret/barrel pivot as origin. Bind cubes are vehicle-local.
+            var cube = cubes.get(0);
+            if (cube.getCenter().distance(center) > 1e-5 || cube.getHalfExtents().distance(
+                    size.get(0).getAsDouble(), size.get(1).getAsDouble(), size.get(2).getAsDouble()) > 1e-5)
+                throw new IllegalStateException("OBB fallback disagrees with bind pose for " + bone);
+        }
+        for (var wheel : data.getWheels()) {
+            if (model.getBone(wheel.getName()) == null)
+                throw new IllegalStateException("Wheel merged during baking: " + wheel.getName());
+        }
+        if (data.getEngineType() != EngineType.TRACK) return;
+        if (track == null || track.getTrack().getAnimatedBelt() == null)
+            throw new IllegalStateException("Missing dynamic belt");
+        for (var side : List.of(track.getLeft(), track.getRight())) {
+            var name = side.getLinkTemplateBone();
+            int index = baked.getIndex(name);
+            if (index < 0 || Arrays.stream(baked.cubeChunks()).noneMatch(c -> c.attachBoneIndex() == index))
+                throw new IllegalStateException("No baked quads on " + name);
+        }
     }
 
     // Include nested ammo overrides, which SBW may only evaluate when the player switches ammunition.
@@ -166,6 +244,10 @@ public final class VehicleDataTest {
         Path model = RESOURCES.resolve(TrackedVehicleDefinitions.INSTANCE.modelPath(track));
         var result = TrackedVehicleCompiler.INSTANCE.compile(data.getId(), track, Files.readString(model));
         if (result.getSpec() == null) throw new IllegalStateException(result.getFindings().toString());
+        var renders = result.getSpec().getRenders();
+        if (renders.size() != 2 || renders.values().stream().anyMatch(r ->
+                r.getVisibleCount() <= 0 || !(r.getRestPitchM() > 0)))
+            throw new IllegalStateException("Unresolved left or right belt");
         // Check chassis mass closure without entity-specific turret articulation.
         var plan = VehicleMassPlan.Companion.tracked(data.getMass() * 1000f, result.getSpec(), physics,
                 false, null, null);

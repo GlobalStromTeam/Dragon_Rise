@@ -481,6 +481,11 @@
     {"Side": "Right", "Index": 7, "Name": "wheelR7", "Position": [-1.593774, 0.742188, -3.844727], "Radius": 0.431158, "Width": 0.25775, "Role": "DriveGuide"}
   ],
   "Physics": {
+    "BulletRamps": {
+      "MaxClimb": 2.0,
+      "MinRun": 0.5,
+      "MaxRun": 3.0
+    },
     "Transmission": {
       "DriveKind": "Tracked",
       "IdleRpm": 1000,
@@ -510,6 +515,17 @@
           "TensionTravel": 0
         },
         "AnimatedBelt": {}
+      },
+      "Terrain": {
+        "BulletRamps": {
+          "Enabled": true,
+          "MaxClimb": 2.0,
+          "Step": 3.0,
+          "SpeedGraded": true
+        },
+        "WindowRadius": 14,
+        "VerticalAbove": 8,
+        "VerticalBelow": 10
       },
       "Drivetrain": {
         "MaxSpeed": 13.888889
@@ -546,7 +562,7 @@
           {"Bone": "wheelR7", "Wrap": "Outside", "Role": "DriveGuide", "Radius": 0.431158, "HalfWidth": 0.25775, "Mass": 275.0, "LoadShare": 0}
         ],
         "BeltOrder": ["wheelR0", "wheelR1", "wheelR2", "wheelR3", "wheelR4", "wheelR5", "wheelR6", "wheelR7"],
-        "RunMassBudgetKg": 2200.0
+        "RunMassBudgetKg": 2.0
       }
     }
   },

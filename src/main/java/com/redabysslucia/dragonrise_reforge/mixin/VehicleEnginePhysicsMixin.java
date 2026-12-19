@@ -15,6 +15,7 @@ import com.atsuishio.superbwarfare.physics.water.AmphibiousWaterSpec;
 import com.atsuishio.superbwarfare.physics.water.AmphibiousWaterSpecResolver;
 import com.redabysslucia.dragonrise_reforge.entities.RoadTransportEntity;
 import com.redabysslucia.dragonrise_reforge.entities.utils.VariableEngineVehicle;
+import com.redabysslucia.dragonrise_reforge.events.ObbTerrainFilter;
 import com.redabysslucia.dragonrise_reforge.powertrain.Clutch;
 import com.redabysslucia.dragonrise_reforge.powertrain.FlightDrive;
 import com.redabysslucia.dragonrise_reforge.powertrain.GroundDrive;
@@ -39,6 +40,8 @@ public abstract class VehicleEnginePhysicsMixin {
             if (vehicle instanceof VariableEngineVehicle vtol && vtol.usesThrustOnly()) {
                 FlightDrive.markThrustOnly(cir.getReturnValue().getAirSpec());
             }
+            // 本模组地面载具：OBB 编译出的 CHASSIS 组碰撞体不再与地形（方块地形 / 履带三角网格）碰撞
+            ObbTerrainFilter.markIfApplicable(vehicle, cir.getReturnValue());
         }
     }
 

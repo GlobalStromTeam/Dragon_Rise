@@ -15,6 +15,7 @@ import java.util.Map;
 
 /** Arc-length track loops in model pixels, shared by the vehicles with rebuilt running belts. */
 public final class VehicleTrackAnimation {
+    public static final String GUIDE_BONE_PATTERN = "^(?:sprocket|idler)[LR]$";
     private static final Gson GSON = new Gson();
     private static final Map<String, Profile> PROFILES = new HashMap<>();
     private static int generation;
