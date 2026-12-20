@@ -31,6 +31,7 @@ public class ModTabs {
                         output.accept(ContainerBlockItem.createInstance(ModEntities.ZTZ96A.get()));
                         //中国 装甲车辆
                         output.accept(ContainerBlockItem.createInstance(ModEntities.ZBD04A.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.VN20.get()));
                         //中国 装甲车辆（ZSD-89A 两种构型）
                         output.accept(ContainerBlockItem.createInstance(ModEntities.ZSD89A.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.ZSD89A_COVERED.get()));

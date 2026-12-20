@@ -599,6 +599,14 @@ public class ModEntities {
                     .sized(4.0f, 2.9f)
     );
 
+    public static final RegistryObject<EntityType<Vn20Entity>> VN20 = register("vn20",
+            EntityType.Builder.of(Vn20Entity::new, MobCategory.MISC)
+                    .setTrackingRange(512)
+                    .setUpdateInterval(2)
+                    .fireImmune()
+                    .sized(4.15f, 3.3f)
+    );
+
     public static final RegistryObject<EntityType<ZBD04AEntity>> ZBD04A = register("zbd04a",
             EntityType.Builder.of(ZBD04AEntity::new, MobCategory.MISC)
                     .setTrackingRange(512)
