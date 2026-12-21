@@ -1,0 +1,57 @@
+{
+  "parent": "dragonrise_reforge:war_and_peace",
+  "display": {
+    "icon": {
+      "item": "minecraft:spyglass"
+    },
+    "title": {
+      "translate": "base.drcity.discovery.title"
+    },
+    "description": {
+      "translate": "base.drcity.discovery.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "desert": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "dimension": "minecraft:overworld",
+                "structure": "drcity:base_desert"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "plains": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "dimension": "minecraft:overworld",
+                "structure": "drcity:base_plains"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "desert",
+      "plains"
+    ]
+  ]
+}

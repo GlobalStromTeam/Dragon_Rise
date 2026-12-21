@@ -1,0 +1,59 @@
+{
+  "parent": "dragonrise_reforge:abandoned_base",
+  "display": {
+    "icon": {
+      "item": "minecraft:writable_book"
+    },
+    "title": {
+      "translate": "base.drcity.records.title"
+    },
+    "description": {
+      "translate": "base.drcity.records.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "roster": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:paper"
+            ],
+            "nbt": "{DrcityRecord:\"roster\"}"
+          }
+        ]
+      }
+    },
+    "signal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:paper"
+            ],
+            "nbt": "{DrcityRecord:\"signal\"}"
+          }
+        ]
+      }
+    },
+    "manifest": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:paper"
+            ],
+            "nbt": "{DrcityRecord:\"manifest\"}"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 150
+  }
+}

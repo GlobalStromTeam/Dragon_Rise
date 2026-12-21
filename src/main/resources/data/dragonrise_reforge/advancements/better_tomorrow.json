@@ -1,0 +1,15 @@
+{
+  "parent": "dragonrise_reforge:defender",
+  "display": {
+    "icon": { "item": "dragonrise_reforge:un_helmet_wreath" },
+    "title": { "translate": "advancements.dragonrise_reforge.better_tomorrow.title" },
+    "description": { "translate": "advancements.dragonrise_reforge.better_tomorrow.description" },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "protect": { "trigger": "minecraft:impossible" }
+  },
+  "rewards": {
+    "loot": ["dragonrise_reforge:rewards/better_tomorrow"]
+  }
+}

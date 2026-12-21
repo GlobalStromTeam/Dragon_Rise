@@ -1,0 +1,24 @@
+{
+  "Entities": ["dragonrise_reforge:terrorist"],
+  "Probability": 1,
+  "GoalPriority": 1,
+  "Guns": {
+    "ID": "superbwarfare:ak_47",
+    "Key": "rifleman",
+    "AimTime": 24,
+    "ClearAimTimeWhenLostSight": true,
+    "BackupAmmo": 90,
+    "SpawnWithLoadedAmmo": true,
+    "ShootDistance": 6400,
+    "Spread": 3,
+    "Zoom": true,
+    "Override": {
+      "Damage": 4,
+      "RPM": 300
+    },
+    "Drop": {
+      "ClearAmmo": true,
+      "StripOverride": true
+    }
+  }
+}

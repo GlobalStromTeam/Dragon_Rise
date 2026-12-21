@@ -1,0 +1,26 @@
+{
+  "Entities": [
+    "dragonrise_reforge:terrorist_anti_tank"
+  ],
+  "Probability": 1,
+  "GoalPriority": 1,
+  "Guns": {
+    "ID": "superbwarfare:rpg",
+    "Key": "rpg",
+    "AimTime": 32,
+    "BackupAmmo": 4,
+    "SpawnWithLoadedAmmo": true,
+    "ShootDistance": 6400,
+    "Spread": 1,
+    "Zoom": true,
+    "Data": {
+      "GunData": {
+        "SelectedAmmoType": 1
+      }
+    },
+    "Drop": {
+      "ClearAmmo": true,
+      "StripOverride": true
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# Place on open ground. The crew uses the BA-10's own fuel and ammunition.
+summon dragonrise_reforge:ba10 ~ ~ ~ {Tags:["dr_patrol"],Energy:1000000,WeaponState:{Cannon:{tag:{GunData:{Ammo:1}}}},Items:[{Slot:0b,id:"superbwarfare:heavy_ammo",Count:64b},{Slot:1b,id:"superbwarfare:heavy_ammo",Count:64b},{Slot:2b,id:"superbwarfare:small_shell_ap",Count:11b},{Slot:3b,id:"superbwarfare:small_shell_he",Count:6b}],Passengers:[{id:"dragonrise_reforge:terrorist_driver",PersistenceRequired:1b}]}

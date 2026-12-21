@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "functions": [
+            {
+              "function": "minecraft:set_name",
+              "name": { "translate": "base.drcity.note", "color": "yellow", "italic": false }
+            },
+            {
+              "function": "minecraft:set_lore",
+              "lore": [
+                { "translate": "base.drcity.note.0", "color": "aqua", "italic": false },
+                { "translate": "base.drcity.note.1", "color": "gray", "italic": false }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        { "type": "minecraft:loot_table", "name": "drcity:chests/base/aid" }
+      ]
+    }
+  ]
+}

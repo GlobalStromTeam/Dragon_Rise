@@ -1,0 +1,22 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 22,
+    "separation": 15,
+    "salt": 16420417,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 10
+    }
+  },
+  "structures": [
+    {
+      "structure": "drcity:base_plains",
+      "weight": 1
+    },
+    {
+      "structure": "drcity:base_desert",
+      "weight": 1
+    }
+  ]
+}

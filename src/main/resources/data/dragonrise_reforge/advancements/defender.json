@@ -1,0 +1,15 @@
+{
+  "parent": "dragonrise_reforge:war_and_peace",
+  "display": {
+    "icon": { "item": "dragonrise_reforge:defender_trophy" },
+    "title": { "translate": "advancements.dragonrise_reforge.defender.title" },
+    "description": { "translate": "advancements.dragonrise_reforge.defender.description" },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "protect": { "trigger": "minecraft:impossible" }
+  },
+  "rewards": {
+    "loot": ["dragonrise_reforge:rewards/defender"]
+  }
+}

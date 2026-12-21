@@ -1,0 +1,15 @@
+{
+  "parent": "dragonrise_reforge:war_and_peace",
+  "display": {
+    "icon": { "item": "dragonrise_reforge:ptsd_icon" },
+    "title": { "translate": "advancements.dragonrise_reforge.ptsd_level_1.title" },
+    "description": { "translate": "advancements.dragonrise_reforge.ptsd_level_1.description" },
+    "frame": "goal",
+    "hidden": true,
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "witness": { "trigger": "minecraft:impossible" }
+  }
+}

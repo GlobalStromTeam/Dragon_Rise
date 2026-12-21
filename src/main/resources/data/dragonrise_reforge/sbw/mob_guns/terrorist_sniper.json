@@ -1,0 +1,47 @@
+{
+  "Entities": [
+    "dragonrise_reforge:terrorist_sniper"
+  ],
+  "Probability": 1,
+  "GoalPriority": 1,
+  "Guns": [
+    {
+      "ID": "superbwarfare:mosin_nagant",
+      "Key": "mosin",
+      "AimTime": 38,
+      "BackupAmmo": 25,
+      "SpawnWithLoadedAmmo": true,
+      "ShootDistance": 6400,
+      "Spread": 1.3,
+      "Zoom": true,
+      "Weight": 9,
+      "SemiFireInterval": 1050,
+      "Override": {
+        "Damage": 11
+      },
+      "Drop": {
+        "ClearAmmo": true,
+        "StripOverride": true
+      }
+    },
+    {
+      "ID": "superbwarfare:svd",
+      "Key": "svd",
+      "AimTime": 32,
+      "BackupAmmo": 40,
+      "SpawnWithLoadedAmmo": true,
+      "ShootDistance": 6400,
+      "Spread": 1.6,
+      "Zoom": true,
+      "Weight": 1,
+      "SemiFireInterval": 680,
+      "Override": {
+        "Damage": 8
+      },
+      "Drop": {
+        "ClearAmmo": true,
+        "StripOverride": true
+      }
+    }
+  ]
+}

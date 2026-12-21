@@ -1,0 +1,137 @@
+package com.redabysslucia.dragonrise_reforge.entities;
+
+import com.atsuishio.superbwarfare.data.gun.FireMode;
+import com.atsuishio.superbwarfare.data.gun.GunData;
+import com.atsuishio.superbwarfare.data.gun.GunProp;
+import com.atsuishio.superbwarfare.data.gun.ShootParameters;
+import com.atsuishio.superbwarfare.data.mob_guns.MobGunData;
+import com.atsuishio.superbwarfare.tools.ProjectileSpreadTool;
+import com.atsuishio.superbwarfare.tools.RangeTool;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.EnumSet;
+
+/** Handles positioning and the trigger together, while SBW owns gun state and projectile effects. */
+class InfantryCombatGoal extends Goal {
+    final PathfinderMob mob;
+    private final CombatantState state;
+    private Entity lock;
+    private int aimTicks, nextShot, nextMelee;
+    private String selection;
+
+    InfantryCombatGoal(PathfinderMob mob) {
+        this.mob = mob;
+        this.state = ((ArmedNpc) mob).combat();
+        setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+    }
+
+    @Override public boolean requiresUpdateEveryTick() { return true; }
+    @Override public boolean canUse() {
+        return !mob.isPassenger() && (mob.getTarget() != null || state.senses.danger() != null);
+    }
+
+    @Override
+    public void start() {
+        mob.setAggressive(true);
+        mob.getNavigation().stop();
+    }
+
+    @Override
+    public void stop() {
+        mob.setAggressive(false);
+        mob.stopUsingItem();
+        state.movement.reset();
+        aimTicks = 0;
+        lock = null;
+    }
+
+    Entity weaponTarget(LivingEntity target) { return target.getRootVehicle(); }
+    double blastRadius() { return 0; }
+
+    @Override
+    public void tick() {
+        if (mob.isPassenger()) return;
+        var danger = state.senses.danger();
+        if (danger != null) {
+            aimTicks = 0;
+            state.movement.tick(danger, true, true, false);
+            return;
+        }
+        LivingEntity enemy = mob.getTarget();
+        if (enemy == null || !enemy.isAlive() || !mob.canAttack(enemy)) return;
+        var loadout = MobGunData.from(mob);
+        var gun = loadout == null ? null : loadout.gunData();
+        Entity target = weaponTarget(enemy);
+        if (target == null || gun == null || loadout.getSelection() == null
+                || !(gun.hasEnoughAmmoToShoot(mob) || gun.countBackupAmmo(mob) > 0)) {
+            aimTicks = 0;
+            if (!enemy.isPassenger()) melee(enemy);
+            return;
+        }
+
+        String key = loadout.getSelection().key;
+        if (target != lock || !key.equals(selection)) {
+            if (!key.equals(selection)) nextShot = 0;
+            lock = target;
+            selection = key;
+            aimTicks = 0;
+        }
+        gun.tick(mob, true);
+        if (gun.shouldStartReloading(mob)) gun.startReload();
+        if (gun.shouldStartBolt()) gun.startBolt();
+
+        Vec3 from = mob.getEyePosition();
+        Vec3 point = CombatSenses.aimPoint(target);
+        boolean visible = state.senses.seenThisTick(enemy) || CombatSenses.clear(mob, from, point);
+        Vec3 seen = visible ? point : state.senses.lastSeen();
+        if (seen == null) return;
+        boolean near = mob.distanceToSqr(target) <= Math.min(loadout.getShootDistance(), CombatSenses.FIRE * CombatSenses.FIRE);
+        boolean checkLane = mob.tickCount % 5 == 0 || (aimTicks + 1 >= loadout.getAimTime() && mob.tickCount >= nextShot);
+        boolean blocked = near && visible && checkLane && FireLanes.blocked(mob, from, point, blastRadius());
+        state.movement.tick(seen, false, near, blocked);
+        mob.getLookControl().setLookAt(seen.x, seen.y, seen.z, 35, 35);
+        if (!near || !visible || blocked) {
+            aimTicks = 0;
+            return;
+        }
+        if (++aimTicks < loadout.getAimTime() || mob.tickCount < nextShot || !gun.canShoot(mob)) return;
+        double rpm = gun.get(GunProp.RPM) * gun.get(GunProp.RPM_MULTIPLIER);
+        if (rpm <= 0) return;
+        var mode = gun.selectedFireModeInfo().mode;
+        double interval = 1200.0 / rpm;
+        if (mode == FireMode.SEMI || mode == FireMode.BURST && gun.burstAmount.get() == 0)
+            interval += loadout.getSemiFireInterval() / 50.0;
+        if (fire(gun, loadout, target, from, point))
+            nextShot = mob.tickCount + Math.max(1, (int)Math.ceil(interval));
+    }
+
+    boolean fire(GunData gun, MobGunData loadout, Entity target, Vec3 from, Vec3 point) {
+        Vec3 axis = point.subtract(from).normalize();
+        double speed = gun.get(GunProp.VELOCITY);
+        if (speed > 0) axis = RangeTool.calculateFiringSolution(from, point, Vec3.ZERO, speed,
+                gun.get(GunProp.GRAVITY)).normalize();
+        // Sample once, then test the actual dispersed ray, not just the intended centre line.
+        Vec3 shot = ProjectileSpreadTool.generateDirections(mob.getRandom(), axis, loadout.getSpread(), 1,
+                gun.get(GunProp.SPREAD_PATTERN)).get(0);
+        if (FireLanes.blocked(mob, from, from.add(shot.scale(from.distanceTo(point) + 2)), 0)) return false;
+        gun.shoot(new ShootParameters(mob, mob, (ServerLevel)mob.level(), from, shot, gun, 0,
+                loadout.getZoom(), target.getUUID(), point));
+        return true;
+    }
+
+    private void melee(LivingEntity enemy) {
+        mob.lookAt(enemy, 30, 30);
+        if (mob.tickCount % 12 == 0) mob.getNavigation().moveTo(enemy, 1.1);
+        if (mob.tickCount >= nextMelee && mob.distanceToSqr(enemy) <= 2.25 && mob.hasLineOfSight(enemy)) {
+            mob.swing(InteractionHand.MAIN_HAND);
+            mob.doHurtTarget(enemy);
+            nextMelee = mob.tickCount + 20;
+        }
+    }
+}
