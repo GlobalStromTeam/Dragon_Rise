@@ -1,7 +1,19 @@
 {
   "MaxHealth": 300,
   "MaxEnergy": 10000000,
+  "SyncedBones": ["octagon", "octagon4", "octagon3"],
+  "Wheels": [
+    {"Side": "Left", "Role": "Support", "Position": "obb_gear_wheel_1", "Radius": 0.250594, "Width": 0.100869},
+    {"Side": "Left", "Role": "Support", "Position": "obb_gear_wheel_2", "Radius": 0.370879, "Width": 0.126629},
+    {"Side": "Right", "Role": "Support", "Position": "obb_gear_wheel_3", "Radius": 0.370879, "Width": 0.126629}
+  ],
   "OBB": [
+    {"Part": "WheelRight", "Bone": "obb_gear_strut_1"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_2"},
+    {"Part": "WheelRight", "Bone": "obb_gear_strut_3"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_1"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_2"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_3"},
     {
       "Size": [
         0.53125,

@@ -342,7 +342,11 @@
     "Increment": 0.006,
     "Decrement": 0.012,
     "SteeringSpeed": 0.04,
-    "EngineSoundVolume": 1.0
+    "EngineSoundVolume": 1.0,
+    "EngineStartSound": "dragonrise_reforge:engine/t62/exterior_start",
+    "EngineStartTicks": 47,
+    "EngineIdleSound": "dragonrise_reforge:engine/t62/exterior_idle",
+    "EngineStopSound": "dragonrise_reforge:engine/t62/exterior_stop"
   },
   "HasDecoy": true,
   "UpStep": 2.25,
@@ -411,7 +415,7 @@
       ]
     ]
   },
-  "EngineSound": "dragonrise_reforge:m2a3_engine_loop",
+  "EngineSound": "dragonrise_reforge:engine/t62/exterior_throttle",
   "HudType": "@Land",
   "TerrainCompat": [
     [
@@ -847,7 +851,7 @@
         "ReturnDampingNsPerM": 28000.0,
         "PreloadN": 4000.0,
         "MaxForceN": 260000.0,
-        "RecoilImpulseNs": 14000.0,
+        "RecoilImpulseNs": 4666.666666667,
         "RecoilBone": "barrel_action"
       }
     },

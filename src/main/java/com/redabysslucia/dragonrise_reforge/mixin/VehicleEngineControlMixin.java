@@ -3,7 +3,6 @@ package com.redabysslucia.dragonrise_reforge.mixin;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.redabysslucia.dragonrise_reforge.entity.vehicle.engine.EngineControl;
 import com.redabysslucia.dragonrise_reforge.entity.vehicle.engine.EngineControlled;
-import com.redabysslucia.dragonrise_reforge.entity.vehicle.engine.IdleFuel;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -21,8 +20,6 @@ public abstract class VehicleEngineControlMixin implements EngineControlled {
     @Unique
     private static final EntityDataAccessor<Byte> DRAGONRISE_ENGINE_STATE =
             SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BYTE);
-    @Unique
-    private double dragonrise$idleFuel;
 
     @Unique
     private VehicleEntity dragonrise$vehicle() {
@@ -49,7 +46,6 @@ public abstract class VehicleEngineControlMixin implements EngineControlled {
         var vehicle = dragonrise$vehicle();
         if (!EngineControl.appliesTo(vehicle)) return;
         EngineControl.tick(vehicle);
-        dragonrise$idleFuel = IdleFuel.tick(vehicle, dragonrise$idleFuel);
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
@@ -72,8 +68,4 @@ public abstract class VehicleEngineControlMixin implements EngineControlled {
         if (EngineControl.blocksInput(dragonrise$vehicle())) cir.setReturnValue(false);
     }
 
-    @Inject(method = "getEngineSoundVolume", at = @At("HEAD"), cancellable = true, remap = false)
-    private void dragonrise$muteNativeEngineSound(CallbackInfoReturnable<Float> cir) {
-        if (EngineControl.usesSquadSound(dragonrise$vehicle())) cir.setReturnValue(0f);
-    }
 }

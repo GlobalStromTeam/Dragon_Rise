@@ -6721,11 +6721,11 @@
 				},
 				{"name":"flare_ztz59a_machine_gun_0","parent":"barrel","pivot":[-6.08206, 29.35956, -23.04885]},
 				{"name":"flare_ztz59a_passenger_machine_gun_0","parent":"passengerWeaponStationPitch","pivot":[-8.49311, 42.75136, -19.13788]},
-				{"name": "seat_1", "pivot": [7.438138, 26.635326, 0.4749], "parent": "turret"},
+				{"name": "seat_1", "pivot": [8, 7, -6], "parent": "turret"},
 				{"name": "driver_camera", "pivot": [6.733834, 42.165726, 4e-06], "parent": "turret"},
 				{"name": "driver_zoom_camera", "pivot": [6.733834, 42.165726, 4e-06], "parent": "turret"},
 				{"name": "dismount_roof", "pivot": [0.0, 40.33253, 0.0], "parent": "root"},
-				{"name": "seat_2", "pivot": [-11.028166, 30.40563, 2.6385], "parent": "turret"},
+				{"name": "seat_2", "pivot": [-9, 7, 2], "parent": "turret"},
 				{"name": "passenger_2_camera", "pivot": [-9.414042, 47.8713, 8.467612], "parent": "passengerWeaponStationYaw"},
 				{"name": "passenger_2_zoom_camera", "pivot": [-9.574762, 46.705876, 6.894412], "parent": "passengerWeaponStationYaw"},
 				{"name": "muzzle_0_0_0", "pivot": [-0.37497, 28.408116, -87.134928], "parent": "barrel"},
@@ -6737,7 +6737,17 @@
 				{"name": "barrel_action", "parent": "barrel", "pivot": [-1.32417, 28.61554, -16.40648], "cubes": [
 				{"origin": [-2.1288, 26.63907, -87.035], "size": [3.50758, 3.5275, 13.11], "pivot": [-0.37501, 28.40282, -87.48], "rotation": [0, 0, 45], "uv": {"north": {"uv": [289, 237], "uv_size": [4, 4]}, "east": {"uv": [263, 231], "uv_size": [13, 4]}, "south": {"uv": [289, 241], "uv_size": [4, 4]}, "west": {"uv": [263, 235], "uv_size": [13, 4]}, "up": {"uv": [228, 262], "uv_size": [4, 13]}, "down": {"uv": [135, 276], "uv_size": [4, -13]}}},
 				{"origin": [3.53411, 28.9154, -87.235], "size": [2.64148, 2.7075, 70.07], "pivot": [0, 35.65434, -32.91979], "rotation": [0, 0, 45], "uv": {"north": {"uv": [193, 176], "uv_size": [3, 3]}, "east": {"uv": [142, 45], "uv_size": [70, 3]}, "south": {"uv": [56, 202], "uv_size": [3, 3]}, "west": {"uv": [158, 146], "uv_size": [70, 3]}, "up": {"uv": [0, 7], "uv_size": [3, 70]}, "down": {"uv": [30, 150], "uv_size": [3, -70]}}}
-]}
+]},
+				{
+					"name": "seat_driver_observer",
+					"parent": "root",
+					"pivot": [9, 2, -27]
+				},
+				{
+					"name": "driver_observer_camera",
+					"parent": "root",
+					"pivot": [9, 26, -30]
+				}
 			]
 		}
 	]

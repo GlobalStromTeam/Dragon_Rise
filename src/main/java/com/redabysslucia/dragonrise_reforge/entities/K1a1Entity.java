@@ -5,9 +5,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 
 /**
- * K1A1 主战坦克（韩国）：120mm 滑膛炮 + 7.62mm 同轴机枪，车长席为 K6(.50) 遥控武器站。
+ * K1A1 主战坦克（韩国）：120mm 滑膛炮 + 7.62mm 同轴机枪，二席周视镜和四席 K6 独立控制。
  * 模型骨骼已规范化为 SBW 约定：cannon→barrel；右侧轮 wheelL8/10..16→wheelR0..7；
- * 车长机枪 M2→passengerWeaponStationPitch，并补 passengerWeaponStation / ...Yaw 形成遥控武器站链条。
+ * K6 支架随底座偏航，枪体和枪口随 passengerWeaponStationPitch 俯仰。
  */
 @SuppressWarnings("removal")
 public class K1a1Entity extends DragonriseVehicleBase {

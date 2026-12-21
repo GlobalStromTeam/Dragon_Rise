@@ -40,9 +40,9 @@
       "Projectile": "superbwarfare:wire_guide_missile",
       "Magazine": 1,
       "EmptyReloadTime": 360,
-      "Damage": 400,
-      "ExplosionDamage": 120,
-      "ExplosionRadius": 2,
+      "Damage": 600,
+      "ExplosionDamage": 60,
+      "ExplosionRadius": 8,
       "Velocity": 2,
       "RecoilForce": 0.65,
       "ShootPos": {"Positions": ["muzzle_0_0_0"], "ShootDirectionForHud": "Barrel:main"},
@@ -83,7 +83,17 @@
       "BarrelPitchRange": [
         -30,
         45
+      ],
+      "TurnSpeed": [
+        4.5,
+        4.5
       ]
     }
+  ],
+  "DamageModifiers": [
+    "minecraft:lava * 2.667",
+    "All * 0.75",
+    "@minecraft:tnt * 3",
+    "@minecraft:tnt_minecart * 3"
   ]
 }

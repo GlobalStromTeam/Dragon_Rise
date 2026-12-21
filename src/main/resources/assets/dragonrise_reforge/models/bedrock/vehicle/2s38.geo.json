@@ -13,12 +13,12 @@
 			"bones": [
 				{
 					"name": "root",
-					"pivot": [0, 1e-06, -10.75]
+					"pivot": [0, 0, 0]
 				},
 				{
 					"name": "base",
 					"parent": "root",
-					"pivot": [0, 1e-06, -10.75]
+					"pivot": [0, 0, 0]
 				},
 				{
 					"name": "body",
@@ -1054,54 +1054,6 @@
 								"west": {"uv": [368, 117], "uv_size": [8, 1]},
 								"up": {"uv": [240, 293], "uv_size": [2, 8]},
 								"down": {"uv": [309, 349], "uv_size": [2, -8]}
-							}
-						},
-						{
-							"origin": [4.34231, 48.949641, 10.01412],
-							"size": [5.52657, 3.7107, 5.52657],
-							"uv": {
-								"north": {"uv": [27, 393], "uv_size": [7, 5]},
-								"east": {"uv": [106, 393], "uv_size": [7, 5]},
-								"south": {"uv": [113, 393], "uv_size": [7, 5]},
-								"west": {"uv": [120, 393], "uv_size": [7, 5]},
-								"up": {"uv": [138, 340], "uv_size": [7, 7]},
-								"down": {"uv": [0, 395], "uv_size": [7, -7]}
-							}
-						},
-						{
-							"origin": [3.7107, 48.160131, 11.11943],
-							"size": [0.78951, 3.31594, 3.63175],
-							"uv": {
-								"north": {"uv": [174, 344], "uv_size": [1, 4]},
-								"east": {"uv": [395, 232], "uv_size": [5, 4]},
-								"south": {"uv": [377, 148], "uv_size": [1, 4]},
-								"west": {"uv": [396, 59], "uv_size": [5, 4]},
-								"up": {"uv": [384, 47], "uv_size": [1, 5]},
-								"down": {"uv": [61, 390], "uv_size": [1, -5]}
-							}
-						},
-						{
-							"origin": [9.55307, 48.160131, 11.11943],
-							"size": [0.78951, 3.31594, 3.63175],
-							"uv": {
-								"north": {"uv": [335, 383], "uv_size": [1, 4]},
-								"east": {"uv": [396, 182], "uv_size": [5, 4]},
-								"south": {"uv": [385, 271], "uv_size": [1, 4]},
-								"west": {"uv": [396, 195], "uv_size": [5, 4]},
-								"up": {"uv": [127, 400], "uv_size": [1, 5]},
-								"down": {"uv": [6, 406], "uv_size": [1, -5]}
-							}
-						},
-						{
-							"origin": [3.7107, 47.370621, 11.11943],
-							"size": [6.63189, 0.78951, 3.63175],
-							"uv": {
-								"north": {"uv": [369, 253], "uv_size": [8, 1]},
-								"east": {"uv": [257, 364], "uv_size": [5, 1]},
-								"south": {"uv": [379, 122], "uv_size": [8, 1]},
-								"west": {"uv": [365, 225], "uv_size": [5, 1]},
-								"up": {"uv": [391, 336], "uv_size": [8, 5]},
-								"down": {"uv": [379, 396], "uv_size": [8, -5]}
 							}
 						},
 						{
@@ -3498,7 +3450,7 @@
 ]},
 				{"name":"flare_2s38_cannon_0","parent":"barrel","pivot":[0.67669, 40.548251, -82.59629]},
 				{"name":"flare_2s38_machine_gun_0","parent":"barrel","pivot":[-8.25038, 45.675611, -12.09304]},
-				{"name": "seat_1", "pivot": [0.0, 3.234451, -31.00886], "parent": "turret"},
+				{"name": "seat_1", "pivot": [-12, 8, -31], "parent": "base"},
 				{"name": "driver_camera", "pivot": [7.008, 59.986451, 10.30314], "parent": "turret"},
 				{"name": "driver_zoom_camera", "pivot": [7.008, 59.346451, 10.30314], "parent": "turret"},
 				{"name": "dismount_roof", "pivot": [0, 35.008001, -10.75], "parent": "base"},
@@ -3531,7 +3483,87 @@
 				{"name": "antenna_2_4", "parent": "antenna_2_3", "pivot": [8.605665, 71.983601, 21.698875], "cubes": [
 				{"origin": [8.36881, 71.983601, 21.46202], "size": [0.47371, 7.83589, 0.47371], "uv": {"north": {"uv": [178, 285], "uv_size": [1, 10.0]}, "east": {"uv": [33, 351], "uv_size": [1, 10.0]}, "south": {"uv": [170, 365], "uv_size": [1, 10.0]}, "west": {"uv": [11, 369], "uv_size": [1, 10.0]}, "up": {"uv": [242, 342], "uv_size": [1, 1]}}}
 ]},
-				{"name": "dismount_rear", "parent": "root", "pivot": [0.0, 8.000001, 84.201033]}
+				{"name": "dismount_rear", "parent": "root", "pivot": [0.0, 8.000001, 84.201033]},
+				{
+					"name": "commander_seat",
+					"parent": "base",
+					"pivot": [12, 8, -30]
+				},
+				{
+					"name": "turret_commander_yaw",
+					"parent": "deco",
+					"pivot": [7.08, 47.38, 12.94],
+					"cubes": [
+						{
+							"origin": [4.34231, 48.949641, 10.01412],
+							"size": [5.52657, 3.7107, 5.52657],
+							"uv": {
+								"north": {"uv": [27, 393], "uv_size": [7, 5]},
+								"east": {"uv": [106, 393], "uv_size": [7, 5]},
+								"south": {"uv": [113, 393], "uv_size": [7, 5]},
+								"west": {"uv": [120, 393], "uv_size": [7, 5]},
+								"up": {"uv": [138, 340], "uv_size": [7, 7]},
+								"down": {"uv": [0, 395], "uv_size": [7, -7]}
+							}
+						},
+						{
+							"origin": [3.7107, 48.160131, 11.11943],
+							"size": [0.78951, 3.31594, 3.63175],
+							"uv": {
+								"north": {"uv": [174, 344], "uv_size": [1, 4]},
+								"east": {"uv": [395, 232], "uv_size": [5, 4]},
+								"south": {"uv": [377, 148], "uv_size": [1, 4]},
+								"west": {"uv": [396, 59], "uv_size": [5, 4]},
+								"up": {"uv": [384, 47], "uv_size": [1, 5]},
+								"down": {"uv": [61, 390], "uv_size": [1, -5]}
+							}
+						},
+						{
+							"origin": [9.55307, 48.160131, 11.11943],
+							"size": [0.78951, 3.31594, 3.63175],
+							"uv": {
+								"north": {"uv": [335, 383], "uv_size": [1, 4]},
+								"east": {"uv": [396, 182], "uv_size": [5, 4]},
+								"south": {"uv": [385, 271], "uv_size": [1, 4]},
+								"west": {"uv": [396, 195], "uv_size": [5, 4]},
+								"up": {"uv": [127, 400], "uv_size": [1, 5]},
+								"down": {"uv": [6, 406], "uv_size": [1, -5]}
+							}
+						},
+						{
+							"origin": [3.7107, 47.370621, 11.11943],
+							"size": [6.63189, 0.78951, 3.63175],
+							"uv": {
+								"north": {"uv": [369, 253], "uv_size": [8, 1]},
+								"east": {"uv": [257, 364], "uv_size": [5, 1]},
+								"south": {"uv": [379, 122], "uv_size": [8, 1]},
+								"west": {"uv": [365, 225], "uv_size": [5, 1]},
+								"up": {"uv": [391, 336], "uv_size": [8, 5]},
+								"down": {"uv": [379, 396], "uv_size": [8, -5]}
+							}
+						}
+					]
+				},
+				{
+					"name": "turret_commander_pitch",
+					"parent": "turret_commander_yaw",
+					"pivot": [7.08, 50.85, 12.94]
+				},
+				{
+					"name": "commander_camera",
+					"parent": "turret_commander_yaw",
+					"pivot": [7.11, 50.85, 9.33]
+				},
+				{
+					"name": "seat_driver_observer",
+					"parent": "root",
+					"pivot": [0, 8, -31]
+				},
+				{
+					"name": "driver_observer_camera",
+					"parent": "root",
+					"pivot": [0, 36, -36]
+				}
 			]
 		}
 	]

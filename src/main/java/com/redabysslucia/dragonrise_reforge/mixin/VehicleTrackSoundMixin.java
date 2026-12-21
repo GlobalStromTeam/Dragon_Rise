@@ -9,15 +9,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(value = {VehicleSoundInstance.TrackSound.class, VehicleSoundInstance.SwimSound.class}, remap = false)
+@Mixin(value = VehicleSoundInstance.SwimSound.class, remap = false)
 public abstract class VehicleTrackSoundMixin {
     @Inject(method = "getVolume", at = @At("HEAD"), cancellable = true)
     private void dragonrise$useSquadMovement(VehicleEntity vehicle, CallbackInfoReturnable<Float> cir) {
         var profile = SquadEngineProfiles.get(EngineControl.id(vehicle));
         if (profile == null) return;
-        String kind = (Object) this instanceof VehicleSoundInstance.SwimSound ? "water" : "land";
         for (var layer : profile.layers) {
-            if (layer.movement.equals(kind)) {
+            if (layer.movement.equals("water")) {
                 cir.setReturnValue(0f);
                 return;
             }

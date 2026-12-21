@@ -649,7 +649,7 @@
 				{
 					"name": "root",
 					"parent": "base",
-					"pivot": [0, 14.01041, -52]
+					"pivot": [0, 0, 0]
 				},
 				{
 					"name": "sbb",
@@ -7224,17 +7224,17 @@
 ]},
 				{"name":"flare_t80_machine_gun_0","parent":"barrel","pivot":[-3.52, 35.35561, -196.18341]},
 				{"name":"flare_t80_passenger_machine_gun_0","parent":"passengerWeaponStationPitch","pivot":[-9.73439, 45.89712, -25.21967]},
-				{"name": "seat_1", "pivot": [13.0, 15.78041, -9.72], "parent": "turret"},
-				{"name": "driver_camera", "pivot": [13.0, 41.38041, -9.72], "parent": "seat_1"},
+				{"name": "seat_1", "pivot": [9, 10, -1], "parent": "turret"},
+				{"name": "driver_camera", "pivot": [13.0, 41.38041, -9.72], "parent": "turret"},
 				{"name": "driver_zoom_camera", "pivot": [13.0, 39.549802, -9.72], "parent": "turret"},
 				{"name": "dismount_roof", "pivot": [0.0, 43.45478, 0.0], "parent": "base"},
-				{"name": "seat_2", "pivot": [-9.288992, 31.78041, 11.344096], "parent": "turret"},
+				{"name": "seat_2", "pivot": [-10, 10, 8], "parent": "turret"},
 				{"name": "passenger_2_camera", "pivot": [-9.288992, 57.38041, 11.344096], "parent": "passengerWeaponStationYaw"},
 				{"name": "passenger_2_zoom_camera", "pivot": [0.847594, 64.621506, 5.936494], "parent": "passengerWeaponStationYaw"},
-				{"name": "seat_3", "pivot": [26.0, -0.73959, 68.0], "parent": "base"},
-				{"name": "passenger_3_camera", "pivot": [26.0, 24.86041, 68.0], "parent": "seat_3"},
-				{"name": "seat_4", "pivot": [-26.0, -0.73959, 68.0], "parent": "base"},
-				{"name": "passenger_4_camera", "pivot": [-26.0, 24.86041, 68.0], "parent": "seat_4"},
+				{"name": "seat_3", "pivot": [0, 3, -33], "parent": "base"},
+				{"name": "passenger_3_camera", "pivot": [3.4, 29, -36], "parent": "base"},
+				{"name": "seat_4", "pivot": [0, 9, 16], "parent": "turret"},
+				{"name": "passenger_4_camera", "pivot": [9, 44, 13], "parent": "turret"},
 				{"name": "muzzle_0_0_0", "pivot": [0.0, 30.51041, -107.874992], "parent": "barrel"},
 				{"name": "muzzle_1_0_0", "pivot": [-3.52, 35.35561, -196.183408], "parent": "barrel"},
 				{"name": "muzzle_2_0_0", "pivot": [-9.73439, 45.897122, -25.219666], "parent": "passengerWeaponStationPitch"},

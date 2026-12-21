@@ -3,7 +3,7 @@
 package com.redabysslucia.dragonrise_reforge.client.sound;
 
 import com.atsuishio.superbwarfare.api.physics.VehiclePhysicsApi;
-import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineInfo;
+import kotlinx.serialization.json.JsonPrimitive;
 import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
@@ -39,7 +39,7 @@ import java.util.Map;
  * vehicle in first person, which is Squad's InVehicle branch. Start/stop one-shots play on the
  * engine state changes from {@link EngineControl}.
  */
-@Mod.EventBusSubscriber(modid = Dragonrise_reforge.MODID, value = Dist.CLIENT)
+// Legacy mixer deliberately unregistered: SBW owns spatial engine playback.
 public final class SquadEngineSounds {
 
     private static final double RANGE = 128.0;
@@ -315,11 +315,10 @@ public final class SquadEngineSounds {
         /** |power| as a fraction of the configured top power, which is what SBW drives speed from. */
         float speedFraction() {
             float power = vehicle.getPower();
-            EngineInfo info = vehicle.getEngineInfo();
-            float max = 1f;
-            if (info instanceof EngineInfo.Wheel w) max = power >= 0 ? w.getMaxForwardSpeedRate() : w.getMaxBackwardSpeedRate();
-            else if (info instanceof EngineInfo.Track t) max = power >= 0 ? t.getMaxForwardSpeedRate() : t.getMaxBackwardSpeedRate();
-            max = Math.abs(max);
+            var rate = vehicle.computed().getEngineInfo().get(power >= 0 ? "MaxForwardSpeedRate" : "MaxBackwardSpeedRate");
+            Float value = rate instanceof JsonPrimitive number
+                    ? kotlinx.serialization.json.JsonElementKt.getFloatOrNull(number) : null;
+            float max = value != null && Float.isFinite(value) ? Math.abs(value) : 1f;
             return max <= 0f ? 0f : Mth.clamp(Math.abs(power) / max, 0f, 1f);
         }
 

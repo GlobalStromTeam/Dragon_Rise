@@ -201,7 +201,7 @@
       "Damage": 90,
       "ExplosionDamage": 40,
       "ExplosionRadius": 3.0,
-      "RecoilForce": 0.65,
+      "RecoilForce": 0.216666667,
       "ShootShake": [
         5,
         6,
@@ -302,7 +302,11 @@
     "Increment": 0.01,
     "Decrement": 0.012,
     "SteeringSpeed": 0.1,
-    "EngineSoundVolume": 1.0
+    "EngineSoundVolume": 1.0,
+    "EngineStartSound": "dragonrise_reforge:engine/brdm/exterior_start",
+    "EngineStartTicks": 81,
+    "EngineIdleSound": "dragonrise_reforge:engine/brdm/exterior_idle",
+    "EngineStopSound": "dragonrise_reforge:engine/brdm/exterior_stop"
   },
   "HasDecoy": true,
   "UpStep": 1.5,
@@ -367,7 +371,7 @@
       ]
     ]
   },
-  "EngineSound": "superbwarfare:lav_150_engine",
+  "EngineSound": "dragonrise_reforge:engine/brdm/exterior_throttle",
   "HudType": "@Land",
   "TerrainCompat": [
     [

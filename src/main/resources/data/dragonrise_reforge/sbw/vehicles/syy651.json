@@ -1,7 +1,23 @@
 {
   "MaxHealth": 250,
   "MaxEnergy": 10000000,
+  "SyncedBones": ["Tyre", "bone24", "bone17", "LeftTyre2", "wheel2", "bone20", "bone18", "RightTyre3", "wheel3"],
+  "Wheels": [
+    {"Side": "Right", "Role": "Support", "Position": "obb_gear_wheel_1", "Radius": 0.192871, "Width": 0.068131},
+    {"Side": "Left", "Role": "Support", "Position": "obb_gear_wheel_2", "Radius": 0.192871, "Width": 0.068131},
+    {"Side": "Left", "Role": "Support", "Position": "obb_gear_wheel_3", "Radius": 0.278654, "Width": 0.097329},
+    {"Side": "Right", "Role": "Support", "Position": "obb_gear_wheel_4", "Radius": 0.275529, "Width": 0.097329}
+  ],
   "OBB": [
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_1"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_2"},
+    {"Part": "WheelRight", "Bone": "obb_gear_strut_3"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_4"},
+    {"Part": "WheelRight", "Bone": "obb_gear_strut_5"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_1"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_2"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_3"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_4"},
     {
       "Size": [
         0.53125,
@@ -154,7 +170,7 @@
       "Damage": 35,
       "ExplosionDamage": 10,
       "ExplosionRadius": 4,
-      "RecoilForce": 0.01,
+      "RecoilForce": 0.005,
       "HeatPerShoot": 1.5,
       "NaturalCooldown": 0.5,
       "Spread": 0.5,

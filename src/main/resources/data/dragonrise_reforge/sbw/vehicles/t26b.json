@@ -122,7 +122,7 @@
       "Damage": 140,
       "ExplosionDamage": 50,
       "ExplosionRadius": 3.5,
-      "RecoilForce": 0.65,
+      "RecoilForce": 0.216666667,
       "ShootShake": [
         5,
         7,
@@ -225,7 +225,11 @@
     "Increment": 0.008,
     "Decrement": 0.01,
     "SteeringSpeed": 0.045,
-    "EngineSoundVolume": 1.0
+    "EngineSoundVolume": 1.0,
+    "EngineStartSound": "dragonrise_reforge:engine/mtlb/exterior_start",
+    "EngineStartTicks": 103,
+    "EngineIdleSound": "dragonrise_reforge:engine/mtlb/exterior_idle",
+    "EngineStopSound": "dragonrise_reforge:engine/mtlb/exterior_stop"
   },
   "HasDecoy": true,
   "UpStep": 1.5,
@@ -290,7 +294,7 @@
       ]
     ]
   },
-  "EngineSound": "dragonrise_reforge:m2a3_engine_loop",
+  "EngineSound": "dragonrise_reforge:engine/mtlb/exterior_throttle",
   "HudType": "@Land",
   "TerrainCompat": [
     [

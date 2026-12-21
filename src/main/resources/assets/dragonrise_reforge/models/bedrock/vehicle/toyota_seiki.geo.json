@@ -3905,7 +3905,7 @@
 				{
 					"name": "wheelR0Turn",
 					"parent": "Wheel",
-					"pivot": [-22.1375, 6.65, -50.8125],
+					"pivot": [-20.4125, 6.65, -50.8125],
 					"cubes": [
 						{
 							"origin": [-22.7125, 3.79193, -57.7125],
@@ -4040,7 +4040,7 @@
 				{
 					"name": "wheelL0Turn",
 					"parent": "Wheel",
-					"pivot": [22.1375, 6.65, -50.8125],
+					"pivot": [20.4125, 6.65, -50.8125],
 					"cubes": [
 						{
 							"origin": [18.1125, 3.79193, -57.7125],
@@ -4175,7 +4175,7 @@
 				{
 					"name": "wheelR1",
 					"parent": "Wheel",
-					"pivot": [-22.1375, 6.65, 18.1875],
+					"pivot": [-20.4125, 6.65, 18.1875],
 					"cubes": [
 						{
 							"origin": [-22.7125, 3.79193, 11.2875],
@@ -4310,7 +4310,7 @@
 				{
 					"name": "wheelL1",
 					"parent": "Wheel",
-					"pivot": [22.1375, 6.65, 18.1875],
+					"pivot": [20.4125, 6.65, 18.1875],
 					"cubes": [
 						{
 							"origin": [18.1125, 3.79193, 11.2875],
@@ -4442,17 +4442,17 @@
 						}
 					]
 				},
-				{"name": "seat_1", "pivot": [8.64, 17.0, -49.72], "parent": "bone"},
-				{"name": "driver_camera", "pivot": [8.64, 42.6, -49.72], "parent": "seat_1"},
+				{"name": "seat_1", "pivot": [9, 0, -19], "parent": "bone"},
+				{"name": "driver_camera", "pivot": [9, 25, -19], "parent": "bone"},
 				{"name": "dismount_roof", "pivot": [0, 47.0, -35], "parent": "bone"},
-				{"name": "seat_2", "pivot": [-8.64, 17.0, -49.72], "parent": "bone"},
-				{"name": "passenger_2_camera", "pivot": [-8.64, 42.6, -49.72], "parent": "seat_2"},
-				{"name": "seat_3", "pivot": [8.64, 17.0, -27.0], "parent": "bone"},
-				{"name": "passenger_3_camera", "pivot": [8.64, 42.6, -27.0], "parent": "seat_3"},
-				{"name": "seat_4", "pivot": [-8.64, 17.0, -27.0], "parent": "bone"},
-				{"name": "passenger_4_camera", "pivot": [-8.64, 42.6, -27.0], "parent": "seat_4"},
-				{"name": "seat_5", "pivot": [0, 17.0, -27.0], "parent": "bone"},
-				{"name": "passenger_5_camera", "pivot": [0, 42.6, -27.0], "parent": "seat_5"},
+				{"name": "seat_2", "pivot": [-9, 0, -19], "parent": "bone"},
+				{"name": "passenger_2_camera", "pivot": [-9, 25, -19], "parent": "bone"},
+				{"name": "seat_3", "pivot": [9, 0, 7], "parent": "bone"},
+				{"name": "passenger_3_camera", "pivot": [9, 25, 7], "parent": "bone"},
+				{"name": "seat_4", "pivot": [-9, 0, 7], "parent": "bone"},
+				{"name": "passenger_4_camera", "pivot": [-9, 25, 7], "parent": "bone"},
+				{"name": "seat_5", "pivot": [0, 0, 7], "parent": "bone"},
+				{"name": "passenger_5_camera", "pivot": [0, 25, 7], "parent": "bone"},
         {"name": "dismount_side_left", "parent": "bone", "pivot": [40.260742, 8.0, 0.0]},
         {"name": "dismount_side_right", "parent": "bone", "pivot": [-40.260742, 8.0, 0.0]}
 			]

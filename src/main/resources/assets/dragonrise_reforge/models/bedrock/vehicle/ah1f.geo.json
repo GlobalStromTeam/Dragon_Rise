@@ -6505,15 +6505,15 @@
 				    -2.871648
 				  ]
 				},
-				{"name": "seat_1", "pivot": [0.0, 16.536, -26.352], "parent": "root"},
-				{"name": "driver_camera", "pivot": [0.0, 41.848, -28.704], "parent": "root"},
-				{"name": "driver_zoom_camera", "pivot": [0.0, 41.848, -28.704], "parent": "root"},
-				{"name": "driver_3p_camera", "pivot": [0, 78.2, 240.8], "parent": "root"},
-				{"name": "dismount_1", "pivot": [-40.0, 6.2, -39.2], "parent": "root"},
-				{"name": "seat_2", "pivot": [0.0, 9.544, -51.344], "parent": "root"},
-				{"name": "passenger_2_camera", "pivot": [0.0, 31.264, -127.008], "parent": "barrel"},
-				{"name": "passenger_2_zoom_camera", "pivot": [0.0, 31.264, -127.008], "parent": "barrel"},
-				{"name": "dismount_2", "pivot": [-40.0, 3.0, -56.2], "parent": "root"},
+				{"name": "seat_1", "pivot": [0, 18.336, -27.152], "parent": "root"},
+				{"name": "driver_camera", "pivot": [0, 43.648, -29.504], "parent": "root"},
+				{"name": "driver_zoom_camera", "pivot": [0, 43.648, -29.504], "parent": "root"},
+				{"name": "driver_3p_camera", "pivot": [0, 80, 240], "parent": "root"},
+				{"name": "dismount_1", "pivot": [-40, 8, -40], "parent": "root"},
+				{"name": "seat_2", "pivot": [0, 11.3, -52.1], "parent": "root"},
+				{"name": "passenger_2_camera", "pivot": [0, 36.9, -52.1], "parent": "root"},
+				{"name": "passenger_2_zoom_camera", "pivot": [0, 14.7, -69.5], "parent": "barrel"},
+				{"name": "dismount_2", "pivot": [-40, 4.8, -57], "parent": "root"},
 				{"name": "muzzle_0_0_0", "pivot": [1.057328, 10.750912, -88.71808], "parent": "barrel"},
 				{"name": "muzzle_0_0_1", "pivot": [0.008288, 12.615872, -88.71808], "parent": "barrel"},
 				{"name": "muzzle_0_0_2", "pivot": [-1.040752, 10.750912, -88.71808], "parent": "barrel"},
@@ -6546,7 +6546,14 @@
 				{"name": "muzzle_5_0_1", "pivot": [28.852736, 15.86552, -2.071648], "parent": "root"},
 				{"name": "muzzle_5_0_2", "pivot": [-28.852736, 15.86552, -2.071648], "parent": "root"},
 				{"name": "muzzle_5_0_3", "pivot": [-33.282016, 15.86552, -2.071648], "parent": "root"},
-				{"name": "shoot_hud_5_0", "pivot": [0, 15.2, -89.2], "parent": "root"}
+				{"name": "shoot_hud_5_0", "pivot": [0, 15.2, -89.2], "parent": "root"},
+				{"name": "obb_gear_skid_1", "parent": "zhijia", "pivot": [20.92252, 0.2398, -11.03084], "cubes": [{"origin": [19.93176, -0.75096, -37.78136], "size": [1.98152, 1.98152, 53.50104], "uv": {}}]},
+				{"name": "gear_skid_1_rear", "parent": "zhijia", "pivot": [20.92252, 0.2398, 12.83968]},
+				{"name": "gear_skid_1_front", "parent": "zhijia", "pivot": [20.92252, 0.2398, -34.90136]},
+				{"name": "obb_gear_skid_2", "parent": "zhijia", "pivot": [-20.92252, 0.2398, -11.03084], "cubes": [{"origin": [-21.91328, -0.75096, -37.78136], "size": [1.98152, 1.98152, 53.50104], "uv": {}}]},
+				{"name": "gear_skid_2_rear", "parent": "zhijia", "pivot": [-20.92252, 0.2398, 12.83968]},
+				{"name": "gear_skid_2_front", "parent": "zhijia", "pivot": [-20.92252, 0.2398, -34.90136]},
+				{"name": "obb_gear_strut_1", "parent": "zhijia", "pivot": [0, -1.8, 0.8], "cubes": [{"origin": [-19.79, 0.5, -21.83], "size": [1.58, 8, 1.36], "pivot": [-19, 4.5, -21.15], "rotation": [0, 0, -28], "uv": {}}, {"origin": [-14.29, 5.3, -21.83], "size": [1.58, 9, 1.36], "pivot": [-13.5, 9.8, -21.15], "rotation": [0, 0, -68], "uv": {}}, {"origin": [-19.79, 0.5, 10.82], "size": [1.58, 8, 1.36], "pivot": [-19, 4.5, 11.5], "rotation": [0, 0, -28], "uv": {}}, {"origin": [-14.29, 5.3, 10.82], "size": [1.58, 9, 1.36], "pivot": [-13.5, 9.8, 11.5], "rotation": [0, 0, -68], "uv": {}}, {"origin": [18.21, 0.5, -21.83], "size": [1.58, 8, 1.36], "pivot": [19, 4.5, -21.15], "rotation": [0, 0, 28], "uv": {}}, {"origin": [12.71, 5.3, -21.83], "size": [1.58, 9, 1.36], "pivot": [13.5, 9.8, -21.15], "rotation": [0, 0, 68], "uv": {}}, {"origin": [18.21, 0.5, 10.82], "size": [1.58, 8, 1.36], "pivot": [19, 4.5, 11.5], "rotation": [0, 0, 28], "uv": {}}, {"origin": [12.71, 5.3, 10.82], "size": [1.58, 9, 1.36], "pivot": [13.5, 9.8, 11.5], "rotation": [0, 0, 68], "uv": {}}]}
 			]
 		}
 	]

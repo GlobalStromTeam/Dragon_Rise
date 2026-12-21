@@ -31,7 +31,7 @@
   "MaxEnergy": 5000000,
   "Mass": 3.0,
   "UpStep": 1.5,
-  "EngineSound": "dragonrise_reforge:wheel_loop1",
+  "EngineSound": "dragonrise_reforge:engine/technical/exterior_throttle",
   "HornSound": "superbwarfare:truck_horn",
   "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/ussr_land.png",
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/bm13n_icon.png",
@@ -46,7 +46,11 @@
     "Increment": 0.015,
     "Decrement": 0.02,
     "SteeringSpeed": 0.1,
-    "EngineSoundVolume": 0.6
+    "EngineSoundVolume": 1.0,
+    "EngineStartSound": "dragonrise_reforge:engine/technical/exterior_start",
+    "EngineStartTicks": 110,
+    "EngineIdleSound": "dragonrise_reforge:engine/technical/exterior_idle",
+    "EngineStopSound": "dragonrise_reforge:engine/technical/exterior_stop"
   },
   "Weapons": {
     "Rocket": {
@@ -171,7 +175,9 @@
         7.5
       ],
       "CameraPos": {
-        "Position": "passenger_2_camera"
+        "Position": "passenger_2_camera",
+        "Direction": "Passenger",
+        "ZoomDirection": "Passenger"
       },
       "DismountInfo": {
         "Position": "dismount_roof"

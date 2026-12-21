@@ -4714,18 +4714,6 @@
 							}
 						},
 						{
-							"origin": [-18.24639, 42.579099, -8.37566],
-							"size": [7.97796, 3.50027, 7.42081],
-							"uv": {
-								"north": {"uv": [286, 345], "uv_size": [8, 4]},
-								"east": {"uv": [347, 108], "uv_size": [7, 4]},
-								"south": {"uv": [346, 0], "uv_size": [8, 4]},
-								"west": {"uv": [347, 141], "uv_size": [7, 4]},
-								"up": {"uv": [286, 317], "uv_size": [8, 7]},
-								"down": {"uv": [317, 297], "uv_size": [8, -7]}
-							}
-						},
-						{
 							"origin": [-16.46001, 38.180229, -9.74032],
 							"size": [3.91657, 1.8034, 9.45541],
 							"uv": {
@@ -4778,17 +4766,12 @@
 				{
 					"name": "passengerWeaponStation",
 					"parent": "turret",
-					"pivot": [-6.65, 41.754969, -8.7]
+					"pivot": [-6.81892, 44.22222, -12.41905]
 				},
 				{
 					"name": "passengerWeaponStationYaw",
 					"parent": "passengerWeaponStation",
-					"pivot": [-6.65, 41.754969, -8.7]
-				},
-				{
-					"name": "passengerWeaponStationPitch",
-					"parent": "passengerWeaponStationYaw",
-					"pivot": [-6.65, 45.954969, -9.5],
+					"pivot": [-6.81892, 44.22222, -12.41905],
 					"cubes": [
 						{
 							"origin": [-2.47622, 45.565829, -11.02621],
@@ -4859,6 +4842,11 @@
 							}
 						}
 					]
+				},
+				{
+					"name": "passengerWeaponStationPitch",
+					"parent": "passengerWeaponStationYaw",
+					"pivot": [-6.65, 49.15, -11.8]
 				},
 				{
 					"name": "bone",
@@ -7168,16 +7156,16 @@
 ]},
 				{"name":"flare_k1a1_machine_gun_0","parent":"barrel","pivot":[-4.74718, 36.378929, -47.58575]},
 				{"name":"flare_k1a1_passenger_machine_gun_0","parent":"passengerWeaponStationPitch","pivot":[-6.698, 49.617329, -32.34979]},
-				{"name": "seat_1", "pivot": [-13.60253, 12.383409, -21.4087], "parent": "turret"},
-				{"name": "driver_camera", "pivot": [-13.60253, 37.983409, -21.4087], "parent": "seat_1"},
+				{"name": "seat_1", "pivot": [-11, 11, -14], "parent": "turret"},
+				{"name": "driver_camera", "pivot": [-13.60253, 37.983409, -21.4087], "parent": "turret"},
 				{"name": "driver_zoom_camera", "pivot": [-16.48924, 50.757559, -40.52567], "parent": "turret"},
 				{"name": "dismount_roof", "pivot": [0.0, 42.658129, 0.0], "parent": "K1A1"},
-				{"name": "seat_2", "pivot": [-14.042, 23.018969, -4.812], "parent": "passengerWeaponStationYaw"},
-				{"name": "passenger_2_camera", "pivot": [-14.042, 48.618969, -4.812], "parent": "seat_2"},
-				{"name": "seat_3", "pivot": [22.53249, 15.143119, 64.30377], "parent": "K1A1"},
-				{"name": "passenger_3_camera", "pivot": [22.53249, 40.743119, 64.30377], "parent": "seat_3"},
-				{"name": "seat_4", "pivot": [-22.50751, 15.143119, 64.30377], "parent": "K1A1"},
-				{"name": "passenger_4_camera", "pivot": [-22.50751, 40.743119, 64.30377], "parent": "seat_4"},
+				{"name": "seat_2", "pivot": [-12, 11, -3], "parent": "turret"},
+				{"name": "passenger_2_camera", "pivot": [-14.26, 44.33, -9.05], "parent": "turret_commander_yaw"},
+				{"name": "seat_3", "pivot": [11, 2, -40], "parent": "K1A1"},
+				{"name": "passenger_3_camera", "pivot": [11, 31, -41], "parent": "K1A1"},
+				{"name": "seat_4", "pivot": [10, 11, -5], "parent": "turret"},
+				{"name": "passenger_4_camera", "pivot": [-6.7, 51.65, -15.1], "parent": "passengerWeaponStationPitch"},
 				{"name": "muzzle_0_0_0", "pivot": [0.07476, 33.207759, -66.88137], "parent": "barrel"},
 				{"name": "muzzle_1_0_0", "pivot": [-4.747176, 36.378927, -47.585754], "parent": "barrel"},
 				{"name": "muzzle_2_0_0", "pivot": [-6.698, 49.618969, -32.348], "parent": "passengerWeaponStationPitch"},
@@ -7216,7 +7204,31 @@
 				{"origin": [-2.44857, 31.852839, -68.19584], "size": [6.1692, 2.55538, 10.14516], "pivot": [0.63603, 33.130539, -38.94013], "rotation": [0, 0, 45], "uv": {"north": {"uv": [162, 338], "uv_size": [6, 3]}, "east": {"uv": [346, 66], "uv_size": [10, 3]}, "south": {"uv": [350, 292], "uv_size": [6, 3]}, "west": {"uv": [346, 93], "uv_size": [10, 3]}, "up": {"uv": [149, 316], "uv_size": [6, 10]}, "down": {"uv": [238, 326], "uv_size": [6, -10]}}},
 				{"origin": [-0.64166, 30.045939, -68.19584], "size": [2.55539, 6.16923, 10.14516], "pivot": [0.63603, 33.130539, -38.94013], "rotation": [0, 0, 45], "uv": {"north": {"uv": [189, 351], "uv_size": [3, 6]}, "east": {"uv": [316, 153], "uv_size": [10, 6]}, "south": {"uv": [192, 351], "uv_size": [3, 6]}, "west": {"uv": [316, 179], "uv_size": [10, 6]}, "up": {"uv": [237, 345], "uv_size": [3, 10]}, "down": {"uv": [4, 356], "uv_size": [3, -10]}}},
 				{"origin": [-1.70815, 31.579589, -70.89357], "size": [4.59437, 1.90305, 37.09354], "uv": {"north": {"uv": [35, 288], "uv_size": [5, 2]}, "east": {"uv": [297, 103], "uv_size": [37, 2]}, "south": {"uv": [294, 18], "uv_size": [5, 2]}, "west": {"uv": [297, 105], "uv_size": [37, 2]}, "up": {"uv": [227, 249], "uv_size": [5, 37]}, "down": {"uv": [158, 287], "uv_size": [5, -37]}}}
-]}
+]},
+				{
+					"name": "turret_commander_yaw",
+					"parent": "turretdeco",
+					"pivot": [-14.26, 42.58, -4.67],
+					"cubes": [
+						{
+							"origin": [-18.24639, 42.579099, -8.37566],
+							"size": [7.97796, 3.50027, 7.42081],
+							"uv": {
+								"north": {"uv": [286, 345], "uv_size": [8, 4]},
+								"east": {"uv": [347, 108], "uv_size": [7, 4]},
+								"south": {"uv": [346, 0], "uv_size": [8, 4]},
+								"west": {"uv": [347, 141], "uv_size": [7, 4]},
+								"up": {"uv": [286, 317], "uv_size": [8, 7]},
+								"down": {"uv": [317, 297], "uv_size": [8, -7]}
+							}
+						}
+					]
+				},
+				{
+					"name": "turret_commander_pitch",
+					"parent": "turret_commander_yaw",
+					"pivot": [-14.26, 44.33, -4.67]
+				}
 			]
 		}
 	]

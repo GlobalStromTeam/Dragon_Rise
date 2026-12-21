@@ -1,7 +1,18 @@
 {
   "MaxHealth": 180,
   "MaxEnergy": 10000000,
+  "Wheels": [
+    {"Side": "Left", "Role": "Support", "Position": "obb_gear_wheel_1", "Radius": 0.379054, "Width": 0.095707},
+    {"Side": "Right", "Role": "Support", "Position": "obb_gear_wheel_2", "Radius": 0.379054, "Width": 0.095707},
+    {"Side": "Left", "Role": "Support", "Position": "obb_gear_wheel_3", "Radius": 0.151622, "Width": 0.059395}
+  ],
   "OBB": [
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_1"},
+    {"Part": "WheelRight", "Bone": "obb_gear_strut_2"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_3"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_1"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_2"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_3"},
     {
       "Part": "MainEngine",
       "Size": [
@@ -123,7 +134,7 @@
       "Damage": 45,
       "ExplosionDamage": 12,
       "ExplosionRadius": 1,
-      "RecoilForce": 0.1,
+      "RecoilForce": 0.05,
       "Spread": 0.5,
       "HeatPerShoot": 6,
       "NaturalCooldown": 2,

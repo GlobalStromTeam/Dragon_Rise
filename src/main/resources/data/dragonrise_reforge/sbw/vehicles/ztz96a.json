@@ -1,5 +1,5 @@
 {
-  "MaxHealth": 380,
+  "MaxHealth": 465,
   "MaxEnergy": 20000000,
   "OBB": [
     {"Bone": "obb_engine", "Part": "MainEngine"},
@@ -51,9 +51,9 @@
         "main"
       ],
       "ThirdPersonCameraPos": [
-        -0.8669625,
-        1.5,
-        5
+        0,
+        3.3,
+        10.8
       ],
       "DismountInfo": {
         "Position": "dismount_roof"
@@ -84,13 +84,40 @@
         "passenger"
       ],
       "ThirdPersonCameraPos": [
-        -0.8669625,
-        1.5,
-        5
+        0,
+        3.3,
+        10.8
       ],
       "DismountInfo": {
         "Position": "dismount_roof"
       }
+    },
+    {
+      "HidePassenger": true,
+      "IsEnclosed": true,
+      "BanHand": true,
+      "Position": "seat_pack_driver",
+      "CameraPos": {
+        "Position": "pack_driver_camera",
+        "ZoomPosition": "pack_driver_camera",
+        "ZoomDirection": "Passenger",
+        "Direction": "Passenger"
+      },
+      "DismountInfo": {
+        "Position": "dismount_roof"
+      },
+      "ThirdPersonCameraPos": [
+        0,
+        3.3,
+        10.8
+      ],
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "MinYaw": -45,
+      "MaxYaw": 45,
+      "MinPitch": -30,
+      "MaxPitch": 30,
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png"
     }
   ],
   "Weapons": {
@@ -102,12 +129,12 @@
       "DefaultZoom": 3,
       "Magazine": 1,
       "EmptyReloadTime": 120,
-      "Velocity": 58.3333,
+      "Velocity": 44.25,
       "Gravity": 0.05,
-      "Damage": 500,
+      "Damage": 700,
       "ExplosionDamage": 80,
       "ExplosionRadius": 4,
-      "RecoilForce": 1.0,
+      "RecoilForce": 0.333333333,
       "ShootShake": [
         8,
         10,
@@ -131,7 +158,7 @@
           "Ammo": "superbwarfare:large_shell_he",
           "Override": {
             "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png",
-            "Velocity": 30,
+            "Velocity": 21.25,
             "Damage": 250,
             "ExplosionDamage": 120,
             "ExplosionRadius": 10,
@@ -150,12 +177,13 @@
             "ExplosionDamage": 60,
             "ExplosionRadius": 5,
             "Name": "dragonrise_reforge:gp125",
+            "RecoilForce": 1.0,
             "Gravity": 0.05,
             "SoundInfo": {
-              "Fire1P": "dragonrise_reforge:aps03_fire_1p",
-              "Fire3P": "dragonrise_reforge:aps03_fire_3p",
-              "Fire3PFar": "dragonrise_reforge:aps03_fire_3p_far",
-              "Fire3PVeryFar": "dragonrise_reforge:aps03_fire_3p_very_far",
+              "Fire1P": "dragonrise_reforge:missile_delay_aps03_fire_1p_fire1p",
+              "Fire3P": "dragonrise_reforge:missile_delay_aps03_fire_3p_fire3p",
+              "Fire3PFar": "dragonrise_reforge:missile_delay_aps03_fire_3p_far_fire3pfar",
+              "Fire3PVeryFar": "dragonrise_reforge:missile_delay_aps03_fire_3p_very_far_fire3pveryfar",
               "Change": "dragonrise_reforge:change_weapon",
               "VehicleReload": "dragonrise_reforge:auto_loader",
               "VehicleReloadSoundTime": 0,
@@ -165,7 +193,10 @@
               "VehicleReload3p": "minecraft:intentionally_empty"
             },
             "SoundRadius": 12,
-            "HasMuzzleFlash": false
+            "HasMuzzleFlash": false,
+            "Projectile": "superbwarfare:wire_guide_missile",
+            "ShellType": "AP",
+            "ShootDelayTime": 30
           },
           "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_gp_125.png"
         }
@@ -209,11 +240,11 @@
       "Projectile": "superbwarfare:projectile",
       "DefaultZoom": 3,
       "RPM": 700,
-      "Damage": 10,
-      "BypassesArmor": 0.2,
+      "Damage": 9.5,
+      "BypassesArmor": 0.3,
       "Magazine": 500,
       "EmptyReloadTime": 160,
-      "Velocity": 31,
+      "Velocity": 22.375,
       "Gravity": 0.05,
       "RecoilForce": 0.08,
       "HeatPerShoot": 3.75,
@@ -255,8 +286,8 @@
       "DefaultZoom": 3,
       "RPM": 700,
       "Damage": 40,
-      "BypassesArmor": 0.2,
-      "Velocity": 28.3333,
+      "BypassesArmor": 0.6,
+      "Velocity": 20.625,
       "Gravity": 0.05,
       "RecoilForce": 0.08,
       "HeatPerShoot": 3.2,
@@ -301,23 +332,26 @@
     "WheelDifferential": 0.75,
     "TrackRotSpeed": 1.3,
     "TrackDifferential": 0.6,
-    "MaxForwardSpeedRate": 0.61875,
-    "MaxBackwardSpeedRate": 0.175,
+    "MaxForwardSpeedRate": 0.8194444444,
+    "MaxBackwardSpeedRate": 0.0833333333,
     "Increment": 0.01,
     "Decrement": 0.028,
     "SteeringSpeed": 0.15,
-    "EngineSoundVolume": 0.8
+    "EngineSoundVolume": 1.0,
+    "EngineStartSound": "dragonrise_reforge:engine/ztz99/exterior_start",
+    "EngineStartTicks": 64,
+    "EngineIdleSound": "dragonrise_reforge:engine/ztz99/exterior_idle",
+    "EngineStopSound": "dragonrise_reforge:engine/ztz99/exterior_stop"
   },
   "HasDecoy": true,
-  "UpStep": 2.25,
-  "Mass": 48,
+  "Mass": 42.8,
   "DamageModifiers": [
     "minecraft:arrow 0",
     "minecraft:trident 0",
     "minecraft:mob_attack 0",
     "minecraft:mob_attack_no_aggro 0",
     "minecraft:mob_projectile 0",
-    "minecraft:player_attack 0",
+    "#superbwarfare:melee 0",
     "#superbwarfare:projectile 0",
     "All - 20",
     "minecraft:lava + 20",
@@ -326,6 +360,7 @@
     "@minecraft:tnt_minecart * 4",
     "@#superbwarfare:aerial_bomb * 12",
     "All * 0.2",
+    "superbwarfare:vehicle_strike * 2.5",
     "minecraft:explosion * 2",
     "superbwarfare:custom_explosion * 0.65",
     "superbwarfare:projectile_explosion * 0.65",
@@ -336,11 +371,12 @@
     "#superbwarfare:projectile_absolute * 0.15",
     "@#superbwarfare:aa_missile * 0.3",
     "@superbwarfare:small_cannon_shell * 0.25",
-    "@superbwarfare:c4 * 4",
+    "@superbwarfare:c4 * 6",
     "@#superbwarfare:at_rocket * 1.1",
     "@superbwarfare:gun_grenade * 1.25",
     "@superbwarfare:mortar_shell * 1.25",
-    "@superbwarfare:tm_62 * 2.5"
+    "@superbwarfare:tm_62 * 2.5",
+    "$entity.getSourceAngle(source, 0.3) * damage"
   ],
   "DestroyInfo": {
     "ExplosionDamage": 200,
@@ -374,38 +410,16 @@
       ]
     ]
   },
-  "EngineSound": "dragonrise_reforge:ztz99a_engine",
+  "EngineSound": "dragonrise_reforge:engine/ztz99/exterior_throttle",
   "HudType": "@Land",
-  "TerrainCompat": [
-    [
-      1.656,
-      0.038,
-      2.609
-    ],
-    [
-      -1.669,
-      0.038,
-      -2.547
-    ],
-    [
-      -1.669,
-      0.038,
-      2.547
-    ],
-    [
-      1.656,
-      0.038,
-      -2.547
-    ]
-  ],
   "Turrets": [
     {
       "Id": "main",
       "YawBone": "turret",
       "PitchBone": "barrel",
       "TurnSpeed": [
-        7,
-        3.765
+        0.45,
+        2.25
       ],
       "BarrelPitchRange": [
         -6,
@@ -417,8 +431,8 @@
       "YawBone": "passengerWeaponStationYaw",
       "PitchBone": "passengerWeaponStationPitch",
       "TurnSpeed": [
-        15.75,
-        8.47
+        4.5,
+        4.5
       ],
       "BarrelPitchRange": [
         -5,
@@ -433,21 +447,22 @@
       "IdleRpm": 700,
       "PeakTorqueRpm": 1450,
       "RedlineRpm": 2200,
-      "ForwardGears": [7.12, 3.955, 1.78, 1.396, 0.96],
-      "ReverseGears": [3.394285714],
-      "MaxForwardSpeedMps": 12.375,
-      "MaxReverseSpeedMps": 3.5,
+      "ForwardGears": [5.250528, 2.91696, 1.312632, 1.1225537, 0.96],
+      "ReverseGears": [9.44],
+      "MaxForwardSpeedMps": 16.3888888889,
+      "MaxReverseSpeedMps": 1.6666666667,
       "MaxBrakeDecelMps2": 9.5,
       "ShiftDurationSeconds": 0.45,
       "ShiftUpRpmRatio": 0.9,
       "ShiftDownRpmRatio": 0.35,
-      "ShiftCooldownSeconds": 0.3
+      "ShiftCooldownSeconds": 0.3,
+      "EnginePowerKw": 636
     },
     "LinearDamping": 0.0017,
     "Tracked": {
       "Model": "dragonrise_reforge:models/bedrock/vehicle/ztz96a.geo.json",
       "RenderScale": 1.0,
-      "MassKg": 48000,
+      "MassKg": 42800,
       "Track": {
         "Pitch": 0.31,
         "PinInset": 0.0506575,
@@ -705,7 +720,7 @@
         "VerticalBelow": 10
       },
       "Drivetrain": {
-        "MaxSpeed": 12.375,
+        "MaxSpeed": 16.3888888889,
         "Accel": 0.9039522081,
         "Brake": 3,
         "Differential": 1.7,
@@ -875,5 +890,6 @@
   },
   "AmmoRack": [
     {"Position": [0, 0.81, 0.28], "Size": [0.52, 0.215, 0.53], "Transform": "Vehicle", "Rotation": "Vehicle", "Health": 250}
-  ]
+  ],
+  "PassengerRenderScale": 0.8
 }

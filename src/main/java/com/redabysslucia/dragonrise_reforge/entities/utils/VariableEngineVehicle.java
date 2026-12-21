@@ -188,10 +188,9 @@ public abstract class VariableEngineVehicle extends DragonriseVehicleBase {
         var json = DataLoader.INSTANCE.getJSON();
         try {
             return switch (type) {
-                case WHEEL -> json.decodeFromJsonElement(EngineInfo.Wheel.Companion.serializer(), engineInfo);
-                case TRACK -> json.decodeFromJsonElement(EngineInfo.Track.Companion.serializer(), engineInfo);
                 case HELICOPTER -> {
-                    var heli = json.decodeFromJsonElement(EngineInfo.Helicopter.Companion.serializer(), engineInfo);
+                    // SBW removed Helicopter; the legacy hover controller survives in FpvDrone.
+                    var heli = json.decodeFromJsonElement(EngineInfo.FpvDrone.Companion.serializer(), engineInfo);
                     if (heli.getLiftSpeed() < 0.1f) {
                         heli.setLiftSpeed(1f);
                     }
@@ -199,7 +198,6 @@ public abstract class VariableEngineVehicle extends DragonriseVehicleBase {
                 }
                 case SHIP -> json.decodeFromJsonElement(EngineInfo.Ship.Companion.serializer(), engineInfo);
                 case AIRCRAFT -> applyAircraftTweaks(json.decodeFromJsonElement(EngineInfo.Aircraft.Companion.serializer(), engineInfo));
-                case WHEELCHAIR -> json.decodeFromJsonElement(EngineInfo.WheelChair.Companion.serializer(), engineInfo);
                 case TOM6 -> json.decodeFromJsonElement(EngineInfo.Tom6.Companion.serializer(), engineInfo);
                 default -> null;
             };

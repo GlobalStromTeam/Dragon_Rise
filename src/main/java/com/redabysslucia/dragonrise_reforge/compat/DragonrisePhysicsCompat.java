@@ -179,6 +179,7 @@ public final class DragonrisePhysicsCompat {
             "dragonrise_reforge:ural4320",
             "dragonrise_reforge:ural4320_supply",
             "dragonrise_reforge:ural4320_zu23",
+            "dragonrise_reforge:vn20",
             "dragonrise_reforge:vt4a1",
             "dragonrise_reforge:vt4b",
             "dragonrise_reforge:wlhgzu23",

@@ -9525,7 +9525,7 @@
 				{
 					"name": "wheelL0Turn",
 					"parent": "L",
-					"pivot": [15.91199, 9.5, -37.75],
+					"pivot": [16, 9.5, -37.75],
 					"poly_mesh": {
 						"normalized_uvs": true,
 						"positions": [
@@ -10227,9 +10227,9 @@
 					}
 				},
 				{
-					"name": "wheelL2",
+					"name": "wheelL1",
 					"parent": "L",
-					"pivot": [15.91199, 9.5, 24.25],
+					"pivot": [16, 9.5, 24.25],
 					"poly_mesh": {
 						"normalized_uvs": true,
 						"positions": [
@@ -10931,9 +10931,9 @@
 					}
 				},
 				{
-					"name": "wheelL3",
+					"name": "wheelL2",
 					"parent": "L",
-					"pivot": [15.91199, 9.5, 47.25],
+					"pivot": [16, 9.5, 47.25],
 					"poly_mesh": {
 						"normalized_uvs": true,
 						"positions": [
@@ -11642,7 +11642,7 @@
 				{
 					"name": "wheelR0Turn",
 					"parent": "R",
-					"pivot": [-15.91199, 9.5, -37.75],
+					"pivot": [-16, 9.5, -37.75],
 					"poly_mesh": {
 						"normalized_uvs": true,
 						"positions": [
@@ -12344,9 +12344,9 @@
 					}
 				},
 				{
-					"name": "wheelR2",
+					"name": "wheelR1",
 					"parent": "R",
-					"pivot": [-15.91199, 9.5, 24.25],
+					"pivot": [-16, 9.5, 24.25],
 					"poly_mesh": {
 						"normalized_uvs": true,
 						"positions": [
@@ -13048,9 +13048,9 @@
 					}
 				},
 				{
-					"name": "wheelR3",
+					"name": "wheelR2",
 					"parent": "R",
-					"pivot": [-15.91199, 9.5, 47.25],
+					"pivot": [-16, 9.5, 47.25],
 					"poly_mesh": {
 						"normalized_uvs": true,
 						"positions": [
@@ -13755,58 +13755,80 @@
 				{"name": "turret", "pivot": [0, 36.2692, 35.2061], "parent": "base"},
 				{"name": "barrel", "pivot": [0, 74.7381, 70.3657], "parent": "turret"},
 				{"name": "seat_1", "pivot": [10.544, 14.96, -24.672], "parent": "base"},
-				{"name": "driver_camera", "pivot": [10.544, 40.56, -24.672], "parent": "seat_1"},
+				{"name": "driver_camera", "pivot": [10.544, 40.56, -24.672], "parent": "base"},
 				{"name": "dismount_roof", "pivot": [0, 46.816, 0], "parent": "base"},
 				{"name": "seat_2", "pivot": [-10.544, 14.96, -24.672], "parent": "base"},
-				{"name": "passenger_2_camera", "pivot": [-10.544, 40.56, -24.672], "parent": "seat_2"},
+				{"name": "passenger_2_camera", "pivot": [-10.544, 40.56, -24.672], "parent": "base"},
 				{"name": "seat_3", "pivot": [-10.544, 14.96, -11.68], "parent": "base"},
-				{"name": "passenger_3_camera", "pivot": [-10.544, 40.56, -11.68], "parent": "seat_3"},
+				{"name": "passenger_3_camera", "pivot": [-10.544, 40.56, -11.68], "parent": "base"},
 				{"name": "seat_4", "pivot": [10.544, 14.96, -11.68], "parent": "base"},
-				{"name": "passenger_4_camera", "pivot": [10.544, 40.56, -11.68], "parent": "seat_4"},
+				{"name": "passenger_4_camera", "pivot": [10.544, 40.56, -11.68], "parent": "base"},
 				{"name": "seat_5", "pivot": [0.0, 14.96, -11.68], "parent": "base"},
-				{"name": "passenger_5_camera", "pivot": [0.0, 40.56, -11.68], "parent": "seat_5"},
+				{"name": "passenger_5_camera", "pivot": [0.0, 40.56, -11.68], "parent": "base"},
 				{"name": "seat_6", "pivot": [-13.552, 18.96, 17.328], "parent": "base", "rotation": [0, 90.0, 0]},
-				{"name": "passenger_6_camera", "pivot": [-13.552, 44.56, 17.328], "parent": "seat_6"},
+				{"name": "passenger_6_camera", "pivot": [-13.552, 44.56, 17.328], "parent": "base",
+					"rotation": [0, 90, 0]},
 				{"name": "seat_7", "pivot": [13.552, 18.96, 17.328], "parent": "base", "rotation": [0, -90.0, 0]},
-				{"name": "passenger_7_camera", "pivot": [13.552, 44.56, 17.328], "parent": "seat_7"},
+				{"name": "passenger_7_camera", "pivot": [13.552, 44.56, 17.328], "parent": "base",
+					"rotation": [0, -90, 0]},
 				{"name": "seat_8", "pivot": [-13.552, 18.96, 27.328], "parent": "base", "rotation": [0, 90.0, 0]},
-				{"name": "passenger_8_camera", "pivot": [-13.552, 44.56, 27.328], "parent": "seat_8"},
+				{"name": "passenger_8_camera", "pivot": [-13.552, 44.56, 27.328], "parent": "base",
+					"rotation": [0, 90, 0]},
 				{"name": "seat_9", "pivot": [13.552, 18.96, 27.328], "parent": "base", "rotation": [0, -90.0, 0]},
-				{"name": "passenger_9_camera", "pivot": [13.552, 44.56, 27.328], "parent": "seat_9"},
+				{"name": "passenger_9_camera", "pivot": [13.552, 44.56, 27.328], "parent": "base",
+					"rotation": [0, -90, 0]},
 				{"name": "seat_10", "pivot": [-13.552, 18.96, 37.328], "parent": "base", "rotation": [0, 90.0, 0]},
-				{"name": "passenger_10_camera", "pivot": [-13.552, 44.56, 37.328], "parent": "seat_10"},
+				{"name": "passenger_10_camera", "pivot": [-13.552, 44.56, 37.328], "parent": "base",
+					"rotation": [0, 90, 0]},
 				{"name": "seat_11", "pivot": [13.552, 18.96, 37.328], "parent": "base", "rotation": [0, -90.0, 0]},
-				{"name": "passenger_11_camera", "pivot": [13.552, 44.56, 37.328], "parent": "seat_11"},
+				{"name": "passenger_11_camera", "pivot": [13.552, 44.56, 37.328], "parent": "base",
+					"rotation": [0, -90, 0]},
 				{"name": "seat_12", "pivot": [-13.552, 18.96, 47.328], "parent": "base", "rotation": [0, 90.0, 0]},
-				{"name": "passenger_12_camera", "pivot": [-13.552, 44.56, 47.328], "parent": "seat_12"},
+				{"name": "passenger_12_camera", "pivot": [-13.552, 44.56, 47.328], "parent": "base",
+					"rotation": [0, 90, 0]},
 				{"name": "seat_13", "pivot": [13.552, 18.96, 47.328], "parent": "base", "rotation": [0, -90.0, 0]},
-				{"name": "passenger_13_camera", "pivot": [13.552, 44.56, 47.328], "parent": "seat_13"},
+				{"name": "passenger_13_camera", "pivot": [13.552, 44.56, 47.328], "parent": "base",
+					"rotation": [0, -90, 0]},
 				{"name": "seat_14", "pivot": [-13.552, 18.96, 57.328], "parent": "base", "rotation": [0, 90.0, 0]},
-				{"name": "passenger_14_camera", "pivot": [-13.552, 44.56, 57.328], "parent": "seat_14"},
+				{"name": "passenger_14_camera", "pivot": [-13.552, 44.56, 57.328], "parent": "base",
+					"rotation": [0, 90, 0]},
 				{"name": "seat_15", "pivot": [13.552, 18.96, 57.328], "parent": "base", "rotation": [0, -90.0, 0]},
-				{"name": "passenger_15_camera", "pivot": [13.552, 44.56, 57.328], "parent": "seat_15"},
-				{"name": "seat_16", "pivot": [10.544, 14.96, -24.672], "parent": "base"},
-				{"name": "passenger_16_camera", "pivot": [10.544, 40.56, -24.672], "parent": "seat_16"},
-				{"name": "seat_17", "pivot": [10.544, 14.96, -24.672], "parent": "base"},
-				{"name": "passenger_17_camera", "pivot": [10.544, 40.56, -24.672], "parent": "seat_17"},
+				{"name": "passenger_15_camera", "pivot": [13.552, 44.56, 57.328], "parent": "base",
+					"rotation": [0, -90, 0]},
+				{"name": "seat_16", "pivot": [-14, 19, 7], "parent": "base",
+          "rotation": [
+            0,
+            -90,
+            0
+          ]},
+				{"name": "passenger_16_camera", "pivot": [-14, 44.6, 7], "parent": "base",
+					"rotation": [0, -90, 0]},
+				{"name": "seat_17", "pivot": [14, 19, 7], "parent": "base",
+          "rotation": [
+            0,
+            90,
+            0
+          ]},
+				{"name": "passenger_17_camera", "pivot": [14, 44.6, 7], "parent": "base",
+					"rotation": [0, 90, 0]},
 				{"name": "muzzle_0_0_0", "pivot": [0, 45.1381, 62.3657], "parent": "barrel"},
-				{"name": "obb_wheel_right", "parent": "base", "pivot": [-16.224, 9.28, -37.648], "cubes": [
-					{"origin": [-19.824, 0, -46.4], "size": [7.2, 18.56, 17.504], "uv": {}}
+				{"name": "obb_wheel_right", "parent": "base", "pivot": [-16, 9.5, -37.75], "cubes": [
+					{"origin": [-19.625, 0.57612, -46.67388], "size": [7.25, 17.84776, 17.84776], "uv": {}}
 				]},
-				{"name": "obb_wheel_right_2", "parent": "base", "pivot": [-16.224, 9.28, 24.352], "cubes": [
-					{"origin": [-19.824, 0, 15.6], "size": [7.2, 18.56, 17.504], "uv": {}}
+				{"name": "obb_wheel_right_2", "parent": "base", "pivot": [-16, 9.5, 24.25], "cubes": [
+					{"origin": [-19.625, 0.57612, 15.32612], "size": [7.25, 17.84776, 17.84776], "uv": {}}
 				]},
-				{"name": "obb_wheel_right_3", "parent": "base", "pivot": [-16.224, 9.28, 46.352], "cubes": [
-					{"origin": [-19.824, 0, 37.6], "size": [7.2, 18.56, 17.504], "uv": {}}
+				{"name": "obb_wheel_right_3", "parent": "base", "pivot": [-16, 9.5, 47.25], "cubes": [
+					{"origin": [-19.625, 0.57612, 38.32612], "size": [7.25, 17.84776, 17.84776], "uv": {}}
 				]},
-				{"name": "obb_wheel_left", "parent": "base", "pivot": [16.224, 9.28, -37.648], "cubes": [
-					{"origin": [12.624, 0, -46.4], "size": [7.2, 18.56, 17.504], "uv": {}}
+				{"name": "obb_wheel_left", "parent": "base", "pivot": [16, 9.5, -37.75], "cubes": [
+					{"origin": [12.375, 0.57612, -46.67388], "size": [7.25, 17.84776, 17.84776], "uv": {}}
 				]},
-				{"name": "obb_wheel_left_2", "parent": "base", "pivot": [16.224, 9.28, 24.352], "cubes": [
-					{"origin": [12.624, 0, 15.6], "size": [7.2, 18.56, 17.504], "uv": {}}
+				{"name": "obb_wheel_left_2", "parent": "base", "pivot": [16, 9.5, 24.25], "cubes": [
+					{"origin": [12.375, 0.57612, 15.32612], "size": [7.25, 17.84776, 17.84776], "uv": {}}
 				]},
-				{"name": "obb_wheel_left_3", "parent": "base", "pivot": [16.224, 9.28, 47.344], "cubes": [
-					{"origin": [12.624, 0, 38.592], "size": [7.2, 18.56, 17.504], "uv": {}}
+				{"name": "obb_wheel_left_3", "parent": "base", "pivot": [16, 9.5, 47.25], "cubes": [
+					{"origin": [12.375, 0.57612, 38.32612], "size": [7.25, 17.84776, 17.84776], "uv": {}}
 				]},
 				{"name": "obb_body", "parent": "base", "pivot": [0, 16.184, 6.136], "cubes": [
 					{"origin": [-11.824, 12.864, -53.136], "size": [23.648, 6.64, 118.544], "uv": {}}
@@ -13859,7 +13881,25 @@
 				]},
 				{"name": "obb_body_3", "parent": "base", "pivot": [0, 28.064, 5.744], "cubes": [
 					{"origin": [-19.328, 22.592, 4.816], "size": [38.656, 10.944, 1.856], "uv": {}}
-				]}
+				]},
+        {
+          "name": "dismount_side_left",
+          "parent": "base",
+          "pivot": [
+            35.625,
+            8,
+            0
+          ]
+        },
+        {
+          "name": "dismount_side_right",
+          "parent": "base",
+          "pivot": [
+            -35.625,
+            8,
+            0
+          ]
+        }
 			]
 		}
 	]

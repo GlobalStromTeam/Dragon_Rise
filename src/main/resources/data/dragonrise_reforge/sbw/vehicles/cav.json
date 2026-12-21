@@ -32,7 +32,7 @@
   "DecoyReloadTime": 400,
   "Mass": 23,
   "UpStep": 1.5,
-  "EngineSound": "superbwarfare:lav_150_engine",
+  "EngineSound": "dragonrise_reforge:engine/csk/exterior_throttle",
   "EngineInfo": {
     "Buoyancy": 0.052,
     "EnergyCostRate": 64,
@@ -42,7 +42,12 @@
     "MaxBackwardSpeedRate": 0.6,
     "Increment": 0.012,
     "Decrement": 0.01,
-    "SteeringSpeed": 0.3
+    "SteeringSpeed": 0.3,
+    "EngineStartSound": "dragonrise_reforge:engine/csk/exterior_start",
+    "EngineStartTicks": 29,
+    "EngineSoundVolume": 1.0,
+    "EngineIdleSound": "dragonrise_reforge:engine/csk/exterior_idle",
+    "EngineStopSound": "dragonrise_reforge:engine/csk/exterior_stop"
   },
   "DamageModifiers": [
     "All - 100",
@@ -84,7 +89,7 @@
       "Damage": 880,
       "HeatPerShoot": 8,
       "NaturalCooldown": 1,
-      "RecoilForce": 0.62,
+      "RecoilForce": 0.31,
       "Spread": 0.1,
       "ProjectileLife": 40,
       "Crosshair": "@VehicleUsApc",
@@ -341,7 +346,8 @@
       "MaxYaw": 50,
       "CameraPos": {
         "Position": "passenger_3_camera",
-        "Direction": "Bone"
+        "Direction": "Passenger",
+        "ZoomDirection": "Passenger"
       },
       "DismountInfo": {
         "Position": "dismount_rear"
@@ -356,7 +362,8 @@
       "MaxYaw": 50,
       "CameraPos": {
         "Position": "passenger_4_camera",
-        "Direction": "Bone"
+        "Direction": "Passenger",
+        "ZoomDirection": "Passenger"
       },
       "DismountInfo": {
         "Position": "dismount_rear"
@@ -372,7 +379,9 @@
           6,
           1
         ],
-        "Position": "passenger_5_camera"
+        "Position": "passenger_5_camera",
+        "Direction": "Passenger",
+        "ZoomDirection": "Passenger"
       },
       "DismountInfo": {
         "Position": "dismount_rear"
@@ -388,7 +397,9 @@
           6,
           1
         ],
-        "Position": "passenger_6_camera"
+        "Position": "passenger_6_camera",
+        "Direction": "Passenger",
+        "ZoomDirection": "Passenger"
       },
       "DismountInfo": {
         "Position": "dismount_rear"
@@ -404,7 +415,9 @@
           6,
           1
         ],
-        "Position": "passenger_7_camera"
+        "Position": "passenger_7_camera",
+        "Direction": "Passenger",
+        "ZoomDirection": "Passenger"
       },
       "DismountInfo": {
         "Position": "dismount_rear"
@@ -420,7 +433,9 @@
           6,
           1
         ],
-        "Position": "passenger_8_camera"
+        "Position": "passenger_8_camera",
+        "Direction": "Passenger",
+        "ZoomDirection": "Passenger"
       },
       "DismountInfo": {
         "Position": "dismount_rear"

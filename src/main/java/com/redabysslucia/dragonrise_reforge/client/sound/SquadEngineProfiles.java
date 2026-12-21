@@ -23,7 +23,7 @@ import java.util.Map;
  * vehicles they cover to {@link EngineControl#SQUAD_SOUND_VEHICLES}, which mutes SBW's own engine
  * loop on those vehicles.
  */
-@Mod.EventBusSubscriber(modid = Dragonrise_reforge.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
+// Legacy mixer deliberately unregistered: SBW owns spatial engine playback.
 public final class SquadEngineProfiles extends SimpleJsonResourceReloadListener {
 
     private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();

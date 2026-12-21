@@ -27,7 +27,7 @@ public abstract class VehicleEngineHudMixin {
     @Unique private static final int DRAGONRISE_BAR_WIDTH = 32;
 
     @Shadow
-    private int getArmorPlateCompatHeight(Player player) {
+    private int getArmorPlateCompatHeight$superbwarfare(Player player) {
         throw new AssertionError();
     }
 
@@ -40,7 +40,7 @@ public abstract class VehicleEngineHudMixin {
         var graphics = context.getGuiGraphics();
         var font = Minecraft.getInstance().font;
         var key = ModKeyMappings.ENGINE_TOGGLE.getBoundKey();
-        int y = context.getScreenHeight() - 12 - getArmorPlateCompatHeight(player);
+        int y = context.getScreenHeight() - 12 - getArmorPlateCompatHeight$superbwarfare(player);
         int bar = DRAGONRISE_ENGINE_X + Math.max(8, font.width(key)) + 2;
         float progress = switch (EngineControl.state(vehicle)) {
             case EngineControl.STARTING -> EngineKeyHandler.startProgress(vehicle, context.getPartialTick());

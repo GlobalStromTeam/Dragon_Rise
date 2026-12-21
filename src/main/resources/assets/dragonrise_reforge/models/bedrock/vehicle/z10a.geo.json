@@ -5702,14 +5702,14 @@
 				    39.05092
 				  ]
 				},
-				{"name": "seat_1", "pivot": [-6.375, 35.9, 4.25], "parent": "root"},
-				{"name": "driver_camera", "pivot": [-6.375, 65.7, 4.25], "parent": "root"},
-				{"name": "driver_3p_camera", "pivot": [-67.175, 72.7, 231.25], "parent": "root"},
-				{"name": "dismount_1", "pivot": [-46.375, 24.7, -48.75], "parent": "root"},
-				{"name": "seat_2", "pivot": [-6.375, 26.3, -22.75], "parent": "root"},
-				{"name": "passenger_2_camera", "pivot": [-6.375, 52.7, -69.75], "parent": "root"},
-				{"name": "passenger_2_zoom_camera", "pivot": [-6.375, 33.7, -18.75], "parent": "root"},
-				{"name": "dismount_2", "pivot": [-46.375, 21.5, -65.75], "parent": "root"},
+				{"name": "seat_1", "pivot": [0, 19.2, 13], "parent": "root"},
+				{"name": "driver_camera", "pivot": [0, 49, 13], "parent": "root"},
+				{"name": "driver_3p_camera", "pivot": [-60.8, 56, 240], "parent": "root"},
+				{"name": "dismount_1", "pivot": [-40, 8, -40], "parent": "root"},
+				{"name": "seat_2", "pivot": [0, 10.8, -14], "parent": "root"},
+				{"name": "passenger_2_camera", "pivot": [0, 36.4, -14], "parent": "root"},
+				{"name": "passenger_2_zoom_camera", "pivot": [0, 17, -39], "parent": "root"},
+				{"name": "dismount_2", "pivot": [-40, 4.8, -57], "parent": "root"},
 				{"name": "muzzle_0_0_0", "pivot": [8e-06, 7.4, -56.85], "parent": "barrel"},
 				{"name": "muzzle_1_0_0", "pivot": [17.612888, 36.970448, 26.968832], "parent": "root"},
 				{"name": "muzzle_1_0_1", "pivot": [-30.362904, 36.970448, 26.968832], "parent": "root"},
@@ -5744,7 +5744,13 @@
 				{"name": "muzzle_5_0_1", "pivot": [26.509608, 34.942736, 30.300928], "parent": "root"},
 				{"name": "muzzle_5_0_2", "pivot": [-39.190392, 34.942736, 30.300928], "parent": "root"},
 				{"name": "muzzle_5_0_3", "pivot": [-45.190392, 34.942736, 30.300928], "parent": "root"},
-				{"name": "shoot_hud_5_0", "pivot": [-6.375, 33.7, -98.75], "parent": "root"}
+				{"name": "shoot_hud_5_0", "pivot": [-6.375, 33.7, -98.75], "parent": "root"},
+				{"name": "obb_gear_wheel_1", "parent": "octagon4", "pivot": [16.32844, 7.37192, 7.93618], "cubes": [{"origin": [14.92694, 2.87042, 3.43468], "size": [2.803, 9.003, 9.003], "uv": {}}]},
+				{"name": "obb_gear_wheel_2", "parent": "octagon5", "pivot": [-16.32844, 7.37192, 7.93618], "cubes": [{"origin": [-17.72994, 2.87042, 3.43468], "size": [2.803, 9.003, 9.003], "uv": {}}]},
+				{"name": "obb_gear_wheel_3", "parent": "octagon6", "pivot": [1.125, 7.7, 135.25], "cubes": [{"origin": [0, 4.7, 132.25], "size": [2.25, 6, 6], "uv": {}}]},
+				{"name": "obb_gear_strut_1", "parent": "l", "pivot": [0, 14.075, 6.625], "cubes": [{"origin": [13.95373, 6.83896, 4], "size": [1.25, 15.75, 1.25], "pivot": [12.20373, 10.21396, 5.5], "rotation": [42.01738, -36.6102, -48.24912], "uv": {}}]},
+				{"name": "obb_gear_strut_2", "parent": "r", "pivot": [0, 14.075, 6.625], "cubes": [{"origin": [-15.20373, 6.83896, 4], "size": [1.25, 15.75, 1.25], "pivot": [-12.20373, 10.21396, 5.5], "rotation": [42.01738, 36.6102, 48.24912], "uv": {}}]},
+				{"name": "obb_gear_strut_3", "parent": "bone7", "pivot": [-6.375, 9.95, -60.5], "cubes": [{"origin": [-1.5, 11.45, 130.75], "size": [1.5, 10.5, 1.5], "uv": {}}]}
 			]
 		}
 	]

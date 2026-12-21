@@ -1,5 +1,22 @@
 {
+  "Wheels": [
+    {"Side": "Left", "Role": "Support", "Position": "obb_gear_wheel_1", "Radius": 0.306281, "Width": 0.112303},
+    {"Side": "Right", "Role": "Support", "Position": "obb_gear_wheel_2", "Radius": 0.306281, "Width": 0.112303},
+    {"Side": "Left", "Role": "Support", "Position": [1.787173, -0.248514, -1.535632], "Radius": 0.387956, "Width": 0.091641},
+    {"Side": "Left", "Role": "Support", "Position": [1.568423, -0.248514, -1.535632], "Radius": 0.387956, "Width": 0.091641},
+    {"Side": "Right", "Role": "Support", "Position": [-1.787173, -0.248514, -1.535632], "Radius": 0.387956, "Width": 0.091641},
+    {"Side": "Right", "Role": "Support", "Position": [-1.568423, -0.248514, -1.535632], "Radius": 0.387956, "Width": 0.091641}
+  ],
   "OBB": [
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_1"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_2"},
+    {"Part": "WheelRight", "Bone": "obb_gear_strut_3"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_1"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_2"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_3"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_4"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_5"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_6"},
     {
       "Part": "Body",
       "Size": [

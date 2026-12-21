@@ -92,6 +92,49 @@ public class ModWreckageLootProvider extends SbwWreckageLootProvider {
         add(ModEntities.qjz89.get(), createLightVehicleLoot(1));
         add(ModEntities.AKM.get(), createLightVehicleLoot(1));
 
+        // 现代地面载具：履带底盘回收履带，轮式底盘回收车轮。
+        add(ModEntities.AAV7A1.get(), createTankLoot(3, 1));
+        add(ModEntities.AAVC7C1.get(), createTankLoot(3, 1));
+        add(ModEntities.BRDM2.get(), createLightTankLoot(3));
+        add(ModEntities.CHALLENGER_DS.get(), createTankLoot(6, 1));
+        add(ModEntities.CHONMAHO5.get(), createTankLoot(6, 1));
+        add(ModEntities.FLARAKPZ1.get(), createTankLoot(3, 1));
+        add(ModEntities.HUMVEE.get(), createLightVehicleLoot(1));
+        add(ModEntities.HUMVEETOW.get(), createLightVehicleLoot(1));
+        add(ModEntities.KRAKA_COMMANDER.get(), createLightVehicleLoot(1));
+        add(ModEntities.KRAKA_MILAN_F1.get(), createLightVehicleLoot(1));
+        add(ModEntities.LEOPARD2A4.get(), createTankLoot(6, 1));
+        add(ModEntities.LEOPARD2A7.get(), createTankLoot(6, 1));
+        add(ModEntities.M1126.get(), createLightTankLoot(3));
+        add(ModEntities.M113.get(), createTankLoot(3, 1));
+        add(ModEntities.M1A1HC.get(), createTankLoot(6, 1));
+        add(ModEntities.M1A2SEPV1.get(), createTankLoot(6, 1));
+        add(ModEntities.M270.get(), createTankLoot(3, 1));
+        add(ModEntities.MARDER_1A1_MILAN_F1.get(), createTankLoot(3, 1));
+        add(ModEntities.MARDER_1A2_MILAN_F1.get(), createTankLoot(3, 1));
+        add(ModEntities.MERKAVA_MK4.get(), createTankLoot(6, 1));
+        add(ModEntities.MV3.get(), createLightVehicleLoot(2));
+        add(ModEntities.MV3_ARMED.get(), createLightVehicleLoot(2));
+        add(ModEntities.MV3_SUPPLY.get(), createLightVehicleLoot(2));
+        add(ModEntities.PUMA.get(), createTankLoot(3, 1));
+        add(ModEntities.SANTANA.get(), createLightVehicleLoot(1));
+        add(ModEntities.SBC.get(), createLightVehicleLoot(1));
+        add(ModEntities.T72B3.get(), createTankLoot(6, 1));
+        add(ModEntities.TUNGUSKA.get(), createTankLoot(3, 1));
+        add(ModEntities.TYPE100.get(), createTankLoot(6, 1));
+        add(ModEntities.URAL4320.get(), createLightVehicleLoot(2));
+        add(ModEntities.URAL4320_SUPPLY.get(), createLightVehicleLoot(2));
+        add(ModEntities.URAL4320_ZU23.get(), createLightVehicleLoot(2));
+        add(ModEntities.ZBD05.get(), createTankLoot(3, 1));
+        add(ModEntities.ZSD05.get(), createTankLoot(3, 1));
+        add(ModEntities.ZSD89A.get(), createTankLoot(3, 1));
+        add(ModEntities.ZSD89A_COVERED.get(), createTankLoot(3, 1));
+        add(ModEntities.ZSL10.get(), createLightTankLoot(3));
+        add(ModEntities.ZSL92B.get(), createLightTankLoot(3));
+        add(ModEntities.ZTD05.get(), createTankLoot(3, 1));
+        add(ModEntities.ZTZ96A.get(), createTankLoot(6, 1));
+        add(ModEntities.ZTZ99AH.get(), createTankLoot(6, 1));
+
         // 武装直升机
         add(ModEntities.AH64.get(), createHelicopterLoot(4));
         add(ModEntities.Z10A.get(), createHelicopterLoot(4));

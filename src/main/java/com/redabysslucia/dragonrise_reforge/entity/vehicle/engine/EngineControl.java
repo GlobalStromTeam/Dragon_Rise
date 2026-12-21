@@ -51,8 +51,8 @@ public final class EngineControl {
         put(m, 43, "dragonrise_reforge:aav7a1", "dragonrise_reforge:aavc7c1", "dragonrise_reforge:flarakpz1", "dragonrise_reforge:m270", "dragonrise_reforge:m3a3", "dragonrise_reforge:zbd05", "dragonrise_reforge:zsd05", "dragonrise_reforge:ztd05");
         put(m, 47, "dragonrise_reforge:ural4320", "dragonrise_reforge:ural4320_supply", "dragonrise_reforge:ural4320_zu23");
         put(m, 49, "dragonrise_reforge:bmpt72", "dragonrise_reforge:btr90", "dragonrise_reforge:chonmaho5", "dragonrise_reforge:t72b3", "dragonrise_reforge:t90mh");
-        put(m, 55, "dragonrise_reforge:625e", "dragonrise_reforge:zbl08", "dragonrise_reforge:zlt11", "dragonrise_reforge:zsl10");
-        put(m, 56, "dragonrise_reforge:zbd04a", "dragonrise_reforge:ztq15");
+        put(m, 55, "dragonrise_reforge:625e", "dragonrise_reforge:zbl08", "dragonrise_reforge:zlt11", "dragonrise_reforge:zsl10", "dragonrise_reforge:zsl92b");
+        put(m, 56, "dragonrise_reforge:zbd04a", "dragonrise_reforge:ztq15", "dragonrise_reforge:vn20");
         put(m, 64, "dragonrise_reforge:type100", "dragonrise_reforge:vt4a1", "dragonrise_reforge:vt4b", "dragonrise_reforge:ztz96a", "dragonrise_reforge:ztz99a", "dragonrise_reforge:ztz99ah", "dragonrise_reforge:ztz99bh");
         put(m, 66, "dragonrise_reforge:tunguska", "dragonrise_reforge:zsu234");
         put(m, 70, "dragonrise_reforge:humvee", "dragonrise_reforge:humveetow");
@@ -107,7 +107,9 @@ public final class EngineControl {
     }
 
     public static boolean appliesTo(VehicleEntity vehicle) {
-        if (!(vehicle instanceof EngineControlled) || !START_TICKS.containsKey(id(vehicle))) return false;
+        if (!(vehicle instanceof EngineControlled)) return false;
+        String key = id(vehicle);
+        if (!START_TICKS.containsKey(key) && !key.startsWith("fcp:")) return false;
         EngineType type = vehicle.computed().getEngineType();
         return type == EngineType.WHEEL || type == EngineType.TRACK || type == EngineType.HELICOPTER;
     }
@@ -127,6 +129,11 @@ public final class EngineControl {
     }
 
     public static int startTicks(VehicleEntity vehicle) {
+        var ticks = vehicle.computed().getEngineInfo().get("EngineStartTicks");
+        if (ticks instanceof kotlinx.serialization.json.JsonPrimitive number) {
+            Integer value = kotlinx.serialization.json.JsonElementKt.getIntOrNull(number);
+            if (value != null && value > 0) return value;
+        }
         return START_TICKS.getOrDefault(id(vehicle), 40);
     }
 
@@ -163,39 +170,7 @@ public final class EngineControl {
         setOff(vehicle);
     }
 
-    /** Helicopter idle: turns the rotor without lifting. (SBW spools to 0.12, which lifts some helicopters.) */
-    public static final float HELICOPTER_IDLE_POWER = 0.05f;
-    /**
-     * Engine-off wind-down: the rotor loses whatever power it had at shutdown over ~21.5 s, roughly
-     * the length of Squad's rotor stop sounds (16-28 s). The time is shared by every helicopter and
-     * does not depend on the power, so a rotor at idle (landed) keeps turning as long as one shut
-     * down at full power - a fixed per-tick loss had idle rotors stop in about a second and a half.
-     */
-    private static final int HELICOPTER_SPIN_DOWN_TICKS = 430;
-    /** Per-tick power loss for the current wind-down, fixed from the power at shutdown. */
-    private static final Map<VehicleEntity, Float> SPIN_DOWN = new WeakHashMap<>();
-
-    /**
-     * Server: SBW turns the rotor from its power value, so power follows our engine state - it
-     * spools up to idle over the start, never drops below idle on the ground while running (the
-     * rotor keeps turning after landing), and winds down to nothing once the engine is off instead
-     * of staying wherever the throttle was left.
-     */
-    private static void rotorPower(VehicleEntity vehicle, byte state) {
-        float power = vehicle.getPower();
-        if (state == STARTING) {
-            Integer started = STARTED_AT.get(vehicle);
-            float progress = started == null ? 0f : Math.min(1f, (vehicle.tickCount - started) / (float) startTicks(vehicle));
-            vehicle.setPower(HELICOPTER_IDLE_POWER * progress);
-        } else if (state == RUNNING) {
-            if (vehicle.onGround() && power < HELICOPTER_IDLE_POWER) vehicle.setPower(HELICOPTER_IDLE_POWER);
-        } else if (power != 0f) {
-            float step = SPIN_DOWN.computeIfAbsent(vehicle, v -> Math.abs(power) / HELICOPTER_SPIN_DOWN_TICKS);
-            vehicle.setPower(power > 0 ? Math.max(0f, power - step) : Math.min(0f, power + step));
-            return;
-        }
-        SPIN_DOWN.remove(vehicle);
-    }
+    // SBW owns rotor RPM, wind-down and idle fuel. Never write throttle from the key timer.
 
     private static void setOff(VehicleEntity vehicle) {
         ((EngineControlled) vehicle).dragonrise$setEngineState(OFF);
@@ -218,9 +193,10 @@ public final class EngineControl {
         if (vehicle.getEngineStart() != running) vehicle.setEngineStart(running);
         if (vehicle.getEngineStartOver() != running) vehicle.setEngineStartOver(running);
         if (vehicle.level().isClientSide()) return;
-        if (isHelicopter(vehicle)) rotorPower(vehicle, state);
         if (state == OFF) return;
-        if (vehicle.isWreck() || (state == RUNNING && outOfFuel(vehicle))) {
+        if (vehicle.isWreck() || outOfFuel(vehicle) || vehicle.getActiveDriver() == null
+                || (isHelicopter(vehicle) ? vehicle.getHealth() <= vehicle.getMaxHealth() * 0.1f
+                                          : vehicle.getMainEngineDamaged())) {
             setOff(vehicle);
             return;
         }

@@ -1,7 +1,16 @@
 {
   "MaxHealth": 300,
   "MaxEnergy": 10000000,
+  "Wheels": [
+    {"Side": "Left", "Role": "Support", "Position": "gear_skid_1_rear", "Radius": 0.061923, "Width": 0.061922},
+    {"Side": "Left", "Role": "Support", "Position": "gear_skid_1_front", "Radius": 0.061923, "Width": 0.061922},
+    {"Side": "Right", "Role": "Support", "Position": "gear_skid_2_rear", "Radius": 0.061923, "Width": 0.061922},
+    {"Side": "Right", "Role": "Support", "Position": "gear_skid_2_front", "Radius": 0.061923, "Width": 0.061922}
+  ],
   "OBB": [
+    {"Part": "Body", "Bone": "obb_gear_strut_1"},
+    {"Part": "Body", "Bone": "obb_gear_skid_1"},
+    {"Part": "Body", "Bone": "obb_gear_skid_2"},
     {
       "Size": [
         0.62,
@@ -158,7 +167,7 @@
       "ExplosionRadius": 4,
       "HeatPerShoot": 3,
       "NaturalCooldown": 1,
-      "RecoilForce": 0.62,
+      "RecoilForce": 0.31,
       "Spread": 0.25,
       "Name": "dragonrise_reforge:30mmM230",
       "SoundInfo": {
@@ -604,10 +613,11 @@
     "RollSpeed": 0.6,
     "LiftSpeed": 1,
     "Speed": 0.97,
-    "EngineStartSound": "superbwarfare:mi_28_engine_start",
-    "EngineSoundVolume": 2
+    "EngineStartSound": "dragonrise_reforge:engine/uh1y/exterior_start",
+    "EngineSoundVolume": 1.0,
+    "EngineStartTicks": 400
   },
-  "EngineSound": "superbwarfare:mi_28_engine",
+  "EngineSound": "dragonrise_reforge:engine/uh1y/exterior_close",
   "UpStep": 1.1,
   "Mass": 8.2,
   "AllowFreeCam": true,

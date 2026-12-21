@@ -12374,11 +12374,20 @@
 					"rotation": [2.5, 0, 0]
 				},
 				{"name": "seat_1", "pivot": [0.0, 6.496, -87.744], "parent": "root"},
-				{"name": "driver_camera", "pivot": [0.0, 32.096, -87.744], "parent": "seat_1"},
+				{"name": "driver_camera", "pivot": [0, 32.096, -87.744], "parent": "root"},
 				{"name": "driver_3p_camera", "pivot": [0, 56.0, 240], "parent": "root"},
 				{"name": "dismount_1", "pivot": [-40.0, 8.0, -40.0], "parent": "root"},
 				{"name": "muzzle_0_0_0", "pivot": [36.912, 33.424, -96.0], "parent": "root"},
-				{"name": "muzzle_0_0_1", "pivot": [-36.912, 33.424, -96.0], "parent": "root"}
+				{"name": "muzzle_0_0_1", "pivot": [-36.912, 33.424, -96.0], "parent": "root"},
+				{"name": "obb_gear_pad_1", "parent": "bone33", "pivot": [0.14078, 1.05, -54.5125], "cubes": [{"origin": [-6.08422, 0, -63.175], "size": [12.45, 2.1, 17.325], "uv": {}}]},
+				{"name": "gear_contact_1", "parent": "bone33", "pivot": [0.14078, 4.1085, -54.5125]},
+				{"name": "obb_gear_pad_2", "parent": "bone31", "pivot": [40.55, 1.4, -5.65], "cubes": [{"origin": [34.2, 0, -17.2], "size": [12.7, 2.8, 23.1], "uv": {}}]},
+				{"name": "gear_contact_2", "parent": "bone31", "pivot": [40.55, 4.191, -5.65]},
+				{"name": "obb_gear_pad_3", "parent": "bone32", "pivot": [-40.55, 1.4, -5.65], "cubes": [{"origin": [-46.9, 0, -17.2], "size": [12.7, 2.8, 23.1], "uv": {}}]},
+				{"name": "gear_contact_3", "parent": "bone32", "pivot": [-40.55, 4.191, -5.65]},
+				{"name": "obb_gear_strut_1", "parent": "bone33", "pivot": [0.90719, 9.38685, -57.97735], "cubes": [{"origin": [-1.05922, 10.46717, -53.40156], "size": [2.55, 15.6, 2.325], "pivot": [0.21578, 7.45783, -54.83831], "rotation": [30, 0, 0], "uv": {}}]},
+				{"name": "obb_gear_strut_2", "parent": "bone31", "pivot": [35.06192, 12.53584, -3.27464], "cubes": [{"origin": [35.8, 13.95622, -10.23125], "size": [3.4, 20.8, 3.1], "pivot": [37.5, 9.94377, -5.21558], "rotation": [-30, 0, -15], "uv": {}}]},
+				{"name": "obb_gear_strut_3", "parent": "bone32", "pivot": [-35.06192, 12.53584, -3.27464], "cubes": [{"origin": [-39.2, 13.95622, -10.23125], "size": [3.4, 20.8, 3.1], "pivot": [-37.5, 9.94377, -5.21558], "rotation": [-30, 0, 15], "uv": {}}]}
 			]
 		}
 	]

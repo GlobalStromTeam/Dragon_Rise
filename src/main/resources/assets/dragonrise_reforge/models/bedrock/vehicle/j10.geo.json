@@ -10285,11 +10285,11 @@
 				    61.14753
 				  ]
 				},
-				{"name": "seat_1", "pivot": [0, 52.07622, -98.65247], "parent": "root"},
-				{"name": "driver_camera", "pivot": [0, 78.07622, -106.45247], "parent": "root"},
-				{"name": "driver_3p_camera", "pivot": [0, 78.07622, 152.54753], "parent": "root"},
-				{"name": "dismount_1", "pivot": [25.6, 42.07622, -132.25247], "parent": "root"},
-				{"name": "eject_1", "pivot": [0, 101.27622, -130.65247], "parent": "root", "rotation": [-90, 0, 0]},
+				{"name": "seat_1", "pivot": [0, 18, -27.2], "parent": "root"},
+				{"name": "driver_camera", "pivot": [0, 44, -35], "parent": "root"},
+				{"name": "driver_3p_camera", "pivot": [0, 44, 224], "parent": "root"},
+				{"name": "dismount_1", "pivot": [25.6, 8, -60.8], "parent": "root"},
+				{"name": "eject_1", "pivot": [0, 67.2, -59.2], "parent": "root", "rotation": [-90, 0, 0]},
 				{"name": "muzzle_0_0_0", "pivot": [-10.0, 60.07622, -71.45247], "parent": "root"},
 				{"name": "direction", "pivot": [0, 34.07622, -71.45247], "parent": "root", "rotation": [1.14576, 0.0, 0]},
 				{"name": "j10_direction", "pivot": [0, 34.07622, -71.45247], "parent": "root", "rotation": [1.71836, 0.0, 0]},
@@ -10304,7 +10304,14 @@
 				{"name": "shoot_hud_2_0", "pivot": [0, 52.82622, -72.45247], "parent": "root"},
 				{"name": "muzzle_3_0_0", "pivot": [56.189586, 46.094068, 29.626864], "parent": "root"},
 				{"name": "muzzle_3_0_1", "pivot": [-56.226414, 46.094068, 29.626864], "parent": "root"},
-				{"name": "shoot_hud_3_0", "pivot": [0, 51.07622, -161.45247], "parent": "root"}
+				{"name": "shoot_hud_3_0", "pivot": [0, 51.07622, -161.45247], "parent": "root"},
+				{"name": "obb_gear_wheel_1", "parent": "Tyre", "pivot": [1.41248, 3.98676, -14.30521], "cubes": [{"origin": [0.39737, 1.11309, -17.17888], "size": [2.03022, 5.74734, 5.74734], "uv": {}}]},
+				{"name": "obb_gear_wheel_2", "parent": "Tyre", "pivot": [-1.46752, 3.98676, -14.30521], "cubes": [{"origin": [-2.48263, 1.11309, -17.17888], "size": [2.03022, 5.74734, 5.74734], "uv": {}}]},
+				{"name": "obb_gear_wheel_3", "parent": "LeftTyre", "pivot": [12.928, 5.407247, 43.650843], "cubes": [{"origin": [11.38995, 1.053197, 39.296793], "size": [3.0761, 8.7081, 8.7081], "uv": {}}]},
+				{"name": "obb_gear_wheel_4", "parent": "RightTyre", "pivot": [-12.672, 5.407247, 43.650843], "cubes": [{"origin": [-14.21005, 1.053197, 39.296793], "size": [3.0761, 8.7081, 8.7081], "uv": {}}]},
+				{"name": "obb_gear_strut_1", "parent": "Tyre", "pivot": [-0.00023, 19.40808, -14.5281], "cubes": [{"origin": [0.30994, 4.37164, -15.29247], "size": [1.248, 16.848, 1.248], "pivot": [-0.00206, 9.98764, -15.60447], "rotation": [0, -45, 0], "uv": {}}]},
+				{"name": "obb_gear_strut_2", "parent": "LeftTyre", "pivot": [4.30762, 18.65166, 43.76756], "cubes": [{"origin": [5.00738, 3.32048, 42.73953], "size": [1.872, 14.976, 1.872], "pivot": [5.94338, 19.60848, 43.67553], "rotation": [0, 0, -22.5], "uv": {}}]},
+				{"name": "obb_gear_strut_3", "parent": "RightTyre", "pivot": [-4.30762, 18.65166, 43.76756], "cubes": [{"origin": [-10.91587, 4.37164, 42.73953], "size": [1.872, 14.976, 1.872], "pivot": [-10.60387, 9.98764, 43.05153], "rotation": [0, 0, 22.5], "uv": {}}]}
 			]
 		}
 	]

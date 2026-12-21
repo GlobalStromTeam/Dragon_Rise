@@ -2,7 +2,19 @@
   "MaxHealth": 300,
   "MaxEnergy": 10000000,
   "Gravity": 0.06,
+  "SyncedBones": ["bone33", "bone31", "bone32"],
+  "Wheels": [
+    {"Side": "Left", "Role": "Support", "Position": "gear_contact_1", "Radius": 0.256781, "Width": 0.389062},
+    {"Side": "Left", "Role": "Support", "Position": "gear_contact_2", "Radius": 0.261938, "Width": 0.396875},
+    {"Side": "Right", "Role": "Support", "Position": "gear_contact_3", "Radius": 0.261937, "Width": 0.396875}
+  ],
   "OBB": [
+    {"Part": "Body", "Bone": "obb_gear_strut_1"},
+    {"Part": "Body", "Bone": "obb_gear_strut_2"},
+    {"Part": "Body", "Bone": "obb_gear_strut_3"},
+    {"Part": "Body", "Bone": "obb_gear_pad_1"},
+    {"Part": "Body", "Bone": "obb_gear_pad_2"},
+    {"Part": "Body", "Bone": "obb_gear_pad_3"},
     {
       "Size": [
         1.692,
@@ -314,7 +326,7 @@
       "NaturalCooldown": 1,
       "Magazine": 350,
       "EmptyReloadTime": 160,
-      "RecoilForce": 0.62,
+      "RecoilForce": 0.31,
       "Spread": 0.25,
       "Name": "dragonrise_reforge:23mm",
       "SoundInfo": {
@@ -421,7 +433,7 @@
     ]
   ],
   "GearAnimations": {
-    "Up": "animation.ik_fightcat.gear_up",
-    "Down": "animation.ik_fightcat.gear_down"
+    "Up": "animation.ik_fightcat.gear_down",
+    "Down": "animation.ik_fightcat.gear_up"
   }
 }

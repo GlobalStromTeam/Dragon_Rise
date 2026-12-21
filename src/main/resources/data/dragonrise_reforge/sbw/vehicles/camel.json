@@ -1,7 +1,17 @@
 {
   "MaxHealth": 120,
   "MaxEnergy": 10000000,
+  "Wheels": [
+    {"Side": "Left", "Role": "Support", "Position": [0.561403, 0.270053, 0.994779], "Radius": 0.3975, "Width": 0.035},
+    {"Side": "Right", "Role": "Support", "Position": [-0.561403, 0.270053, 0.994779], "Radius": 0.3975, "Width": 0.035},
+    {"Side": "Left", "Role": "Support", "Position": "obb_gear_tail_skid", "Radius": 0.053125, "Width": 0.0425}
+  ],
   "OBB": [
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_1"},
+    {"Part": "WheelRight", "Bone": "obb_gear_strut_2"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_1"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_2"},
+    {"Part": "Body", "Bone": "obb_gear_tail_skid"},
     {
       "Part": "MainEngine",
       "Size": [

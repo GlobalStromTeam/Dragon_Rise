@@ -295,7 +295,19 @@
       "HasMuzzleFlash": false
     }
   },
+  "SyncedBones": ["bone13", "bone10", "bone12"],
+  "Wheels": [
+    {"Side": "Right", "Role": "Support", "Position": "obb_gear_wheel_1", "Radius": 0.19375, "Width": 0.081792},
+    {"Side": "Left", "Role": "Support", "Position": "obb_gear_wheel_2", "Radius": 0.256875, "Width": 0.081792},
+    {"Side": "Right", "Role": "Support", "Position": "obb_gear_wheel_3", "Radius": 0.256875, "Width": 0.081792}
+  ],
   "OBB": [
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_1"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_2"},
+    {"Part": "WheelRight", "Bone": "obb_gear_strut_3"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_1"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_2"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_3"},
     {
       "Size": [
         0.556846,

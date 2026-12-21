@@ -7507,7 +7507,7 @@
 					"pivot": [-12, 7, -37]
 				},
 				{"name": "seat_1", "pivot": [0.0, 12.24, -53.808], "parent": "root"},
-				{"name": "driver_camera", "pivot": [0.0, 37.84, -53.808], "parent": "seat_1"},
+				{"name": "driver_camera", "pivot": [0, 37.84, -53.808], "parent": "root"},
 				{"name": "driver_3p_camera", "pivot": [0, 44.0, 224], "parent": "root"},
 				{"name": "dismount_1", "pivot": [25.6, 8.0, -60.8], "parent": "root"},
 				{"name": "eject_1", "pivot": [0, 67.2, -59.2], "parent": "root", "rotation": [-90, 0, 0]},
@@ -7533,7 +7533,14 @@
 				{"name": "muzzle_4_1_0", "pivot": [-9.861667, 12.791136, 26.526746], "parent": "root"},
 				{"name": "muzzle_4_1_1", "pivot": [9.938333, 12.791136, 26.526746], "parent": "root"},
 				{"name": "muzzle_4_1_2", "pivot": [0.038333, 12.791136, 26.526746], "parent": "root"},
-				{"name": "shoot_hud_4_1", "pivot": [0, 18.0, 14.0], "parent": "root"}
+				{"name": "shoot_hud_4_1", "pivot": [0, 18.0, 14.0], "parent": "root"},
+				{"name": "obb_gear_wheel_1", "parent": "gearNose", "pivot": [2.482205, 3.368483, -54.262967], "cubes": [{"origin": [1.25155, -0.016702, -57.648152], "size": [2.46131, 6.77037, 6.77037], "uv": {}}]},
+				{"name": "obb_gear_wheel_2", "parent": "gearNose", "pivot": [-2.482205, 3.368483, -54.262967], "cubes": [{"origin": [-3.71286, -0.016702, -57.648152], "size": [2.46131, 6.77037, 6.77037], "uv": {}}]},
+				{"name": "obb_gear_wheel_3", "parent": "gearMainL", "pivot": [21.92747, 4.075864, 30.857813], "cubes": [{"origin": [20.38838, -0.020211, 26.761738], "size": [3.07818, 8.19215, 8.19215], "uv": {}}]},
+				{"name": "obb_gear_wheel_4", "parent": "gearMainR", "pivot": [-21.92747, 4.075864, 30.857813], "cubes": [{"origin": [-23.46656, -0.020211, 26.761738], "size": [3.07818, 8.19215, 8.19215], "uv": {}}]},
+				{"name": "obb_gear_strut_1", "parent": "gearNose", "pivot": [-0.07416, 18.01019, -53.47685], "cubes": [{"origin": [-0.7157, 2.57335, -54.47269], "size": [1.47886, 16.17462, 1.47886], "uv": {}}]},
+				{"name": "obb_gear_strut_2", "parent": "gearMainL", "pivot": [18.42404, 22.68406, 30.93992], "cubes": [{"origin": [17.30944, 3.35851, 29.83553], "size": [1.94525, 21.62391, 2.44525], "uv": {}}]},
+				{"name": "obb_gear_strut_3", "parent": "gearMainR", "pivot": [-18.42404, 22.68406, 30.93992], "cubes": [{"origin": [-19.25469, 3.35851, 29.83553], "size": [1.94525, 21.62391, 2.44525], "uv": {}}]}
 			]
 		}
 	]

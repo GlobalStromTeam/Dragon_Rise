@@ -53,7 +53,7 @@
       "Damage": 1050,
       "ExplosionDamage": 140,
       "ExplosionRadius": 5,
-      "RecoilForce": 1.0,
+      "RecoilForce": 0.333333333,
       "ShootShake": [
         12,
         14,
@@ -186,9 +186,13 @@
     "Increment": 0.012,
     "Decrement": 0.007,
     "SteeringSpeed": 0.07,
-    "EngineSoundVolume": 0.7
+    "EngineSoundVolume": 1.0,
+    "EngineStartSound": "dragonrise_reforge:engine/warrior/exterior_start",
+    "EngineStartTicks": 23,
+    "EngineIdleSound": "dragonrise_reforge:engine/warrior/exterior_idle",
+    "EngineStopSound": "dragonrise_reforge:engine/warrior/exterior_stop"
   },
-  "EngineSound": "superbwarfare:plz_05_engine",
+  "EngineSound": "dragonrise_reforge:engine/warrior/exterior_throttle",
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/bkan1c_icon.png",
   "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/se_land.png",
   "VehicleContainerType": "Medium",

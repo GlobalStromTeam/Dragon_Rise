@@ -2,7 +2,19 @@
   "MaxHealth": 300,
   "MaxEnergy": 10000000,
   "Gravity": 0.06,
+  "SyncedBones": ["bone39", "bone38", "bone37"],
+  "Wheels": [
+    {"Side": "Left", "Role": "Support", "Position": "gear_contact_1", "Radius": 0.151501, "Width": 0.229547},
+    {"Side": "Left", "Role": "Support", "Position": "gear_contact_2", "Radius": 0.142931, "Width": 0.216562},
+    {"Side": "Right", "Role": "Support", "Position": "gear_contact_3", "Radius": 0.142931, "Width": 0.216562}
+  ],
   "OBB": [
+    {"Part": "Body", "Bone": "obb_gear_strut_1"},
+    {"Part": "Body", "Bone": "obb_gear_strut_2"},
+    {"Part": "Body", "Bone": "obb_gear_strut_3"},
+    {"Part": "Body", "Bone": "obb_gear_pad_1"},
+    {"Part": "Body", "Bone": "obb_gear_pad_2"},
+    {"Part": "Body", "Bone": "obb_gear_pad_3"},
     {
       "Size": [
         1.505,
@@ -362,7 +374,7 @@
       "NaturalCooldown": 1,
       "Magazine": 350,
       "EmptyReloadTime": 160,
-      "RecoilForce": 0.62,
+      "RecoilForce": 0.31,
       "Spread": 0.25,
       "Name": "dragonrise_reforge:23mm",
       "SoundInfo": {

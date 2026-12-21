@@ -1,5 +1,5 @@
 {
-  "MaxHealth": 620,
+  "MaxHealth": 500,
   "MaxEnergy": 20000000,
   "OBB": [
     {
@@ -102,9 +102,9 @@
         "main"
       ],
       "ThirdPersonCameraPos": [
-        -0.8669625,
-        1.5,
-        4
+        0,
+        3.3,
+        10.8
       ],
       "DismountInfo": {
         "Position": "dismount_roof"
@@ -115,8 +115,10 @@
       "HidePassenger": true,
       "CameraPos": {
         "ZoomPosition": "passenger_2_zoom_camera",
-        "Direction": "Barrel:passenger",
-        "Position": "passenger_2_camera"
+        "Direction": "passengerWeaponStationPitch",
+        "Position": "passenger_2_camera",
+        "ZoomDirection": "passengerWeaponStationPitch",
+        "HasFirstPersonFreeCamera": false
       },
       "Position": "seat_2",
       "Weapons": [
@@ -132,12 +134,14 @@
       ],
       "HasThermalImaging": true,
       "Turrets": [
-        "passenger"
+        "passenger",
+        "commander",
+        "commander_front"
       ],
       "ThirdPersonCameraPos": [
-        -0.8669625,
-        1.5,
-        4
+        0,
+        3.3,
+        10.8
       ],
       "DismountInfo": {
         "Position": "dismount_roof"
@@ -147,53 +151,79 @@
       "HidePassenger": true,
       "BanHand": true,
       "Position": "seat_3",
-      "MinYaw": -95,
-      "MaxYaw": 95,
+      "MinYaw": -45,
+      "MaxYaw": 45,
       "ThirdPersonCameraPos": [
-        -0.8669625,
-        1.5,
-        4
+        0,
+        3.3,
+        10.8
       ],
       "CameraPos": {
-        "Position": "passenger_3_camera"
+        "Position": "passenger_3_camera",
+        "ZoomPosition": "passenger_3_camera",
+        "Direction": "Passenger",
+        "ZoomDirection": "Passenger"
       },
       "DismountInfo": {
         "Position": "dismount_roof"
-      }
+      },
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "MinPitch": -30,
+      "MaxPitch": 30,
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png"
     },
     {
       "BanHand": true,
       "Position": "seat_4",
-      "MinYaw": -95,
-      "MaxYaw": 95,
+      "MinYaw": -45,
+      "MaxYaw": 45,
       "ThirdPersonCameraPos": [
-        -0.8669625,
-        1.5,
-        4
+        0,
+        3.3,
+        10.8
       ],
       "CameraPos": {
-        "Position": "passenger_4_camera"
+        "Position": "passenger_4_camera",
+        "ZoomPosition": "passenger_4_camera",
+        "Direction": "Passenger",
+        "ZoomDirection": "Passenger"
       },
       "DismountInfo": {
         "Position": "dismount_roof"
-      }
+      },
+      "CanRotateHead": true,
+      "HidePassenger": true,
+      "RotateWithVehicle": true,
+      "MinPitch": -30,
+      "MaxPitch": 30,
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png"
     },
     {
       "BanHand": true,
       "Position": "seat_5",
-      "MinYaw": -95,
-      "MaxYaw": 95,
+      "MinYaw": -45,
+      "MaxYaw": 45,
       "ThirdPersonCameraPos": [
-        -0.8669625,
-        1.5,
-        4
+        0,
+        3.3,
+        10.8
       ],
       "CameraPos": {
-        "Position": "passenger_5_camera"
+        "Position": "passenger_5_camera",
+        "ZoomPosition": "passenger_5_camera",
+        "Direction": "Passenger",
+        "ZoomDirection": "Passenger"
       },
       "DismountInfo": {
         "Position": "dismount_roof"
-      }
+      },
+      "CanRotateHead": true,
+      "HidePassenger": true,
+      "RotateWithVehicle": true,
+      "MinPitch": -30,
+      "MaxPitch": 30,
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png"
     }
   ],
   "Weapons": {
@@ -205,12 +235,12 @@
       "DefaultZoom": 3,
       "Magazine": 1,
       "EmptyReloadTime": 120,
-      "Velocity": 58.3333,
+      "Velocity": 44.25,
       "Gravity": 0.05,
-      "Damage": 500,
+      "Damage": 700,
       "ExplosionDamage": 80,
       "ExplosionRadius": 4,
-      "RecoilForce": 1.0,
+      "RecoilForce": 0.333333333,
       "ShootShake": [
         0.5,
         0.5,
@@ -234,7 +264,7 @@
           "Ammo": "superbwarfare:large_shell_he",
           "Override": {
             "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png",
-            "Velocity": 30,
+            "Velocity": 21.25,
             "Damage": 250,
             "ExplosionDamage": 120,
             "ExplosionRadius": 10,
@@ -315,11 +345,11 @@
       "Projectile": "superbwarfare:projectile",
       "DefaultZoom": 3,
       "RPM": 800,
-      "Damage": 10,
-      "BypassesArmor": 0.2,
+      "Damage": 9.5,
+      "BypassesArmor": 0.3,
       "Magazine": 500,
       "EmptyReloadTime": 160,
-      "Velocity": 31,
+      "Velocity": 22.375,
       "Gravity": 0.05,
       "RecoilForce": 0.08,
       "HeatPerShoot": 2.5,
@@ -362,10 +392,10 @@
       "DefaultZoom": 3,
       "RPM": 600,
       "Damage": 40,
-      "BypassesArmor": 0.2,
+      "BypassesArmor": 0.6,
       "Magazine": 600,
       "EmptyReloadTime": 100,
-      "Velocity": 28.3333,
+      "Velocity": 20.625,
       "Gravity": 0.05,
       "RecoilForce": 0.08,
       "HeatPerShoot": 3.75,
@@ -408,15 +438,18 @@
     "WheelDifferential": 0.75,
     "TrackRotSpeed": 1.9,
     "TrackDifferential": 0.6,
-    "MaxForwardSpeedRate": 0.7291666667,
-    "MaxBackwardSpeedRate": 0.5,
+    "MaxForwardSpeedRate": 1.1111111111,
+    "MaxBackwardSpeedRate": 0.4722222222,
     "Increment": 0.02,
     "Decrement": 0.01,
     "SteeringSpeed": 0.1,
-    "EngineSoundVolume": 0.6
+    "EngineSoundVolume": 1.0,
+    "EngineStartSound": "dragonrise_reforge:engine/ztz99/exterior_start",
+    "EngineStartTicks": 64,
+    "EngineIdleSound": "dragonrise_reforge:engine/ztz99/exterior_idle",
+    "EngineStopSound": "dragonrise_reforge:engine/ztz99/exterior_stop"
   },
   "HasDecoy": true,
-  "UpStep": 2.25,
   "Mass": 55,
   "DamageModifiers": [
     "minecraft:arrow 0",
@@ -424,7 +457,7 @@
     "minecraft:mob_attack 0",
     "minecraft:mob_attack_no_aggro 0",
     "minecraft:mob_projectile 0",
-    "minecraft:player_attack 0",
+    "#superbwarfare:melee 0",
     "#superbwarfare:projectile 0",
     "All - 20",
     "minecraft:lava + 20",
@@ -433,6 +466,7 @@
     "@minecraft:tnt_minecart * 4",
     "@#superbwarfare:aerial_bomb * 12",
     "All * 0.2",
+    "superbwarfare:vehicle_strike * 2.5",
     "minecraft:explosion * 2",
     "superbwarfare:custom_explosion * 0.65",
     "superbwarfare:projectile_explosion * 0.65",
@@ -443,7 +477,7 @@
     "#superbwarfare:projectile_absolute * 0.15",
     "@#superbwarfare:aa_missile * 0.3",
     "@superbwarfare:small_cannon_shell * 0.25",
-    "@superbwarfare:c4 * 4",
+    "@superbwarfare:c4 * 6",
     "@#superbwarfare:at_rocket * 1.1",
     "@superbwarfare:gun_grenade * 1.25",
     "@superbwarfare:mortar_shell * 1.25",
@@ -482,88 +516,16 @@
       ]
     ]
   },
-  "EngineSound": "dragonrise_reforge:ztz99a_engine",
+  "EngineSound": "dragonrise_reforge:engine/ztz99/exterior_throttle",
   "HudType": "@Land",
-  "TerrainCompat": [
-    [
-      2,
-      0,
-      3.0625
-    ],
-    [
-      -2,
-      0,
-      3.0625
-    ],
-    [
-      2,
-      0,
-      1.0625
-    ],
-    [
-      -2,
-      0,
-      1.0625
-    ],
-    [
-      2,
-      0,
-      1.125
-    ],
-    [
-      -2,
-      0,
-      1.125
-    ],
-    [
-      2,
-      0,
-      0.1875
-    ],
-    [
-      -2,
-      0,
-      0.1875
-    ],
-    [
-      2,
-      0,
-      -0.8125
-    ],
-    [
-      -2,
-      0,
-      -0.8125
-    ],
-    [
-      2,
-      0,
-      -1.8125
-    ],
-    [
-      -2,
-      0,
-      -1.8125
-    ],
-    [
-      2,
-      0,
-      -2.8125
-    ],
-    [
-      -2,
-      0,
-      -2.8125
-    ]
-  ],
   "Turrets": [
     {
       "Id": "main",
       "YawBone": "turret",
       "PitchBone": "barrel",
       "TurnSpeed": [
-        2.625,
-        3.575
+        1.125,
+        2.85
       ],
       "BarrelPitchRange": [
         -7,
@@ -575,13 +537,43 @@
       "YawBone": "passengerWeaponStationYaw",
       "PitchBone": "passengerWeaponStationPitch",
       "TurnSpeed": [
-        15.75,
-        8.47
+        4.5,
+        4.5
       ],
       "BarrelPitchRange": [
         -6,
         85
       ],
+      "Parent": "main"
+    },
+    {
+      "Id": "commander",
+      "YawBone": "turret_commander_yaw",
+      "PitchBone": "turret_commander_pitch",
+      "TurnSpeed": [
+        4.5,
+        4.5
+      ],
+      "BarrelPitchRange": [
+        -6,
+        85
+      ],
+      "HasTurnSounds": false,
+      "Parent": "main"
+    },
+    {
+      "Id": "commander_front",
+      "YawBone": "turret_commander_front_yaw",
+      "PitchBone": "turret_commander_front_pitch",
+      "TurnSpeed": [
+        4.5,
+        4.5
+      ],
+      "BarrelPitchRange": [
+        -6,
+        85
+      ],
+      "HasTurnSounds": false,
       "Parent": "main"
     }
   ],
@@ -591,15 +583,16 @@
       "IdleRpm": 700,
       "PeakTorqueRpm": 1450,
       "RedlineRpm": 2200,
-      "ForwardGears": [7.12, 3.955, 1.78, 1.396, 0.96],
-      "ReverseGears": [1.4],
-      "MaxForwardSpeedMps": 14.583333333,
-      "MaxReverseSpeedMps": 10,
+      "ForwardGears": [7.11936, 3.9552, 1.77984, 1.307152, 0.96],
+      "ReverseGears": [4.6305882, 2.2588235],
+      "MaxForwardSpeedMps": 22.2222222222,
+      "MaxReverseSpeedMps": 9.4444444444,
       "MaxBrakeDecelMps2": 9.5,
       "ShiftDurationSeconds": 0.45,
       "ShiftUpRpmRatio": 0.9,
       "ShiftDownRpmRatio": 0.35,
-      "ShiftCooldownSeconds": 0.3
+      "ShiftCooldownSeconds": 0.3,
+      "EnginePowerKw": 1119
     },
     "LinearDamping": 0.0017,
     "Tracked": {
@@ -863,7 +856,7 @@
         "VerticalBelow": 10
       },
       "Drivetrain": {
-        "MaxSpeed": 14.5833333333,
+        "MaxSpeed": 22.2222222222,
         "Accel": 1.4791945223,
         "Brake": 3,
         "Differential": 1.7,
@@ -1028,6 +1021,25 @@
     "LeftWheel": 100,
     "RightWheel": 100,
     "MainEngine": 150,
-    "SubEngine": 150
-  }
+    "SubEngine": 150,
+    "AmmoRack": 250
+  },
+  "AmmoRack": [
+    {
+      "Position": [
+        0,
+        0.77,
+        0.1875
+      ],
+      "Size": [
+        0.4,
+        0.3,
+        0.4
+      ],
+      "Transform": "Vehicle",
+      "Rotation": "Vehicle",
+      "Health": 250
+    }
+  ],
+  "PassengerRenderScale": 0.81
 }

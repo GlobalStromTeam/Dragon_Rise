@@ -1,7 +1,19 @@
 {
   "MaxHealth": 250,
   "MaxEnergy": 10000000,
+  "SyncedBones": ["Tyre", "wheel2", "hqljkltl2", "wheel3"],
+  "Wheels": [
+    {"Side": "Right", "Role": "Support", "Position": "obb_gear_wheel_1", "Radius": 0.24828, "Width": 0.094685},
+    {"Side": "Left", "Role": "Support", "Position": "obb_gear_wheel_2", "Radius": 0.329418, "Width": 0.125629},
+    {"Side": "Right", "Role": "Support", "Position": "obb_gear_wheel_3", "Radius": 0.329418, "Width": 0.125629}
+  ],
   "OBB": [
+    {"Part": "WheelRight", "Bone": "obb_gear_strut_1"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_2"},
+    {"Part": "WheelRight", "Bone": "obb_gear_strut_3"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_1"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_2"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_3"},
     {
       "Size": [
         0.6259168,

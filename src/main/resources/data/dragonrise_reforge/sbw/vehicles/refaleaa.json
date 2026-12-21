@@ -1,7 +1,21 @@
 {
   "MaxHealth": 250,
   "MaxEnergy": 10000000,
+  "SyncedBones": ["w1", "bone17", "bone16", "bone18", "bone15"],
+  "Wheels": [
+    {"Side": "Left", "Role": "Support", "Position": "obb_gear_wheel_1", "Radius": 0.176212, "Width": 0.053074},
+    {"Side": "Right", "Role": "Support", "Position": "obb_gear_wheel_2", "Radius": 0.176212, "Width": 0.053074},
+    {"Side": "Left", "Role": "Support", "Position": "obb_gear_wheel_3", "Radius": 0.238125, "Width": 0.093766},
+    {"Side": "Right", "Role": "Support", "Position": "obb_gear_wheel_4", "Radius": 0.238125, "Width": 0.093766}
+  ],
   "OBB": [
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_1"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_2"},
+    {"Part": "WheelRight", "Bone": "obb_gear_strut_3"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_1"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_2"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_3"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_4"},
     {
       "Size": [
         0.40625,
@@ -173,7 +187,7 @@
       "ExplosionRadius": 1,
       "ProjectileLife": 20,
       "Spread": 0.75,
-      "RecoilForce": 0.25,
+      "RecoilForce": 0.125,
       "HeatPerShoot": 1.8,
       "NaturalCooldown": 0.75,
       "Crosshair": "@AirCraftCommon",

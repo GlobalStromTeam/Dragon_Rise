@@ -1,7 +1,26 @@
 {
   "MaxHealth": 1150,
   "MaxEnergy": 25000000,
+  "Wheels": [
+    {"Side": "Left", "Role": "Support", "Position": "obb_gear_wheel_1", "Radius": 0.375, "Width": 0.125},
+    {"Side": "Right", "Role": "Support", "Position": "obb_gear_wheel_2", "Radius": 0.375, "Width": 0.125},
+    {"Side": "Left", "Role": "Support", "Position": "obb_gear_wheel_3", "Radius": 0.5, "Width": 0.125},
+    {"Side": "Left", "Role": "Support", "Position": "obb_gear_wheel_4", "Radius": 0.5, "Width": 0.125},
+    {"Side": "Right", "Role": "Support", "Position": "obb_gear_wheel_5", "Radius": 0.5, "Width": 0.125},
+    {"Side": "Right", "Role": "Support", "Position": "obb_gear_wheel_6", "Radius": 0.5, "Width": 0.125}
+  ],
   "OBB": [
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_1"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_2"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_3"},
+    {"Part": "WheelRight", "Bone": "obb_gear_strut_4"},
+    {"Part": "WheelRight", "Bone": "obb_gear_strut_5"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_1"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_2"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_3"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_4"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_5"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_6"},
     {
       "Size": [
         1.844,
@@ -121,32 +140,6 @@
         4.156,
         -3.156
       ]
-    },
-    {
-      "Size": [
-        0.406,
-        0.656,
-        3.594
-      ],
-      "Position": [
-        1.5,
-        0.656,
-        -0.031
-      ],
-      "Part": "WheelLeft"
-    },
-    {
-      "Size": [
-        0.406,
-        0.656,
-        3.594
-      ],
-      "Position": [
-        -1.5,
-        0.656,
-        -0.031
-      ],
-      "Part": "WheelRight"
     }
   ],
   "Seats": [
@@ -277,7 +270,7 @@
       "Damage": 300,
       "ExplosionDamage": 180,
       "ExplosionRadius": 5,
-      "RecoilForce": 0.2,
+      "RecoilForce": 0.066666667,
       "ShootShake": [
         15,
         20,
@@ -345,7 +338,7 @@
       "Damage": 120,
       "ExplosionDamage": 85,
       "ExplosionRadius": 5,
-      "RecoilForce": 0.08,
+      "RecoilForce": 0.04,
       "Spread": 0.15,
       "HeatPerShoot": 8,
       "NaturalCooldown": 3,
@@ -385,7 +378,7 @@
       "BypassesArmor": 0.3,
       "Velocity": 35,
       "Gravity": 0.05,
-      "RecoilForce": 0.03,
+      "RecoilForce": 0.015,
       "HeatPerShoot": 2,
       "NaturalCooldown": 1,
       "AmmoType": "@HeavyAmmo",

@@ -1,7 +1,22 @@
 {
   "MaxHealth": 2300,
   "MaxEnergy": 100000000,
+  "GearAnimations": {"Up": "animation.tjgc.bay_off", "Down": "animation.tjgc.bay_on"},
+  "SyncedBones": ["bone367", "bone372", "bone359", "bone363"],
+  "Wheels": [
+    {"Side": "Left", "Role": "Support", "Position": "obb_gear_wheel_1", "Radius": 0.195, "Width": 0.085},
+    {"Side": "Right", "Role": "Support", "Position": "obb_gear_wheel_2", "Radius": 0.195, "Width": 0.085},
+    {"Side": "Left", "Role": "Support", "Position": [2.068984, 0.334401, -1.753001], "Radius": 0.33125, "Width": 0.085},
+    {"Side": "Right", "Role": "Support", "Position": [-2.068984, 0.334401, -1.753001], "Radius": 0.33125, "Width": 0.085}
+  ],
   "OBB": [
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_1"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_2"},
+    {"Part": "WheelRight", "Bone": "obb_gear_strut_3"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_1"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_2"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_3"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_4"},
     {
       "Size": [
         0.75,

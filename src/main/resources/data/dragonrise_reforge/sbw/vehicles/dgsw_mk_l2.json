@@ -63,7 +63,7 @@
       "ExplosionRadius": 2,
       "HeatPerShoot": 4,
       "NaturalCooldown": 1,
-      "RecoilForce": 0.62,
+      "RecoilForce": 0.31,
       "Spread": 1,
       "ProjectileLife": 40,
       "Crosshair": "@AirCraftCommon",
@@ -167,7 +167,15 @@
       }
     }
   },
+  "Wheels": [
+    {"Side": "Left", "Role": "Support", "Position": [0.379293, 0.244997, 1.047997], "Radius": 0.06, "Width": 0.075},
+    {"Side": "Left", "Role": "Support", "Position": [0.379293, 0.244997, -1.202003], "Radius": 0.06, "Width": 0.075},
+    {"Side": "Right", "Role": "Support", "Position": [-0.379293, 0.244997, 1.047997], "Radius": 0.06, "Width": 0.075},
+    {"Side": "Right", "Role": "Support", "Position": [-0.379293, 0.244997, -1.202003], "Radius": 0.06, "Width": 0.075}
+  ],
   "OBB": [
+    {"Part": "Body", "Bone": "obb_gear_skid_left"},
+    {"Part": "Body", "Bone": "obb_gear_skid_right"},
     {
       "Size": [
         1.4594,

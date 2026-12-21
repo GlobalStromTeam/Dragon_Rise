@@ -1,7 +1,23 @@
 {
   "MaxHealth": 350,
   "MaxEnergy": 10000000,
+  "Wheels": [
+    {"Side": "Right", "Role": "Support", "Position": "obb_gear_wheel_1", "Radius": 0.25, "Width": 0.098852},
+    {"Side": "Left", "Role": "Support", "Position": "obb_gear_wheel_2", "Radius": 0.25, "Width": 0.098852},
+    {"Side": "Right", "Role": "Support", "Position": "obb_gear_wheel_3", "Radius": 0.25, "Width": 0.098852},
+    {"Side": "Left", "Role": "Support", "Position": "obb_gear_wheel_4", "Radius": 0.1875, "Width": 0.051977},
+    {"Side": "Right", "Role": "Support", "Position": "obb_gear_wheel_5", "Radius": 0.1875, "Width": 0.051977}
+  ],
   "OBB": [
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_1"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_2"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_3"},
+    {"Part": "WheelRight", "Bone": "obb_gear_strut_4"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_1"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_2"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_3"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_4"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_5"},
     {
       "Part": "MainEngine",
       "Size": [

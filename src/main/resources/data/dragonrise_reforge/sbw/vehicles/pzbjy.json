@@ -147,7 +147,9 @@
         5
       ],
       "CameraPos": {
-        "Position": "passenger_3_camera"
+        "Position": "passenger_3_camera",
+        "Direction": "Passenger",
+        "ZoomDirection": "Passenger"
       },
       "DismountInfo": {
         "Position": "dismount_roof"
@@ -164,7 +166,9 @@
         5
       ],
       "CameraPos": {
-        "Position": "passenger_4_camera"
+        "Position": "passenger_4_camera",
+        "Direction": "Passenger",
+        "ZoomDirection": "Passenger"
       },
       "DismountInfo": {
         "Position": "dismount_roof"
@@ -185,7 +189,7 @@
       "Damage": 500,
       "ExplosionDamage": 80,
       "ExplosionRadius": 4,
-      "RecoilForce": 1.0,
+      "RecoilForce": 0.333333333,
       "ShootShake": [
         0.5,
         0.5,
@@ -300,7 +304,11 @@
     "Increment": 0.01,
     "Decrement": 0.028,
     "SteeringSpeed": 0.15,
-    "EngineSoundVolume": 0.8
+    "EngineSoundVolume": 1.0,
+    "EngineStartSound": "dragonrise_reforge:engine/t62/exterior_start",
+    "EngineStartTicks": 47,
+    "EngineIdleSound": "dragonrise_reforge:engine/t62/exterior_idle",
+    "EngineStopSound": "dragonrise_reforge:engine/t62/exterior_stop"
   },
   "HasDecoy": true,
   "UpStep": 2.25,
@@ -369,7 +377,7 @@
       ]
     ]
   },
-  "EngineSound": "dragonrise_reforge:t80_engine",
+  "EngineSound": "dragonrise_reforge:engine/t62/exterior_throttle",
   "HudType": "@Land",
   "TerrainCompat": [
     [

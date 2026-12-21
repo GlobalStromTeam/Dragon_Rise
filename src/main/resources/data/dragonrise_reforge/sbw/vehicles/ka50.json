@@ -1,7 +1,20 @@
 {
   "MaxHealth": 300,
   "MaxEnergy": 10000000,
+  "Wheels": [
+    {"Side": "Left", "Role": "Support", "Position": [0.125, 0.228591, 3.421797], "Radius": 0.1875, "Width": 0.0625},
+    {"Side": "Right", "Role": "Support", "Position": [-0.125, 0.228591, 3.421797], "Radius": 0.1875, "Width": 0.0625},
+    {"Side": "Left", "Role": "Support", "Position": [1.28125, 0.4886, -1.668503], "Radius": 0.265625, "Width": 0.09375},
+    {"Side": "Right", "Role": "Support", "Position": [-1.28125, 0.4886, -1.668503], "Radius": 0.265625, "Width": 0.09375}
+  ],
   "OBB": [
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_1"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_strut_2"},
+    {"Part": "WheelRight", "Bone": "obb_gear_strut_3"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_1"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_2"},
+    {"Part": "WheelLeft", "Bone": "obb_gear_wheel_3"},
+    {"Part": "WheelRight", "Bone": "obb_gear_wheel_4"},
     {
       "Size": [
         0.65625,
@@ -151,7 +164,7 @@
       "ExplosionRadius": 2,
       "HeatPerShoot": 7,
       "NaturalCooldown": 1,
-      "RecoilForce": 1.0,
+      "RecoilForce": 0.5,
       "Spread": 0.25,
       "Name": "weapon.superbwarfare.30mm_2a42",
       "SoundInfo": {
@@ -308,10 +321,11 @@
     "RollSpeed": 0.6,
     "LiftSpeed": 1,
     "Speed": 0.97,
-    "EngineStartSound": "superbwarfare:mi_28_engine_start",
-    "EngineSoundVolume": 2
+    "EngineStartSound": "dragonrise_reforge:engine/mi8/exterior_start",
+    "EngineSoundVolume": 1.0,
+    "EngineStartTicks": 400
   },
-  "EngineSound": "superbwarfare:mi_28_engine",
+  "EngineSound": "dragonrise_reforge:engine/mi8/exterior_close",
   "UpStep": 1.1,
   "Mass": 8.6,
   "AllowFreeCam": true,
