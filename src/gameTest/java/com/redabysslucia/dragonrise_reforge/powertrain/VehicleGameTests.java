@@ -1,6 +1,8 @@
 package com.redabysslucia.dragonrise_reforge.powertrain;
 
+import com.atsuishio.superbwarfare.data.vehicle.VehicleData;
 import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType;
+import com.atsuishio.superbwarfare.entity.projectile.ProjectileEntity;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.atsuishio.superbwarfare.physics.VehiclePhysics;
 import com.atsuishio.superbwarfare.physics.ground.GroundTransmission;
@@ -8,7 +10,11 @@ import com.atsuishio.superbwarfare.physics.ground.GroundTransmissionInput;
 import com.redabysslucia.dragonrise_reforge.init.ModEntities;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -19,23 +25,154 @@ import java.util.List;
 @GameTestHolder("dragonrise_reforge")
 @PrefixGameTestTemplate(false)
 public final class VehicleGameTests {
-    @GameTest(template = "dr_sbw_floor", timeoutTicks = 480)
+    @GameTest(batch = "roof_gunner_damage", template = "dr_sbw_floor", timeoutTicks = 1200)
+    public static void roofGunners(GameTestHelper test) {
+        var sequence = test.startSequence();
+        var manual = List.of("amx_30b", "challenger_1_mk3", "challenger_ds", "chieftain_mk10",
+                "chonmaho5", "cm34", "leopard_1", "luchs_a1", "m109g", "m10booker", "m1128",
+                "m1a2sepv1", "m48ga2_448_edge", "m4a2", "merkava_mk1", "merkava_mk2", "t72b3",
+                "t55a", "t80", "t80b", "zlt11", "zsd05", "zsd89a", "zsd89a_covered", "zsl10",
+                "ztd05", "ztz59a", "ztz96a", "ztz99a", "ztz99ah");
+        var enclosed = List.of("2s25m", "k1a1", "m1a2sepv2", "t90mh", "vt4a1", "ztz99bh");
+        var types = new ArrayList<>(manual);
+        types.addAll(enclosed);
+        var failures = new ArrayList<String>();
+        for (String id : types) {
+            var type = ModEntities.REGISTRY.getEntries().stream().filter(e -> e.getId().getPath().equals(id))
+                    .findFirst().orElseThrow().get();
+            class Mount {
+                VehicleEntity vehicle;
+            }
+            var mount = new Mount();
+            sequence.thenExecuteAfter(3, () -> mount.vehicle = (VehicleEntity) test.spawn(type, 11, 2, 11))
+                    .thenExecuteAfter(18, () -> {
+                var vehicle = mount.vehicle;
+                if (vehicle.getOBBs().isEmpty()) test.fail("Missing armor on " + id);
+                var gunner = test.spawn(EntityType.HUSK, 11, 5, 11);
+                gunner.setBaby(false);
+                gunner.setNoAi(true);
+                if (!vehicle.boardSeat(gunner, 1) || !vehicle.hasWeapon(1))
+                    test.fail("Cannot operate secondary weapon on " + id);
+                boolean protectedSeat = enclosed.contains(id);
+                if (vehicle.getSeatIndex(gunner) != 1 || vehicle.isEnclosed(gunner) != protectedSeat
+                        || vehicle.hidePassenger(gunner) != protectedSeat || !vehicle.isEnclosed(0))
+                    test.fail("Incorrect crew protection on " + id);
+                vehicle.positionRider(gunner, Entity::setPos);
+                if (!protectedSeat) {
+                    var hatch = gunner.position();
+                    gunner.setYRot(70);
+                    gunner.setYBodyRot(40);
+                    var gun = vehicle.firstControlledTurret(1);
+                    if (gun == null) test.fail("Missing gun mount on " + id);
+                    // Main turret angles are owned by the physics engine. Exercise secondary yaw directly.
+                    float yaw = gun.getYaw();
+                    if (gun != vehicle.mainTurretRuntime()) gun.setYaw(yaw + 90);
+                    vehicle.positionRider(gunner, Entity::setPos);
+                    if (gunner.position().distanceToSqr(hatch) > 1e-8
+                            || gunner.getYRot() != 70 || gunner.yBodyRot != 40)
+                        test.fail("Gun moved or turned its operator on " + id);
+                    gun.setYaw(yaw);
+                }
+                // SBW rewinds from xOld/yOld/zOld. The initial seat teleport is not target velocity.
+                gunner.xOld = gunner.getX();
+                gunner.yOld = gunner.getY();
+                gunner.zOld = gunner.getZ();
+                float health = gunner.getHealth();
+                var shot = new ProjectileEntity(test.getLevel());
+                if (protectedSeat) {
+                    // Even a direct hit must be absorbed by the enclosed seat.
+                    shot.performDamage(gunner, 8, false);
+                } else {
+                    // Simulate a server bullet tick before a moving suspension changes the target height.
+                    shot.setDamage(8);
+                    shot.setVelocity(6);
+                    shot.setPos(gunner.position().add(5, 1.62, 0));
+                    shot.setDeltaMovement(-6, 0, 0);
+                    var shooter = test.spawn(EntityType.ARMOR_STAND, 11, 5, 11);
+                    shooter.setPos(shot.position().add(1, -1.62, 0));
+                    shot.setOwner(shooter);
+                    if (!test.getLevel().addFreshEntity(shot)) test.fail("Cannot spawn bullet on " + id);
+                    test.getLevel().tickNonPassenger(shot);
+                    shooter.discard();
+                }
+                boolean damaged = gunner.getHealth() < health;
+                if (damaged == protectedSeat) failures.add(id);
+                shot.discard();
+                gunner.discard();
+                vehicle.discard();
+            });
+        }
+        sequence.thenExecute(() -> {
+            if (!failures.isEmpty()) test.fail("Unexpected gunner damage on " + failures);
+        }).thenSucceed();
+    }
+
+    @GameTest(batch = "front_step", template = "dr_sbw_floor", timeoutTicks = 1200)
+    public static void climbFrontStep(GameTestHelper test) {
+        // 一格高的平台。留出助跑距离，逐车测试，避免相邻车辆的物理地形相互干扰。
+        for (int x = 0; x < 22; x++)
+            for (int z = 0; z < 22; z++) {
+                test.setBlock(x, 1, z, Blocks.STONE);
+                test.setBlock(x, 2, z, Blocks.STONE);
+                if (z >= 14) test.setBlock(x, 3, z, Blocks.OBSIDIAN);
+            }
+        var sequence = test.startSequence().thenIdle(20);
+        for (var type : List.of(ModEntities.ZTZ99A.get(), ModEntities.LEOPARD_1.get(), ModEntities.EITAN.get())) {
+            class Run {
+                VehicleEntity vehicle;
+                Entity driver;
+                Vec3 origin;
+                Vector3f forward;
+            }
+            var run = new Run();
+            sequence.thenExecuteAfter(15, () -> run.vehicle = test.spawn(type, 11, 3, 6))
+                    .thenExecuteAfter(40, () -> {
+                        var vehicle = run.vehicle;
+                        run.driver = test.spawn(EntityType.ARMOR_STAND, 2, 4, 2);
+                        if (!vehicle.boardSeat(run.driver, 0) || vehicle.getActiveDriver() != run.driver)
+                            test.fail("Cannot board " + vehicle);
+                        vehicle.setEnergy(vehicle.getMaxEnergy());
+                        run.origin = vehicle.position();
+                        run.forward = vehicle.getForwardDirection();
+                    }).thenWaitUntil(() -> {
+                        var vehicle = run.vehicle;
+                        vehicle.processInput((short) 4);
+                        var delta = vehicle.position().subtract(run.origin);
+                        double travel = delta.x * run.forward.x + delta.z * run.forward.z;
+                        test.assertBlockPresent(Blocks.OBSIDIAN, 11, 3, 14);
+                        if (travel < 10 || delta.y <= 0.5)
+                            test.fail("Waiting for " + vehicle + ", travel=" + travel + ", rise=" + delta.y);
+                        System.out.println("Step cleared by " + vehicle + ", travel=" + travel + ", rise=" + delta.y);
+                        run.driver.discard();
+                        vehicle.discard();
+                    });
+        }
+        sequence.thenSucceed();
+    }
+
+    @GameTest(template = "dr_sbw_floor", timeoutTicks = 2400)
     public static void armorRunningGear(GameTestHelper test) {
-        List<EntityType<? extends VehicleEntity>> types = List.of(
-                ModEntities.AMX_10P.get(), ModEntities.MCV_80_WARRIOR.get(), ModEntities.AMX_30B.get(),
-                ModEntities.LEOPARD_1.get(), ModEntities.M109G.get(), ModEntities.M48GA2_448_EDGE.get(),
-                ModEntities.CHIEFTAIN_MK10.get(), ModEntities.CHALLENGER_1_MK3.get(), ModEntities.NAMER_30.get(),
-                ModEntities.MERKAVA_MK1.get(), ModEntities.MERKAVA_MK2.get(), ModEntities.MERKAVA_MK3.get(),
-                ModEntities.VN20.get(), ModEntities.LUCHS_A1.get(), ModEntities.EITAN.get(),
+        List<EntityType<?>> types = new ArrayList<>();
+        for (var entry : ModEntities.REGISTRY.getEntries()) {
+            if (VehicleData.getDefault(entry.get()).getPhysics().getTracked() != null)
+                types.add(entry.get());
+        }
+        // Bkan 1C 仅保留数据，ModEntities 暂未注册实体，由 VehicleDataTest 校验。
+        if (types.size() < 84) test.fail("Expected at least 84 registered tracked vehicles, found " + types.size());
+        types.addAll(List.of(ModEntities.LUCHS_A1.get(), ModEntities.EITAN.get(),
                 ModEntities.TYPE92B.get(), ModEntities.TPZ1_FUCHS.get(), ModEntities.VAB.get(),
-                ModEntities.SPYDER_AIO.get());
+                ModEntities.SPYDER_AIO.get()));
         // 每批只放三辆，避免长车身、炮管或履带与邻车的碰撞干扰测量。
         for (int start = 0; start < types.size(); start += 3) {
             var batch = types.subList(start, Math.min(start + 3, types.size()));
             boolean lastBatch = start + batch.size() == types.size();
             test.runAfterDelay(1 + start / 3 * 60L, () -> {
                 var vehicles = new ArrayList<VehicleEntity>();
-                for (var type : batch) vehicles.add(test.spawn(type, 5 + 6 * vehicles.size(), 2, 11));
+                for (var type : batch) {
+                    var entity = test.spawn(type, 5 + 6 * vehicles.size(), 2, 11);
+                    if (entity instanceof VehicleEntity vehicle) vehicles.add(vehicle);
+                    else test.fail("Expected vehicle for " + type);
+                }
                 test.runAfterDelay(30, () -> {
                     for (var vehicle : vehicles) checkDrive(test, vehicle);
                     if (lastBatch) test.runAfterDelay(21, test::succeed);

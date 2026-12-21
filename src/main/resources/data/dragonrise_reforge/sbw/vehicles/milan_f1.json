@@ -1,4 +1,6 @@
 {
+  "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/milan_f1_icon.png",
+  "ContainerIcon": "superbwarfare:textures/gui/vehicle/type/defense.png",
   "MaxHealth": 60,
   "MaxEnergy": 0,
   "EngineType": "Fixed",
@@ -68,6 +70,7 @@
     }
   },
   "OBB": [
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,0.55],"Position": [0.0,0.0,0.5]},
     {"Position": [0, 0.57, 0.03], "Size": [0.44, 0.57, 0.6]}
   ],
   "ID": "dragonrise_reforge:milan_f1",

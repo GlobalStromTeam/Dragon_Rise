@@ -235,12 +235,17 @@ import com.redabysslucia.dragonrise_reforge.entities.special.SignalFlareEntity;
 import com.redabysslucia.dragonrise_reforge.entities.special.StarShellEntity;
 import com.redabysslucia.dragonrise_reforge.entities.Ah1fEntity;
 import com.redabysslucia.dragonrise_reforge.entities.TerroristEntity;
+import com.redabysslucia.dragonrise_reforge.entities.PeacekeeperEntity;
 import com.redabysslucia.dragonrise_reforge.entities.AmmoSupplyStationEntity;
 import com.redabysslucia.dragonrise_reforge.entities.utils.TestShipEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -253,7 +258,9 @@ import com.redabysslucia.dragonrise_reforge.entities.Marder1a1Entity;
 import com.redabysslucia.dragonrise_reforge.entities.SbcEntity;
 import com.redabysslucia.dragonrise_reforge.entities.atmg.MilanF1Entity;
 
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 @net.minecraftforge.fml.common.Mod.EventBusSubscriber(bus = net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus.MOD)
 public class ModEntities {
@@ -333,7 +340,15 @@ public class ModEntities {
                     .setTrackingRange(512)
                     .setUpdateInterval(1)
                     .fireImmune()
-                    .sized(3.0f, 2.9f)
+                    .sized(3.75f, 3.13f)
+    );
+
+    public static final RegistryObject<EntityType<ZTZ59AEntity>> T55A = register("t55a",
+            EntityType.Builder.of(ZTZ59AEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512)
+                    .setUpdateInterval(1)
+                    .fireImmune()
+                    .sized(3.7f, 3.13f)
     );
 
     public static final RegistryObject<EntityType<AMX56Entity>> AMX56 = register("amx56",
@@ -1374,12 +1389,29 @@ public class ModEntities {
                     .sized(2.0f, 1.7f)
     );
 
-    public static final RegistryObject<EntityType<TerroristEntity>> TERRORIST = register("terrorist",
-            EntityType.Builder.of(TerroristEntity::new, MobCategory.MONSTER)
-                    .setTrackingRange(64)
-                    .setUpdateInterval(3)
-                    .sized(0.6f, 2f)
-    );
+    public static final RegistryObject<EntityType<TerroristEntity>> TERRORIST = terrorist(TerroristEntity.Role.RIFLEMAN);
+    public static final RegistryObject<EntityType<TerroristEntity>> TERRORIST_SNIPER = terrorist(TerroristEntity.Role.SNIPER);
+    public static final RegistryObject<EntityType<TerroristEntity>> TERRORIST_ANTI_TANK = terrorist(TerroristEntity.Role.ANTI_TANK);
+    public static final RegistryObject<EntityType<TerroristEntity>> TERRORIST_ANTI_AIR = terrorist(TerroristEntity.Role.ANTI_AIR);
+    public static final RegistryObject<EntityType<TerroristEntity>> TERRORIST_DRIVER = terrorist(TerroristEntity.Role.DRIVER);
+    public static final List<RegistryObject<EntityType<TerroristEntity>>> TERRORISTS =
+            List.of(TERRORIST, TERRORIST_SNIPER, TERRORIST_ANTI_TANK, TERRORIST_ANTI_AIR, TERRORIST_DRIVER);
+
+    public static final Map<PeacekeeperEntity.Uniform, RegistryObject<EntityType<PeacekeeperEntity>>> PEACEKEEPERS =
+            new EnumMap<>(PeacekeeperEntity.Uniform.class);
+    static {
+        for (var uniform : PeacekeeperEntity.Uniform.values()) {
+            PEACEKEEPERS.put(uniform, register(uniform.id, EntityType.Builder.<PeacekeeperEntity>of(
+                    (type, level) -> new PeacekeeperEntity(type, level, uniform), MobCategory.CREATURE)
+                    .setTrackingRange(64).setUpdateInterval(3).sized(0.6f, 2f)));
+        }
+    }
+
+    private static RegistryObject<EntityType<TerroristEntity>> terrorist(TerroristEntity.Role role) {
+        return register(role.id, EntityType.Builder.<TerroristEntity>of(
+                (type, level) -> new TerroristEntity(type, level, role), MobCategory.MONSTER)
+                .setTrackingRange(64).setUpdateInterval(3).sized(0.6f, 2f));
+    }
 
     public static final RegistryObject<EntityType<NukerBombEntity>> NUKERBOMB = register("nukerbomb",
             EntityType.Builder.of(NukerBombEntity::new, MobCategory.MISC)
@@ -1411,6 +1443,22 @@ public class ModEntities {
                     .setUpdateInterval(2)
                     .fireImmune()
                     .sized(4.0f, 2.9f)
+    );
+
+    public static final RegistryObject<EntityType<M106Entity>> M106 = register("m106",
+            EntityType.Builder.of(M106Entity::new, MobCategory.MISC)
+                    .setTrackingRange(512)
+                    .setUpdateInterval(2)
+                    .fireImmune()
+                    .sized(4.0f, 3.6f)
+    );
+
+    public static final RegistryObject<EntityType<M113Entity>> M163 = register("m163",
+            EntityType.Builder.of(M113Entity::new, MobCategory.MISC)
+                    .setTrackingRange(512)
+                    .setUpdateInterval(2)
+                    .fireImmune()
+                    .sized(4.0f, 3.75f)
     );
 
     public static final RegistryObject<EntityType<Leopard2a4Entity>> LEOPARD2A4 = register("leopard2a4",
@@ -2014,7 +2062,16 @@ public class ModEntities {
 
     @SubscribeEvent
     public static void registerAttributes(EntityAttributeCreationEvent event) {
-        event.put(TERRORIST.get(), TerroristEntity.createAttributes().build());
+        for (var type : TERRORISTS) event.put(type.get(), TerroristEntity.createAttributes().build());
+        for (var type : PEACEKEEPERS.values()) event.put(type.get(), PeacekeeperEntity.createAttributes().build());
+    }
+
+    @SubscribeEvent
+    public static void registerSpawnPlacements(SpawnPlacementRegisterEvent event) {
+        for (var type : TERRORISTS) {
+            event.register(type.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    Monster::checkAnyLightMonsterSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        }
     }
 
 }

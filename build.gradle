@@ -29,6 +29,9 @@ java {
     toolchain.languageVersion = JavaLanguageVersion.of(17)
 }
 
+// The terrain test uses a seeded normal Overworld, separate from the flat entity fixtures.
+def cityGameTest = project.hasProperty('drGameTestDir') && project.hasProperty('drCityGameTest')
+
 minecraft {
     mappings channel: mapping_channel, version: mapping_version
 
@@ -59,7 +62,12 @@ minecraft {
 
         gameTestServer {
             workingDirectory project.file(project.findProperty('drGameTestDir') ?: 'run')
-            property 'forge.enabledGameTestNamespaces', mod_id
+            property 'forge.enabledGameTestNamespaces', cityGameTest ? 'drcity' : mod_id
+            if (cityGameTest) {
+                property 'drcity.checkIntegrated', 'true'
+                property 'drcity.checkCamps', 'true'
+                jvmArgs '-Xmx4G', '-XX:ActiveProcessorCount=6'
+            }
         }
 
         data {
@@ -81,11 +89,17 @@ mixin {
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 // 只有显式指定隔离世界才加载 GameTest。普通开发客户端及发行包不带夹具。
-if (project.hasProperty('drGameTestDir')) {
+if (cityGameTest) {
+    sourceSets.main.java.srcDir 'tools/city300/forge/src/check/java'
+    sourceSets.main.resources.srcDir 'tools/city300/forge/src/check/resources'
+    tasks.named('jar') {
+        exclude '**/WorldCheck*.class', '**/CampCheck*.class', 'data/drcity/structures/probe.nbt'
+    }
+} else if (project.hasProperty('drGameTestDir')) {
     sourceSets.main.java.srcDir 'src/gameTest/java'
     sourceSets.main.resources.srcDir 'src/gameTest/resources'
     tasks.named('jar') {
-        exclude '**/VehicleGameTests.class', 'data/dragonrise_reforge/structures/dr_sbw_floor.nbt'
+        exclude '**/*GameTests*.class', 'data/dragonrise_reforge/structures/dr_sbw_floor.nbt'
     }
 }
 

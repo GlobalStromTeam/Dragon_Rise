@@ -42,7 +42,7 @@ public final class VehicleRpm {
     /** 出空挡后保持"快速爬升"的 tick 数 */
     private static final int RECOVER_TICKS = 8;
     private static final int SHIFT_DIP_TICKS = 10;
-    private static final float IDLE_STEER_DROOP = 0.18f;
+    private static final float IDLE_STEER_DROOP = 0.08f;
     /** 空挡转速地板的开关：false 时 N 挡沿用物理挡位转速（只剩 HUD 显示 N） */
     private static final boolean NEUTRAL_IDLE_DIP = true;
     /** 满舵判定：车体每 tick 偏航多少度算"打满方向"（坦克原地转约 1~2°/tick，取 1.2 让中等转向就近满舵） */
@@ -121,7 +121,10 @@ public final class VehicleRpm {
         this.gearRpmRate = entry.rpmRate();
         this.shiftRpm = entry.shiftRpm();
         boolean manualMode = DrivingState.manualSlot(vehicle) != Transmission.NONE;
-        display.tick(gearKey, manualMode, absKmh, Math.abs(this.power));
+        float pivot = VehiclePowertrain.pivotRpm(vehicle);
+        // 原地转向那一 tick 服务端槽位可能还没从 N 翻到 1 挡，显示层直接按 1 挡处理
+        int displayKey = pivot > 0f && gearKey < 0 ? 0 : gearKey;
+        display.tick(displayKey, manualMode, absKmh, Math.abs(this.power));
 
         // 转向强度：用「车体每 tick 偏航角」判定，客户端自算，不依赖 SBW 内部字段
         float yaw = vehicle.getYRot();
@@ -162,10 +165,15 @@ public final class VehicleRpm {
             target = this.spec.idleRpm()
                     + Math.abs(this.power) * this.spec.throttleRpmBoost();
         } else {
-            target = VehiclePowertrain.instantRpm(vehicle);
-            if (target > 0f) {
-                // 转向负载：满舵把怠速以上的转速压掉 steerDroop（默认 35%）
-                target = applySteerLoad(target, this.steer);
+            if (pivot > 0f) {
+                // 简单模式履带原地转向：转向负载把转速顶到本挡最高转速，不再另扣 steer droop
+                target = pivot;
+            } else {
+                target = VehiclePowertrain.instantRpm(vehicle);
+                if (target > 0f) {
+                    // 转向负载：满舵把怠速以上转速压掉 steerDroop（默认 15%）
+                    target = applySteerLoad(target, this.steer);
+                }
             }
         }
 

@@ -53,10 +53,10 @@ public abstract class VehicleBodyPenetrationMixin {
     private static final double dr$PUSH_START = 0.5;
     /** 侵入达到 PENETRATION_LIMIT 时单次回推的 Δv 上限（m/s，每 3 物理步一次）。 */
     @Unique
-    private static final double dr$MAX_PUSH_DV = 0.6;
+    private static final double dr$MAX_PUSH_DV = 0.3;
     /** 采样点上方查找地形上表面的范围。 */
     @Unique
-    private static final double dr$SURFACE_SEARCH_UP = 2.5;
+    private static final double dr$SURFACE_SEARCH_UP = 3.0;
     /** 一次回推后的冷却物理步数。 */
     @Unique
     private static final int dr$PUSH_COOLDOWN_STEPS = 3;

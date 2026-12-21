@@ -3,6 +3,7 @@
   "MaxHealth":  180,
   "MaxEnergy":  5000000,
   "OBB":  [
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.1267,0.1346,0.4532],"Position": [-0.0667,0.0746,0.4032]},
                 {
                     "Size":  [
                                  1.1875,
@@ -67,19 +68,7 @@
                                  ],
                     "Part":  "WheelRight"
                 },
-                {
-                    "Size":  [
-                                 1.1875,
-                                 0.5625,
-                                 0.84375
-                             ],
-                    "Position":  [
-                                     0.0,
-                                     1.1875,
-                                     2.21875
-                                 ],
-                    "Part":  "MainEngine"
-                }
+    {"Size": [1, 0.3125, 0.8120492], "Position": [0, 1.2245895, 2.1117455], "Part": "MainEngine", "CustomRotate": [11.09372, 0, 0]}
             ],
   "Seats":  [
     {

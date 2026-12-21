@@ -153,7 +153,7 @@ py tools/batch_container_icons.py
 py tools/batch_container_icons.py --ids m1128,f15e
 py tools/batch_container_icons.py --root E:/Dragon_Rise/Dragon_Rise_1211    # 跨版本
 
-# 单台精修（可调 margin / 是否压国旗）
+# 单台精修（可调 margin，击杀图标只保留载具侧视图）
 py tools/make_vehicle_icons.py <id> [--container-only] [--root ...]
 
 # 出图后自检
@@ -165,7 +165,7 @@ py tools/icon_preview.py a.png --ascii        # 看缺口/浮空件
 
 | 项 | 值 | 原因 |
 |---|---|---|
-| 输出路径 | `assets/superbwarfare/textures/vehicle_icon/container/<id>.png` | SBW 的 `ContainerItemDecorator` 把命名空间写死为 superbwarfare |
+| 输出路径 | `assets/superbwarfare/textures/vehicle_icon/container/<id>.png` | SBW 0.8.10 优先使用实体命名空间的同名图标，有覆盖图时需一起更新 |
 | 尺寸 / 内容占比 | 128×128 / fill 0.85 | 与 SBW 官方图标一致 |
 | yaw | 225（地面载具**和**飞机都是） | 模型机头朝 −Z；飞机不是 +Z，曾用 45 全部方向错 |
 | pitch | 26.565（atan 1/2） | 2:1 等距 |

@@ -1,13 +1,12 @@
 package com.redabysslucia.dragonrise_reforge.entities;
 
-import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.atsuishio.superbwarfare.physics.water.AmphibiousWaterSpec;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 
 /** 陆地由 SBW 变速箱限速，水中只限制水上推进器，不直接改写刚体速度。 */
-public final class RoadTransportEntity extends VehicleEntity {
+public final class RoadTransportEntity extends PatrolTankEntity {
     private final double swimKmh;
 
     public RoadTransportEntity(EntityType<?> type, Level level, double swimKmh) {

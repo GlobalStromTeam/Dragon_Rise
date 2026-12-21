@@ -5,12 +5,15 @@ import com.redabysslucia.dragonrise_reforge.powertrain.DrivingState.Mode;
 
 /** 发动机的手动转速、熄火和磨损状态。每个驾驶会话持有一个实例。 */
 public final class Engine {
-    private static final int STALL_TICKS = 6;
     private static final int RESTART_TICKS = 10;
+    /** 高级模式熄火线占怠速的比例，再除以本挡扭矩系数（低挡扭矩大，更能拖）。 */
+    private static final float MANUAL_STALL_RATIO = 1.0f;
+    /** 进阶模式低转更易熄火。 */
+    private static final float HARDCORE_STALL_RATIO = 1.4f;
 
     private final EngineWear wear = new EngineWear();
-    private int lowTicks;
     private int restartTicks;
+    private int stallSlot = Transmission.NEUTRAL;
     private boolean stalled;
 
     public boolean stalled() { return stalled; }
@@ -43,7 +46,7 @@ public final class Engine {
         var entry = VehicleGearTable.at(table, slot);
         // 使用本 tick 刚选好的挡位，不能读取上一帧发布的快照。
         float rpm = VehiclePowertrain.rpm(vehicle, spec, table, slot, mode);
-        float stallRatio = mode == Mode.HARDCORE ? 0.65f : 0.45f;
+        float stallRatio = mode == Mode.HARDCORE ? HARDCORE_STALL_RATIO : MANUAL_STALL_RATIO;
         float line = spec.idleRpm() * stallRatio / Math.max(0.5f, entry.torque());
         float loss = tick(mode, slot, loaded, rpm < line,
                 slot < table.length - 1 && rpm > spec.maxRpm() * EngineWear.HOT_RATIO,
@@ -56,19 +59,21 @@ public final class Engine {
         boolean wasStalled = stalled;
         if (mode == Mode.AUTO || slot < 0) {
             stalled = false;
-            lowTicks = restartTicks = 0;
+            restartTicks = 0;
         } else if (stalled) {
-            restartTicks = loaded ? 0 : restartTicks + 1;
-            if (restartTicks >= RESTART_TICKS || (loaded && !tooLow)) {
+            if (loaded) {
+                // 带载恢复只认降到转速足够的其它挡位；同挡位不自动点火，避免熄火/点火来回抖。
+                restartTicks = 0;
+                if (!tooLow && slot != stallSlot) stalled = false;
+            } else if (++restartTicks >= RESTART_TICKS) {
                 stalled = false;
                 restartTicks = 0;
             }
-        } else {
-            lowTicks = loaded && tooLow ? lowTicks + 1 : 0;
-            if (lowTicks >= STALL_TICKS) {
-                stalled = true;
-                lowTicks = 0;
-            }
+        } else if (loaded && tooLow) {
+            // 带载时瞬时转速一旦跌破熄火线，本 tick 立即熄火，不做多 tick 确认。
+            stalled = true;
+            stallSlot = slot;
+            restartTicks = 0;
         }
         boolean running = !wasStalled && !stalled && slot >= 0 && loaded && !tooLow;
         return wear.tick(mode == Mode.HARDCORE, !wasStalled && stalled, running, hot, over);

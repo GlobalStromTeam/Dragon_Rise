@@ -154,6 +154,7 @@
   "Type":  "Defense",
   "HudType":  "@Artillery",
   "OBB":  [
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.0915,0.09,2.0082],"Position": [0.0315,-0.0245,1.9582]},
     {
       "Size": [
         0.621,
@@ -204,22 +205,12 @@
       ],
       "Part": "WheelLeft"
     },
-    {
-      "Size": [
-        0.898,
-        0.421,
-        0.254
-      ],
-      "Position": [
-        0.051,
-        1.012,
-        -0.276
-      ],
-      "Part": "Turret",
-      "Transform": "Turret:main",
-      "Rotation": "Turret:main",
-      "Turret": "main"
-    }
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [0.2488291, 1.0384974, 0.2819265], "Size": [0.1232066, 0.4638369, 0.0289897], "CustomRotate": [-27.5, 0, 0]},
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [-0.2488291, 1.0384974, 0.2819265], "Size": [0.1232066, 0.4638369, 0.0289897], "CustomRotate": [-27.5, 0, 0]},
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [0.5828711, 0.9030222, 0.0216799], "Size": [0.384115, 0.4638369, 0.0289897], "CustomRotate": [-16.32556, 55.75972, -22.44031]},
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [-0.5828711, 0.9030222, 0.0216799], "Size": [0.384115, 0.4638369, 0.0289897], "CustomRotate": [-16.32556, -55.75972, 22.44031]},
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [0, 0.571875, -0.071875], "Size": [0.25, 0.034375, 0.321875]},
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [0, 1.3339552, 0.1164743], "Size": [0.125, 0.034375, 0.1272071], "CustomRotate": [62.1759, 0, 0]}
   ],
   "Wheels": [
     {"Side": "Left", "Index": 0, "Name": "wheelL0", "Position": [1.008201, 0.471348, -0.027146], "Radius": 0.386505, "Width": 0.164276},

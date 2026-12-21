@@ -11,7 +11,7 @@ import net.minecraft.network.chat.Component;
 
 import java.util.Locale;
 
-/** 紧跟 SBW 的车速文字绘制转速和挡位，渲染期间不推进状态。 */
+/** 绘制转速和挡位（旧 HUD 紧跟车速文字，主武器 HUD 由 LandVehicleHudMixin 调用）。渲染期间不推进状态。 */
 public final class VehicleHUD {
     private static final int SPEED_TEXT_X = 85;
     private static final int RPM_GAP = 6;
@@ -26,11 +26,22 @@ public final class VehicleHUD {
         Font font = Minecraft.getInstance().font;
         if (font == null) return;
 
-        VehicleRpm rpm = VehicleRpm.of(vehicle);
-        float shown = rpm.rpmLerp(partialTick);
         int y = screenHeight - 22 - armorPlateHeight;
         String speedText = FormatTool.format0D(vehicle.getAbsoluteSpeed() * 72.0, " KM/H");
         int x = SPEED_TEXT_X + font.width(speedText) + RPM_GAP;
+        renderReadout(gui, font, VehicleRpm.of(vehicle), x, y, partialTick);
+    }
+
+    /** 在指定屏幕坐标绘制「转速 + 挡位」，转速按换挡红线着色，挡位固定绿色。 */
+    public static void renderReadout(GuiGraphics gui, VehicleEntity vehicle, int x, int y, float partialTick) {
+        if (!AdvancedDriving.ground(vehicle)) return;
+        Font font = Minecraft.getInstance().font;
+        if (font == null) return;
+        renderReadout(gui, font, VehicleRpm.of(vehicle), x, y, partialTick);
+    }
+
+    private static void renderReadout(GuiGraphics gui, Font font, VehicleRpm rpm, int x, int y, float partialTick) {
+        float shown = rpm.rpmLerp(partialTick);
         String rpmText = String.format(Locale.ROOT, "%.0f RPM", shown);
         int color = RpmWarning.color(rpm.slot(), shown, rpm.shiftRpm());
         gui.drawString(font, Component.literal(rpmText), x, y, color, false);

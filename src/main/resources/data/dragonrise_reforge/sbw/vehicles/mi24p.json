@@ -3,6 +3,7 @@
   "MaxHealth": 300,
   "MaxEnergy": 10000000,
   "OBB": [
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,0.55],"Position": [0.0,0.0,0.5]},
     {
       "Size": [0.848,0.575,1.602],
       "Position": [0.0,1.513,3.197]
@@ -609,7 +610,7 @@
   },
   "HUDColor": "0xFFC700",
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/mi24p_icon.png",
-  "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/ru_aircraft.png",
+  "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/ussr_aircraft.png",
   "VehicleContainerType": "Small",
   "Type": "Helicopter",
   "HudType": "@Helicopter",

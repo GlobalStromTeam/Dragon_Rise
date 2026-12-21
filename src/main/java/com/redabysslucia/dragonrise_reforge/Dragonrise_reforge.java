@@ -2,6 +2,7 @@ package com.redabysslucia.dragonrise_reforge;
 
 import com.mojang.logging.LogUtils;
 import com.redabysslucia.dragonrise_reforge.client.outline.render.OutlineRenderer;
+import com.redabysslucia.dragonrise_reforge.init.ModBlocks;
 import com.redabysslucia.dragonrise_reforge.init.ModEntities;
 import com.redabysslucia.dragonrise_reforge.init.ModItems;
 import com.redabysslucia.dragonrise_reforge.init.ModParticleTypes;
@@ -9,10 +10,12 @@ import com.redabysslucia.dragonrise_reforge.init.ModRecipeSerializers;
 import com.redabysslucia.dragonrise_reforge.init.ModSounds;
 import com.redabysslucia.dragonrise_reforge.init.ModTabs;
 import com.redabysslucia.dragonrise_reforge.network.ModNetwork;
+import com.redabysslucia.dragonrise_reforge.worldgen.city.CityModule;
 import com.rhythm.dragon_vehicle_deployer.DragonVehicleDeployer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -32,6 +35,11 @@ public class Dragonrise_reforge {
         public Dragonrise_reforge() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
 
+        ModBlocks.REGISTRY.register(bus);
+        // Keep the original structure IDs and commands for existing city worlds.
+        if (!ModList.get().isLoaded("drcity")) {
+            CityModule.register(bus);
+        }
         ModItems.register(bus);
         ModEntities.REGISTRY.register(bus);
         ModTabs.TABS.register(bus);

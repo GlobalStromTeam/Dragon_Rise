@@ -11,9 +11,6 @@
       "MaxPitch": 60,
       "MinYaw": -95,
       "MaxYaw": 95,
-      "Turrets": [
-        "main"
-      ],
       "ThirdPersonCameraPos": [
         0,
         1.2,
@@ -159,7 +156,7 @@
     "ExplosionRadius": 5
   },
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/santana_icon.png",
-  "ContainerIcon": "superbwarfare:textures/gui/vehicle/type/civilian.png",
+  "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/cn_land.png",
   "Type": "Car",
   "EngineSound": "dragonrise_reforge:wheel_loop1",
   "HornSound": "superbwarfare:truck_horn",
@@ -186,12 +183,7 @@
       "Size": [0.973,0.074,0.325],
       "Position": [0.0,2.325,-0.7]
     },
-    {
-      "Size": [1.189,0.383,0.948],
-      "Position": [0.0,0.935,2.268],
-      "CustomRotate": [7.5,0.0,0.0],
-      "Part": "MainEngine"
-    },
+    {"Size": [1.125, 0.546875, 0.984375], "Position": [0, 1.015625, 2.234375], "Part": "MainEngine"},
     {
       "Size": [0.184,0.473,0.449],
       "Position": [1.089,0.477,1.972],
@@ -227,23 +219,14 @@
       "ForwardGears": [10.5, 3.733333, 1.866667, 1.4, 1.0],
       "ReverseGears": [5.555556],
       "MaxForwardSpeedMps": 38.888889,
-      "MaxReverseSpeedMps": 7.0,
-      "RunMassBudgetKg": 1.0,
-      "CenterOfMassOffset": [0.0, -2.50, 0.0]
-    }
+      "MaxReverseSpeedMps": 7.0
+    },
+    "CenterOfMassOffset": [0.0, -2.50, 0.0]
   },
   "PartHealth": {
     "LeftWheel": 30.0,
     "RightWheel": 30.0,
     "MainEngine": 50.0,
     "SubEngine": 50.0
-  },
-  "Turrets": [
-    {
-      "Id": "main",
-      "YawBone": "dummy_dr_main_yaw",
-      "PitchBone": "dummy_dr_main_pitch",
-      "MaxHealth": 20.0
-    }
-  ]
+  }
 }

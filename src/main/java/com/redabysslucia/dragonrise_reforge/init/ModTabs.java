@@ -82,6 +82,8 @@ public class ModTabs {
                         output.accept(ContainerBlockItem.createInstance(ModEntities.T80.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.T80B.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.T72B3.get()));
+                        // 苏联 坦克
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.T55A.get()));
                         //俄罗斯 装甲车辆
                         output.accept(ContainerBlockItem.createInstance(ModEntities.BTR90.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.BMPT72.get()));
@@ -122,6 +124,8 @@ public class ModTabs {
                         output.accept(ContainerBlockItem.createInstance(ModEntities.AAVC7C1.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.M3A3.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.M113.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.M106.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.M163.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.M1126.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.M1128.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.M1296.get()));
@@ -306,6 +310,9 @@ public class ModTabs {
                     .title(Component.translatable("item_group.dragonrise_reforge.misc_tab.title"))
                     .icon(() -> new ItemStack(ModItems.MISC_ICON.get()))
                     .displayItems((param, output) -> {
+                        output.accept(ModItems.ACE_DRIVER_TROPHY.get());
+                        output.accept(ModItems.DEFENDER_TROPHY.get());
+                        output.accept(ModItems.UN_HELMET_WREATH.get());
                         //载具 / 阵地部署器
                         output.accept(DragonVehicleDeployer.VEHICLE_DEPLOYER_BLOCK_ITEM.get());
                         output.accept(ModItems.AMMO_SUPPLY_STATION_DEPLOYER.get());
@@ -403,7 +410,12 @@ public class ModTabs {
                         //工具 / 消耗品
                         output.accept(ModItems.SPRAY_CAN.get());
                         output.accept(ModItems.KEVLAR.get());
-//                        output.accept(ModItems.TERRORIST_SPAWN_EGG.get());
+                        output.accept(ModItems.TERRORIST_SPAWN_EGG.get());
+                        output.accept(ModItems.TERRORIST_SNIPER_SPAWN_EGG.get());
+                        output.accept(ModItems.TERRORIST_ANTI_TANK_SPAWN_EGG.get());
+                        output.accept(ModItems.TERRORIST_ANTI_AIR_SPAWN_EGG.get());
+                        output.accept(ModItems.TERRORIST_DRIVER_SPAWN_EGG.get());
+                        for (var egg : ModItems.PEACEKEEPER_EGGS.values()) output.accept(egg.get());
                     }
                     ).build()
     );

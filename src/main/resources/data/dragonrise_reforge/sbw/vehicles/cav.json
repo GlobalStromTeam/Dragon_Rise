@@ -365,52 +365,8 @@
     }
   ],
   "OBB": [
-    {
-      "Size": [
-        1.223,
-        0.606,
-        2.919
-      ],
-      "Position": [
-        0.02,
-        1.387,
-        -0.668
-      ]
-    },
-    {
-      "Size": [
-        1.223,
-        0.225,
-        1.028
-      ],
-      "Position": [
-        0.02,
-        1.542,
-        2.683
-      ],
-      "CustomRotate": [
-        22.5,
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "Size": [
-        1.223,
-        0.373,
-        0.621
-      ],
-      "Position": [
-        0.02,
-        0.998,
-        2.907
-      ],
-      "CustomRotate": [
-        -35.0,
-        0.0,
-        0.0
-      ]
-    },
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.286,0.09,0.8885],"Position": [0.226,-0.002,0.8385]},
+    {"Size": [1.223, 0.668375, 2.7935], "Position": [0.02, 1.324625, -0.7935]},
     {
       "Size": [
         0.626,
@@ -424,6 +380,9 @@
       ],
       "Part": "MainEngine"
     },
+    {"Part": "Body", "Position": [0, 1.177662, 2.403125], "Size": [1.0625, 0.521412, 0.409375]},
+    {"Part": "Body", "Position": [0, 1.0648278, 3.1171525], "Size": [1.0625, 0.1670254, 0.4815096], "CustomRotate": [-34.15969, 0, 0]},
+    {"Part": "Body", "Position": [0, 1.5637581, 2.7534988], "Size": [1.25, 0.1473843, 0.8581056], "CustomRotate": [20.32314, 0, 0]},
     {
       "Size": [
         0.184,
@@ -578,7 +537,7 @@
     }
   ],
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/cav_icon.png",
-  "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/us_land.png",
+  "ContainerIcon": "superbwarfare:textures/gui/vehicle/type/land.png",
   "MaxHealth": 2000,
   "Wheels": [
     {"Side": "Left", "Index": 0, "Name": "wheelL1Turn", "Position": [1.107181, 0.555606, 2.137231], "Radius": 0.555606, "Width": 0.165894},

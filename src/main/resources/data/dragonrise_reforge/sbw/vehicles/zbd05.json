@@ -3,43 +3,13 @@
   "MaxHealth":  270,
   "MaxEnergy":  5000000,
   "OBB":  [
-    {
-      "Size": [
-        1.644,
-        0.455,
-        4.318
-      ],
-      "Position": [
-        0.014,
-        1.659,
-        1.334
-      ]
-    },
-    {
-      "Size": [
-        1.202,
-        0.258,
-        3.836
-      ],
-      "Position": [
-        0.014,
-        0.666,
-        0.868
-      ]
-    },
-    {
-      "Size": [
-        0.968,
-        0.662,
-        0.991
-      ],
-      "Position": [
-        -0.548,
-        1.52,
-        3.166
-      ],
-      "Part": "MainEngine"
-    },
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,1.2573],"Position": [0.0037,0.0065,1.2073]},
+    {"Size": [1.644, 0.455, 2.617], "Position": [0.014, 1.659, -0.367]},
+    {"Size": [1.202, 0.24325, 3.39025], "Position": [0.014, 0.68075, 0.42225]},
+    {"Size": [0.968, 0.5739405, 0.991], "Position": [-0.548, 1.4319405, 3.166], "Part": "MainEngine"},
+    {"Part": "Body", "Position": [0, 1.4775952, 3.028125], "Size": [1.25, 0.5610952, 0.784375]},
+    {"Part": "Body", "Position": [0, 1.1345703, 4.8995117], "Size": [1.25, 0.1373522, 1.2839922], "CustomRotate": [-26.56505, 0, 0]},
+    {"Part": "Body", "Position": [0, 1.8808687, 4.1679874], "Size": [1.625, 0.1234075, 1.9384192], "CustomRotate": [5.44033, 0, 0]},
     {
       "Size": [
         0.239,
@@ -66,22 +36,16 @@
       ],
       "Part": "WheelLeft"
     },
-    {
-      "Size": [
-        0.993,
-        0.335,
-        1.288
-      ],
-      "Position": [
-        -0.103,
-        0.422,
-        -0.162
-      ],
-      "Part": "Turret",
-      "Transform": "Turret:main",
-      "Rotation": "Turret:main",
-      "Turret": "main"
-    }
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [-0.0625, 0.509375, -1.003125], "Size": [0.85625, 0.228125, 0.378125]},
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [-0.0625, 0.453125, -0.89375], "Size": [0.625, 0.278125, 0.41875]},
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [-0.7158346, 0.453125, -0.8159237], "Size": [0.4618574, 0.278125, 0.1995313], "CustomRotate": [0, -116.91655, 0]},
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [0.5908346, 0.453125, -0.8159237], "Size": [0.4618574, 0.278125, 0.1995313], "CustomRotate": [0, 116.91655, 0]},
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [-0.0625, 0.41875, -0.0578125], "Size": [1.0375, 0.325, 0.4421875]},
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [-0.0625, 0.2125, 0.74375], "Size": [0.625, 0.11875, 0.3875]},
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [-0.0625, 0.4483977, 0.6963246], "Size": [0.625, 0.1009375, 0.4389707], "CustomRotate": [28.0245, 0, 0]},
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [-0.7232018, 0.3004808, 0.6600987], "Size": [0.4369675, 0.2088209, 0.196691], "CustomRotate": [-9, -61.38954, 0]},
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [0.5982018, 0.3004808, 0.6600987], "Size": [0.4369675, 0.2088209, 0.196691], "CustomRotate": [-9, 61.38954, 0]},
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [-0.0625, 0.1, 0], "Size": [0.7875, 0.0875, 0.75]}
   ],
   "Seats":  [
     {
@@ -453,22 +417,22 @@
   "EngineSound":  "superbwarfare:bmp_2_engine",
   "HudType":  "@Land",
   "Wheels": [
-    {"Side": "Left", "Index": 0, "Name": "wheelL8", "Position": [1.461826, 0.834331, 4.206773], "Radius": 0.291094, "Width": 0.16159, "Role": "DriveGuide"},
-    {"Side": "Left", "Index": 1, "Name": "wheelL6", "Position": [1.464943, 0.392619, 3.321622], "Radius": 0.253125, "Width": 0.194686},
-    {"Side": "Left", "Index": 2, "Name": "wheelL12", "Position": [1.464943, 0.392619, 2.454434], "Radius": 0.253125, "Width": 0.194686},
-    {"Side": "Left", "Index": 3, "Name": "wheelL13", "Position": [1.464943, 0.392619, 1.526309], "Radius": 0.253125, "Width": 0.194686},
-    {"Side": "Left", "Index": 4, "Name": "wheelL5", "Position": [1.464943, 0.392619, 0.38256], "Radius": 0.253125, "Width": 0.194686},
-    {"Side": "Left", "Index": 5, "Name": "wheelL4", "Position": [1.464943, 0.392619, -0.611191], "Radius": 0.253125, "Width": 0.194686},
-    {"Side": "Left", "Index": 6, "Name": "wheelL3", "Position": [1.464943, 0.392619, -2.07369], "Radius": 0.253125, "Width": 0.194686},
-    {"Side": "Left", "Index": 7, "Name": "wheelL9", "Position": [1.461826, 0.768706, -2.772914], "Radius": 0.291094, "Width": 0.16159, "Role": "IdlerGuide"},
-    {"Side": "Right", "Index": 0, "Name": "wheelR5", "Position": [-1.433701, 0.834331, 4.206773], "Radius": 0.291094, "Width": 0.16159, "Role": "DriveGuide"},
-    {"Side": "Right", "Index": 1, "Name": "wheelR4", "Position": [-1.436817, 0.392619, 3.321622], "Radius": 0.253125, "Width": 0.194686},
-    {"Side": "Right", "Index": 2, "Name": "wheelR7", "Position": [-1.436817, 0.392619, 2.454434], "Radius": 0.253125, "Width": 0.194686},
-    {"Side": "Right", "Index": 3, "Name": "wheelR8", "Position": [-1.436817, 0.392619, 1.526309], "Radius": 0.253125, "Width": 0.194686},
-    {"Side": "Right", "Index": 4, "Name": "wheelR3", "Position": [-1.436817, 0.392619, 0.38256], "Radius": 0.253125, "Width": 0.194686},
-    {"Side": "Right", "Index": 5, "Name": "wheelR2", "Position": [-1.436817, 0.392619, -0.611191], "Radius": 0.253125, "Width": 0.194686},
-    {"Side": "Right", "Index": 6, "Name": "wheelR1", "Position": [-1.436817, 0.392619, -2.07369], "Radius": 0.253125, "Width": 0.194686},
-    {"Side": "Right", "Index": 7, "Name": "wheelR6", "Position": [-1.433701, 0.768706, -2.772914], "Radius": 0.291094, "Width": 0.16159, "Role": "IdlerGuide"}
+    {"Side": "Left", "Index": 0, "Name": "wheelL8", "Position": [1.461826, 0.834331, 4.206773], "Radius": 0.259062, "Width": 0.16159, "Role": "DriveGuide"},
+    {"Side": "Left", "Index": 1, "Name": "wheelL6", "Position": [1.464943, 0.392619, 3.321622], "Radius": 0.3125, "Width": 0.194686},
+    {"Side": "Left", "Index": 2, "Name": "wheelL12", "Position": [1.464943, 0.392619, 2.454434], "Radius": 0.3125, "Width": 0.194686},
+    {"Side": "Left", "Index": 3, "Name": "wheelL13", "Position": [1.464943, 0.392619, 1.526309], "Radius": 0.3125, "Width": 0.194686},
+    {"Side": "Left", "Index": 4, "Name": "wheelL5", "Position": [1.464943, 0.392619, 0.38256], "Radius": 0.3125, "Width": 0.194686},
+    {"Side": "Left", "Index": 5, "Name": "wheelL4", "Position": [1.464943, 0.392619, -0.611191], "Radius": 0.3125, "Width": 0.194686},
+    {"Side": "Left", "Index": 6, "Name": "wheelL3", "Position": [1.464943, 0.392619, -2.07369], "Radius": 0.3125, "Width": 0.194686},
+    {"Side": "Left", "Index": 7, "Name": "wheelL9", "Position": [1.461826, 0.768706, -2.772914], "Radius": 0.259062, "Width": 0.16159, "Role": "IdlerGuide"},
+    {"Side": "Right", "Index": 0, "Name": "wheelR5", "Position": [-1.433701, 0.834331, 4.206773], "Radius": 0.259062, "Width": 0.16159, "Role": "DriveGuide"},
+    {"Side": "Right", "Index": 1, "Name": "wheelR4", "Position": [-1.436817, 0.392619, 3.321622], "Radius": 0.3125, "Width": 0.194686},
+    {"Side": "Right", "Index": 2, "Name": "wheelR7", "Position": [-1.436817, 0.392619, 2.454434], "Radius": 0.3125, "Width": 0.194686},
+    {"Side": "Right", "Index": 3, "Name": "wheelR8", "Position": [-1.436817, 0.392619, 1.526309], "Radius": 0.3125, "Width": 0.194686},
+    {"Side": "Right", "Index": 4, "Name": "wheelR3", "Position": [-1.436817, 0.392619, 0.38256], "Radius": 0.3125, "Width": 0.194686},
+    {"Side": "Right", "Index": 5, "Name": "wheelR2", "Position": [-1.436817, 0.392619, -0.611191], "Radius": 0.3125, "Width": 0.194686},
+    {"Side": "Right", "Index": 6, "Name": "wheelR1", "Position": [-1.436817, 0.392619, -2.07369], "Radius": 0.3125, "Width": 0.194686},
+    {"Side": "Right", "Index": 7, "Name": "wheelR6", "Position": [-1.433701, 0.768706, -2.772914], "Radius": 0.259062, "Width": 0.16159, "Role": "IdlerGuide"}
   ],
   "Physics": {
     "Transmission": {
@@ -482,7 +446,7 @@
     },
     "Tracked": {
       "Model": "dragonrise_reforge:models/bedrock/vehicle/zbd05.geo.json",
-      "ChassisOrigin": [0, 1.098, 1.295],
+      "ChassisOrigin": [0.01094, 0.39262, 0.83334],
       "MassKg": 22900.0,
       "Track": {
         "Pitch": 0.317708,
@@ -501,6 +465,17 @@
         },
         "AnimatedBelt": {}
       },
+      "Terrain": {
+        "BulletRamps": {
+          "Enabled": true,
+          "MaxClimb": 2.0,
+          "Step": 3.0,
+          "SpeedGraded": true
+        },
+        "WindowRadius": 14,
+        "VerticalAbove": 8,
+        "VerticalBelow": 10
+      },
       "Drivetrain": {
         "MaxSpeed": 16.4
       },
@@ -509,14 +484,14 @@
         "VisibleBonePrefix": "trackRotL",
         "AlignWheelsToBelt": true,
         "Wheels": [
-          {"Bone": "wheelL8", "Wrap": "Outside", "Role": "DriveGuide", "Radius": 0.291094, "HalfWidth": 0.16159, "Mass": 114.5, "LoadShare": 0},
-          {"Bone": "wheelL6", "Wrap": "Outside", "Role": "Support", "Radius": 0.253125, "HalfWidth": 0.194686, "Mass": 114.5},
-          {"Bone": "wheelL12", "Wrap": "Outside", "Role": "Support", "Radius": 0.253125, "HalfWidth": 0.194686, "Mass": 114.5},
-          {"Bone": "wheelL13", "Wrap": "Outside", "Role": "Support", "Radius": 0.253125, "HalfWidth": 0.194686, "Mass": 114.5},
-          {"Bone": "wheelL5", "Wrap": "Outside", "Role": "Support", "Radius": 0.253125, "HalfWidth": 0.194686, "Mass": 114.5},
-          {"Bone": "wheelL4", "Wrap": "Outside", "Role": "Support", "Radius": 0.253125, "HalfWidth": 0.194686, "Mass": 114.5},
-          {"Bone": "wheelL3", "Wrap": "Outside", "Role": "Support", "Radius": 0.253125, "HalfWidth": 0.194686, "Mass": 114.5},
-          {"Bone": "wheelL9", "Wrap": "Outside", "Role": "IdlerGuide", "Radius": 0.291094, "HalfWidth": 0.16159, "Mass": 114.5, "LoadShare": 0}
+          {"Bone": "wheelL8", "Wrap": "Outside", "Role": "DriveGuide", "Radius": 0.259062, "HalfWidth": 0.16159, "Mass": 114.5, "LoadShare": 0},
+          {"Bone": "wheelL6", "Wrap": "Outside", "Role": "Support", "Radius": 0.3125, "HalfWidth": 0.194686, "Mass": 114.5},
+          {"Bone": "wheelL12", "Wrap": "Outside", "Role": "Support", "Radius": 0.3125, "HalfWidth": 0.194686, "Mass": 114.5},
+          {"Bone": "wheelL13", "Wrap": "Outside", "Role": "Support", "Radius": 0.3125, "HalfWidth": 0.194686, "Mass": 114.5},
+          {"Bone": "wheelL5", "Wrap": "Outside", "Role": "Support", "Radius": 0.3125, "HalfWidth": 0.194686, "Mass": 114.5},
+          {"Bone": "wheelL4", "Wrap": "Outside", "Role": "Support", "Radius": 0.3125, "HalfWidth": 0.194686, "Mass": 114.5},
+          {"Bone": "wheelL3", "Wrap": "Outside", "Role": "Support", "Radius": 0.3125, "HalfWidth": 0.194686, "Mass": 114.5},
+          {"Bone": "wheelL9", "Wrap": "Outside", "Role": "IdlerGuide", "Radius": 0.259062, "HalfWidth": 0.16159, "Mass": 114.5, "LoadShare": 0}
         ],
         "BeltOrder": ["wheelL8", "wheelL6", "wheelL12", "wheelL13", "wheelL5", "wheelL4", "wheelL3", "wheelL9"],
         "RunMassBudgetKg": 916.0
@@ -526,14 +501,14 @@
         "VisibleBonePrefix": "trackRotR",
         "AlignWheelsToBelt": true,
         "Wheels": [
-          {"Bone": "wheelR5", "Wrap": "Outside", "Role": "DriveGuide", "Radius": 0.291094, "HalfWidth": 0.16159, "Mass": 114.5, "LoadShare": 0},
-          {"Bone": "wheelR4", "Wrap": "Outside", "Role": "Support", "Radius": 0.253125, "HalfWidth": 0.194686, "Mass": 114.5},
-          {"Bone": "wheelR7", "Wrap": "Outside", "Role": "Support", "Radius": 0.253125, "HalfWidth": 0.194686, "Mass": 114.5},
-          {"Bone": "wheelR8", "Wrap": "Outside", "Role": "Support", "Radius": 0.253125, "HalfWidth": 0.194686, "Mass": 114.5},
-          {"Bone": "wheelR3", "Wrap": "Outside", "Role": "Support", "Radius": 0.253125, "HalfWidth": 0.194686, "Mass": 114.5},
-          {"Bone": "wheelR2", "Wrap": "Outside", "Role": "Support", "Radius": 0.253125, "HalfWidth": 0.194686, "Mass": 114.5},
-          {"Bone": "wheelR1", "Wrap": "Outside", "Role": "Support", "Radius": 0.253125, "HalfWidth": 0.194686, "Mass": 114.5},
-          {"Bone": "wheelR6", "Wrap": "Outside", "Role": "IdlerGuide", "Radius": 0.291094, "HalfWidth": 0.16159, "Mass": 114.5, "LoadShare": 0}
+          {"Bone": "wheelR5", "Wrap": "Outside", "Role": "DriveGuide", "Radius": 0.259062, "HalfWidth": 0.16159, "Mass": 114.5, "LoadShare": 0},
+          {"Bone": "wheelR4", "Wrap": "Outside", "Role": "Support", "Radius": 0.3125, "HalfWidth": 0.194686, "Mass": 114.5},
+          {"Bone": "wheelR7", "Wrap": "Outside", "Role": "Support", "Radius": 0.3125, "HalfWidth": 0.194686, "Mass": 114.5},
+          {"Bone": "wheelR8", "Wrap": "Outside", "Role": "Support", "Radius": 0.3125, "HalfWidth": 0.194686, "Mass": 114.5},
+          {"Bone": "wheelR3", "Wrap": "Outside", "Role": "Support", "Radius": 0.3125, "HalfWidth": 0.194686, "Mass": 114.5},
+          {"Bone": "wheelR2", "Wrap": "Outside", "Role": "Support", "Radius": 0.3125, "HalfWidth": 0.194686, "Mass": 114.5},
+          {"Bone": "wheelR1", "Wrap": "Outside", "Role": "Support", "Radius": 0.3125, "HalfWidth": 0.194686, "Mass": 114.5},
+          {"Bone": "wheelR6", "Wrap": "Outside", "Role": "IdlerGuide", "Radius": 0.259062, "HalfWidth": 0.16159, "Mass": 114.5, "LoadShare": 0}
         ],
         "BeltOrder": ["wheelR5", "wheelR4", "wheelR7", "wheelR8", "wheelR3", "wheelR2", "wheelR1", "wheelR6"],
         "RunMassBudgetKg": 916.0

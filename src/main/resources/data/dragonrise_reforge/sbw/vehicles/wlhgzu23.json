@@ -3,6 +3,7 @@
   "MaxHealth":  120,
   "MaxEnergy":  5000000,
   "OBB":  [
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.14,0.2046,1.7961],"Position": [0.08,0.1446,1.7461]},
     {
       "Size":  [
         0.0613425,
@@ -39,66 +40,16 @@
         -2.879481875
       ]
     },
-    {
-      "Size":  [
-        1.21875,
-        1.1543,
-        1.0625
-      ],
-      "Position":  [
-        0,
-        1.5855525,
-        2.089268125
-      ]
-    },
-    {
-      "Size":  [
-        1.21875,
-        0.5918,
-        1.5
-      ],
-      "Position":  [
-        0,
-        1.0230525,
-        2.526768125
-      ]
-    },
-    {
-      "Size":  [
-        0.53125,
-        0.31055,
-        3.28125
-      ],
-      "Position":  [
-        0,
-        0.7418025,
-        0.745518125
-      ]
-    },
-    {
-      "Size":  [
-        1.28125,
-        0.4668,
-        0.46875
-      ],
-      "Position":  [
-        0,
-        0.4605525,
-        -1.129481875
-      ]
-    },
-    {
-      "Size":  [
-        1.28125,
-        0.4668,
-        0.46875
-      ],
-      "Position":  [
-        0,
-        0.4605525,
-        3.245518125
-      ]
-    }
+    {"Size": [1.21875, 1.0625, 0.8616159], "Position": [0, 1.5625, 1.8883841]},
+    {"Size": [0.53125, 0.25, 3.0491159], "Position": [0, 0.75, 0.5133841]},
+    {"Part": "Body", "Position": [0, 1.2670833, 3.153125], "Size": [1.0625, 0.2745833, 0.409375]},
+    {"Part": "Body", "Position": [0, 0.9626085, 3.5953826], "Size": [1.0625, 0.40625, 0.223716], "CustomRotate": [-24.77514, 0, 0]},
+    {"Part": "Body", "Position": [0, 1.56875, 3.034375], "Size": [1.1875, 0.40625, 1.015625], "CustomRotate": [53.1301, 0, 0]},
+    {"Part": "Body", "Position": [0, 0.84375, 3.6734375], "Size": [1.0625, 0.15625, 0.2671875]},
+    {"Part": "WheelLeft", "Position": [1.125, 0.4605525, -1.1294819], "Size": [0.18125, 0.4668, 0.46875]},
+    {"Part": "WheelRight", "Position": [-1.125, 0.4605525, -1.1294819], "Size": [0.18125, 0.4668, 0.46875]},
+    {"Part": "WheelLeft", "Position": [1.125, 0.4605525, 3.2455181], "Size": [0.18125, 0.4668, 0.46875]},
+    {"Part": "WheelRight", "Position": [-1.125, 0.4605525, 3.2455181], "Size": [0.18125, 0.4668, 0.46875]}
   ],
   "Seats":  [
     {
@@ -295,7 +246,7 @@
     "ExplosionRadius": 5
   },
   "VehicleIcon":  "dragonrise_reforge:textures/vehicle_icon/wlhgzu23_icon.png",
-  "ContainerIcon":  "superbwarfare:textures/gui/vehicle/type/civilian.png",
+  "ContainerIcon":  "dragonrise_reforge:textures/gui/vehicle/type/cn_land.png",
   "Type":  "Car",
   "EngineSound":  "superbwarfare:lav_150_engine",
   "HornSound":  "superbwarfare:truck_horn",

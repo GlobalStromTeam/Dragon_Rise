@@ -3,18 +3,8 @@
   "MaxHealth": 300,
   "MaxEnergy": 5000000,
   "OBB": [
-    {
-      "Size": [
-        1.531,
-        0.531,
-        0.813
-      ],
-      "Position": [
-        0.0,
-        1.156,
-        4.125
-      ]
-    },
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.353,0.5962,0.4221],"Position": [0.293,0.5362,-0.3721]},
+    {"Size": [1.531, 0.531, 0.31275], "Position": [0, 1.156, 3.62475]},
     {
       "Size": [
         1.563,
@@ -66,6 +56,8 @@
       ],
       "Part": "MainEngine"
     },
+    {"Part": "Body", "Position": [0, 1.1346507, 4.2344669], "Size": [1.125, 0.2124566, 0.5502685], "CustomRotate": [-38.65981, 0, 0]},
+    {"Part": "Body", "Position": [0, 1.5621499, 4.1401873], "Size": [1.3125, 0.1705383, 0.6344403], "CustomRotate": [13.3925, 0, 0]},
     {
       "Size": [
         1.344,

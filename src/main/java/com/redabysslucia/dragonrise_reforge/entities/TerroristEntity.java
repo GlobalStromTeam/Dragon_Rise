@@ -1,147 +1,155 @@
 package com.redabysslucia.dragonrise_reforge.entities;
 
-import com.atsuishio.superbwarfare.Mod;
-import com.atsuishio.superbwarfare.entity.projectile.ProjectileEntity;
-import com.atsuishio.superbwarfare.init.ModEntities;
-import com.redabysslucia.dragonrise_reforge.init.ModSounds;
-import net.minecraft.core.BlockPos;
+import com.atsuishio.superbwarfare.data.mob_guns.MobGunState;
+import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
+import com.redabysslucia.dragonrise_reforge.events.DefenderAdvancement;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.*;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.monster.RangedAttackMob;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.util.GeckoLibUtil;
 
-import javax.annotation.ParametersAreNonnullByDefault;
+public class TerroristEntity extends Monster implements ArmedNpc {
+    public enum DeathEffect { NONE, HIDDEN, FALL, SINGLE, CRITICAL, HEADSHOT, SHATTER }
+    private static final EntityDataAccessor<CompoundTag> DEATH_DATA =
+            SynchedEntityData.defineId(TerroristEntity.class, EntityDataSerializers.COMPOUND_TAG);
+    private final CombatantState combat;
 
-public class TerroristEntity extends Monster implements RangedAttackMob, GeoEntity {
+    public enum Role {
+        RIFLEMAN("terrorist", "rifleman"),
+        SNIPER("terrorist_sniper", "sniper"),
+        ANTI_TANK("terrorist_anti_tank", "anti_tank"),
+        ANTI_AIR("terrorist_anti_air", "anti_air"),
+        DRIVER("terrorist_driver", "driver");
 
-    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+        public final String id;
+        public final ResourceLocation skin;
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return this.cache;
+        Role(String id, String skin) {
+            this.id = id;
+            this.skin = new ResourceLocation(Dragonrise_reforge.MODID, "textures/entity/terrorist/" + skin + ".png");
+        }
+
+        boolean launcher() {
+            return this == ANTI_TANK || this == ANTI_AIR;
+        }
     }
 
-    @Override
-    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-    }
-
-    public static final EntityDataAccessor<Boolean> RUNNER = SynchedEntityData.defineId(TerroristEntity.class, EntityDataSerializers.BOOLEAN);
-    private int burstShotsRemaining = 0;
-    private int burstTickCounter = 0;
-    private int nextBurstTick = 0;
-    private int shootAnimationTick = 0;
-
-    public TerroristEntity(EntityType<TerroristEntity> type, Level world) {
-        super(type, world);
-        xpReward = 40;
-        setNoAi(false);
-    }
+    public final Role role;
 
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
-        this.entityData.define(RUNNER, false);
+        entityData.define(DEATH_DATA, new CompoundTag());
     }
 
-    @Nullable
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor pLevel, DifficultyInstance pDifficulty, MobSpawnType pReason, @Nullable SpawnGroupData pSpawnData, @Nullable CompoundTag pDataTag) {
-        this.entityData.set(RUNNER, Math.random() < 0.3);
+    public CombatantState combat() { return combat; }
 
-        if (entityData.get(RUNNER)) {
-            var attribute = this.getAttribute(Attributes.MOVEMENT_SPEED);
-            if (attribute != null) {
-                attribute.addPermanentModifier(new AttributeModifier(Mod.ATTRIBUTE_MODIFIER, 0.4, AttributeModifier.Operation.MULTIPLY_BASE));
-            }
-        } else {
-            var attribute = this.getAttribute(Attributes.ATTACK_DAMAGE);
-            if (attribute != null) {
-                attribute.addPermanentModifier(new AttributeModifier(Mod.ATTRIBUTE_MODIFIER, 3, AttributeModifier.Operation.ADDITION));
-            }
+    @Override
+    public boolean hurt(@NotNull DamageSource source, float amount) {
+        return combat.hurt(source, amount, super::hurt);
+    }
+
+    @Override
+    public void die(@NotNull DamageSource source) {
+        boolean firstDeath = !level().isClientSide && !dead;
+        boolean enclosed = firstDeath && hiddenInVehicle();
+        super.die(source);
+        if (!firstDeath || !dead || hasDeathEffect()) return;
+        if (source.getEntity() instanceof ServerPlayer player) DefenderAdvancement.check(player);
+        combat.died(source, enclosed);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(@NotNull EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (key == DEATH_DATA) combat.synced();
+    }
+
+    @Override
+    public void handleEntityEvent(byte event) {
+        if (event == 60 && hasDeathEffect()) return;
+        super.handleEntityEvent(event);
+    }
+
+    public TerroristEntity(EntityType<TerroristEntity> type, Level level, Role role) {
+        super(type, level);
+        this.role = role;
+        combat = new CombatantState(this, role.skin, DEATH_DATA);
+        if (!level.isClientSide) {
+            targetSelector.addGoal(0, combat.senses);
+            if (role == Role.DRIVER) goalSelector.addGoal(-1, new BoardPatrolCarGoal(this));
+            goalSelector.addGoal(0, role.launcher() ? new LauncherAttackGoal(this) : new InfantryCombatGoal(this));
         }
-
-        this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.BOW));
-
-        return super.finalizeSpawn(pLevel, pDifficulty, pReason, pSpawnData, pDataTag);
+        xpReward = 40;
     }
 
     @Override
-    public void addAdditionalSaveData(@NotNull CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
-        compound.putBoolean("Runner", this.entityData.get(RUNNER));
+    public boolean canAttack(@NotNull LivingEntity target) {
+        if (target instanceof TerroristEntity || !super.canAttack(target)) return false;
+        return !role.launcher() || (target instanceof PeacekeeperEntity && !target.isPassenger())
+                || LauncherAttackGoal.targetFor(this, target) != null;
     }
 
     @Override
-    public void readAdditionalSaveData(@NotNull CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
-        this.entityData.set(RUNNER, compound.getBoolean("Runner"));
-    }
+    public void onAddedToWorld() {
+        super.onAddedToWorld();
+        // SBW has already restored saved loadouts (including empty magazines) on EntityJoinLevelEvent.
+        if (level().isClientSide || MobGunState.INSTANCE.selectionKey(this) != null) return;
 
-    @Override
-    @ParametersAreNonnullByDefault
-    protected float getStandingEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
-        return 1.75F;
-    }
-
-    @Override
-    public @NotNull Packet<ClientGamePacketListener> getAddEntityPacket() {
-        return NetworkHooks.getEntitySpawningPacket(this);
+        // Migrate old bow placeholders and equip the role even when random guns for ordinary mobs are off.
+        if (getMainHandItem().is(Items.BOW)) setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        combat.equip();
     }
 
     @Override
     protected void registerGoals() {
-        super.registerGoals();
-        this.goalSelector.addGoal(1, new RangedBowAttackGoal<TerroristEntity>(this, 1.0, 30, 35.0F) {
-            @Override
-            public boolean canUse() {
-                return super.canUse() && !TerroristEntity.this.entityData.get(RUNNER) && TerroristEntity.this.nextBurstTick == 0;
-            }
-        });
-        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.4, false) {
-            @Override
-            public boolean canUse() {
-                return super.canUse() && TerroristEntity.this.entityData.get(RUNNER);
-            }
-            
-            @Override
-            protected double getAttackReachSqr(@NotNull LivingEntity entity) {
-                return this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth();
-            }
-        });
-        this.targetSelector.addGoal(2, new HurtByTargetGoal(this).setAlertOthers());
-        this.goalSelector.addGoal(3, new RandomLookAroundGoal(this));
-        this.goalSelector.addGoal(4, new FloatGoal(this));
-        this.goalSelector.addGoal(5, new RandomStrollGoal(this, 0.8));
-        this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, Player.class, false, false));
+        goalSelector.addGoal(0, new ArmoredCarGoal(this));
+        goalSelector.addGoal(0, new TankGunnerGoal(this));
+        goalSelector.addGoal(0, new FloatGoal(this));
+        // Keep vehicle and combat orders ahead of the generic goal installed when SBW equips a gun.
+        goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.15, false));
+        goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.8));
+        goalSelector.addGoal(6, new RandomLookAroundGoal(this));
+    }
+
+    @Override
+    public void removeVehicle() {
+        combat.releaseSeat();
+        super.removeVehicle();
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return Monster.createMonsterAttributes()
+                .add(Attributes.MOVEMENT_SPEED, 0.28)
+                .add(Attributes.MAX_HEALTH, 20)
+                .add(Attributes.ARMOR, 12)
+                .add(Attributes.ATTACK_DAMAGE, 8)
+                .add(Attributes.FOLLOW_RANGE, CombatSenses.SIGHT)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.1);
     }
 
     @Override
@@ -149,117 +157,25 @@ public class TerroristEntity extends Monster implements RangedAttackMob, GeoEnti
         return MobType.ILLAGER;
     }
 
+    @Override
     protected void dropCustomDeathLoot(@NotNull DamageSource source, int looting, boolean recentlyHitIn) {
         super.dropCustomDeathLoot(source, looting, recentlyHitIn);
-
-        double random = Math.random();
-        if (random < 0.01) {
-            this.spawnAtLocation(new ItemStack(Items.ENCHANTED_GOLDEN_APPLE));
-        } else if (random < 0.2) {
-            this.spawnAtLocation(new ItemStack(Items.GOLDEN_APPLE));
-        } else {
-            this.spawnAtLocation(new ItemStack(Items.APPLE));
-        }
+        double roll = random.nextDouble();
+        spawnAtLocation(roll < 0.01 ? Items.ENCHANTED_GOLDEN_APPLE : roll < 0.2 ? Items.GOLDEN_APPLE : Items.APPLE);
     }
 
     @Override
-    public SoundEvent getAmbientSound() {
-        return ModSounds.TERRORIST_IDLE.get();
+    protected @NotNull SoundEvent getHurtSound(@NotNull DamageSource source) {
+        return SoundEvents.PILLAGER_HURT;
     }
 
     @Override
-    @ParametersAreNonnullByDefault
-    public void playStepSound(BlockPos pos, BlockState blockIn) {
-        this.playSound(ModSounds.TERRORIST_STEP.get(), 0.25f, 1);
+    protected @NotNull SoundEvent getDeathSound() {
+        return SoundEvents.PILLAGER_DEATH;
     }
 
     @Override
-    public @NotNull SoundEvent getHurtSound(@NotNull DamageSource ds) {
-        return ModSounds.TERRORIST_HURT.get();
-    }
-
-    @Override
-    public @NotNull SoundEvent getDeathSound() {
-        return ModSounds.TERRORIST_DEATH.get();
-    }
-
-    @Override
-    public void baseTick() {
-        super.baseTick();
-        this.refreshDimensions();
-    }
-
-    @Override
-    public void aiStep() {
-        super.aiStep();
-        this.updateSwingTime();
-        if (this.shootAnimationTick > 0) {
-            this.shootAnimationTick--;
-        }
-        if (this.burstShotsRemaining > 0) {
-            this.burstTickCounter--;
-            if (this.burstTickCounter <= 0) {
-                LivingEntity target = this.getTarget();
-                if (target != null) {
-                    this.fireProjectile(target);
-                }
-                this.burstShotsRemaining--;
-                if (this.burstShotsRemaining > 0) {
-                    this.burstTickCounter = 2;
-                }
-            }
-        }
-        if (this.nextBurstTick > 0) {
-            this.nextBurstTick--;
-        }
-    }
-    
-    @Override
-    public void performRangedAttack(LivingEntity target, float distanceFactor) {
-        this.fireProjectile(target);
-        this.burstShotsRemaining = 3;
-        this.burstTickCounter = 2;
-        this.shootAnimationTick = 30;
-        this.nextBurstTick = 20 + this.random.nextInt(20);
-    }
-    
-    private void fireProjectile(LivingEntity target) {
-        ProjectileEntity projectile = new ProjectileEntity(ModEntities.PROJECTILE.get(), this.level());
-        projectile.setOwner(this);
-        projectile.setRGB(new float[]{ProjectileEntity.DEFAULT_R, ProjectileEntity.DEFAULT_G, ProjectileEntity.DEFAULT_B});
-        projectile.setDamage(4.0f);
-        projectile.setCustomGravity(0.0f);
-        projectile.velocity(15.0F);
-        projectile.setPos(this.getEyePosition());
-        
-        double dx = target.getX() - this.getX();
-        double dy = target.getEyeY() - this.getEyeY();
-        double dz = target.getZ() - this.getZ();
-        projectile.shoot(dx, dy, dz, 15.0F, 2F);
-        this.playSound(ModSounds.TERRORIST_SHOOT.get(), 5.0F, 1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
-        this.level().addFreshEntity(projectile);
-    }
-
-    public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes()
-                .add(Attributes.MOVEMENT_SPEED, 0.28)
-                .add(Attributes.MAX_HEALTH, 20)
-                .add(Attributes.ARMOR, 12)
-                .add(Attributes.ATTACK_DAMAGE, 8)
-                .add(Attributes.FOLLOW_RANGE, 64)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 0.1);
-    }
-@Override
-    public void die(@NotNull DamageSource source) {
-        super.die(source);
-    }
-
-    @Override
-    protected void tickDeath() {
-        ++this.deathTime;
-        if (this.deathTime == 140) {
-            this.remove(TerroristEntity.RemovalReason.KILLED);
-            this.dropExperience();
-        }
+    public @NotNull Packet<ClientGamePacketListener> getAddEntityPacket() {
+        return NetworkHooks.getEntitySpawningPacket(this);
     }
 }

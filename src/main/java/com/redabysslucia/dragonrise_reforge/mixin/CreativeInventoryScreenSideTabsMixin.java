@@ -42,20 +42,22 @@ public abstract class CreativeInventoryScreenSideTabsMixin {
     @Inject(method = "renderBg(Lnet/minecraft/client/gui/GuiGraphics;FII)V", at = @At("HEAD"))
     private void dragonrise$renderSideTabsBehind(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY, CallbackInfo ci) {
         CreativeModeInventoryScreen self = (CreativeModeInventoryScreen) (Object) this;
-        if (!VehicleCountryTabs.isActive(selectedTab)) {
+        var tabs = VehicleCountryTabs.forTab(selectedTab);
+        if (tabs == null) {
             return;
         }
-        VehicleCountryTabs.renderBehind(self, guiGraphics);
+        tabs.renderBehind(self, guiGraphics);
     }
 
     /** 选中的那枚 + tooltip：画在整个界面之后，压在面板上方。 */
     @Inject(method = "render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V", at = @At("TAIL"))
     private void dragonrise$renderActiveTabOnTop(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
         CreativeModeInventoryScreen self = (CreativeModeInventoryScreen) (Object) this;
-        if (!VehicleCountryTabs.isActive(selectedTab)) {
+        var tabs = VehicleCountryTabs.forTab(selectedTab);
+        if (tabs == null) {
             return;
         }
-        VehicleCountryTabs.renderSelectedOnTop(self, guiGraphics, mouseX, mouseY);
+        tabs.renderSelectedOnTop(self, guiGraphics, mouseX, mouseY);
     }
 
     @Inject(method = "mouseClicked(DDI)Z", at = @At("HEAD"), cancellable = true)
@@ -64,14 +66,15 @@ public abstract class CreativeInventoryScreenSideTabsMixin {
             return;
         }
         CreativeModeInventoryScreen self = (CreativeModeInventoryScreen) (Object) this;
-        if (!VehicleCountryTabs.isActive(selectedTab)) {
+        var tabs = VehicleCountryTabs.forTab(selectedTab);
+        if (tabs == null) {
             return;
         }
-        String code = VehicleCountryTabs.hitTest(self, mouseX, mouseY);
+        String code = tabs.hitTest(self, mouseX, mouseY);
         if (code == null) {
             return;
         }
-        VehicleCountryTabs.setCurrent(code);
+        tabs.setCurrent(code);
         // 清掉搜索框，否则会出现「搜索词还在、列表却是整页」的错位
         this.searchBox.setValue("");
         this.dragonrise$refillItems();
@@ -81,19 +84,19 @@ public abstract class CreativeInventoryScreenSideTabsMixin {
     @Inject(method = "refreshSearchResults()V", at = @At("TAIL"))
     private void dragonrise$filterAfterSearch(CallbackInfo ci) {
         CreativeModeInventoryScreen self = (CreativeModeInventoryScreen) (Object) this;
-        VehicleCountryTabs.applyFilter(self.getMenu(), VehicleCountryTabs.isActive(selectedTab));
+        VehicleCountryTabs.applyFilter(self.getMenu(), selectedTab);
     }
 
     @Inject(method = "selectTab(Lnet/minecraft/world/item/CreativeModeTab;)V", at = @At("TAIL"))
     private void dragonrise$filterAfterSelectTab(CreativeModeTab tab, CallbackInfo ci) {
         CreativeModeInventoryScreen self = (CreativeModeInventoryScreen) (Object) this;
-        VehicleCountryTabs.applyFilter(self.getMenu(), VehicleCountryTabs.isActive(selectedTab));
+        VehicleCountryTabs.applyFilter(self.getMenu(), selectedTab);
     }
 
     @Inject(method = "refreshCurrentTabContents(Ljava/util/Collection;)V", at = @At("TAIL"))
     private void dragonrise$filterAfterRefreshTab(Collection<ItemStack> stacks, CallbackInfo ci) {
         CreativeModeInventoryScreen self = (CreativeModeInventoryScreen) (Object) this;
-        VehicleCountryTabs.applyFilter(self.getMenu(), VehicleCountryTabs.isActive(selectedTab));
+        VehicleCountryTabs.applyFilter(self.getMenu(), selectedTab);
     }
 
     /** 用当前标签页的完整条目重填一遍，再按国家裁。 */
@@ -102,7 +105,7 @@ public abstract class CreativeInventoryScreenSideTabsMixin {
         CreativeModeInventoryScreen.ItemPickerMenu menu = self.getMenu();
         menu.items.clear();
         menu.items.addAll(selectedTab.getDisplayItems());
-        VehicleCountryTabs.applyFilter(menu, true);
+        VehicleCountryTabs.applyFilter(menu, selectedTab);
         this.scrollOffs = 0.0F;
         menu.scrollTo(0.0F);
     }

@@ -3,52 +3,8 @@
   "MaxHealth": 270,
   "MaxEnergy": 5000000,
   "OBB": [
-    {
-      "Size": [
-        1.223,
-        0.668,
-        2.825
-      ],
-      "Position": [
-        0.02,
-        1.325,
-        -0.575
-      ]
-    },
-    {
-      "Size": [
-        1.223,
-        0.248,
-        0.84
-      ],
-      "Position": [
-        0.02,
-        1.615,
-        2.576
-      ],
-      "CustomRotate": [
-        22.5,
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "Size": [
-        1.223,
-        0.248,
-        0.84
-      ],
-      "Position": [
-        0.02,
-        0.975,
-        2.656
-      ],
-      "CustomRotate": [
-        -35.0,
-        0.0,
-        0.0
-      ]
-    },
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,2.461],"Position": [0.0095,0.0167,2.411]},
+    {"Size": [1.223, 0.684, 2.575], "Position": [0.02, 1.309, -0.825]},
     {
       "Size": [
         0.626,
@@ -62,6 +18,9 @@
       ],
       "Part": "MainEngine"
     },
+    {"Part": "Body", "Position": [0, 1.2299107, 2.153125], "Size": [0.9375, 0.6049107, 0.409375]},
+    {"Part": "Body", "Position": [0, 1.124832, 2.8567204], "Size": [0.9375, 0.2290757, 0.5328433], "CustomRotate": [-36.25384, 0, 0]},
+    {"Part": "Body", "Position": [0, 1.6417231, 2.5199633], "Size": [1.1875, 0.1961555, 0.8876503], "CustomRotate": [19.65382, 0, 0]},
     {
       "Size": [
         0.184,
@@ -166,54 +125,13 @@
       ],
       "Part": "WheelRight"
     },
-    {
-      "Size": [
-        0.387,
-        0.279,
-        1.512
-      ],
-      "Position": [
-        0.063,
-        0.696,
-        -0.36
-      ],
-      "Part": "Turret",
-      "Transform": "Turret:main",
-      "Rotation": "Turret:main",
-      "Turret": "main"
-    },
-    {
-      "Size": [
-        0.387,
-        0.18,
-        0.792
-      ],
-      "Position": [
-        0.063,
-        0.237,
-        -0.28
-      ],
-      "Part": "Turret",
-      "Transform": "Turret:main",
-      "Rotation": "Turret:main",
-      "Turret": "main"
-    },
-    {
-      "Size": [
-        0.967,
-        0.12,
-        0.952
-      ],
-      "Position": [
-        0.003,
-        0.177,
-        -0.04
-      ],
-      "Part": "Turret",
-      "Transform": "Turret:main",
-      "Rotation": "Turret:main",
-      "Turret": "main"
-    }
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [0, 0.09375, -0.003125], "Size": [0.4124062, 0.1625, 0.996875]},
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [0, 0.09375, -0.003125], "Size": [0.99375, 0.1625, 0.4124062]},
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [0, 0.09375, -0.003125], "Size": [0.4124062, 0.1625, 0.99375], "CustomRotate": [0, -45, 0]},
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [0, 0.09375, -0.003125], "Size": [0.4124062, 0.1625, 0.99375], "CustomRotate": [0, 45, 0]},
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [0, 0.38125, -0.2625], "Size": [0.3875, 0.13125, 0.75625]},
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [0, 0.5241358, -0.4024538], "Size": [0.36875, 0.146875, 0.5363815], "CustomRotate": [-10.06599, 0, 0]},
+    {"Part": "Turret", "Turret": "main", "Transform": "Turret:main", "Rotation": "Turret:main", "Position": [0, 0.4633175, 0.1635218], "Size": [0.35, 0.11875, 0.2801367], "CustomRotate": [51.34019, 0, 0]}
   ],
   "Seats": [
     {
@@ -245,7 +163,9 @@
       ]
     },
     {
-      "HidePassenger": true,
+      "HidePassenger": false,
+      "IsEnclosed": false,
+      "Pose": "MachineGunStand",
       "CameraPos": {
         "ZoomPosition": "dummy_dr_seat1_aim",
         "Direction": "Barrel:station"
@@ -254,7 +174,8 @@
       "Weapons": [
         "PassengerMachineGun"
       ],
-      "CanRotateHead": false,
+      "CanRotateHead": true,
+      "CanRotateBody": true,
       "MinPitch": -6,
       "MaxPitch": 85,
       "MaxYaw": 120,

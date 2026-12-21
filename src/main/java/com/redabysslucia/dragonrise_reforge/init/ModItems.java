@@ -3,8 +3,12 @@ package com.redabysslucia.dragonrise_reforge.init;
 import com.redabysslucia.dragonrise_reforge.item.*;
 import com.redabysslucia.dragonrise_reforge.item.armor.*;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.common.ForgeSpawnEggItem;
+import com.redabysslucia.dragonrise_reforge.entities.PeacekeeperEntity;
+import java.util.EnumMap;
+import java.util.Map;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -21,11 +25,18 @@ public class ModItems {
     }
 
     public static final RegistryObject<Item> TAB_ICON = REGISTRY.register("tab_icon", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> PTSD_ICON = REGISTRY.register("ptsd_icon", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> SF_TAB_ICON = REGISTRY.register("sf_tab_icon", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> SOC_TAB_ICON = REGISTRY.register("soc_tab_icon", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> WW2_TAB_ICON = REGISTRY.register("ww2_tab_icon", () -> new Item(new Item.Properties()));
 
     public static final RegistryObject<Item> MISC_ICON = REGISTRY.register("misc_icon", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ACE_DRIVER_TROPHY = REGISTRY.register("ace_driver_trophy",
+            () -> new BlockItem(ModBlocks.ACE_DRIVER_TROPHY.get(), new Item.Properties()));
+    public static final RegistryObject<Item> DEFENDER_TROPHY = REGISTRY.register("defender_trophy",
+            () -> new BlockItem(ModBlocks.DEFENDER_TROPHY.get(), new Item.Properties()));
+    public static final RegistryObject<Item> UN_HELMET_WREATH = REGISTRY.register("un_helmet_wreath",
+            () -> new BlockItem(ModBlocks.UN_HELMET_WREATH.get(), new Item.Properties()));
 
     public static final RegistryObject<Item> MK19_DEPLOYER = REGISTRY.register("mk19", MK19Deployer::new);
     public static final RegistryObject<Item> HJ8_DEPLOYER = REGISTRY.register("hj8", HJ8Deployer::new);
@@ -81,6 +92,23 @@ public class ModItems {
 
     public static final RegistryObject<Item> TERRORIST_SPAWN_EGG = REGISTRY.register("terrorist_spawn_egg",
         () -> new ForgeSpawnEggItem(() -> ModEntities.TERRORIST.get(), -11584987, -14014413, new Item.Properties()));
+    public static final RegistryObject<Item> TERRORIST_SNIPER_SPAWN_EGG = REGISTRY.register("terrorist_sniper_spawn_egg",
+        () -> new ForgeSpawnEggItem(ModEntities.TERRORIST_SNIPER, 0x505746, 0xb89767, new Item.Properties()));
+    public static final RegistryObject<Item> TERRORIST_ANTI_TANK_SPAWN_EGG = REGISTRY.register("terrorist_anti_tank_spawn_egg",
+        () -> new ForgeSpawnEggItem(ModEntities.TERRORIST_ANTI_TANK, 0x836340, 0xb74b33, new Item.Properties()));
+    public static final RegistryObject<Item> TERRORIST_ANTI_AIR_SPAWN_EGG = REGISTRY.register("terrorist_anti_air_spawn_egg",
+        () -> new ForgeSpawnEggItem(ModEntities.TERRORIST_ANTI_AIR, 0x3c4850, 0x82bbb8, new Item.Properties()));
+    public static final RegistryObject<Item> TERRORIST_DRIVER_SPAWN_EGG = REGISTRY.register("terrorist_driver_spawn_egg",
+        () -> new ForgeSpawnEggItem(ModEntities.TERRORIST_DRIVER, 0x292b30, 0xe9a94e, new Item.Properties()));
+    public static final Map<PeacekeeperEntity.Uniform, RegistryObject<Item>> PEACEKEEPER_EGGS =
+            new EnumMap<>(PeacekeeperEntity.Uniform.class);
+    static {
+        for (var uniform : PeacekeeperEntity.Uniform.values()) {
+            PEACEKEEPER_EGGS.put(uniform, REGISTRY.register(uniform.id + "_spawn_egg", () ->
+                    new ForgeSpawnEggItem(ModEntities.PEACEKEEPERS.get(uniform), uniform.color,
+                            uniform.helmet ? 0x48ADE5 : 0xE2D7B1, new Item.Properties())));
+        }
+    }
     public static final RegistryObject<Item> UN_HELMET = REGISTRY.register("un_helmet", UNHelmet::new);
 
     public static final RegistryObject<Item> SPRAY_CAN = REGISTRY.register("spray_can", () -> new Item(new Item.Properties()));

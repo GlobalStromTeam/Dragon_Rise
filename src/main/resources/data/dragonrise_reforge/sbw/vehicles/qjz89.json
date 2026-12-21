@@ -96,7 +96,9 @@
   "VehicleIcon":  "dragonrise_reforge:textures/vehicle_icon/qjz89_icon.png",
   "ContainerIcon":  "superbwarfare:textures/gui/vehicle/type/defense.png",
   "Type":  "Defense",
-  "OBB": [],
+  "OBB": [
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.0927,0.6286],"Position": [0.0003,0.0327,0.5786]}
+  ],
   "Turrets": [
     {
       "Id": "main",

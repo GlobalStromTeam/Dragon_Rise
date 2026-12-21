@@ -123,7 +123,9 @@
   "ContainerIcon":  "superbwarfare:textures/gui/vehicle/type/defense.png",
   "Type":  "Defense",
   "HudType":  "@Artillery",
-  "OBB": [],
+  "OBB": [
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.2071,2.2945],"Position": [-0.0022,0.1471,2.2445]}
+  ],
   "Turrets": [
     {
       "Id": "main",

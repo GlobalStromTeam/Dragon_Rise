@@ -660,7 +660,7 @@ public class VehicleDataCompletenessChecker implements DataProvider {
 
         g.append("\n## ContainerIcon 载具类型图标选择\n\n");
         g.append("根据载具的国家/阵营与类别，从以下图标中选择 `ContainerIcon`（值为完整资源路径 `dragonrise_reforge:textures/gui/vehicle/type/<文件名>`）：\n\n");
-        g.append("**国家/阵营前缀**：`cn`=中国、`us`=美国、`ru`=俄罗斯、`uk`=英国、`jp`=日本、`fr`=法国、`gm`=德国、`se`=瑞典、`ussr`=苏联、`dr`=**二战德国**、`blue`=蓝方阵营、`red`=红方阵营\n");
+        g.append("**国家/阵营前缀**：`cn`=中国、`us`=美国、`ru`=俄罗斯、`uk`=英国、`jp`=日本、`fr`=法国、`gm`=德国、`se`=瑞典、`ussr`=苏联、`dr`=**二战德国**、`il`=以色列、`br`=巴西、`nl`=荷兰、`kr`=韩国、`kp`=朝鲜、`ukr`=乌克兰、`blue`=蓝方阵营、`red`=红方阵营\n");
         g.append("**类别后缀**：`land`=陆地载具、`aircraft`=飞行器、`water`=水上载具\n\n");
         g.append("**本模组可用图标**：\n");
         if (availableTypeIcons.isEmpty()) {

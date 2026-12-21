@@ -18,10 +18,11 @@ public final class PowertrainTest {
         manualInputBits();
         fallbackShiftHysteresis();
         clutchAndDirection();
+        steerSpeedRamp();
         engineResponseAndGearLimits();
         DrivingDisplayTest.run();
         unloadedNeutralAndReverseNeverDamage();
-        stallRequiresLoadAndCannotRepeatAcrossSpeedThreshold();
+        stallImmediateAndRecovery();
         heatAndOverspeedAreExclusiveAndModeSpecific();
         networkRoundTrip();
         PowertrainProfilesTest.run();
@@ -88,6 +89,33 @@ public final class PowertrainTest {
         assert downshift(1, 0) && !downshift(0, 1);
         assert downshift(-4, -3) && !downshift(-3, -4);
         assert climbDownShift(0.10) == 0 && climbDownShift(0.25) == 1 && climbDownShift(0.40) == 2;
+    }
+
+    private static void steerSpeedRamp() {
+        // 履带默认 1000~3000 转，floor 0.25；到达区间 20%（1400 转）即满倍率
+        assert close(0.25f, Steering.steerSpeedFactor(PowertrainSpec.TRACK, 1000f));
+        assert close(0.625f, Steering.steerSpeedFactor(PowertrainSpec.TRACK, 1200f));
+        assert close(1f, Steering.steerSpeedFactor(PowertrainSpec.TRACK, 1400f));
+        assert close(1f, Steering.steerSpeedFactor(PowertrainSpec.TRACK, 2000f));
+        assert close(1f, Steering.steerSpeedFactor(PowertrainSpec.TRACK, 3000f));
+        // 低于怠速 / 高于红线夹紧
+        assert close(0.25f, Steering.steerSpeedFactor(PowertrainSpec.TRACK, 500f));
+        assert close(1f, Steering.steerSpeedFactor(PowertrainSpec.TRACK, 4000f));
+        // 轮式默认 800~7000 转，floor 0.30；到达区间 20%（2040 转）即满倍率
+        assert close(0.30f, Steering.steerSpeedFactor(PowertrainSpec.WHEEL, 800f));
+        assert close(0.65f, Steering.steerSpeedFactor(PowertrainSpec.WHEEL, 1420f));
+        assert close(1f, Steering.steerSpeedFactor(PowertrainSpec.WHEEL, 2040f));
+        assert close(1f, Steering.steerSpeedFactor(PowertrainSpec.WHEEL, 7000f));
+        // steer_speed_floor = 1：关闭转速→转向速度联动
+        var off = new PowertrainSpec(1000f, 3000f, 6, 1, 0.7f, 1.2f, 600f, 1500f, 225f, 0.35f, 1f, "test:engine");
+        assert close(1f, Steering.steerSpeedFactor(off, 1000f));
+        // 转向掉转幅度已下调（履带 0.15 / 轮式 0.12）
+        assert close(0.15f, PowertrainSpec.TRACK.steerDroop());
+        assert close(0.12f, PowertrainSpec.WHEEL.steerDroop());
+    }
+
+    private static boolean close(float a, float b) {
+        return Math.abs(a - b) < 1.0e-4f;
     }
 
     private static void engineResponseAndGearLimits() {
@@ -161,21 +189,36 @@ public final class PowertrainTest {
         }
     }
 
-    private static void stallRequiresLoadAndCannotRepeatAcrossSpeedThreshold() {
+    private static void stallImmediateAndRecovery() {
         var engine = new Engine();
-        for (int i = 0; i < 5; i++) assert 0f == engine.tick(HARDCORE, 5, true, true, false, false);
+        // 带载跌破熄火线：当 tick 立即熄火，并在进阶模式结算一次熄火磨损
         assert .5f == engine.tick(HARDCORE, 5, true, true, false, false);
         assert engine.stalled();
+        // 同挡位继续带载（即使转速回到线上）不会自动点火
+        assert 0f == engine.tick(HARDCORE, 5, true, false, false, false);
+        assert engine.stalled();
+        // 松油 9 tick 仍熄火，第 10 tick 恢复
         for (int i = 0; i < 9; i++) {
             assert 0f == engine.tick(HARDCORE, 5, false, i % 2 == 0, false, false);
             assert engine.stalled();
         }
-        engine.tick(HARDCORE, 5, false, false, false, false);
+        assert 0f == engine.tick(HARDCORE, 5, false, false, false, false);
         assert !engine.stalled();
-        for (int i = 0; i < 6; i++) assert 0f == engine.tick(HARDCORE, 5, true, true, false, false);
+        // 高级模式同样立即熄火（不磨损）；带载降到合适挡位立即恢复
+        assert 0f == engine.tick(MANUAL, 5, true, true, false, false);
         assert engine.stalled();
-        engine.tick(HARDCORE, NEUTRAL, false, false, false, false);
+        assert 0f == engine.tick(MANUAL, 4, true, false, false, false);
         assert !engine.stalled();
+        // 回空挡立即恢复（新实例避开熄火磨损保护期）
+        var neutral = new Engine();
+        neutral.tick(MANUAL, 5, true, true, false, false);
+        assert neutral.stalled();
+        neutral.tick(MANUAL, NEUTRAL, false, false, false, false);
+        assert !neutral.stalled();
+        // 未带载时转速再低也不会熄火
+        var coasting = new Engine();
+        for (int i = 0; i < 30; i++) assert 0f == coasting.tick(MANUAL, 5, false, true, false, false);
+        assert !coasting.stalled();
     }
 
     private static void heatAndOverspeedAreExclusiveAndModeSpecific() {

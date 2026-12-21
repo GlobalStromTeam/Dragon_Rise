@@ -27,6 +27,7 @@ public final class DrivingServer {
         final int driver;
         final Transmission transmission = new Transmission();
         final Engine engine = new Engine();
+        final DriverMileage mileage = new DriverMileage();
         Mode preference = Mode.AUTO;
 
         Session(int driver) {
@@ -82,6 +83,7 @@ public final class DrivingServer {
         Session s = session(vehicle, player);
         s.select(vehicle, 0);
         s.engine.tickVehicle(vehicle, s.transmission.mode(), s.transmission.slot());
+        s.mileage.tick(player, s.transmission.mode(), vehicle.position(), vehicle.level().getGameTime());
         publish(vehicle, s);
     }
 

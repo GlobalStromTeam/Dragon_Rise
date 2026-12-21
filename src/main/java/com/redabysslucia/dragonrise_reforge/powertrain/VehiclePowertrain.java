@@ -119,7 +119,29 @@ public final class VehiclePowertrain {
         return Transmission.index(gearKey(vehicle));
     }
 
+    /**
+     * 简单（自动）模式履带车原地转向时的发动机转速：静止、零油门、打方向时，
+     * 转向负载把发动机顶到当前挡位的最高转速（本挡 shift_rpm）。返回 0 表示不触发。
+     */
+    public static float pivotRpm(VehicleEntity vehicle) {
+        if (!AdvancedDriving.ground(vehicle)) return 0f;
+        if (vehicle.computed().getEngineType() != EngineType.TRACK) return 0f;
+        DrivingState state = DrivingState.get(vehicle);
+        if (state != null && state.mode() != Mode.AUTO) return 0f;
+        if (isStalled(vehicle) || !engineRunning(vehicle)) return 0f;
+        if (braking(vehicle) || Math.abs(throttle(vehicle)) > 0.15f) return 0f;
+        if (Math.abs(signedMps(vehicle) * 3.6) >= 1.5f) return 0f;
+        if (!vehicle.leftInputDown() && !vehicle.rightInputDown()) return 0f;
+        int slot = gearKey(vehicle);
+        // 原地转向由 SBW 挂在 1 挡；刚按下方向键的那一 tick 可能还是 N，直接按 1 挡取上限。
+        int gear = slot < 0 ? 0 : Transmission.index(slot);
+        return Math.min(specFor(vehicle).maxRpm(),
+                VehicleGearTable.at(VehicleGearTable.of(vehicle), gear).shiftRpm());
+    }
+
     public static float instantRpm(VehicleEntity vehicle) {
+        float pivot = pivotRpm(vehicle);
+        if (pivot > 0f) return pivot;
         DrivingState state = DrivingState.get(vehicle);
         int slot = slot(vehicle, state);
         if (state == null || state.mode() == Mode.AUTO) {

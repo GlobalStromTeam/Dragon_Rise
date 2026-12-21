@@ -231,6 +231,7 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.ZTZ99AH.get(), ZTZ99AHRenderer::new);
                 event.registerEntityRenderer(ModEntities.ZTZ99BH.get(), ZTZ99BHRenderer::new);
                 event.registerEntityRenderer(ModEntities.ZTZ59A.get(), ZTZ59ARenderer::new);
+                event.registerEntityRenderer(ModEntities.T55A.get(), ZTZ59ARenderer::new);
                 event.registerEntityRenderer(ModEntities.VT4A1.get(), VT4A1Renderer::new);
                 event.registerEntityRenderer(ModEntities.VT4B.get(), VT4BRenderer::new);
                 event.registerEntityRenderer(ModEntities.ZTQ15.get(), ZTQ15Renderer::new);
@@ -364,11 +365,15 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.F16C.get(), F16CRenderer::new);
                 event.registerEntityRenderer(ModEntities.F35B.get(), F35BRenderer::new);
                 event.registerEntityRenderer(ModEntities.TJGC.get(), TJGCRenderer::new);
-                event.registerEntityRenderer(ModEntities.TERRORIST.get(), TerroristRenderer::new);
+                for (var type : ModEntities.TERRORISTS) event.registerEntityRenderer(type.get(), TerroristRenderer::new);
+                for (var type : ModEntities.PEACEKEEPERS.values()) event.registerEntityRenderer(type.get(), TerroristRenderer::new);
                 event.registerEntityRenderer(ModEntities.NUKERBOMB.get(), NukerBombRenderer::new);
                 event.registerEntityRenderer(ModEntities.MISSILE_SHELL.get(), MissileShellRenderer::new);
                 event.registerEntityRenderer(ModEntities.AH1F.get(), Ah1fRenderer::new);
                 event.registerEntityRenderer(ModEntities.M113.get(), M113Renderer::new);
+                event.registerEntityRenderer(ModEntities.M106.get(),
+                        context -> new AnimatedTrackedVehicleRenderer<>(context, "m106"));
+                event.registerEntityRenderer(ModEntities.M163.get(), M163Renderer::new);
                 event.registerEntityRenderer(ModEntities.LEOPARD2A4.get(), Leopard2a4Renderer::new);
                 event.registerEntityRenderer(ModEntities.FLARAKPZ1.get(), Flarakpz1Renderer::new);
                 event.registerEntityRenderer(ModEntities.M270.get(), M270Renderer::new);

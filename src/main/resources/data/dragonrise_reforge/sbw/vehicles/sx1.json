@@ -3,6 +3,7 @@
   "MaxHealth":  100,
   "MaxEnergy":  5000000,
   "OBB":  [
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.1464,0.8547],"Position": [-0.017,0.0864,0.8047]},
                 {
                     "Size":  [
                                  1.3125,
@@ -27,18 +28,10 @@
                                      -3.8125
                                  ]
                 },
-                {
-                    "Size":  [
-                                 1.3125,
-                                 0.5,
-                                 0.8125
-                             ],
-                    "Position":  [
-                                     0,
-                                     1,
-                                     0.5625
-                                 ]
-                },
+    {"Size": [0.9375, 0.40625, 0.5625], "Position": [0, 0.96875, 0.3125]},
+    {"Part": "Body", "Position": [0, 0.9553571, 0.903125], "Size": [0.6875, 0.3928571, 0.034375]},
+    {"Part": "Body", "Position": [0, 0.8138473, 1.0620509], "Size": [0.6875, 0.1990625, 0.1976424], "CustomRotate": [-18.43495, 0, 0]},
+    {"Part": "Body", "Position": [0, 1.0982827, 1.0153354], "Size": [0.9375, 0.1990625, 0.2379929], "CustomRotate": [23.19859, 0, 0]},
                 {
                     "Size":  [
                                  0.21875,
@@ -268,7 +261,7 @@
     "ExplosionRadius": 5
   },
   "VehicleIcon":  "dragonrise_reforge:textures/vehicle_icon/sx1_icon.png",
-  "ContainerIcon":  "superbwarfare:textures/gui/vehicle/type/civilian.png",
+  "ContainerIcon":  "dragonrise_reforge:textures/gui/vehicle/type/cn_land.png",
   "Type":  "Car",
   "EngineSound":  "superbwarfare:lav_150_engine",
   "HornSound":  "superbwarfare:truck_horn",

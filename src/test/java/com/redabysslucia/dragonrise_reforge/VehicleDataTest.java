@@ -93,7 +93,7 @@ public final class VehicleDataTest {
                     phase = "physics";
                     switch (data.getEngineType()) {
                         case TRACK, WHEEL, WHEELCHAIR -> {
-                            if (checkGround(data)) tracked++;
+                            if (checkGround(data, source)) tracked++;
                             ground++;
                         }
                         case AIRCRAFT, HELICOPTER, AIRSHIP -> {
@@ -144,6 +144,7 @@ public final class VehicleDataTest {
                 && data.automationBindings().size() != data.getAutomation().getControllers().size())
             throw new IllegalStateException("Unresolved automation controller");
         checkReferences(source, skeleton, ids);
+        checkRoofGunners(data, skeleton);
         if (source.has("OBB") && source.getAsJsonArray("OBB").asList().stream()
                 .anyMatch(entry -> entry.getAsJsonObject().has("Bone"))) {
             checkArmorModel(data, source, geometry, skeleton);
@@ -152,8 +153,45 @@ public final class VehicleDataTest {
                         .replace(".geo.json", "_granby.geo.json")));
                 var skinSkeleton = new VehicleSkeleton(skin, null);
                 checkReferences(source, skinSkeleton, ids);
+                checkRoofGunners(data, skinSkeleton);
                 checkArmorModel(data, source, skin, skinSkeleton);
             }
+        }
+    }
+
+    private static void checkRoofGunners(DefaultVehicleData data, VehicleSkeleton skeleton) {
+        for (var seat : data.seats()) {
+            boolean standing = "MachineGunStand".equals(seat.pose);
+            if (!standing && !(seat.getCanRotateBody() && !seat.turrets().isEmpty() && !seat.getHidePassenger()))
+                continue;
+            if (!seat.getCanRotateHead() || !seat.getCanRotateBody())
+                throw new IllegalStateException("Locked gunner orientation " + seat.getPosition());
+            var mount = data.getTurrets().stream().filter(t -> seat.turrets().contains(t.getId()))
+                    .findFirst().orElseThrow();
+            // A roof hatch moves with the supporting turret, independently of the weapon on top.
+            if (!mount.getParent().isBlank()) {
+                var support = data.getTurrets().stream().filter(t -> t.getId().equals(mount.getParent()))
+                        .findFirst().orElseThrow();
+                if (!skeleton.isDescendantOf(seat.getPosition(), List.of(support.getYawBone())))
+                    throw new IllegalStateException("Gunner detached from main turret " + seat.getPosition());
+                skeleton.rotateYaw(support.getYawBone(), 0.6f);
+            }
+            var hatch = skeleton.anchor(seat.getPosition());
+            for (int degrees : new int[]{90, -90, 180}) {
+                skeleton.rotateYaw(mount.getYawBone(), (float) Math.toRadians(degrees));
+                skeleton.rotatePitch(mount.getPitchBone(), 0.4f);
+                if (!hatch.equals(skeleton.anchor(seat.getPosition()), 1e-8))
+                    throw new IllegalStateException("Gunner moved with weapon " + seat.getPosition());
+            }
+            skeleton.pose(0f, java.util.Map.of());
+            if (!standing) continue;
+            if (seat.getHidePassenger() || Boolean.TRUE.equals(seat.isEnclosed()) || seat.getDamageAbsorbRate() >= 1)
+                throw new IllegalStateException("Protected roof gunner " + seat.getPosition());
+            // In Bedrock coordinates +Z is behind the breech. Check the player's normal eye level.
+            var eye = skeleton.bindPivot(seat.getPosition()).add(0, 1.62, 0);
+            var joint = skeleton.bindPivot(mount.getPitchBone());
+            if (eye.z <= joint.z || eye.y <= joint.y || eye.distance(joint) > 1.4)
+                throw new IllegalStateException("Gunner misplaced relative to " + mount.getPitchBone());
         }
     }
 
@@ -192,12 +230,30 @@ public final class VehicleDataTest {
                 var posed = skeleton.posedCubes(bone).get(0);
                 if (Math.abs(posed.getRotation().dot(cubes.get(0).getRotation())) > .9999)
                     throw new IllegalStateException("Stationary turret OBB " + bone);
+                if (parent.equals(turret.getYawBone())) {
+                    // The shell follows the yaw pivot even when the barrel pitches independently.
+                    var yaw = new org.joml.Quaterniond().rotationY(1.0);
+                    var local = new org.joml.Vector3d(center).sub(-pivot.x, pivot.y, -pivot.z);
+                    var expected = yaw.transform(local).add(-pivot.x, pivot.y, -pivot.z);
+                    if (posed.getCenter().distance(expected) > 1e-5
+                            || Math.abs(yaw.mul(cubes.get(0).getRotation()).dot(posed.getRotation())) < 1.0 - 1e-9)
+                        throw new IllegalStateException("Incorrect yaw pivot or tilt for " + bone);
+                }
             }
             // Numeric fallback uses the turret/barrel pivot as origin. Bind cubes are vehicle-local.
             var cube = cubes.get(0);
             if (cube.getCenter().distance(center) > 1e-5 || cube.getHalfExtents().distance(
                     size.get(0).getAsDouble(), size.get(1).getAsDouble(), size.get(2).getAsDouble()) > 1e-5)
                 throw new IllegalStateException("OBB fallback disagrees with bind pose for " + bone);
+            if (box.has("CustomRotate")) {
+                var angles = box.getAsJsonArray("CustomRotate");
+                var rotation = new org.joml.Quaterniond()
+                        .rotateY(Math.toRadians(angles.get(1).getAsDouble()))
+                        .rotateX(Math.toRadians(angles.get(0).getAsDouble()))
+                        .rotateZ(Math.toRadians(angles.get(2).getAsDouble()));
+                if (Math.abs(rotation.dot(cube.getRotation())) < 1.0 - 1e-9)
+                    throw new IllegalStateException("OBB rotation disagrees with bind pose for " + bone);
+            }
         }
         for (var wheel : data.getWheels()) {
             if (model.getBone(wheel.getName()) == null)
@@ -229,7 +285,24 @@ public final class VehicleDataTest {
         }
     }
 
-    private static boolean checkGround(DefaultVehicleData data) throws Exception {
+    private static boolean checkGround(DefaultVehicleData data, JsonObject source) throws Exception {
+        for (var entry : source.getAsJsonArray("OBB")) {
+            var box = entry.getAsJsonObject();
+            if (box.has("Part") && "Turret".equals(box.get("Part").getAsString())
+                    && box.has("Rotation") && "Turret:main".equals(box.get("Rotation").getAsString())
+                    && !box.get("Rotation").equals(box.get("Transform")))
+                throw new IllegalStateException("Main turret armor must rotate about its yaw pivot");
+        }
+        // Spark rejects zero travel when binding the ground vehicle's main turret joint.
+        // A fixed mount (Strv 103) still needs distinct stops, even at zero yaw speed.
+        for (var turret : data.getTurrets()) {
+            if (!"main".equalsIgnoreCase(turret.getId())) continue;
+            var yaw = turret.getTurretYawRange();
+            var pitch = turret.getBarrelPitchRange();
+            if (yaw.x == yaw.y || pitch.x == pitch.y)
+                throw new IllegalStateException("Zero travel in main turret " +
+                        (yaw.x == yaw.y ? "TurretYawRange" : "BarrelPitchRange"));
+        }
         var physics = data.getPhysics();
         var track = physics.getTracked();
         if (data.getEngineType() == EngineType.TRACK && track == null
@@ -241,9 +314,34 @@ public final class VehicleDataTest {
         if (!layout.getValid()) throw new IllegalStateException(layout.getReason());
         if (track == null) return false;
 
+        var terrain = source.getAsJsonObject("Physics").getAsJsonObject("Tracked").getAsJsonObject("Terrain");
+        if (terrain == null || !terrain.has("BulletRamps") || !terrain.has("WindowRadius")
+                || !terrain.has("VerticalAbove") || !terrain.has("VerticalBelow"))
+            throw new IllegalStateException("Missing tracked terrain settings");
+        // SBW uses the top-level stations for suspension and the track stations for belt rendering.
+        var stations = new java.util.HashMap<String, Double>();
+        for (var wheel : data.getWheels()) {
+            if (stations.put(wheel.getName(), wheel.getRadius()) != null)
+                throw new IllegalStateException("Duplicate wheel " + wheel.getName());
+        }
+        for (var side : List.of(track.getLeft(), track.getRight())) {
+            for (var wheel : side.getWheels()) {
+                Double radius = stations.remove(wheel.getBone());
+                if (radius == null || !(radius > 0) || Math.abs(radius - wheel.getRadius()) > 1e-6)
+                    throw new IllegalStateException("Inconsistent wheel radius for " + wheel.getBone());
+            }
+        }
+        if (!stations.isEmpty()) throw new IllegalStateException("Unbound wheels " + stations.keySet());
+
         Path model = RESOURCES.resolve(TrackedVehicleDefinitions.INSTANCE.modelPath(track));
         var result = TrackedVehicleCompiler.INSTANCE.compile(data.getId(), track, Files.readString(model));
         if (result.getSpec() == null) throw new IllegalStateException(result.getFindings().toString());
+        var compiled = result.getSpec().getTerrain();
+        if (!compiled.getRampsEnabled() || !compiled.getSpeedGraded()
+                || compiled.getMaxClimbM() != 2.0 || compiled.getStepM() != 3.0
+                || compiled.getWindowRadiusBlocks() != 14 || compiled.getVerticalAboveBlocks() != 8
+                || compiled.getVerticalBelowBlocks() != 10)
+            throw new IllegalStateException("Unexpected tracked terrain policy " + compiled);
         var renders = result.getSpec().getRenders();
         if (renders.size() != 2 || renders.values().stream().anyMatch(r ->
                 r.getVisibleCount() <= 0 || !(r.getRestPitchM() > 0)))

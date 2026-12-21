@@ -6,8 +6,11 @@ import com.redabysslucia.dragonrise_reforge.powertrain.Transmission;
 public final class DrivingDisplayTest {
     public static void run() {
         var display = new VehicleGearDisplay();
-        display.tick(0, false, 0, 0);
+        display.tick(Transmission.NEUTRAL, false, 0, 0);
         assert display.neutral() && !display.isUpshiftNeutral();
+        // 自动挡原地转向：SBW 已挂 1 挡，停稳无油门时也应显示 1 而不是 N
+        display.tick(0, false, 0, 0);
+        assert display.label().equals("1");
         display.tick(0, false, 0, 1);
         assert display.label().equals("1");
         display.tick(1, false, 10, 1);

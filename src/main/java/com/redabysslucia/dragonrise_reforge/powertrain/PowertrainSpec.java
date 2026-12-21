@@ -23,12 +23,12 @@ public record PowertrainSpec(
 
     /** 履带默认：1000~3000 转，6 前 1 倒，0.7~1.2 音高，音效 tank_engine_high */
     public static final PowertrainSpec TRACK = new PowertrainSpec(
-            1000f, 3000f, 6, 1, 0.7f, 1.2f, 600f, 1500f, 225f, 0.35f, 0.25f,
+            1000f, 3000f, 6, 1, 0.7f, 1.2f, 600f, 1500f, 225f, 0.15f, 0.25f,
             "dragonrise_reforge:tank_engine_high");
 
     /** 轮式默认：800~7000 转，5 前 1 倒，音高锚点同上；音效统一用 3057 这条循环 */
     public static final PowertrainSpec WHEEL = new PowertrainSpec(
-            800f, 7000f, 5, 1, 0.7f, 1.2f, 600f, 1500f, 225f, 0.30f, 0.30f,
+            800f, 7000f, 5, 1, 0.7f, 1.2f, 600f, 1500f, 225f, 0.12f, 0.30f,
             "dragonrise_reforge:wheel_engine_3057");
 
     public PowertrainSpec {

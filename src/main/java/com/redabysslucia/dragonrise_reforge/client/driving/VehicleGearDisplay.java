@@ -21,7 +21,9 @@ final class VehicleGearDisplay {
 
     void tick(int target, boolean manual, double kmh, float throttle) {
         if (manual || (kmh < 1.5 && throttle < 0.03f)) {
-            display = manual ? target : NEUTRAL;
+            // 手动模式显示实际挡位；自动挡停稳时 SBW 回空挡（target=N）显示 N，
+            // 原地转向时 SBW 挂在 1 挡（target=0），照实际挡位显示为 1。
+            display = manual ? target : (target == Transmission.NONE ? NEUTRAL : target);
             candidateTicks = timer = hold = 0;
             upshift = false;
             return;

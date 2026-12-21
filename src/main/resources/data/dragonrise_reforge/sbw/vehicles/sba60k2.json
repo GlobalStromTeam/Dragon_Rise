@@ -52,9 +52,6 @@
       "MaxPitch": 30,
       "MinYaw": -95,
       "MaxYaw": 95,
-      "Turrets": [
-        "main"
-      ],
       "ThirdPersonCameraPos": [
         0,
         2.6,
@@ -195,12 +192,9 @@
       "Size": [1.524,0.899,2.511],
       "Position": [0.0,1.526,-0.435]
     },
-    {
-      "Size": [0.9,0.542,1.029],
-      "Position": [-0.05,1.254,3.21],
-      "CustomRotate": [10.0,0.0,0.0],
-      "Part": "MainEngine"
-    },
+    {"Size": [1, 0.4375, 0.90625], "Position": [0, 1.09375, 2.96875], "Part": "MainEngine"},
+    {"Part": "Body", "Position": [0, 1.0544134, 3.9834498], "Size": [1, 0.2466313, 0.3678725], "CustomRotate": [-41.98721, 0, 0]},
+    {"Part": "Body", "Position": [0, 1.452097, 3.4745523], "Size": [1.125, 0.1897257, 0.9298334], "CustomRotate": [14.93142, 0, 0]},
     {
       "Size": [0.221,0.6,0.6],
       "Position": [1.291,0.614,3.075],
@@ -256,13 +250,5 @@
     "RightWheel": 85.0,
     "MainEngine": 110.0,
     "SubEngine": 110.0
-  },
-  "Turrets": [
-    {
-      "Id": "main",
-      "YawBone": "dummy_dr_main_yaw",
-      "PitchBone": "dummy_dr_main_pitch",
-      "MaxHealth": 80.0
-    }
-  ]
+  }
 }

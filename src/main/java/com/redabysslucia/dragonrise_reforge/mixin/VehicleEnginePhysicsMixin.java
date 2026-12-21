@@ -10,6 +10,7 @@ import com.atsuishio.superbwarfare.physics.VehiclePhysics;
 import com.atsuishio.superbwarfare.physics.VehiclePhysicsSettings;
 import com.atsuishio.superbwarfare.physics.VehiclePhysicsSpec;
 import com.atsuishio.superbwarfare.physics.WheelStationSpec;
+import com.atsuishio.superbwarfare.physics.tracked.TrackedDriveCommand;
 import com.atsuishio.superbwarfare.physics.tracked.TrackedVehicleSpec;
 import com.atsuishio.superbwarfare.physics.water.AmphibiousWaterSpec;
 import com.atsuishio.superbwarfare.physics.water.AmphibiousWaterSpecResolver;
@@ -20,6 +21,7 @@ import com.redabysslucia.dragonrise_reforge.powertrain.Clutch;
 import com.redabysslucia.dragonrise_reforge.powertrain.FlightDrive;
 import com.redabysslucia.dragonrise_reforge.powertrain.GroundDrive;
 import com.redabysslucia.dragonrise_reforge.powertrain.Steering;
+import com.redabysslucia.dragonrise_reforge.util.GroundComEnforcer;
 import net.minecraft.world.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -42,6 +44,8 @@ public abstract class VehicleEnginePhysicsMixin {
             }
             // 本模组地面载具：OBB 编译出的 CHASSIS 组碰撞体不再与地形（方块地形 / 履带三角网格）碰撞
             ObbTerrainFilter.markIfApplicable(vehicle, cir.getReturnValue());
+            // 本模组轮式载具：重心强制落到所有轮胎/轮站的中间
+            GroundComEnforcer.enforce(vehicle, cir.getReturnValue());
         }
     }
 
@@ -87,6 +91,18 @@ public abstract class VehicleEnginePhysicsMixin {
     @Inject(method = "computeGroundSteer", at = @At("RETURN"), cancellable = true, require = 1)
     private void dragonrise$limitSteer(VehicleEntity vehicle, EngineType engine, double input,
                                         CallbackInfoReturnable<Double> cir) {
-        if (engine == EngineType.WHEEL) cir.setReturnValue(Steering.demand(vehicle, cir.getReturnValueD()));
+        if (engine == EngineType.WHEEL || engine == EngineType.TRACK) {
+            cir.setReturnValue(Steering.demand(vehicle, cir.getReturnValueD()));
+        }
+    }
+
+    // 0.8.10 的履带常规 tick 在 control 末尾再用原始左右键重建一次 TrackedDriveCommand，
+    // 会覆盖 computeGroundSteer 处理过的转向值；这里同样过一遍 Steering.demand，
+    // 让转速→转向速度倍率对履带物理生效。
+    @Redirect(method = "control", require = 1,
+            at = @At(value = "NEW", target = "com/atsuishio/superbwarfare/physics/tracked/TrackedDriveCommand"))
+    private TrackedDriveCommand dragonrise$trackedDemand(float throttle, float steer, boolean brake, boolean powered,
+                                                         VehicleEntity vehicle) {
+        return new TrackedDriveCommand(throttle, (float) Steering.demand(vehicle, steer), brake, powered);
     }
 }

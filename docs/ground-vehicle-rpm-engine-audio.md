@@ -1086,7 +1086,7 @@ ZTZ99A（顶速 52.02，挡宽 8.67 km/h）：
   "throttle_rpm_boost": 300,
   "shift_down_rpm": 1500,
   "shift_down_rpm_step": 225,
-  "steer_droop": 0.35,
+  "steer_droop": 0.15,
   "steer_speed_floor": 0.25,
   "sound": "dragonrise_reforge:tank_engine_high"
 }
@@ -1103,7 +1103,7 @@ ZTZ99A（顶速 52.02，挡宽 8.67 km/h）：
 | `throttle_rpm_boost` | 300 | 停车轰油能抬起的转速 |
 | `shift_down_rpm` | 1500 | 换挡落点基准（2 挡落在这里） |
 | `shift_down_rpm_step` | 225 | 每升一挡落点抬高多少；0 = 所有挡都砸 1500 |
-| `steer_droop` | 0.35 / 0.30 | 满舵吃掉多少红线区间（转向掉转） |
+| `steer_droop` | 0.15 / 0.12 | 满舵吃掉多少红线区间（转向掉转） |
 | `steer_speed_floor` | 0.25 / 0.30 | 怠速时的转向速度倍率（1 = 转速不影响转向） |
 | `sound` | 履带 tank_engine_high；轮式走回退链 | 引擎循环音事件 id |
 
@@ -1188,89 +1188,63 @@ ZTZ99A = 0.6），油门项收窄成 0.85~1.0：
 ```
 DeltaYaw = |wrapDegrees(yaw − lastYaw)|                      // 度/tick
 steer    = lerp(0.18, steer, clamp(DeltaYaw / 1.2, 0, 1))    // 1.2°/tick = 满舵
-drops    = 怠速 × 0.18 × steer  +  max(0, rpm − 怠速) × steer_droop × steer
-rpm      = max(怠速 × 0.82, rpm − drops)
+drops    = 怠速 × 0.08 × steer  +  max(0, rpm − 怠速) × steer_droop × steer
+rpm      = max(怠速 × 0.92, rpm − drops)
 volume   = 基础音量 × (1 + 0.12 × steer)
 ```
 
 两段叠加，**怠速段也掉**（这一条是原地转向能听见的关键）：
 
-| 段 | 掉幅 | 1000 转时 |
+| 段 | 掉幅 | 例 |
 |---|---|---:|
-| 怠速段 `IDLE_STEER_DROOP = 0.18` | 固定比例，与 `steer_droop` 无关 | 满舵 1000 → 820 |
-| 怠速以上 | `steer_droop` 默认 0.35（履带）/ 0.30（轮式） | 3000 → 2119 |
+| 怠速段 `IDLE_STEER_DROOP = 0.08` | 固定比例，与 `steer_droop` 无关 | 满舵 1000 → 920 |
+| 怠速以上 | `steer_droop` 默认 0.15（履带）/ 0.12（轮式） | 履带 3000 → 2620，2000 → 1770 |
 
-音高映射同时允许 `t` 取负（下限 −0.20），否则 820 转和 1000 转在听觉上完全一样：
+音高映射允许 `t` 取负，怠速段掉转时音高跟着下探（1000 转 0.70 → 920 转 0.68）。
 
-| 转速 | 音高 |
-|---:|---:|
-| 1000（怠速） | 0.700 |
-| 900 | 0.675 |
-| 820（怠速满舵） | 0.655 |
-| 700 | 0.625 |
-
-ZTZ99A 实测（满油门、满舵 vs 直行）：
-
-| 车速 | 挡位 | 直行 | 满舵 | 掉转 | 掉音高 |
-|---:|---:|---:|---:|---:|---:|
-| 0.0（怠速，油门 0） | 1 | 1000 / 0.70 | **820 / 0.66** | **180** | **0.05** |
-| 0.0（轰油 1.0） | 1 | 1300 / 0.78 | 1015 / 0.70 | 285 | 0.07 |
-| 4.0 | 1 | 1923 / 0.93 | 1420 / 0.81 | 503 | 0.13 |
-| 17.4 | 3 | 1734 / 0.88 | 1297 / 0.77 | 437 | 0.11 |
-| 26.0 | 3 | 2999 / 1.20 | 2119 / 0.98 | 880 | 0.22 |
-| 43.4 | 6 | 2403 / 1.05 | 1732 / 0.88 | 671 | 0.17 |
-| 52.0 | 6 | 2999 / 1.20 | 2119 / 0.98 | 880 | 0.22 |
-
-诊断日志新增 `steer=` 字段：
-
-```
-[DR-AUDIO] ... rpm=1932 pitch=1.36 steer=1.00 vol=0.65(base 0.60) ...
-```
-
-不想要转向影响：JSON 里 `"steer_droop": 0`，或在 `VehicleAudioSpec` 里把默认值改 0。
-只想调「原地转向掉多少」：改 `VehicleAudioSpec.IDLE_STEER_DROOP`（0.18 → 1000 掉到 820；0.30 → 1000 掉到 700）。
-只想调「行驶中掉多少」：改载具 JSON 的 `steer_droop`。
+不想要转向影响：JSON 里 `"steer_droop": 0`，或在 `PowertrainSpec` 里把默认值改 0。
+只想调「原地转向掉多少」：改 `VehicleRpm.IDLE_STEER_DROOP`（0.08 → 1000 掉到 920；0.30 → 1000 掉到 700）。
+只想调「行驶中掉多少」：改载具 JSON 的 `steer_droop` 或 `PowertrainSpec` 默认值。
 
 
 ### 11.11 转速 → 转向速度：低转打方向变慢
 
-履带车的转向靠转向机构/液压泵吃发动机功率，转速低时转得慢。SBW 的转向角速度来自数据字段
-`EngineInfo.SteeringSpeed`，在 `VehicleEngineUtils.trackEngine / wheelEngine` 里读一次后参与 yaw 增量。
+履带车的转向靠转向机构/液压泵吃发动机功率，转速低时转得慢。0.8.10 的转向不再读
+`EngineInfo.SteeringSpeed`：轮式和履带都在 `VehiclePhysics.computeGroundSteer` 得到 -1~1 的转向指令，
+履带常规 tick 末尾还会用原始左右键重建一次 `TrackedDriveCommand`。
 
-`mixin/VehicleEngineUtilsSteerSpeedMixin` 把这次读取重定向为：
+`Steering.demand` 在这两个出口统一把转向指令乘以转速倍率：
 
 ```
-SteeringSpeed = 原值 × steerSpeedFactor(rpm)
-steerSpeedFactor = steer_speed_floor + (1 − steer_speed_floor) × 转速归一化
+转向指令 = 原值 × steerSpeedFactor(rpm)
+转速归一化 = clamp((rpm − idle) / (max − idle), 0, 1)
+steerSpeedFactor = steer_speed_floor + (1 − steer_speed_floor) × min(1, 转速归一化 / 0.20)
 ```
 
-履带 `steer_speed_floor = 0.25`：怠速时只有红线的 25%，红线时 100%。
+**满速点前移到转速区间的 20%**：SBW 0.8.10 的 `GroundTransmission` 原地全油门失速转速约为区间
+21.6%（`peakTorqueRpm = idle + 0.48×span`，`stallFloorRpm = idle + (peak−idle)×0.45`），
+旧版线性到红线的曲线在新动力总成下全油门原地也只有约 0.41，转向一直发沉。现在转速只要拉过区间
+20%（履带默认 1400 转、轮式默认 2040 转）就恢复原速；纯怠速仍按 `steer_speed_floor` 减速。
+
+挂点：
+
+- `VehicleEnginePhysicsMixin.dragonrise$limitSteer`：`computeGroundSteer` 返回后对 `WHEEL` 和 `TRACK` 调 `Steering.demand`。
+- `VehicleEnginePhysicsMixin.dragonrise$trackedDemand`：redirect `VehiclePhysics.control` 里 `TrackedDriveCommand` 的构造，履带指令同样过一遍 `Steering.demand`。
+- 熄火 / 手动空挡切断、轮式高速限舵也在 `Steering.demand` 里，顺序是：切断 → 高速限舵 → 乘转速倍率。
+
+履带 `steer_speed_floor = 0.25`（1000~3000 转）：
 
 | 转速 | 转向速度倍率 |
 |---:|---:|
 | 1000（怠速） | 0.250 |
-| 1300（原地轰油） | 0.363 |
-| 1500（2 挡落点） | 0.438 |
-| 2000 | 0.625 |
-| 2500 | 0.813 |
-| 3000（红线） | 1.000 |
+| 1200 | 0.625 |
+| ≥1400（区间 20%） | 1.000 |
 
-满油门各工况的即时倍率（注意换挡后立刻变慢、随后爬升）：
+轮式 `steer_speed_floor = 0.30`（800~7000 转）：800 → 0.30，1420 → 0.65，≥2040 → 1.00。
 
-| km/h | 挡位 | 转速 | 转向倍率 |
-|---:|---:|---:|---:|
-| 0.0 | 1 | 1300 | 0.36 |
-| 4.0 | 1 | 1923 | 0.60 |
-| 8.7 | 2 | 1505 | 0.44 |
-| 17.4 | 3 | 1734 | 0.53 |
-| 26.0 | 3 | 2999 | 1.00 |
-| 34.7 | 5 | 2177 | 0.69 |
-| 43.4 | 6 | 2403 | 0.78 |
-| 52.0 | 6 | 2999 | 1.00 |
-
-**两端一致**：倍率由「车速 + 油门 + EngineInfo」算出的确定性函数（`VehicleRpm.instantRpm`），
-不依赖客户端 ticker，服务端与客户端得到同一个值，不会两侧预测打架。为此
-`VehicleAudioSpecLoader` 也在服务端注册了一份（`AddReloadListenerEvent`）。
+**两端一致**：倍率由同步状态算出的确定性函数（`VehiclePowertrain.instantRpm`：自动挡取物理同步转速，
+手动挡按挡位表计算），不依赖客户端 ticker。参数由 `PowertrainSpecLoader` 在服务端与客户端各持一份，
+经 `PowertrainSyncMessage` 同步，数值一致。
 
 **负反馈防护**：转向变慢会让「车体偏航差分」变小，如果直接拿它当转向强度，
 就会形成「转得慢 → 检测到的转向小 → 掉转少 → 转速回升 → 转得快」的抖振。

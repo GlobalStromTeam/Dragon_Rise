@@ -132,16 +132,20 @@ public class GeoOBBDataProvider implements DataProvider {
             }
             // 0.8.10 的 Bone 绑定以清单中的运行时模型为准。旧版源模型的 Obb 组
             // 不包含这些挂点，重新提取会丢失炮塔、炮管和履带的部件归属。
-            boolean boneBound = asArray(vehicle.get("OBB")).asList().stream()
+            String engine = vehicle.has("EngineType") ? vehicle.get("EngineType").getAsString() : "";
+            JsonArray existingBoxes = asArray(vehicle.get("OBB"));
+            boolean boneBound = existingBoxes.asList().stream()
                     .anyMatch(box -> box.isJsonObject() && box.getAsJsonObject().has("Bone"));
-            if (!boneBound) {
+            // 地面载具的车头斜面按运行时模型单独校准，旧版模型中的矩形盒会盖住斜面。
+            boolean fittedHull = Set.of("Track", "Wheel", "WheelChair").contains(engine)
+                    && vehicle.has("Physics") && vehicle.has("Wheels") && !existingBoxes.isEmpty();
+            if (!boneBound && !fittedHull) {
                 JsonArray turretPos = turret == null ? null : extractTurretPos(geoJson);
                 JsonArray obb = extractOBBList(geoJson, turretPos, extractTurretCustomPitch(geoJson), turret);
                 if (!obb.isEmpty()) vehicle.add("OBB", obb);
             }
 
             // SBW 0.8.10 takes wheel hubs. Existing measured radii, suspension and track definitions win.
-            String engine = vehicle.has("EngineType") ? vehicle.get("EngineType").getAsString() : "";
             if (!vehicle.has("Wheels") && (isAircraft(geoJson)
                     || Set.of("Aircraft", "Helicopter", "AirShip").contains(engine))) {
                 List<JsonArray> contacts = extractTerrainCompatPositions(geoJson);

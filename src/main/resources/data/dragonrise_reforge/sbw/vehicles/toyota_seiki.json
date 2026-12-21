@@ -3,18 +3,7 @@
   "MaxHealth":  150,
   "MaxEnergy":  5000000,
   "OBB":  [
-                {
-                    "Size":  [
-                                 1.375,
-                                 0.46875,
-                                 3.65625
-                             ],
-                    "Position":  [
-                                     0,
-                                     0.78125,
-                                     0.65625
-                                 ]
-                },
+                {"Size": [1.375, 0.453125, 2.59375], "Position": [0, 0.796875, -0.40625]},
                 {
                     "Size":  [
                                  1.09375,
@@ -26,7 +15,10 @@
                                      1.53125,
                                      0.375
                                  ]
-                }
+                },
+                {"Part": "Body", "Position": [0, 0.5965074, 3.059375], "Size": [1, 0.2527574, 0.878125]},
+                {"Part": "Body", "Position": [0, 0.5741555, 4.0219404], "Size": [1, 0.1802049, 0.1665625], "CustomRotate": [-22.61986, 0, 0]},
+                {"Part": "Body", "Position": [0, 0.8711786, 3.1658286], "Size": [1.1875, 0.1762807, 1.0586862], "CustomRotate": [14.82648, 0, 0]}
             ],
   "Seats":  [
     {
@@ -146,7 +138,7 @@
     "ExplosionRadius": 5
   },
   "VehicleIcon":  "dragonrise_reforge:textures/vehicle_icon/toyota_seiki_icon.png",
-  "ContainerIcon":  "superbwarfare:textures/gui/vehicle/type/civilian.png",
+  "ContainerIcon":  "dragonrise_reforge:textures/gui/vehicle/type/jp_land.png",
   "Type":  "Car",
   "EngineSound":  "superbwarfare:lav_150_engine",
   "HornSound":  "superbwarfare:truck_horn",

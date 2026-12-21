@@ -28,9 +28,6 @@
       "IsEnclosed": true,
       "BanHand": true,
       "Position": "dummy_dr_seat0",
-      "Turrets": [
-        "main"
-      ],
       "ThirdPersonCameraPos": [
         0,
         3.4,
@@ -219,15 +216,16 @@
     "ExplosionRadius": 8
   },
   "OBB": [
-    {
-      "Size": [1.629,1.387,5.075],
-      "Position": [0.0,2.481,2.3]
-    },
+    {"Size": [1.629, 1.265625, 4.575], "Position": [0, 2.421875, 1.8]},
     {
       "Size": [1.626,1.039,0.635],
       "Position": [0.0,2.828,4.502],
       "Part": "MainEngine"
     },
+    {"Part": "Body", "Position": [0, 2.6074219, 6.684375], "Size": [1.3125, 1.0800781, 0.315625]},
+    {"Part": "Body", "Position": [0, 1.802441, 6.6675936], "Size": [1.3125, 0.40625, 0.5814936], "CustomRotate": [-30.69972, 0, 0]},
+    {"Part": "Body", "Position": [0, 3.0448561, 6.8071163], "Size": [1.4375, 0.40625, 0.5340002], "CustomRotate": [69.44395, 0, 0]},
+    {"Part": "Body", "Position": [0, 2.21875, 7.0796875], "Size": [1.3125, 0.46875, 0.2671875]},
     {
       "Size": [0.309,0.801,0.746],
       "Position": [1.339,0.805,5.455],
@@ -283,13 +281,5 @@
     "RightWheel": 90.0,
     "MainEngine": 140.0,
     "SubEngine": 140.0
-  },
-  "Turrets": [
-    {
-      "Id": "main",
-      "YawBone": "dummy_dr_main_yaw",
-      "PitchBone": "dummy_dr_main_pitch",
-      "MaxHealth": 120.0
-    }
-  ]
+  }
 }

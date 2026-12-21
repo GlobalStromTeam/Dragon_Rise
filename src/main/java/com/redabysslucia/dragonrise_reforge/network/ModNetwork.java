@@ -2,6 +2,7 @@ package com.redabysslucia.dragonrise_reforge.network;
 
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
 import com.redabysslucia.dragonrise_reforge.network.message.DrivingSyncMessage;
+import com.redabysslucia.dragonrise_reforge.network.message.M106ElevationMessage;
 import com.redabysslucia.dragonrise_reforge.network.message.PowertrainSyncMessage;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
@@ -41,6 +42,8 @@ public class ModNetwork {
                 QuickVoiceAttackPacket::decode, (msg, ctx) -> msg.handle(ctx));
         playToClient(QuickVoiceBroadcastPacket.class, QuickVoiceBroadcastPacket::encode,
                 QuickVoiceBroadcastPacket::decode, (msg, ctx) -> msg.handle(ctx));
+        playToServer(M106ElevationMessage.class, M106ElevationMessage::encode,
+                M106ElevationMessage::decode, M106ElevationMessage::handle);
     }
 
     public static <T> void playToClient(Class<T> messageType, BiConsumer<T, FriendlyByteBuf> encoder, Function<FriendlyByteBuf, T> decoder, BiConsumer<T, Supplier<NetworkEvent.Context>> messageConsumer) {

@@ -4,6 +4,7 @@
   "MaxEnergy": 10000000,
   "Gravity": 0.06,
   "OBB": [
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.1252,0.3905],"Position": [-0.0004,-0.0652,0.3405]},
     {
       "Size": [
         1.505,
@@ -661,7 +662,7 @@
   },
   "HUDColor": "0xFFC700",
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/ik_locust_icon.png",
-  "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/cn_aircraft.png",
+  "ContainerIcon": "superbwarfare:textures/gui/vehicle/type/aircraft.png",
   "VehicleContainerType": "Small",
   "Type": "Airplane",
   "HudType": "@Helicopter",

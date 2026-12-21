@@ -17,7 +17,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.RegistryObject;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -30,20 +29,17 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
 /**
  * 创意物品栏左侧的国家筛选侧栏。
  *
- * <p>侧栏本身只是“显示 + 命中 + 把当前选中的国家写进静态状态”；
- * 真正把物品列表裁掉的是 {@link #applyFilter}，它由
- * {@code CreativeInventorySideTabsMixin} 在 selectTab / refreshSearchResults
+ * <p>现代与二战页各自保存筛选状态，物品页不显示侧栏。
+ * 过滤物品列表的入口是 {@link #applyFilter}，它由
+ * {@code CreativeInventoryScreenSideTabsMixin} 在 selectTab / refreshSearchResults
  * / refreshCurrentTabContents 之后调用。</p>
  *
  * <p>国家归属不额外维护表：载具物品是 ContainerBlockItem，NBT 里带
@@ -55,10 +51,12 @@ import java.util.Set;
 public final class VehicleCountryTabs {
 
     public static final int TAB_W = 32;
-    public static final int TAB_H = 26;
+    // 六个按钮在 136 像素高的创造栏内排成一列，底图的每帧仍为 32 × 26。
+    public static final int TAB_H = 22;
+    private static final int FRAME_H = 26;
     /** 图标显示框：16x10，横向居中、纵向居中；贴的是原图像素，不做预缩放 */
     public static final int ICON_X = 8;
-    public static final int ICON_Y = 8;
+    public static final int ICON_Y = 6;
     public static final int ICON_W = 16;
     public static final int ICON_H = 10;
     /** 第一枚侧栏顶端相对面板顶部的下移量，避开顶部的原版 tab 条 */
@@ -69,39 +67,59 @@ public final class VehicleCountryTabs {
     private static final ResourceLocation FRAME =
             new ResourceLocation("dragonrise_reforge", "textures/gui/tab/side_tabs.png");
 
-    /** 顺序即竖排顺序：条目多的、常用的在前，靠后的国家会排到第二列。 */
-    public static final List<Country> COUNTRIES = List.of(
-            new Country("all", "全部载具", 16, 10),
-            new Country("cn", "中国", 128, 80),
-            new Country("us", "美国", 128, 80),
-            new Country("ru", "俄罗斯", 128, 80),
-            new Country("eu", "欧洲", 128, 80)
-    );
+    private static final Country ALL = new Country("all", 16, 10);
+    private static final VehicleCountryTabs MODERN = new VehicleCountryTabs(List.of(
+            ALL,
+            new Country("cn", 128, 80, "cn", "kp", "red"),
+            // 侧栏分组与车上的国旗独立。以色列、南美、日韩沿用美国页。
+            new Country("us", 128, 80, "us", "jp", "kr", "il", "blue",
+                    "ar", "bo", "br", "cl", "co", "ec", "gy", "py", "pe", "sr", "uy", "ve"),
+            new Country("ru", 128, 80, "ru", "ussr", "kp", "red"),
+            new Country("eu", 128, 80, "gm", "de", "dr", "fr", "uk", "se", "ukr", "nl", "eu"),
+            new Country("misc", 16, 16, "defense", "civilian", "land", "aircraft", "water",
+                    "helicopter", "airship", "otto")
+    ));
+    private static final VehicleCountryTabs WW2 = new VehicleCountryTabs(List.of(
+            ALL,
+            new Country("ussr", 16, 16, "ussr"),
+            new Country("de", 16, 16, "dr", "gm", "de"),
+            new Country("us", 128, 80, "us"),
+            new Country("uk", 16, 16, "uk"),
+            new Country("jp", 16, 16, "jp")
+    ));
 
-    private static final Map<String, Set<String>> BY_ENTITY = new HashMap<>();
+    private final List<Country> countries;
+    private Country current = ALL;
 
-    private static String current = "all";
-
-    private static CreativeModeTab mainTab;
-
-    private VehicleCountryTabs() {
+    private VehicleCountryTabs(List<Country> countries) {
+        this.countries = countries;
     }
 
-    /** srcW/srcH 是这张 png 的真实像素尺寸，贴图时按它算 UV，不做任何预缩放。 */
-    public record Country(String code, String displayName, int srcW, int srcH) {
-        public ResourceLocation icon() {
+    private record Country(String code, int srcW, int srcH, Set<String> nations) {
+        Country(String code, int srcW, int srcH, String... nations) {
+            this(code, srcW, srcH, Set.of(nations));
+        }
+
+        ResourceLocation icon() {
             return new ResourceLocation("dragonrise_reforge", "textures/gui/tab/tab_" + code + ".png");
         }
     }
 
-    // ------------------------------------------------------------------ 状态
-
-    public static String getCurrent() {
-        return current;
+    @Nullable
+    public static VehicleCountryTabs forTab(@Nullable CreativeModeTab tab) {
+        if (tab == null) return null;
+        if (ModTabs.MBT_TAB.isPresent() && tab == ModTabs.MBT_TAB.get()) return MODERN;
+        if (ModTabs.WW2_TAB.isPresent() && tab == ModTabs.WW2_TAB.get()) return WW2;
+        return null;
     }
 
-    public static void setCurrent(String code) {
-        current = code == null ? "all" : code;
+    private Country find(String code) {
+        return countries.stream().filter(c -> c.code().equals(code)).findFirst().orElse(ALL);
+    }
+
+    public void setCurrent(String code) {
+        bootstrap();
+        current = find(code);
         saveState();
     }
 
@@ -127,10 +145,10 @@ public final class VehicleCountryTabs {
                 String json = Files.readString(stateFile, StandardCharsets.UTF_8);
                 JsonObject obj = JsonParser.parseString(json).getAsJsonObject();
                 if (obj.has("selected")) {
-                    String saved = obj.get("selected").getAsString();
-                    if (COUNTRIES.stream().anyMatch(c -> c.code().equals(saved))) {
-                        current = saved;
-                    }
+                    MODERN.current = MODERN.find(obj.get("selected").getAsString());
+                }
+                if (obj.has("ww2")) {
+                    WW2.current = WW2.find(obj.get("ww2").getAsString());
                 }
             }
         } catch (Throwable ignored) {
@@ -146,7 +164,8 @@ public final class VehicleCountryTabs {
         try {
             Files.createDirectories(stateFile.getParent());
             JsonObject obj = new JsonObject();
-            obj.addProperty("selected", current);
+            obj.addProperty("selected", MODERN.current.code());
+            obj.addProperty("ww2", WW2.current.code());
             Files.writeString(stateFile, obj.toString(), StandardCharsets.UTF_8);
         } catch (Throwable ignored) {
             // 写不了就退化成纯内存状态
@@ -163,46 +182,27 @@ public final class VehicleCountryTabs {
         }
     }
 
-    /** 侧栏只挂在「龍之崛起:坦克」这一个标签页上，二战页 / 物品页都不显示。 */
-    public static boolean isActive(@Nullable CreativeModeTab tab) {
-        if (tab == null) {
-            return false;
-        }
-        if (mainTab == null) {
-            mainTab = getOrNull(ModTabs.MBT_TAB);
-        }
-        return mainTab != null && mainTab == tab;
-    }
-
-    private static CreativeModeTab getOrNull(RegistryObject<CreativeModeTab> ro) {
-        try {
-            return ro == null ? null : ro.get();
-        } catch (Throwable ignored) {
-            return null;
-        }
-    }
-
     // -------------------------------------------------------------- 绘制/命中
 
     /**
      * 一列放几枚：先按面板高度算，如果排出来的列数往左放不下屏幕，
      * 再把每一列压高一点，保证不会跑到窗口外面去。
      */
-    public static int capacity(CreativeModeInventoryScreen screen) {
+    private int capacity(CreativeModeInventoryScreen screen) {
         int byHeight = Math.max(1, (screen.getYSize() - TOP_INSET) / TAB_H);
         int maxCols = Math.max(1, (screen.getGuiLeft() + RIGHT_SHIFT) / TAB_W);
-        int needCols = (COUNTRIES.size() + byHeight - 1) / byHeight;
+        int needCols = (countries.size() + byHeight - 1) / byHeight;
         if (needCols > maxCols) {
-            byHeight = (COUNTRIES.size() + maxCols - 1) / maxCols;
+            byHeight = (countries.size() + maxCols - 1) / maxCols;
         }
         return byHeight;
     }
 
-    public static int tabX(CreativeModeInventoryScreen screen, int index) {
+    private int tabX(CreativeModeInventoryScreen screen, int index) {
         return screen.getGuiLeft() - TAB_W * (index / capacity(screen) + 1) + RIGHT_SHIFT;
     }
 
-    public static int tabY(CreativeModeInventoryScreen screen, int index) {
+    private int tabY(CreativeModeInventoryScreen screen, int index) {
         return screen.getGuiTop() + TOP_INSET + (index % capacity(screen)) * TAB_H;
     }
 
@@ -210,25 +210,18 @@ public final class VehicleCountryTabs {
      * 未选中的 tab：画在面板之前，多出来的 4px 会被面板左框压住，
      * 看上去就是「塞在面板下面」。
      */
-    public static void renderBehind(CreativeModeInventoryScreen screen, GuiGraphics gg) {
+    public void renderBehind(CreativeModeInventoryScreen screen, GuiGraphics gg) {
         bootstrap();
-        String cur = current;
-        for (int i = 0; i < COUNTRIES.size(); i++) {
-            if (!COUNTRIES.get(i).code().equals(cur)) {
+        for (int i = 0; i < countries.size(); i++) {
+            if (countries.get(i) != current) {
                 drawTab(screen, gg, i, false);
             }
         }
     }
 
     /** 选中那枚：最后画，压在面板之上；tooltip 也在这里出。 */
-    public static void renderSelectedOnTop(CreativeModeInventoryScreen screen, GuiGraphics gg, int mouseX, int mouseY) {
-        String cur = current;
-        for (int i = 0; i < COUNTRIES.size(); i++) {
-            if (COUNTRIES.get(i).code().equals(cur)) {
-                drawTab(screen, gg, i, true);
-                break;
-            }
-        }
+    public void renderSelectedOnTop(CreativeModeInventoryScreen screen, GuiGraphics gg, int mouseX, int mouseY) {
+        drawTab(screen, gg, countries.indexOf(current), true);
         String hovered = hitTest(screen, mouseX, mouseY);
         if (hovered != null) {
             gg.renderTooltip(screen.getMinecraft().font,
@@ -236,23 +229,24 @@ public final class VehicleCountryTabs {
         }
     }
 
-    private static void drawTab(CreativeModeInventoryScreen screen, GuiGraphics gg, int index, boolean selected) {
+    private void drawTab(CreativeModeInventoryScreen screen, GuiGraphics gg, int index, boolean selected) {
         int x = tabX(screen, index);
         int y = tabY(screen, index);
-        Country c = COUNTRIES.get(index);
-        gg.blit(FRAME, x, y, 0, selected ? TAB_H : 0, TAB_W, TAB_H, TAB_W, TAB_H * 2);
+        Country c = countries.get(index);
+        gg.blit(FRAME, x, y, TAB_W, TAB_H, 0.0F, selected ? FRAME_H : 0.0F,
+                TAB_W, FRAME_H, TAB_W, FRAME_H * 2);
         // 原图整张铺进 16x10 的显示框：uWidth/vHeight 直接用图片自身尺寸
         gg.blit(c.icon(), x + ICON_X, y + ICON_Y, ICON_W, ICON_H,
                 0.0F, 0.0F, c.srcW(), c.srcH(), c.srcW(), c.srcH());
     }
 
     @Nullable
-    public static String hitTest(CreativeModeInventoryScreen screen, double mouseX, double mouseY) {
-        for (int i = 0; i < COUNTRIES.size(); i++) {
+    public String hitTest(CreativeModeInventoryScreen screen, double mouseX, double mouseY) {
+        for (int i = 0; i < countries.size(); i++) {
             int x = tabX(screen, i);
             int y = tabY(screen, i);
             if (mouseX >= x && mouseX < x + TAB_W && mouseY >= y && mouseY < y + TAB_H) {
-                return COUNTRIES.get(i).code();
+                return countries.get(i).code();
             }
         }
         return null;
@@ -264,74 +258,22 @@ public final class VehicleCountryTabs {
      * 把菜单里的物品列表按当前国家裁一遍。列表已被 {@code selectTab} /
      * {@code refreshSearchResults} 重新填满，所以这里可以放心就地裁。
      */
-    public static void applyFilter(CreativeModeInventoryScreen.ItemPickerMenu menu, boolean active) {
-        if (!active || menu == null) {
-            return;
+    public static void applyFilter(CreativeModeInventoryScreen.ItemPickerMenu menu, CreativeModeTab tab) {
+        VehicleCountryTabs tabs = forTab(tab);
+        if (tabs == null || menu == null) return;
+        bootstrap();
+        Country selected = tabs.current;
+        if (selected != ALL && menu.items.removeIf(stack -> !selected.nations().contains(nationOf(stack)))) {
+            menu.scrollTo(0.0F);
         }
-        String cur = current;
-        if ("all".equals(cur)) {
-            return;
-        }
-        List<ItemStack> keep = new ArrayList<>(menu.items.size());
-        for (ItemStack stack : menu.items) {
-            if (matches(stack, cur)) {
-                keep.add(stack);
-            }
-        }
-        if (keep.size() == menu.items.size()) {
-            return;
-        }
-        menu.items.clear();
-        menu.items.addAll(keep);
-        menu.scrollTo(0.0F);
     }
 
-    public static boolean matches(ItemStack stack, String bucket) {
-        if ("all".equals(bucket)) {
-            return true;
-        }
-        return bucketsOf(stack).contains(bucket);
-    }
-
-    /** 一辆载具可以同时属于多个桶（红方 = 中国 + 俄罗斯）。 */
-    public static Set<String> bucketsOf(ItemStack stack) {
-        if (stack == null || stack.isEmpty() || !(stack.getItem() instanceof ContainerBlockItem)) {
-            return Set.of();
-        }
+    private static String nationOf(ItemStack stack) {
+        if (stack.isEmpty() || !(stack.getItem() instanceof ContainerBlockItem)) return "";
         CompoundTag tag = BlockItem.getBlockEntityData(stack);
-        if (tag == null || !tag.contains("EntityType", Tag.TAG_STRING)) {
-            return Set.of();
-        }
-        String entityId = tag.getString("EntityType");
-        Set<String> cached = BY_ENTITY.get(entityId);
-        if (cached != null) {
-            return cached;
-        }
-        Set<String> resolved = resolveBuckets(entityId);
-        BY_ENTITY.put(entityId, resolved);
-        return resolved;
-    }
-
-    /**
-     * 图标前缀 -> 侧栏桶：
-     * 中(cn) / 美(us) / 俄(ru) / 欧(gm fr uk ukr se eu) 各归各的；
-     * 日(jp)、韩(kr)、蓝方(blue) 并进 美；
-     * 红方(red，朝鲜那类) 同时进 中 和 俄；
-     * 其余（虚构 dr、工事 defense/civilian/land/aircraft、无图标）只出现在「全部」。
-     */
-    private static Set<String> resolveBuckets(String entityId) {
-        ResourceLocation icon = containerIcon(entityId);
-        String nation = nationOf(icon == null ? "" : icon.getPath());
-        return switch (nation) {
-            case "cn" -> Set.of("cn");
-            case "us" -> Set.of("us");
-            case "ru", "ussr" -> Set.of("ru");
-            case "gm", "fr", "uk", "se", "eu" -> Set.of("eu");
-            case "ukr" -> Set.of("eu");
-            case "jp", "kr", "blue" -> Set.of("us");
-            case "red" -> Set.of("cn", "ru");
-            default -> Set.of();
-        };
+        if (tag == null || !tag.contains("EntityType", Tag.TAG_STRING)) return "";
+        ResourceLocation icon = containerIcon(tag.getString("EntityType"));
+        return icon == null ? "" : nationOf(icon.getPath());
     }
 
     /** 优先问 Superb Warfare 的载具数据，拿不到再回退读本模组的载具 json。 */
@@ -408,7 +350,6 @@ public final class VehicleCountryTabs {
         }
         file = file.toLowerCase(Locale.ROOT);
         int underscore = file.indexOf('_');
-        String nation = underscore > 0 ? file.substring(0, underscore) : file;
-        return nation;
+        return underscore > 0 ? file.substring(0, underscore) : file;
     }
 }

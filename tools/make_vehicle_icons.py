@@ -4,16 +4,15 @@
 
 1) 集装箱物品图标：assets/superbwarfare/textures/vehicle_icon/container/<id>.png
    128×128 RGBA、透明背景、内容占 85%（与 SBW 原版容器图标一致）。
-   ⚠ 必须放 superbwarfare 命名空间：SBW 的 ContainerItemDecorator 把命名空间写死为 superbwarfare。
+   SBW 0.8.10 还会优先查找实体命名空间下的同名图标，已有的覆盖图会一起更新。
 
 2) 载具 GUI/地图图标：assets/dragonrise_reforge/textures/vehicle_icon/<id>_icon.png
-   512×128 RGBA 侧视图（VehicleIcon，用于战术地图标记与击杀提示）。
+   512×128 RGBA 透明侧视图（VehicleIcon），不叠加国旗或文字。
 
 用法：
-    py tools/make_vehicle_icons.py <载具id> [模型名] [--banner-only|--container-only] [--no-flag] [--margin N]
+    py tools/make_vehicle_icons.py <载具id> [模型名] [--banner-only|--container-only] [--margin N]
     --banner-only     只出 512×128 击杀横幅，不碰集装箱图标
     --container-only  只出 128×128 集装箱图标，不碰击杀横幅
-    --no-flag         不在横幅右下角压阵营旗（非中国阵营载具用）
     --margin          横幅内容留白，默认 6；要与既有批量图标（内容高 125）齐平用 1.5
     --root            目标项目根目录，默认脚本所在项目（可用于操作 1.21.1 那份源码）
 
@@ -25,6 +24,7 @@
 画质略逊于 Blockbench 的抗锯齿渲染；要出精品图仍建议走原流程。
 """
 import os
+import shutil
 import sys
 
 import numpy as np
@@ -62,22 +62,6 @@ CONTAINER_PITCH = 26.565
 # 细节密的模型（近千个立方体）3 倍超采样偏粗，集装箱图标用 6 倍
 CONTAINER_SUPERSAMPLE = 6
 
-# 阵营小旗：官方图标把国旗压在右下角（见 j20_icon.png / kv1_icon.png）。
-# 这里直接复用本模组已有图标里的旗子（同阵营载具共用一张旗），避免重画。
-FLAG_SOURCE = os.path.join(GUI_DIR, "j20_icon.png")
-FLAG_BOX_J20 = (377, 85, 437, 126)   # j20_icon.png 中五星红旗的像素范围
-
-
-def overlay_flag(banner, flag_box=FLAG_BOX_J20, source=FLAG_SOURCE):
-    """把参考图标里的阵营旗贴到横幅右下角（与官方图标同位置）。"""
-    if not os.path.exists(source):
-        return banner
-    flag = Image.open(source).convert("RGBA").crop(flag_box)
-    x0, y0, x1, y1 = flag_box
-    banner.alpha_composite(flag, (x0, y0))
-    return banner
-
-
 def _robust_bbox(img, alpha_min=8, min_neighbors=5):
     """按 alpha 求内容边界，但忽略细长突出物（天线/空速管等 1px 线）：
     先对掩码做一次 3x3 腐蚀，再取边界；这样取景不会被细线拉大。"""
@@ -97,8 +81,8 @@ def _robust_bbox(img, alpha_min=8, min_neighbors=5):
             min(int(xs.max()) + 3, img.width), min(int(ys.max()) + 3, img.height))
 
 
-def make_banner(geo, tex, out_path, supersample=3, flag=True, margin=BANNER_MARGIN):
-    """512×128 侧视图横幅（VehicleIcon）：车头朝右、按高度贴合、透明背景。"""
+def make_banner(geo, tex, out_path, supersample=3, margin=BANNER_MARGIN):
+    """512×128 侧视图横幅（VehicleIcon），只保留载具本身。"""
     tmp = out_path + ".tmp.png"
     # 侧视：yaw=90 时模型 +Z（车尾）投影到屏幕 +X，因此车头朝左（与官方图标一致），pitch=0 为纯侧视
     v.render_icon(geo, tex, tmp, size=512, fill=1.0, yaw=90.0, pitch=0.0,
@@ -119,8 +103,6 @@ def make_banner(geo, tex, out_path, supersample=3, flag=True, margin=BANNER_MARG
     # 细天线等半透明边缘会消失。
     banner.alpha_composite(scaled, ((BANNER_SIZE[0] - scaled.width) // 2,
                                     (BANNER_SIZE[1] - scaled.height) // 2))
-    if flag:
-        banner = overlay_flag(banner)
     banner.save(out_path)
     return banner
 
@@ -168,23 +150,24 @@ def main():
                                   yaw=CONTAINER_YAW, pitch=CONTAINER_PITCH,
                                   ss=CONTAINER_SUPERSAMPLE, near_smaller=False)
         written.append(container_path)
+        override = os.path.join(GUI_DIR, "container", vehicle_id + ".png")
+        if os.path.isfile(override):
+            shutil.copyfile(container_path, override)
+            written.append(override)
         print("集装箱图标 ->", os.path.relpath(container_path, ROOT), container.size)
 
     if "--container-only" not in opts:
-        banner = make_banner(geo, tex, gui_path, flag="--no-flag" not in opts, margin=margin)
+        banner = make_banner(geo, tex, gui_path, margin=margin)
         written.append(gui_path)
         print("GUI 图标   ->", os.path.relpath(gui_path, ROOT), banner.size)
 
     # 开发客户端从 build/resources/main 读资源，顺手同步一份
     for src in written:
-        if src == gui_path:
-            dst_dir = os.path.join(ROOT, "build", "resources", "main", "assets", "dragonrise_reforge", "textures", "vehicle_icon")
-        else:
-            dst_dir = os.path.join(ROOT, "build", "resources", "main", "assets", "superbwarfare", "textures", "vehicle_icon", "container")
-        if os.path.isdir(os.path.dirname(dst_dir)):
-            os.makedirs(dst_dir, exist_ok=True)
-            dst = os.path.join(dst_dir, os.path.basename(src))
-            Image.open(src).save(dst)
+        build_assets = os.path.join(ROOT, "build", "resources", "main", "assets")
+        if os.path.isdir(build_assets):
+            dst = os.path.join(build_assets, os.path.relpath(src, ASSETS))
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copyfile(src, dst)
             print("同步到 build ->", os.path.relpath(dst, ROOT))
 
 

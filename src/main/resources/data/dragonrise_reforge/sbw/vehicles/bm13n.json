@@ -172,6 +172,7 @@
     "ExplosionRadius": 8
   },
   "OBB": [
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.5335,0.723],"Position": [-0.027,0.4735,-0.673]},
     {
       "Size": [
         1.1686,
@@ -220,19 +221,7 @@
         2.8378
       ]
     },
-    {
-      "Size": [
-        0.7518,
-        0.3843,
-        1.0253
-      ],
-      "Position": [
-        0.0,
-        1.6241,
-        2.5155
-      ],
-      "Part": "MainEngine"
-    },
+    {"Size": [0.75, 0.265625, 0.8818094], "Position": [0, 1.6270512, 2.4670533], "Part": "MainEngine", "CustomRotate": [7.12502, 0, 0]},
     {
       "Size": [
         0.221,
