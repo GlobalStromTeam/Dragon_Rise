@@ -4,6 +4,7 @@ import com.redabysslucia.dragonrise_reforge.item.*;
 import com.redabysslucia.dragonrise_reforge.item.armor.*;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.GameMasterBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import com.redabysslucia.dragonrise_reforge.entities.PeacekeeperEntity;
@@ -31,6 +32,10 @@ public class ModItems {
     public static final RegistryObject<Item> WW2_TAB_ICON = REGISTRY.register("ww2_tab_icon", () -> new Item(new Item.Properties()));
 
     public static final RegistryObject<Item> MISC_ICON = REGISTRY.register("misc_icon", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> SCRIPT_ENTITY_SPAWNER = REGISTRY.register("script_entity_spawner",
+            () -> new GameMasterBlockItem(ModBlocks.SCRIPT_ENTITY_SPAWNER.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SCRIPT_VEHICLE_SPAWNER = REGISTRY.register("script_vehicle_spawner",
+            () -> new GameMasterBlockItem(ModBlocks.SCRIPT_VEHICLE_SPAWNER.get(), new Item.Properties()));
     public static final RegistryObject<Item> ACE_DRIVER_TROPHY = REGISTRY.register("ace_driver_trophy",
             () -> new BlockItem(ModBlocks.ACE_DRIVER_TROPHY.get(), new Item.Properties()));
     public static final RegistryObject<Item> DEFENDER_TROPHY = REGISTRY.register("defender_trophy",

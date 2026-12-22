@@ -39,6 +39,7 @@ public class Dragonrise_reforge {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
 
         ModBlocks.REGISTRY.register(bus);
+        ModBlocks.BLOCK_ENTITIES.register(bus);
         VillageRaids.EFFECTS.register(bus);
         // Keep the original structure IDs and commands for existing city worlds.
         if (!ModList.get().isLoaded("drcity")) {

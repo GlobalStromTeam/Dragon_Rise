@@ -3,6 +3,9 @@ package com.redabysslucia.dragonrise_reforge.init;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
 import com.redabysslucia.dragonrise_reforge.block.HelmetWreathBlock;
 import com.redabysslucia.dragonrise_reforge.block.TrophyBlock;
+import com.redabysslucia.dragonrise_reforge.spawner.ScriptSpawnerBlock;
+import com.redabysslucia.dragonrise_reforge.spawner.ScriptSpawnerBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.DeferredRegister;
@@ -18,6 +21,16 @@ public final class ModBlocks {
             REGISTRY.register("defender_trophy", () -> new TrophyBlock(MobEffects.DAMAGE_RESISTANCE));
     public static final RegistryObject<Block> UN_HELMET_WREATH =
             REGISTRY.register("un_helmet_wreath", HelmetWreathBlock::new);
+
+    public static final RegistryObject<Block> SCRIPT_ENTITY_SPAWNER =
+            REGISTRY.register("script_entity_spawner", () -> new ScriptSpawnerBlock(false));
+    public static final RegistryObject<Block> SCRIPT_VEHICLE_SPAWNER =
+            REGISTRY.register("script_vehicle_spawner", () -> new ScriptSpawnerBlock(true));
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, Dragonrise_reforge.MODID);
+    public static final RegistryObject<BlockEntityType<ScriptSpawnerBlockEntity>> SCRIPT_SPAWNER =
+            BLOCK_ENTITIES.register("script_spawner", () -> BlockEntityType.Builder.of(ScriptSpawnerBlockEntity::new,
+                    SCRIPT_ENTITY_SPAWNER.get(), SCRIPT_VEHICLE_SPAWNER.get()).build(null));
 
     private ModBlocks() {}
 }

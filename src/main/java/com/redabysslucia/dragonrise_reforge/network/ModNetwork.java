@@ -1,6 +1,7 @@
 package com.redabysslucia.dragonrise_reforge.network;
 
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
+import com.redabysslucia.dragonrise_reforge.spawner.SpawnerPackets;
 import com.redabysslucia.dragonrise_reforge.network.message.DrivingSyncMessage;
 import com.redabysslucia.dragonrise_reforge.network.message.InfraredSyncMessage;
 import com.redabysslucia.dragonrise_reforge.network.message.M106ElevationMessage;
@@ -45,6 +46,7 @@ public class ModNetwork {
                 QuickVoiceBroadcastPacket::decode, (msg, ctx) -> msg.handle(ctx));
         playToServer(M106ElevationMessage.class, M106ElevationMessage::encode,
                 M106ElevationMessage::decode, M106ElevationMessage::handle);
+        SpawnerPackets.register();
         playToClient(InfraredSyncMessage.class, InfraredSyncMessage::encode,
                 InfraredSyncMessage::decode, InfraredSyncMessage::handle);
     }

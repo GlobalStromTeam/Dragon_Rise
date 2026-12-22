@@ -7,6 +7,7 @@ import com.atsuishio.superbwarfare.item.gun.GunItem;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
 import com.redabysslucia.dragonrise_reforge.entities.ArmedNpc;
 import com.redabysslucia.dragonrise_reforge.entities.BattleOrders;
+import com.redabysslucia.dragonrise_reforge.spawner.ScriptSpawners;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -75,6 +76,7 @@ public final class BattleScores {
             if (victim instanceof ArmedNpc) add(killer, "dr_npc_kills", 1);
         }
         watched(victim, "dr_deaths");
+        ScriptSpawners.onDeath(victim);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -93,6 +95,7 @@ public final class BattleScores {
         watched(car, "dr_destroyed");
         var credit = objective(car, "dr_vehicle_kills");
         if (killer != null && credit != null) car.level().getScoreboard().getOrCreatePlayerScore(killer, credit).add(1);
+        ScriptSpawners.onDeath(car);
     }
 
     public static void supplied(VehicleEntity car) {
