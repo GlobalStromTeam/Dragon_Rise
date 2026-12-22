@@ -32,6 +32,18 @@ java {
 // The terrain test uses a seeded normal Overworld, separate from the flat entity fixtures.
 def cityGameTest = project.hasProperty('drGameTestDir') && project.hasProperty('drCityGameTest')
 
+// Forge 会在首次显示载具图标时才加载部分实体类。其他构建会重写 main 的
+// 编译目录，客户端只在启动前同步一次类文件，资源仍走原目录以支持 F3+T。
+def clientClasses = layout.buildDirectory.dir('clientClasses')
+def syncClientClasses = tasks.register('syncClientClasses', Sync) {
+    dependsOn 'classes'
+    from sourceSets.main.output.classesDirs
+    into clientClasses
+}
+tasks.matching { it.name == 'prepareRunClientCompile' }.configureEach {
+    dependsOn syncClientClasses
+}
+
 minecraft {
     mappings channel: mapping_channel, version: mapping_version
 
@@ -51,6 +63,8 @@ minecraft {
         }
 
         client {
+            environment 'MOD_CLASSES', [sourceSets.main.output.resourcesDir, clientClasses.get().asFile]
+                    .collect { "${mod_id}%%${it.absolutePath}" }.join(File.pathSeparator)
             property 'forge.enabledGameTestNamespaces', mod_id
             property 'forge.logging.console.level', 'debug'
         }
@@ -98,9 +112,6 @@ if (cityGameTest) {
 } else if (project.hasProperty('drGameTestDir')) {
     sourceSets.main.java.srcDir 'src/gameTest/java'
     sourceSets.main.resources.srcDir 'src/gameTest/resources'
-    tasks.named('jar') {
-        exclude '**/*GameTests*.class', 'data/dragonrise_reforge/structures/dr_sbw_floor.nbt'
-    }
 }
 
 repositories {
@@ -247,6 +258,9 @@ tasks.named('processResources', ProcessResources).configure {
 }
 
 tasks.named('jar', Jar).configure {
+    // 切换 GameTest 和普通构建时，资源输出目录里可能保留上一轮的测试文件。
+    exclude '**/*GameTests*.class', 'data/dragonrise_reforge/structures/dr_sbw_floor.nbt',
+            'data/dragonrise_reforge/functions/test/**'
     manifest {
         attributes([
                 "Specification-Title"     : mod_id,
