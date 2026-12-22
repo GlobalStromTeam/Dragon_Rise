@@ -1,0 +1,22 @@
+{
+  "_说明": "SPG-9 集装箱图标（补充批次）。SPG-9 既是物品（部署器 dragonrise_reforge:spg9），也是 SBW 载具，因此需要两张图标：物品图标见 icon_jobs.json（dest=textures/item），集装箱图标用本配置（输出到默认 container 目录）。",
+  "yaw": 135,
+  "pitch": 26.565,
+  "fill": 0.62,
+  "marginA": 0.25,
+  "marginB": 0.125,
+  "canvas": 1024,
+  "finalSize": 128,
+  "finalFill": 0.85,
+  "_角度说明": "与 icon_jobs.json 保持一致：yaw=135 / pitch=26.565(atan 1/2) 即 2:1 等距，车头朝右下",
+  "jobs": [
+    {
+      "name": "spg9",
+      "project": "spg9",
+      "label": "SPG-9",
+      "ref": "spg9",
+      "geo": "models/bedrock/vehicle/spg9.geo.json",
+      "texture": "textures/entity/spg9.png"
+    }
+  ]
+}
