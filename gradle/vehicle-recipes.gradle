@@ -1,0 +1,134 @@
+import groovy.json.JsonSlurper
+
+// 按 SBW 现有配方展开可降级回收的材料。高阶件也占用其下级件的额度，
+// 例如投入 1 个重型模块，不能同时拆出 1 个重型和 1 个中型模块。
+static Map components(Map amounts) {
+    def counts = [:].withDefault { 0 }
+    counts.putAll(amounts)
+    def expand = { parent, child, factor ->
+        counts['superbwarfare:' + child] += counts['superbwarfare:' + parent] * factor
+    }
+    expand('heavy_armament_module', 'medium_armament_module', 1)
+    expand('medium_armament_module', 'light_armament_module', 1)
+    expand('large_battery_pack', 'medium_battery_pack', 4)
+    expand('medium_battery_pack', 'small_battery_pack', 9)
+    expand('track', 'wheel', 2)
+    return counts
+}
+
+// 同一残骸只结算一种来源。按所有随机条目都掉落计算，分离后车体和炮塔各结算一次。
+static Map maxSalvage(List pools, String part) {
+    def maximum = [:].withDefault { 0 }
+    pools.findAll { it.Type == part || it.Type == 'default' }
+        .groupBy { it.Source }.values().each { group ->
+            def amounts = [:].withDefault { 0 }
+            group.each { pool ->
+                pool.Entries.each { e -> amounts[e.Name] += e.Count * pool.Rolls }
+            }
+            components(amounts).each { key, n -> maximum[key] = Math.max(maximum[key], n) }
+        }
+    return maximum
+}
+
+// 以创造栏为准，避免把测试实体、旧型号和弹射物自动开放给生存模式。
+tasks.register('vehicleRecipeCheck') {
+    group = 'verification'
+    description = '核对载具与部署物品的合成覆盖、产物、材料和残骸回收上限'
+    dependsOn 'processResources'
+    doLast {
+        def readInit = { name ->
+            file("src/main/java/com/redabysslucia/dragonrise_reforge/init/${name}.java")
+                .getText('UTF-8').replaceAll(/(?s)\/\*.*?\*\/|\/\/[^\n]*/, '')
+        }
+        def registrations = { name ->
+            def ids = [:]
+            readInit(name).eachMatch(/(\w+)\s*=\s*(?:REGISTRY\.)?register\(\s*"([^"]+)"/) { match, field, id ->
+                ids[field] = id
+            }
+            ids
+        }
+        def entities = registrations('ModEntities')
+        def items = registrations('ModItems')
+        def tabs = readInit('ModTabs')
+        def vehicles = (tabs =~ /ContainerBlockItem\.createInstance\(\s*ModEntities\.(\w+)\.get\(\)/)
+            .collect { match -> entities[match[1]] }.toSet()
+        def deployers = (tabs =~ /output\.accept\(\s*ModItems\.(\w+_(?:DEPLOYER|DRONE))\.get\(\)/)
+            .collect { match -> items[match[1]] }.toSet()
+        if (!vehicles || !deployers || vehicles.contains(null) || deployers.contains(null)) {
+            throw new GradleException('无法解析载具注册或创造栏，请检查 ModEntities、ModItems 和 ModTabs')
+        }
+
+        // 读取打包前已合并的资源。1.20.1 不加载单数 recipe 目录。
+        def data = new File(tasks.processResources.destinationDir, "data/$mod_id")
+        def json = new JsonSlurper()
+        def seen = [:]
+        def errors = []
+        int checkedLoot = 0
+        fileTree(new File(data, 'recipes')).matching { include '**/*.json' }.each { f ->
+            def recipe = json.parse(f, 'UTF-8')
+            def result = recipe.result
+            if (!(result instanceof Map)) return
+            def target = result.entity ?: result.item
+            if (!target?.startsWith(mod_id + ':')) return
+            def id = target.substring(mod_id.length() + 1)
+            if (!result.entity && !deployers.contains(id) && !vehicles.contains(id)) return
+            if (seen.containsKey(id)) errors << "$id 重复产出于 ${seen[id]} 和 $f.name"
+            seen[id] = f.name
+            if (result.entity) {
+                def vehicle = new File(data, "sbw/vehicles/${id}.json")
+                if (!entities.containsValue(id) || !vehicle.isFile()) {
+                    errors << "$f.name 的载具未注册或缺少数据 $target"
+                } else {
+                    def expected = [Boat:'water', Airplane:'aircraft', Helicopter:'aircraft',
+                                    RC:'aircraft', Defense:'defense', APC:'land', Tank:'land']
+                    def category = expected[json.parse(vehicle, 'UTF-8').Type]
+                    if (category && recipe.category != category) errors << "$f.name 应属于 $category"
+                }
+                if (deployers.contains(id) || result.item) errors << "$f.name 载具箱与部署物品不匹配"
+            } else if (vehicles.contains(id)) {
+                errors << "$f.name 应产出载具箱 $target"
+            }
+            // 少数部署器保留原版工作台合成。
+            if (!result.entity && recipe.type in ['minecraft:crafting_shapeless', 'minecraft:crafting_shaped']) return
+            if (recipe.type != 'superbwarfare:vehicle_assembling' ||
+                    !(recipe.category in ['land', 'civilian', 'aircraft', 'water', 'defense', 'misc'])) {
+                errors << "$f.name 装配配方类型或分类错误"
+            }
+            if (!(recipe.inputs instanceof List) || !(recipe.inputs.size() in 1..12)) {
+                errors << "$f.name 装配台应有 1 到 12 项材料"
+                return
+            }
+            def materials = [:]
+            recipe.inputs.each { input ->
+                if (!(input instanceof String) || !(input ==~ /(?:[1-9]\d* )?#?[a-z0-9_.-]+:[a-z0-9_.\/-]+/)) {
+                    errors << "$f.name 材料格式错误 $input"
+                } else {
+                    def fields = input.tokenize()
+                    def item = fields.last()
+                    if (item == '#forge:storage_blocks/steel') item = 'superbwarfare:steel_block'
+                    if (materials.containsKey(item)) errors << "$f.name 请合并重复材料 $input"
+                    materials[item] = fields.size() == 1 ? 1 : fields.first().toInteger()
+                }
+            }
+            def loot = new File(data, "sbw/loot/${id}.json")
+            if (!loot.isFile()) return
+            checkedLoot++
+            def pools = json.parse(loot, 'UTF-8').Pools
+            def paid = components(materials)
+            def whole = maxSalvage(pools, 'complete')
+            def body = maxSalvage(pools, 'vehicle_only')
+            def turret = maxSalvage(pools, 'turret_only')
+            (whole.keySet() + body.keySet() + turret.keySet()).each { item ->
+                def amount = Math.max(whole[item], body[item] + turret[item])
+                if (amount > paid[item] || (item == 'superbwarfare:steel_block' && amount >= paid[item])) {
+                    errors << "$f.name 回收超额 $item 最大回收 $amount，投入 ${paid[item]}"
+                }
+            }
+        }
+        def missing = (vehicles + deployers) - seen.keySet()
+        if (missing) errors << "缺少合成配方 ${missing.sort()}"
+        if (errors) throw new GradleException(errors.join('\n'))
+        logger.lifecycle('Vehicle recipes verified: {} containers, {} deployable items, {} salvage tables',
+                vehicles.size(), deployers.size(), checkedLoot)
+    }
+}
