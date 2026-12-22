@@ -32,6 +32,9 @@ public class ModWreckageLootProvider extends SbwWreckageLootProvider {
         add(ModEntities.VT4B.get(), createTankLoot(5, 1));
         add(ModEntities.ZTZ59A.get(), createTankLoot(4, 1));
         add(ModEntities.T55A.get(), createTankLoot(4, 1));
+        add(ModEntities.T62_OBR67.get(), createTankLoot(4, 1));
+        add(ModEntities.T62M.get(), createTankLoot(5, 1));
+        add(ModEntities.PT_76B.get(), createTankLoot(2, 1));
         add(ModEntities.T3476.get(), createTankLoot(3, 1));
         add(ModEntities.IS2.get(), createTankLoot(4, 1));
         add(ModEntities.TIGER.get(), createTankLoot(4, 1));

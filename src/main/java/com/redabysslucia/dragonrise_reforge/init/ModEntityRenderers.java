@@ -232,6 +232,12 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.ZTZ99BH.get(), ZTZ99BHRenderer::new);
                 event.registerEntityRenderer(ModEntities.ZTZ59A.get(), ZTZ59ARenderer::new);
                 event.registerEntityRenderer(ModEntities.T55A.get(), ZTZ59ARenderer::new);
+                event.registerEntityRenderer(ModEntities.T62_OBR67.get(),
+                        context -> new AnimatedTrackedVehicleRenderer<>(context, "t62_obr67"));
+                event.registerEntityRenderer(ModEntities.T62M.get(),
+                        context -> new AnimatedTrackedVehicleRenderer<>(context, "t62m"));
+                event.registerEntityRenderer(ModEntities.PT_76B.get(),
+                        context -> new AnimatedTrackedVehicleRenderer<>(context, "pt_76b"));
                 event.registerEntityRenderer(ModEntities.VT4A1.get(), VT4A1Renderer::new);
                 event.registerEntityRenderer(ModEntities.VT4B.get(), VT4BRenderer::new);
                 event.registerEntityRenderer(ModEntities.ZTQ15.get(), ZTQ15Renderer::new);

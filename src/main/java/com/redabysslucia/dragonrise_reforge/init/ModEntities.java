@@ -2028,6 +2028,12 @@ public class ModEntities {
             register("amx_30b", transport(3.8f, 3.1f, 0.0));
     public static final RegistryObject<EntityType<RoadTransportEntity>> LEOPARD_1 =
             register("leopard_1", transport(4.0f, 3.0f, 0.0));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> T62_OBR67 =
+            register("t62_obr67", transport(4.0f, 3.1f, 0.0));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> T62M =
+            register("t62m", transport(4.15f, 3.25f, 0.0));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> PT_76B =
+            register("pt_76b", transport(3.5f, 2.85f, 10.0));
     public static final RegistryObject<EntityType<RoadTransportEntity>> M48GA2_448_EDGE =
             register("m48ga2_448_edge", transport(4.1f, 3.1f, 0.0));
 
