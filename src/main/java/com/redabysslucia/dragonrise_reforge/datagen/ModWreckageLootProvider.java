@@ -80,6 +80,7 @@ public class ModWreckageLootProvider extends SbwWreckageLootProvider {
         add(ModEntities.BMPT72.get(), createLightTankLoot(4));
         add(ModEntities.ZBD04A.get(), createLightTankLoot(3));
         add(ModEntities.ZBL08.get(), createLightTankLoot(3));
+        add(ModEntities.ZSL92.get(), createLightTankLoot(3));
         add(ModEntities.TYPE92B.get(), createLightTankLoot(3));
         add(ModEntities.CM34.get(), createLightTankLoot(3));
         add(ModEntities.CV90.get(), createLightTankLoot(3));

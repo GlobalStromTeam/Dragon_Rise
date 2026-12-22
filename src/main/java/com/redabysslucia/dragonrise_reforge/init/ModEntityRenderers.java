@@ -269,6 +269,7 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.Z20.get(), Z20Renderer::new);
                 event.registerEntityRenderer(ModEntities.Z10ME.get(), Z10MERenderer::new);
                 event.registerEntityRenderer(ModEntities.ZBL08.get(), ZBL08Renderer::new);
+                event.registerEntityRenderer(ModEntities.ZSL92.get(), GeoVehicleRenderer::new);
                 event.registerEntityRenderer(ModEntities.TYPE92B.get(), Type92BRenderer::new);
                 event.registerEntityRenderer(ModEntities.CM34.get(), CM34Renderer::new);
                 event.registerEntityRenderer(ModEntities.motuo.get(), motuoRenderer::new);

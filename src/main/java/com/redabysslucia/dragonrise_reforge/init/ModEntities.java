@@ -569,8 +569,10 @@ public class ModEntities {
                     .sized(4.0f, 2.9f)
     );
 
+    public static final RegistryObject<EntityType<RoadTransportEntity>> ZSL92 =
+            register("zsl92", transport(3.6f, 3.98f, 8.5));
     public static final RegistryObject<EntityType<RoadTransportEntity>> TYPE92B =
-            register("92b", transport(3.94f, 3.8f, 8.0));
+            register("92b", transport(3.6f, 3.8f, 8.0));
 
     public static final RegistryObject<EntityType<CM34Entity>> CM34 = register("cm34",
             EntityType.Builder.of(CM34Entity::new, MobCategory.MISC)
