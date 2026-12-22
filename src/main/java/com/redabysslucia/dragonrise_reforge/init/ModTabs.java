@@ -322,6 +322,7 @@ public class ModTabs {
                         output.accept(DragonVehicleDeployer.VEHICLE_DEPLOYER_BLOCK_ITEM.get());
                         output.accept(ModItems.SCRIPT_ENTITY_SPAWNER.get());
                         output.accept(ModItems.SCRIPT_VEHICLE_SPAWNER.get());
+                        output.accept(ModItems.ENTITY_SENSOR.get());
                         output.accept(ModItems.AMMO_SUPPLY_STATION_DEPLOYER.get());
                         //陆战武器部署器
                         output.accept(ModItems.MK19_DEPLOYER.get());

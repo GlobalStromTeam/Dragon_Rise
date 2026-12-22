@@ -32,6 +32,8 @@ public class ModItems {
     public static final RegistryObject<Item> WW2_TAB_ICON = REGISTRY.register("ww2_tab_icon", () -> new Item(new Item.Properties()));
 
     public static final RegistryObject<Item> MISC_ICON = REGISTRY.register("misc_icon", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ENTITY_SENSOR = REGISTRY.register("entity_sensor",
+            () -> new GameMasterBlockItem(ModBlocks.ENTITY_SENSOR.get(), new Item.Properties()));
     public static final RegistryObject<Item> SCRIPT_ENTITY_SPAWNER = REGISTRY.register("script_entity_spawner",
             () -> new GameMasterBlockItem(ModBlocks.SCRIPT_ENTITY_SPAWNER.get(), new Item.Properties()));
     public static final RegistryObject<Item> SCRIPT_VEHICLE_SPAWNER = REGISTRY.register("script_vehicle_spawner",

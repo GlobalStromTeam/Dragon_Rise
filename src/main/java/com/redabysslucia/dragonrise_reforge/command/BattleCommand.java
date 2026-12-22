@@ -12,6 +12,7 @@ import com.redabysslucia.dragonrise_reforge.entities.ArmedNpc;
 import com.redabysslucia.dragonrise_reforge.entities.BattleOrders;
 import com.redabysslucia.dragonrise_reforge.events.BattleScores;
 import com.redabysslucia.dragonrise_reforge.raid.VillageRaids;
+import com.redabysslucia.dragonrise_reforge.sensor.SensorCommands;
 import com.redabysslucia.dragonrise_reforge.spawner.SpawnerCommands;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -104,6 +105,7 @@ public final class BattleCommand {
                                 .executes(c -> raid(c, IntegerArgumentType.getInteger(c, "tier"))))))
                 .then(literal("stop").then(argument("pos", BlockPosArgument.blockPos()).executes(c -> raid(c, 0)))));
         SpawnerCommands.register(root);
+        SensorCommands.register(root);
         event.getDispatcher().register(root);
     }
 

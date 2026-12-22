@@ -1,6 +1,7 @@
 package com.redabysslucia.dragonrise_reforge.network;
 
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
+import com.redabysslucia.dragonrise_reforge.sensor.SensorPackets;
 import com.redabysslucia.dragonrise_reforge.spawner.SpawnerPackets;
 import com.redabysslucia.dragonrise_reforge.network.message.DrivingSyncMessage;
 import com.redabysslucia.dragonrise_reforge.network.message.InfraredSyncMessage;
@@ -47,6 +48,7 @@ public class ModNetwork {
         playToServer(M106ElevationMessage.class, M106ElevationMessage::encode,
                 M106ElevationMessage::decode, M106ElevationMessage::handle);
         SpawnerPackets.register();
+        SensorPackets.register();
         playToClient(InfraredSyncMessage.class, InfraredSyncMessage::encode,
                 InfraredSyncMessage::decode, InfraredSyncMessage::handle);
     }
