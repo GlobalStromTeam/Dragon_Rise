@@ -62,6 +62,7 @@ final class ArmoredCarGoal extends Goal {
     @Override
     public void stop() {
         resetMovement();
+        navigator.stop();
         weapons.forget();
         search.reset();
     }
@@ -78,21 +79,63 @@ final class ArmoredCarGoal extends Goal {
         LivingEntity visible = weapons.tick(car);
         if (visible == null && !weapons.hasContact()) search.idle(car, driver);
         else search.reset();
+        var order = BattleOrders.destination(driver);
+        if (order != null) {
+            resetMovement();
+            if (car.isWreck() || car.getEnergy() <= 0 || order.equals(car.position())) car.processInput(BRAKE);
+            else if (car instanceof PatrolTankEntity tank) input(car, navigator.ordered(tank, order));
+            else input(car, steer(car, order.subtract(car.position())));
+            return;
+        }
+        if (car instanceof PatrolTankEntity tank && !tank.isWreck() && tank.getEnergy() > 0) {
+            tank.reportAim(weapons.firingPoint(tank));
+            short clearance = navigator.makeRoom(tank, visible);
+            if (clearance != 0) {
+                resetMovement();
+                input(tank, clearance);
+                return;
+            }
+        }
         if (visible == null || car.getEnergy() <= 0) {
             resetMovement();
             if (car instanceof PatrolTankEntity tank && !car.isWreck() && car.getEnergy() > 0) {
-                Vec3 report = ((ArmedNpc)driver).combat().senses.attackPoint();
-                if (report == null && tank.getNthEntity(1) instanceof ArmedNpc gunner
-                        && PatrolTankEntity.gunner(gunner.combat().mob, tank))
+                var senses = ((ArmedNpc)driver).combat().senses;
+                Vec3 report = senses.bearing();
+                boolean armor = senses.armorReport();
+                Vec3 rally = senses.rally();
+                if (senses.attackPoint() == null && tank.getNthEntity(1) instanceof ArmedNpc gunner
+                        && PatrolTankEntity.gunner(gunner.combat().mob, tank)
+                        && gunner.combat().senses.lastSeen() != null) {
                     report = gunner.combat().senses.lastSeen();
-                car.processInput(navigator.search(tank, report, weapons.hasContact()));
+                    armor = gunner.combat().senses.seesArmor();
+                    rally = null;
+                }
+                Vec3 post = senses.supportPost(null);
+                if (post != null && !senses.armorReport() && !weapons.hasContact()
+                        && tank.distanceToSqr(senses.rally()) < 16 * 16 && !CombatSenses.inView(tank, senses.bearing()))
+                    input(car, navigator.face(tank, senses.bearing()));
+                else if (post != null && !weapons.hasContact())
+                    input(car, navigator.support(tank, senses.bearing(), senses.armorReport(), post));
+                else input(car, navigator.search(tank, report, armor, rally, weapons.hasContact()));
             } else car.processInput(BRAKE);
             return;
         }
-        car.processInput(maneuver(car, visible));
+        input(car, maneuver(car, visible));
+    }
+
+    private void input(VehicleEntity car, short keys) {
+        if ((keys & REVERSE) != 0 && BattleOrders.tagged(driver, "dr_no_retreat")) keys = BRAKE;
+        car.processInput(car instanceof PatrolTankEntity tank ? TankEscort.guard(tank, driver, keys) : keys);
     }
 
     private short maneuver(VehicleEntity car, LivingEntity target) {
+        if (car instanceof PatrolTankEntity tank && CombatSenses.tank(target.getRootVehicle())) {
+            resetMovement();
+            Vec3 post = ((ArmedNpc)driver).combat().senses.supportPost(target);
+            Vec3 point = target.getRootVehicle().position();
+            return post == null ? navigator.duel(tank, point, true) : navigator.support(tank, point, true, post);
+        }
+        navigator.endDuel();
         Vec3 delta = target.getRootVehicle().position().subtract(car.position());
         var front = car.getForwardDirection();
         double along = delta.x * front.x + delta.z * front.z;
@@ -119,10 +162,18 @@ final class ArmoredCarGoal extends Goal {
         if (distance >= 13 * 13) escape = 0;
         if (escape != 0) return routeClear(car, escape) ? escape : BRAKE;
 
-        if (car instanceof PatrolTankEntity tank) return navigator.pursue(tank, target.getRootVehicle().position());
+        if (car instanceof PatrolTankEntity tank) {
+            Vec3 post = ((ArmedNpc)driver).combat().senses.supportPost(target);
+            Vec3 point = target.getRootVehicle().position();
+            return post == null ? navigator.pursue(tank, point) : navigator.support(tank, point, false, post);
+        }
 
+        return distance <= 15 * 15 ? BRAKE : steer(car, delta);
+    }
+
+    private short steer(VehicleEntity car, Vec3 delta) {
         double turn = Mth.wrapDegrees(Math.toDegrees(Math.atan2(-delta.x, delta.z)) - car.getYRot());
-        if (distance <= 15 * 15 || Math.abs(turn) >= 65 || !routeClear(car, FORWARD)) return BRAKE;
+        if (Math.abs(turn) >= 65 || !routeClear(car, FORWARD)) return BRAKE;
         short keys = car.getDeltaMovement().horizontalDistance() < 0.22 ? FORWARD : 0;
         if (turn < -6) keys |= LEFT;
         if (turn > 6) keys |= RIGHT;
@@ -143,6 +194,7 @@ final class ArmoredCarGoal extends Goal {
     }
 
     static void release(VehicleEntity car) {
+        if (car instanceof PatrolTankEntity tank) tank.clearSignals();
         car.processInput((short) 0);
         if (car.aiTurretTarget("main") != null) car.setAiTurretTarget("main", null);
     }

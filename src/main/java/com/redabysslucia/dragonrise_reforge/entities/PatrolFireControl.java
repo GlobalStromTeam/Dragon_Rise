@@ -35,6 +35,10 @@ final class PatrolFireControl {
 
     boolean hasContact() { return contact != null; }
 
+    Vec3 firingPoint(VehicleEntity car) {
+        return contact != null && lastSeen != null && inRange(car, lastSeen, true) ? lastSeen : null;
+    }
+
     void forget() {
         contact = null;
         lastSeen = null;

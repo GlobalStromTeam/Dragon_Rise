@@ -20,19 +20,26 @@ final class TankRoute {
     static final int HORIZON = 24;
     private static final int BLOCKED = Integer.MIN_VALUE, STEP = 2;
     private final Level level;
-    private final Long2IntOpenHashMap columns = new Long2IntOpenHashMap();
+    private final Long2IntOpenHashMap columns;
     private final List<AABB> vehicles;
+    private final List<TankTraffic.Lane> lanes;
     private final BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
 
     TankRoute(Level level, List<AABB> vehicles) {
         this.level = level;
+        this.columns = new Long2IntOpenHashMap();
         this.vehicles = vehicles;
+        this.lanes = List.of();
     }
 
-    TankRoute(PatrolTankEntity tank, int radius) {
-        this(tank.level(), tank.level().getEntitiesOfClass(VehicleEntity.class,
+    TankRoute(PatrolTankEntity tank, int radius, List<TankTraffic.Lane> lanes) {
+        this.level = tank.level();
+        // Terrain can be reused for this tick. Occupied space and firing lanes remain live.
+        this.columns = CombatWork.of(level).tankHeights;
+        this.lanes = lanes;
+        this.vehicles = level.getEntitiesOfClass(VehicleEntity.class,
                 tank.getBoundingBox().inflate(radius, 4, radius), v -> v != tank && v.isAlive()).stream()
-                .map(v -> v.getBoundingBox().inflate(2.3, 1, 2.3)).toList());
+                .map(v -> v.getBoundingBox().inflate(2.3, 1, 2.3)).toList();
     }
 
     private record Node(BlockPos pos, double cost, double remaining, Node previous) {
@@ -102,6 +109,7 @@ final class TankRoute {
     // Check the full width, not just a centre ray. Reject cliffs, deep water and low roofs.
     private int footprint(int x, int y, int z) {
         for (AABB hull : vehicles) if (hull.contains(x + .5, y, z + .5)) return BLOCKED;
+        for (var lane : lanes) if (lane.contains(x + .5, y, z + .5)) return BLOCKED;
         int center = surface(x, y, z);
         if (center == BLOCKED) return BLOCKED;
         int low = center, high = center;
@@ -127,9 +135,10 @@ final class TankRoute {
     }
 
     private int findSurface(int x, int y, int z) {
-        if (!level.hasChunkAt(cursor.set(x, y, z))) return BLOCKED;
+        var chunk = level.getChunkSource().getChunkNow(x >> 4, z >> 4);
+        if (chunk == null) return BLOCKED;
         for (int h = y + 3; h >= y - 2; h--) {
-            var block = level.getBlockState(cursor.set(x, h, z));
+            var block = chunk.getBlockState(cursor.set(x, h, z));
             if (!block.getFluidState().isEmpty()) return BLOCKED;
             if (block.getCollisionShape(level, cursor).isEmpty()) continue;
             return h <= y ? h + 1 : BLOCKED;
