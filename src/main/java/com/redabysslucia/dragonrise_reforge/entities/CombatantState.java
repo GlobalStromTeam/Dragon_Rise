@@ -34,6 +34,7 @@ public final class CombatantState {
     public final ResourceLocation skin;
     final CombatSenses senses;
     final SquadMovement movement;
+    final TankEscort escort;
     private final EntityDataAccessor<CompoundTag> deathData;
     private int criticalAttacker = -1;
     private long criticalTick;
@@ -45,6 +46,7 @@ public final class CombatantState {
         this.skin = skin;
         senses = new CombatSenses(mob);
         movement = new SquadMovement(mob);
+        escort = new TankEscort(mob, movement);
         this.deathData = deathData;
     }
 
@@ -97,6 +99,7 @@ public final class CombatantState {
     interface DamageHandler { boolean apply(DamageSource source, float amount); }
 
     boolean hurt(DamageSource source, float amount, DamageHandler vanilla) {
+        if (TankEscort.friendlyImpact(mob, source)) return false;
         DamageSource previous = overkill;
         DamageSource previousStrike = criticalStrike;
         boolean melee = source.getDirectEntity() instanceof Player player && player == source.getEntity()
@@ -107,9 +110,12 @@ public final class CombatantState {
         overkill = null;
         try {
             boolean hit = vanilla.apply(source, amount);
-            if (hit && mob.getVehicle() instanceof PatrolTankEntity tank
-                    && (ArmoredCarGoal.isDriving(mob, tank) || PatrolTankEntity.gunner(mob, tank)))
-                tank.alertCrew(source.getEntity());
+            if (hit && !mob.level().isClientSide) {
+                if (mob.getVehicle() instanceof PatrolTankEntity tank
+                        && (ArmoredCarGoal.isDriving(mob, tank) || PatrolTankEntity.gunner(mob, tank)))
+                    tank.alertCrew(source.getEntity());
+                else senses.requestHelp(CombatSenses.sourceOf(source.getEntity()));
+            }
             return hit;
         } finally {
             overkill = previous;

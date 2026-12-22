@@ -5,6 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.util.LandRandomPos;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -18,6 +19,9 @@ final class SquadMovement {
     private final PathfinderMob mob;
     private BlockPos cover, destination;
     private Vec3 threat;
+    private Path planned;
+    private int earliestCover, nextDetour;
+    private boolean deferred;
     private boolean hiding, high;
     private int nextPlan, nextMove, nextDodge, peekAt, returnAt;
 
@@ -25,20 +29,64 @@ final class SquadMovement {
 
     BlockPos cover() { return cover; }
 
+    boolean peeking() {
+        return cover != null && high && !hiding && mob.tickCount < returnAt;
+    }
+
+    boolean usingCover() {
+        return cover != null && high && !hiding
+                && (peeking() || mob.distanceToSqr(Vec3.atBottomCenterOf(cover)) <= 4);
+    }
+
+    // Schedule once per exposure. Later rounds in the burst must not postpone the retreat.
+    void afterShot() {
+        if (peeking() && returnAt > mob.tickCount + 8) scheduleReturn(mob.tickCount + 8);
+    }
+
+    private void scheduleReturn(int tick) {
+        returnAt = tick;
+        nextPlan = returnAt + 14;
+        peekAt = returnAt + 16 + Math.floorMod(mob.getId(), 8);
+    }
+
     void reset() {
         cover = destination = null;
+        planned = null;
         threat = null;
         nextPlan = nextMove = nextDodge = peekAt = returnAt = 0;
         mob.getNavigation().stop();
     }
 
     private List<? extends PathfinderMob> comrades() {
-        return mob.level().getEntitiesOfClass(mob.getClass(), mob.getBoundingBox().inflate(14, 5, 14),
-                e -> e != mob && e.isAlive());
+        return mob.level().getEntitiesOfClass(PathfinderMob.class, mob.getBoundingBox().inflate(14, 5, 14),
+                e -> e instanceof ArmedNpc && e != mob && e.isAlive() && BattleOrders.allies(mob, e));
+    }
+
+    void reinforce(Vec3 rally) {
+        if (threat != null) reset();
+        Vec3 delta = rally.subtract(mob.position()).multiply(1, 0, 1);
+        if (delta.lengthSqr() < 5 * 5) {
+            mob.getNavigation().stop();
+            destination = null;
+            return;
+        }
+        if (mob.tickCount < nextMove) return;
+        nextMove = mob.tickCount + 12;
+        Vec3 dir = delta.normalize();
+        // Offset the approach so the squad doesn't pile up on the casualty.
+        double spread = (Math.floorMod(mob.getId(), 5) - 2) * 1.4;
+        for (int step : new int[]{12, 8, 4}) {
+            Vec3 center = mob.position().add(dir.scale(Math.min(step, delta.length() - 3)));
+            for (double side : new double[]{spread, 0, 4, -4}) {
+                var pos = floor(BlockPos.containing(center.add(-dir.z * side, 0, dir.x * side)));
+                if (pos != null && walk(pos, 1.16)) return;
+            }
+        }
     }
 
     void tick(Vec3 enemy, boolean flee, boolean closeRange, boolean obstructed) {
         int now = mob.tickCount;
+        planned = null;
         if (threat == null || hiding != flee || threat.distanceToSqr(enemy) > 64) {
             reset();
             hiding = flee;
@@ -51,7 +99,8 @@ final class SquadMovement {
             if (now >= nextMove) {
                 double side = (Math.floorMod(mob.getId(), 5) - 2) * 1.6;
                 Vec3 advance = mob.position().add(dir.scale(12)).add(-dir.z * side, 0, dir.x * side);
-                walk(BlockPos.containing(advance), 1.05);
+                var pos = floor(BlockPos.containing(advance));
+                walk(pos == null ? BlockPos.containing(advance) : pos, 1.05);
                 nextMove = now + 16;
             }
             nextPlan = 0;
@@ -70,13 +119,22 @@ final class SquadMovement {
         }
         if (now < nextMove) return;
 
-        if (now >= nextPlan) {
+        if (now >= nextPlan && now >= earliestCover && CombatWork.of(mob.level()).coverPlan()) {
             var friends = comrades();
             nextPlan = now + 38 + Math.floorMod(mob.getId(), 15);
+            // Changing targets may reset the movement order many times in a burst.
+            // A new aim point should not restart the entire terrain search every tick.
+            earliestCover = now + 9 + Math.floorMod(mob.getId(), 5);
+            planned = null;
+            deferred = false;
             Slot slot = choose(enemy, friends);
+            if (deferred) {
+                earliestCover = nextPlan = now + 1 + Math.floorMod(mob.getId(), 3);
+                return;
+            }
             if (slot != null) {
                 if (!slot.pos.equals(cover)) {
-                    peekAt = now + 22 + Math.floorMod(mob.getId(), 18);
+                    peekAt = now + 9 + Math.floorMod(mob.getId(), 8);
                     returnAt = 0;
                 }
                 cover = slot.pos;
@@ -100,9 +158,17 @@ final class SquadMovement {
             return;
         }
 
-        if (!flee && high && now < returnAt) return;
+        if (!flee && high && now < returnAt) {
+            planned = null;
+            return;
+        }
         if (mob.distanceToSqr(Vec3.atBottomCenterOf(cover)) > 1.0) {
+            deferred = false;
             if (!walk(cover, flee ? 1.25 : 1.1)) {
+                if (deferred) {
+                    nextMove = now + 1 + Math.floorMod(mob.getId(), 3);
+                    return;
+                }
                 cover = null;
                 nextPlan = now + 8;
             }
@@ -110,10 +176,9 @@ final class SquadMovement {
         } else if (!flee && high && now >= peekAt) {
             // Only a free, exposed edge of this cover is a valid firing position.
             if (sidestep(dir, comrades(), true, enemy)) {
-                returnAt = now + 54;
-                nextPlan = returnAt + 14;
-                peekAt = returnAt + 35;
-            } else peekAt = now + 16;
+                // Keep the full window for a slow weapon, bolt or reload until a shot succeeds.
+                scheduleReturn(now + 54);
+            } else peekAt = now + 8;
         } else {
             mob.getNavigation().stop();
             destination = null;
@@ -137,8 +202,10 @@ final class SquadMovement {
     }
 
     private Slot choose(Vec3 enemy, List<? extends PathfinderMob> friends) {
-        var candidates = new ArrayList<Slot>();
         BlockPos origin = mob.blockPosition();
+        if (enemy.y >= origin.getY() + .72 && CombatWork.of(mob.level()).openGround(mob.level(), origin))
+            return null;
+        var candidates = new ArrayList<Slot>();
         for (int x = -6; x <= 6; x++) for (int z = -6; z <= 6; z++) {
             if (x*x + z*z > 40) continue;
             var pos = floor(origin.offset(x, 0, z));
@@ -178,8 +245,12 @@ final class SquadMovement {
         for (int i = 0; i < Math.min(5, candidates.size()); i++) {
             Slot slot = candidates.get(i);
             if (mob.distanceToSqr(Vec3.atBottomCenterOf(slot.pos)) <= 1) return slot;
-            var path = mob.getNavigation().createPath(slot.pos, 0);
-            if (path != null && path.canReach()) return slot;
+            Path path = pathTo(slot.pos);
+            if (deferred) break;
+            if (path != null && path.canReach()) {
+                planned = path;
+                return slot;
+            }
         }
         return null;
     }
@@ -200,23 +271,51 @@ final class SquadMovement {
         return false;
     }
 
-    private BlockPos floor(BlockPos pos) {
+    BlockPos floor(BlockPos pos) {
         var level = mob.level();
-        if (!level.hasChunkAt(pos)) return null;
+        var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+        if (chunk == null) return null;
         for (int y = 0; y <= 2; y++) {
             BlockPos p = y == 0 ? pos : y == 1 ? pos.above() : pos.below();
             var floor = p.below();
-            if (!level.getBlockState(floor).isFaceSturdy(level, floor, Direction.UP)
-                    || !level.getFluidState(p).isEmpty()) continue;
-            if (level.getBlockState(p).getCollisionShape(level, p).isEmpty()
-                    && level.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty()) return p;
+            if (!chunk.getBlockState(floor).isFaceSturdy(level, floor, Direction.UP)
+                    || !chunk.getFluidState(p).isEmpty()) continue;
+            if (chunk.getBlockState(p).getCollisionShape(level, p).isEmpty()
+                    && chunk.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty()) return p;
         }
         return null;
     }
 
+    // Sight is 120 blocks, but formation changes and cover moves usually travel
+    // only 2-12. Keep the navigation region local and occasionally retry a wide
+    // detour for walls. Emergency exits do not queue behind ordinary requests.
+    Path localPath(BlockPos pos, boolean emergency) {
+        var navigation = mob.getNavigation();
+        int distance = (int)Math.ceil(Math.sqrt(mob.blockPosition().distSqr(pos)));
+        int reach = Math.max(20, distance + 12);
+        Path path = navigation.createPath(pos, 0, reach);
+        if (path != null && path.canReach()) return path;
+        if (!emergency) {
+            if (mob.tickCount < nextDetour || !CombatWork.of(mob.level()).path()) return path;
+            nextDetour = mob.tickCount + 24 + Math.floorMod(mob.getId(), 7);
+        }
+        // Ground navigation also adjusts raw targets above/below a walkable floor.
+        return navigation.createPath(pos, 0);
+    }
+
+    private Path pathTo(BlockPos pos) {
+        deferred = !CombatWork.of(mob.level()).path();
+        return deferred ? null : localPath(pos, false);
+    }
+
     private boolean walk(BlockPos pos, double speed) {
-        if (pos.equals(destination) && !mob.getNavigation().isDone()) return true;
-        var path = mob.getNavigation().createPath(pos, 0);
+        Path current = mob.getNavigation().getPath();
+        if (current != null && !current.isDone() && current.canReach() && pos.equals(current.getTarget())) {
+            destination = pos;
+            return true;
+        }
+        Path path = planned != null && planned.getTarget().equals(pos) ? planned : pathTo(pos);
+        planned = null;
         if (path == null || !path.canReach() || !mob.getNavigation().moveTo(path, speed)) return false;
         destination = pos;
         return true;

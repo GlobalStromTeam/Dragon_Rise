@@ -6,7 +6,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
-import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -15,6 +14,27 @@ import java.util.UUID;
 /** Only NPC-controlled patrol seats override SBW's default firing and aiming. */
 public abstract class PatrolTankEntity extends VehicleEntity {
     private static final String CREW_ASSIGNED = "DragonRisePatrolCrewAssigned";
+    private Vec3 aim;
+    private int aimUntil, backingUntil;
+
+    // Short-lived server-side intentions. A blocked tank can ask for space before it moves.
+    void reportAim(Vec3 point) {
+        aim = point;
+        aimUntil = tickCount + 5;
+    }
+
+    Vec3 firingPoint() { return tickCount < aimUntil ? aim : null; }
+    void requestReverse() { backingUntil = tickCount + 8; }
+    boolean reversing() {
+        var front = getForwardDirection();
+        var motion = getDeltaMovement();
+        return tickCount < backingUntil || backInputDown() || motion.x * front.x + motion.z * front.z < -.035;
+    }
+
+    void clearSignals() {
+        aim = null;
+        aimUntil = backingUntil = 0;
+    }
 
     protected PatrolTankEntity(EntityType<?> type, Level level) {
         super(type, level);
@@ -40,10 +60,11 @@ public abstract class PatrolTankEntity extends VehicleEntity {
     void alertCrew(Entity attacker) {
         if (level().isClientSide || isWreck() || !(getActiveDriver() instanceof PathfinderMob driver)
                 || !ArmoredCarGoal.isDriving(driver, this)) return;
-        if (attacker instanceof Projectile projectile) attacker = projectile.getOwner();
-        if (attacker instanceof VehicleEntity vehicle) attacker = vehicle.getActiveDriver();
-        if (!(attacker instanceof LivingEntity enemy)) return;
-        ((ArmedNpc)driver).combat().senses.alert(this, enemy);
+        LivingEntity enemy = CombatSenses.sourceOf(attacker);
+        if (enemy == null) return;
+        var senses = ((ArmedNpc)driver).combat().senses;
+        senses.alert(this, enemy);
+        senses.requestHelp(enemy);
         if (getNthEntity(1) instanceof PathfinderMob operator && gunner(operator, this))
             ((ArmedNpc)operator).combat().senses.alert(this, enemy);
     }

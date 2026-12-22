@@ -14,6 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -79,7 +80,7 @@ public class TerroristEntity extends Monster implements ArmedNpc {
         boolean enclosed = firstDeath && hiddenInVehicle();
         super.die(source);
         if (!firstDeath || !dead || hasDeathEffect()) return;
-        if (source.getEntity() instanceof ServerPlayer player) DefenderAdvancement.check(player);
+        if (!BattleOrders.tagged(this, "dr_mission") && source.getEntity() instanceof ServerPlayer player) DefenderAdvancement.check(player);
         combat.died(source, enclosed);
     }
 
@@ -101,6 +102,7 @@ public class TerroristEntity extends Monster implements ArmedNpc {
         combat = new CombatantState(this, role.skin, DEATH_DATA);
         if (!level.isClientSide) {
             targetSelector.addGoal(0, combat.senses);
+            goalSelector.addGoal(1, combat.escort);
             if (role == Role.DRIVER) goalSelector.addGoal(-1, new BoardPatrolCarGoal(this));
             goalSelector.addGoal(0, role.launcher() ? new LauncherAttackGoal(this) : new InfantryCombatGoal(this));
         }
@@ -109,9 +111,19 @@ public class TerroristEntity extends Monster implements ArmedNpc {
 
     @Override
     public boolean canAttack(@NotNull LivingEntity target) {
-        if (target instanceof TerroristEntity || !super.canAttack(target)) return false;
+        if (!BattleOrders.opponent(this, target, !(target instanceof TerroristEntity)) || !super.canAttack(target)) return false;
         return !role.launcher() || (target instanceof PeacekeeperEntity && !target.isPassenger())
                 || LauncherAttackGoal.targetFor(this, target) != null;
+    }
+
+    @Override
+    public boolean isAlliedTo(@NotNull Entity other) {
+        if (isPassenger() || other.isPassenger()) {
+            var own = BattleOrders.team(this);
+            var theirs = BattleOrders.team(other);
+            if (own != null && theirs != null) return own.isAlliedTo(theirs);
+        }
+        return super.isAlliedTo(other);
     }
 
     @Override
@@ -123,6 +135,12 @@ public class TerroristEntity extends Monster implements ArmedNpc {
         // Migrate old bow placeholders and equip the role even when random guns for ordinary mobs are off.
         if (getMainHandItem().is(Items.BOW)) setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
         combat.equip();
+    }
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        BattleOrders.move(this);
     }
 
     @Override
@@ -159,6 +177,7 @@ public class TerroristEntity extends Monster implements ArmedNpc {
 
     @Override
     protected void dropCustomDeathLoot(@NotNull DamageSource source, int looting, boolean recentlyHitIn) {
+        if (BattleOrders.tagged(this, "dr_no_drop")) return;
         super.dropCustomDeathLoot(source, looting, recentlyHitIn);
         double roll = random.nextDouble();
         spawnAtLocation(roll < 0.01 ? Items.ENCHANTED_GOLDEN_APPLE : roll < 0.2 ? Items.GOLDEN_APPLE : Items.APPLE);

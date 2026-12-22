@@ -23,7 +23,7 @@ final class LauncherAttackGoal extends InfantryCombatGoal {
     static Entity targetFor(TerroristEntity gunner, @Nullable LivingEntity candidate) {
         if (candidate == null || !candidate.isAlive() || candidate.isSpectator()) return null;
         if (candidate instanceof Player player && player.isCreative()) return null;
-        if (!(candidate instanceof Player || candidate instanceof PeacekeeperEntity)) return null;
+        if (!(candidate instanceof Player || candidate instanceof ArmedNpc)) return null;
         boolean air = gunner.role == TerroristEntity.Role.ANTI_AIR;
         Entity target = candidate.getRootVehicle();
         if (target instanceof VehicleEntity vehicle) {

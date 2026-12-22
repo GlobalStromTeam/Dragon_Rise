@@ -22,7 +22,7 @@ final class BoardPatrolCarGoal extends Goal {
         boolean assigned = driver instanceof PeacekeeperEntity
                 ? PatrolTankEntity.peacekeeperTank(vehicle) && vehicle.getTags().contains("dr_un_patrol")
                 : ArmoredCarGoal.supports(vehicle) && vehicle.getTags().contains("dr_patrol");
-        return assigned
+        return assigned && BattleOrders.compatible(driver, vehicle) && !BattleOrders.directed(driver)
                 && vehicle.isAlive() && !vehicle.isWreck()
                 && !vehicle.getLocked() && !vehicle.isVehicle() && vehicle.getEnergy() > 0;
     }
@@ -43,6 +43,7 @@ final class BoardPatrolCarGoal extends Goal {
 
     @Override
     public void tick() {
+        if (((ArmedNpc)driver).combat().escort.evade()) return;
         if (driver.distanceToSqr(car) < 16 && driver.hasLineOfSight(car)) {
             driver.getNavigation().stop();
             car.boardSeat(driver, 0);

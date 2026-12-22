@@ -59,6 +59,7 @@ public final class PeacekeeperEntity extends PathfinderMob implements ArmedNpc {
         combat = new CombatantState(this, uniform.skin, DEATH_DATA);
         if (!level.isClientSide) {
             targetSelector.addGoal(0, combat.senses);
+            goalSelector.addGoal(1, combat.escort);
             goalSelector.addGoal(-1, new BoardPatrolCarGoal(this));
             goalSelector.addGoal(0, new InfantryCombatGoal(this));
         }
@@ -69,6 +70,12 @@ public final class PeacekeeperEntity extends PathfinderMob implements ArmedNpc {
         return createMobAttributes().add(Attributes.MAX_HEALTH, 20).add(Attributes.ARMOR, 12)
                 .add(Attributes.FOLLOW_RANGE, CombatSenses.SIGHT).add(Attributes.MOVEMENT_SPEED, 0.28)
                 .add(Attributes.ATTACK_DAMAGE, 6).add(Attributes.KNOCKBACK_RESISTANCE, 0.1);
+    }
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        BattleOrders.move(this);
     }
 
     @Override
@@ -89,12 +96,12 @@ public final class PeacekeeperEntity extends PathfinderMob implements ArmedNpc {
 
     @Override
     public boolean canAttack(@NotNull LivingEntity target) {
-        return target instanceof TerroristEntity && super.canAttack(target);
+        return BattleOrders.opponent(this, target, target instanceof TerroristEntity) && super.canAttack(target);
     }
 
     @Override
     public boolean isAlliedTo(@NotNull Entity other) {
-        return other instanceof PeacekeeperEntity || super.isAlliedTo(other);
+        return BattleOrders.allies(this, other);
     }
 
     @Override

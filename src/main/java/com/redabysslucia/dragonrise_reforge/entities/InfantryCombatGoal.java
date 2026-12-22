@@ -23,6 +23,7 @@ class InfantryCombatGoal extends Goal {
     private final CombatantState state;
     private Entity lock;
     private int aimTicks, nextShot, nextMelee;
+    private boolean coverReady;
     private String selection;
 
     InfantryCombatGoal(PathfinderMob mob) {
@@ -33,7 +34,8 @@ class InfantryCombatGoal extends Goal {
 
     @Override public boolean requiresUpdateEveryTick() { return true; }
     @Override public boolean canUse() {
-        return !mob.isPassenger() && (mob.getTarget() != null || state.senses.danger() != null);
+        return !mob.isPassenger() && (mob.getTarget() != null || state.senses.danger() != null
+                || state.senses.rally() != null);
     }
 
     @Override
@@ -47,8 +49,13 @@ class InfantryCombatGoal extends Goal {
         mob.setAggressive(false);
         mob.stopUsingItem();
         state.movement.reset();
-        aimTicks = 0;
+        resetAim();
         lock = null;
+    }
+
+    private void resetAim() {
+        aimTicks = 0;
+        coverReady = false;
     }
 
     Entity weaponTarget(LivingEntity target) { return target.getRootVehicle(); }
@@ -57,20 +64,34 @@ class InfantryCombatGoal extends Goal {
     @Override
     public void tick() {
         if (mob.isPassenger()) return;
+        if (state.escort.evade()) {
+            resetAim();
+            return;
+        }
         var danger = state.senses.danger();
         if (danger != null) {
-            aimTicks = 0;
-            state.movement.tick(danger, true, true, false);
+            resetAim();
+            if (!state.escort.follow(danger, true, true)) state.movement.tick(danger, true, true, false);
             return;
         }
         LivingEntity enemy = mob.getTarget();
-        if (enemy == null || !enemy.isAlive() || !mob.canAttack(enemy)) return;
+        if (enemy == null && state.senses.rally() != null) {
+            resetAim();
+            state.movement.reinforce(state.senses.rally());
+            Vec3 point = state.senses.bearing();
+            mob.getLookControl().setLookAt(point.x, point.y, point.z, 35, 35);
+            return;
+        }
+        if (enemy == null || !enemy.isAlive() || !mob.canAttack(enemy)) {
+            resetAim();
+            return;
+        }
         var loadout = MobGunData.from(mob);
         var gun = loadout == null ? null : loadout.gunData();
         Entity target = weaponTarget(enemy);
         if (target == null || gun == null || loadout.getSelection() == null
                 || !(gun.hasEnoughAmmoToShoot(mob) || gun.countBackupAmmo(mob) > 0)) {
-            aimTicks = 0;
+            resetAim();
             if (!enemy.isPassenger()) melee(enemy);
             return;
         }
@@ -80,7 +101,7 @@ class InfantryCombatGoal extends Goal {
             if (!key.equals(selection)) nextShot = 0;
             lock = target;
             selection = key;
-            aimTicks = 0;
+            resetAim();
         }
         gun.tick(mob, true);
         if (gun.shouldStartReloading(mob)) gun.startReload();
@@ -88,18 +109,32 @@ class InfantryCombatGoal extends Goal {
 
         Vec3 from = mob.getEyePosition();
         Vec3 point = CombatSenses.aimPoint(target);
-        boolean visible = state.senses.seenThisTick(enemy) || CombatSenses.clear(mob, from, point);
+        // Request a fresh sight ray and a lane check BEFORE allowing a prepared shot.
+        boolean quick = coverReady && (state.movement.peeking() || state.escort.peeking());
+        boolean ready = (quick || aimTicks + 1 >= loadout.getAimTime()) && mob.tickCount >= nextShot;
+        boolean visible = state.senses.infantrySight(enemy, from, point, ready);
         Vec3 seen = visible ? point : state.senses.lastSeen();
-        if (seen == null) return;
+        if (seen == null) {
+            resetAim();
+            return;
+        }
         boolean near = mob.distanceToSqr(target) <= Math.min(loadout.getShootDistance(), CombatSenses.FIRE * CombatSenses.FIRE);
-        boolean checkLane = mob.tickCount % 5 == 0 || (aimTicks + 1 >= loadout.getAimTime() && mob.tickCount >= nextShot);
+        boolean checkLane = ready || (mob.tickCount + mob.getId()) % 5 == 0;
         boolean blocked = near && visible && checkLane && FireLanes.blocked(mob, from, point, blastRadius());
-        state.movement.tick(seen, false, near, blocked);
+        boolean following = state.escort.follow(seen, false, near);
+        if (!following) state.movement.tick(seen, false, near, blocked);
+        boolean screened = following && checkLane && state.escort.screened(seen);
+        // Only a real obstruction at our own cover prepares a shot. An ally or a distant
+        // wall crossing the sight line in the open should not accelerate target acquisition.
+        if (!near || !following && !state.movement.usingCover()) coverReady = false;
+        else if (blastRadius() == 0 && (following ? screened : !visible)) coverReady = true;
         mob.getLookControl().setLookAt(seen.x, seen.y, seen.z, 35, 35);
-        if (!near || !visible || blocked) {
+        if (!near || !visible || blocked || screened) {
             aimTicks = 0;
             return;
         }
+        if (quick && ready && (following ? state.escort.peeking() : state.movement.peeking()))
+            aimTicks = loadout.getAimTime();
         if (++aimTicks < loadout.getAimTime() || mob.tickCount < nextShot || !gun.canShoot(mob)) return;
         double rpm = gun.get(GunProp.RPM) * gun.get(GunProp.RPM_MULTIPLIER);
         if (rpm <= 0) return;
@@ -107,8 +142,14 @@ class InfantryCombatGoal extends Goal {
         double interval = 1200.0 / rpm;
         if (mode == FireMode.SEMI || mode == FireMode.BURST && gun.burstAmount.get() == 0)
             interval += loadout.getSemiFireInterval() / 50.0;
-        if (fire(gun, loadout, target, from, point))
+        if (fire(gun, loadout, target, from, point)) {
             nextShot = mob.tickCount + Math.max(1, (int)Math.ceil(interval));
+            coverReady = false;
+            if (blastRadius() == 0) {
+                if (following) state.escort.afterShot();
+                else state.movement.afterShot();
+            }
+        }
     }
 
     boolean fire(GunData gun, MobGunData loadout, Entity target, Vec3 from, Vec3 point) {

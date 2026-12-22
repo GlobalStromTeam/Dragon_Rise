@@ -23,7 +23,7 @@ final class TurretSearch {
         if (!CombatSenses.tank(tank) || tank.isWreck() || tank.getEnergy() <= 0) return;
         String turret = station ? "station" : "main";
         String weapon = station ? "PassengerMachineGun" : "MachineGun";
-        Vec3 attack = ((ArmedNpc)observer).combat().senses.attackPoint();
+        Vec3 attack = ((ArmedNpc)observer).combat().senses.bearing();
         if (attack != null) {
             tank.turretAutoAimFromVector(attack.subtract(tank.getShootPos(weapon, 1f)).normalize(), turret);
             reset();
