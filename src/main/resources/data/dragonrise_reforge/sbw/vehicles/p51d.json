@@ -1,0 +1,395 @@
+{
+  "Type": "Airplane",
+  "EngineType": "Aircraft",
+  "MaxHealth": 210,
+  "MaxEnergy": 10000000,
+  "Mass": 4.2,
+  "PassengerRenderScale": 0.68,
+  "MouseSensitivity": 0.25,
+  "AllowFreeCam": true,
+  "HasDecoy": true,
+  "SmokeDecoy": false,
+  "SendHitParticles": false,
+  "DamageModifiers": [
+    "minecraft:arrow * 1.5",
+    "minecraft:trident * 1.5",
+    "minecraft:mob_attack * 2.5",
+    "minecraft:mob_attack_no_aggro * 2",
+    "minecraft:mob_projectile * 1.5",
+    "minecraft:lava - -7",
+    "minecraft:lava * 2.66",
+    "@minecraft:tnt * 5",
+    "@minecraft:tnt_minecart * 5",
+    "minecraft:explosion * 6",
+    "minecraft:player_explosion * 6",
+    "superbwarfare:custom_explosion * 3.4",
+    "superbwarfare:projectile_explosion * 3",
+    "superbwarfare:mine * 1",
+    "superbwarfare:projectile_hit * 1.5",
+    "superbwarfare:grapeshot_hit * 0.75",
+    "superbwarfare:laser * 1",
+    "#superbwarfare:projectile * 1",
+    "#superbwarfare:projectile_absolute * 1",
+    "superbwarfare:vehicle_strike * 6",
+    "@superbwarfare:rgo_grenade * 5",
+    "@superbwarfare:hand_grenade * 5",
+    "@superbwarfare:mortar_shell * 5",
+    "@superbwarfare:igla_9k38_missile * 1.3",
+    "@superbwarfare:gun_grenade * 1.5",
+    "@#superbwarfare:at_rocket * 3"
+  ],
+  "DestroyInfo": {
+    "ExplosionDamage": 800,
+    "ExplosionRadius": 16,
+    "CrashPassengers": true
+  },
+  "Seats": [
+    {
+      "Position": "dummy_dr_seat0",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": false,
+      "CameraPos": {
+        "Position": "dummy_dr_seat0_eye",
+        "HasFirstPersonFreeCamera": false,
+        "ThirdPersonPosition": "dummy_dr_seat0_third",
+        "HasThirdPersonFreeCamera": false
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat0_exit",
+        "CanEject": false
+      },
+      "Weapons": [
+        "MachineGun"
+      ]
+    }
+  ],
+  "OBB": [
+    {
+      "Size": [
+        0.31951,
+        0.58454,
+        0.97506
+      ],
+      "Position": [
+        0,
+        2.40646,
+        -4.19619
+      ]
+    },
+    {
+      "Size": [
+        0.5223,
+        0.74811,
+        1.07769
+      ],
+      "Position": [
+        0,
+        2.28533,
+        -2.14344
+      ]
+    },
+    {
+      "Size": [
+        0.59325,
+        0.82081,
+        1.48824
+      ],
+      "Position": [
+        0,
+        2.22044,
+        0.42249
+      ]
+    },
+    {
+      "Size": [
+        0.72225,
+        0.807,
+        1.02638
+      ],
+      "Position": [
+        0,
+        2.20575,
+        2.93711
+      ]
+    },
+    {
+      "Size": [
+        0.68445,
+        0.70364,
+        0.56451
+      ],
+      "Position": [
+        0,
+        2.18469,
+        4.52799
+      ]
+    },
+    {
+      "Size": [
+        0.40786,
+        0.40786,
+        0.40125
+      ],
+      "Position": [
+        0,
+        2.3175,
+        5.4975
+      ]
+    },
+    {
+      "Size": [
+        0.46575,
+        0.36787,
+        1.42875
+      ],
+      "Position": [
+        0,
+        3.05438,
+        0.5175
+      ]
+    },
+    {
+      "Size": [
+        0.12,
+        1.13925,
+        1.03744
+      ],
+      "Position": [
+        0,
+        3.243,
+        -4.86131
+      ]
+    },
+    {
+      "Size": [
+        0.11211,
+        0.11012,
+        0.84881
+      ],
+      "Position": [
+        0,
+        2.99913,
+        -2.97506
+      ]
+    },
+    {
+      "Size": [
+        2.4,
+        0.09562,
+        0.86438
+      ],
+      "Position": [
+        0,
+        2.69015,
+        -4.36313
+      ]
+    },
+    {
+      "Size": [
+        0.44625,
+        0.40988,
+        1.73475
+      ],
+      "Position": [
+        0,
+        1.39763,
+        -0.53025
+      ]
+    },
+    {
+      "Size": [
+        1.22384,
+        0.31687,
+        1.8615
+      ],
+      "Position": [
+        1.57334,
+        1.82512,
+        1.07475
+      ]
+    },
+    {
+      "Size": [
+        1.15943,
+        0.24056,
+        1.28783
+      ],
+      "Position": [
+        3.9566,
+        1.98999,
+        1.16503
+      ]
+    },
+    {
+      "Size": [
+        0.83736,
+        0.16861,
+        0.97176
+      ],
+      "Position": [
+        5.95339,
+        2.16212,
+        1.32336
+      ]
+    },
+    {
+      "Size": [
+        0.83736,
+        0.16861,
+        0.97176
+      ],
+      "Position": [
+        -5.95339,
+        2.16212,
+        1.32336
+      ]
+    },
+    {
+      "Size": [
+        1.15943,
+        0.24056,
+        1.28783
+      ],
+      "Position": [
+        -3.9566,
+        1.98999,
+        1.16503
+      ]
+    },
+    {
+      "Size": [
+        1.22384,
+        0.31687,
+        1.8615
+      ],
+      "Position": [
+        -1.57334,
+        1.82512,
+        1.07475
+      ]
+    },
+    {
+      "Part": "WheelLeft",
+      "Bone": "obb_gear_wheel_1"
+    },
+    {
+      "Part": "WheelLeft",
+      "Bone": "obb_gear_strut_1"
+    },
+    {
+      "Part": "WheelRight",
+      "Bone": "obb_gear_wheel_2"
+    },
+    {
+      "Part": "WheelRight",
+      "Bone": "obb_gear_strut_2"
+    },
+    {
+      "Part": "WheelLeft",
+      "Bone": "obb_gear_wheel_3"
+    },
+    {
+      "Part": "WheelLeft",
+      "Bone": "obb_gear_strut_3"
+    }
+  ],
+  "EngineInfo": {
+    "HasGear": true,
+    "EnergyCostRate": 490,
+    "Increment": 0.9,
+    "Decrement": 0.85,
+    "PitchSpeed": 1.15,
+    "YawSpeed": 1.15,
+    "RollSpeed": 1.2,
+    "LiftSpeed": 1.3,
+    "SpeedRate": 1.05,
+    "Resistance": 1.12,
+    "EngineStartSound": "dragonrise_reforge:plane_start1",
+    "EngineSoundVolume": 0.8
+  },
+  "EngineSound": "dragonrise_reforge:plane_loop",
+  "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/p51d_icon.png",
+  "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/us_aircraft.png",
+  "HudType": "@OldAircraft",
+  "Weapons": {
+    "MachineGun": {
+      "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/gun_12_7mm.png",
+      "DefaultFireMode": "Auto",
+      "AvailableFireModes": "Auto",
+      "AmmoType": "@HeavyAmmo",
+      "Projectile": "superbwarfare:projectile",
+      "DefaultZoom": 2,
+      "RPM": 800,
+      "Velocity": 28.4333,
+      "Damage": 35,
+      "BypassesArmor": 0.8,
+      "HeatPerShoot": 1,
+      "NaturalCooldown": 0.5,
+      "Spread": 0.5,
+      "RecoilForce": 0.1,
+      "Name": "dragonrise_reforge:m2_browning",
+      "SoundInfo": {
+        "Fire1P": "dragonrise_reforge:m2_fire_1p",
+        "Fire3P": "dragonrise_reforge:m2_fire_3p",
+        "Fire3PFar": "dragonrise_reforge:m2_fire_3p_far",
+        "Fire3PVeryFar": "dragonrise_reforge:m2_fire_3p_very_far",
+        "Change": "dragonrise_reforge:change_weapon"
+      },
+      "SoundRadius": 24,
+      "ShootPos": {
+        "ShootPositionForHud": "dummy_dr_seat0_eye",
+        "ShootDirectionForHud": "Default",
+        "Directions": [
+          "dummy_dr_MachineGun_axis0",
+          "dummy_dr_MachineGun_axis1",
+          "dummy_dr_MachineGun_axis2",
+          "dummy_dr_MachineGun_axis3",
+          "dummy_dr_MachineGun_axis4",
+          "dummy_dr_MachineGun_axis2"
+        ],
+        "Positions": [
+          "dummy_dr_MachineGun_muzzle0",
+          "dummy_dr_MachineGun_muzzle1",
+          "dummy_dr_MachineGun_muzzle2",
+          "dummy_dr_MachineGun_muzzle3",
+          "dummy_dr_MachineGun_muzzle4",
+          "dummy_dr_MachineGun_muzzle5"
+        ]
+      },
+      "HasMuzzleFlash": true,
+      "MuzzleFlashSize": 1.25
+    }
+  },
+  "Wheels": [
+    {
+      "Side": "Left",
+      "Role": "Support",
+      "Position": "obb_gear_wheel_1",
+      "Radius": 0.411485,
+      "Width": 0.157875
+    },
+    {
+      "Side": "Right",
+      "Role": "Support",
+      "Position": "obb_gear_wheel_2",
+      "Radius": 0.411485,
+      "Width": 0.157875
+    },
+    {
+      "Side": "Left",
+      "Role": "Support",
+      "Position": "obb_gear_wheel_3",
+      "Radius": 0.171842,
+      "Width": 0.073875
+    }
+  ],
+  "Physics": {
+    "Air": {}
+  },
+  "SyncedBones": ["gear_l","gear_r","gear_tail"],
+  "GearAnimations": {
+    "Up": "animation.p51d.gear_up",
+    "Down": "animation.p51d.gear_down"
+  }
+}

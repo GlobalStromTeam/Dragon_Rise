@@ -85,6 +85,7 @@ public class VehicleJavaGenerator implements DataProvider {
             }
 
             String baseName = geoFile.getFileName().toString().replace(".geo.json", "");
+            if (baseName.equals("challenger_1_mk3_granby")) return; // Skin, not a separate vehicle.
 
             String entityClassName = toPascalCase(baseName) + "Entity";
             String rendererClassName = toPascalCase(baseName) + "Renderer";

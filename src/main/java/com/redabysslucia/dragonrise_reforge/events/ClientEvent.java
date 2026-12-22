@@ -1,6 +1,8 @@
 package com.redabysslucia.dragonrise_reforge.events;
 
 import com.atsuishio.superbwarfare.client.RenderHelper;
+import com.atsuishio.superbwarfare.client.overlay.VehicleCrosshairOverlay;
+import com.redabysslucia.dragonrise_reforge.entities.WarbirdEntity;
 import com.atsuishio.superbwarfare.data.gun.GunData;
 import com.atsuishio.superbwarfare.data.gun.GunProp;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
@@ -47,6 +49,20 @@ import java.util.UUID;
  */
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class ClientEvent {
+    // OldAircraftHud draws these pilot reticles itself. The generic vehicle overlay
+    // treats their names as missing textures. Keep it enabled for the passenger.
+    @SubscribeEvent
+    public static void onWarbirdPilotOverlay(RenderGuiOverlayEvent.Pre event) {
+        if (event.getOverlay().overlay() != VehicleCrosshairOverlay.INSTANCE) return;
+        var player = Minecraft.getInstance().player;
+        if (player == null || !(player.getVehicle() instanceof WarbirdEntity plane)
+                || plane.getSeatIndex(player) != 0 || !"@OldAircraft".equals(plane.computed().getHudType())) return;
+        var data = plane.getGunData(0);
+        if (data == null) return;
+        String crosshair = data.get(GunProp.CROSSHAIR);
+        if ("@GunDefault".equals(crosshair) || "@AirBomb".equals(crosshair)) event.setCanceled(true);
+    }
+
     private static float lastSyncCameraYRot = 0;
     private static float lastSyncCameraXRot = 0;
     private static boolean isFirstSyncCameraFrame = true;

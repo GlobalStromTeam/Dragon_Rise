@@ -1,6 +1,7 @@
 package com.redabysslucia.dragonrise_reforge.network;
 
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
+import com.redabysslucia.dragonrise_reforge.network.message.M106ElevationMessage;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.network.NetworkDirection;
@@ -31,6 +32,8 @@ public class ModNetwork {
         playToServer(com.redabysslucia.dragonrise_reforge.network.message.SantanaLightMessage.class, com.redabysslucia.dragonrise_reforge.network.message.SantanaLightMessage::encode, com.redabysslucia.dragonrise_reforge.network.message.SantanaLightMessage::decode, com.redabysslucia.dragonrise_reforge.network.message.SantanaLightMessage::handle);
         // 座位 HUD 覆盖表（载具 JSON 的 Seats[i].OverlayTexture）：服务端解析后同步给客户端
         playToClient(com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage.class, com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage::encode, com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage::decode, com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage::handle);
+        playToServer(M106ElevationMessage.class, M106ElevationMessage::encode,
+                M106ElevationMessage::decode, M106ElevationMessage::handle);
     }
 
     public static <T> void playToClient(Class<T> messageType, BiConsumer<T, FriendlyByteBuf> encoder, Function<FriendlyByteBuf, T> decoder, BiConsumer<T, Supplier<NetworkEvent.Context>> messageConsumer) {

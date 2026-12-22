@@ -39,6 +39,11 @@ public final class EngineControl {
 
     private static Map<String, Integer> startTicks() {
         Map<String, Integer> m = new java.util.HashMap<>();
+        put(m, 40, "dragonrise_reforge:leopard_1", "dragonrise_reforge:m48ga2_448_edge", "dragonrise_reforge:amx_30b", "dragonrise_reforge:challenger_1_mk3", "dragonrise_reforge:chieftain_mk10", "dragonrise_reforge:merkava_mk1", "dragonrise_reforge:merkava_mk2", "dragonrise_reforge:merkava_mk3");
+        put(m, 42, "dragonrise_reforge:m106", "dragonrise_reforge:m163", "dragonrise_reforge:m109g");
+        put(m, 71, "dragonrise_reforge:t55a");
+        put(m, 41, "dragonrise_reforge:luchs_a1", "dragonrise_reforge:tpz1_fuchs", "dragonrise_reforge:vab");
+        put(m, 43, "dragonrise_reforge:mcv_80_warrior", "dragonrise_reforge:amx_10p");
         put(m, 16, "dragonrise_reforge:motuo");
         put(m, 23, "dragonrise_reforge:bkan1c", "dragonrise_reforge:cv90");
         put(m, 25, "dragonrise_reforge:fav_a", "dragonrise_reforge:sx1");

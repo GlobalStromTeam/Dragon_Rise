@@ -124,6 +124,7 @@ public class GeoOBBDataProvider implements DataProvider {
             JsonArray[] pwsChain = extractPassengerWeaponStationChain(geoJson, turretCustomPitch);
 
             String baseName = geoFile.getFileName().toString().replace(".geo.json", "");
+            if (baseName.equals("challenger_1_mk3_granby")) return; // Skin, not a separate vehicle.
             Path vehicleFile = dragonriseOutputPath.resolve(baseName + ".json");
 
             // 更新VehicleIcon（无论是否有其他数据更新，只要vehicle文件存在就替换）

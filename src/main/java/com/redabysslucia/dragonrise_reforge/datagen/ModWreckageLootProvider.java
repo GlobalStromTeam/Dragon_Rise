@@ -6,6 +6,7 @@ import com.atsuishio.superbwarfare.init.ModItems;
 import com.redabysslucia.dragonrise_reforge.datagen.base.SbwWreckageLootProvider;
 import com.redabysslucia.dragonrise_reforge.init.ModEntities;
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.common.data.ExistingFileHelper;
 
@@ -17,6 +18,34 @@ public class ModWreckageLootProvider extends SbwWreckageLootProvider {
 
     @Override
     public void generate() {
+        // 冷战地面载具与二战螺旋桨飞机
+        add(ModEntities.T55A.get(), createTankLoot(4, 1));
+        add(ModEntities.CHALLENGER_1_MK3.get(), createTankLoot(8, 1));
+        add(ModEntities.CHIEFTAIN_MK10.get(), createTankLoot(7, 1));
+        add(ModEntities.AMX_30B.get(), createTankLoot(6, 1));
+        add(ModEntities.LEOPARD_1.get(), createTankLoot(6, 1));
+        add(ModEntities.M48GA2_448_EDGE.get(), createTankLoot(6, 1));
+        add(ModEntities.MERKAVA_MK1.get(), createTankLoot(6, 1));
+        add(ModEntities.MERKAVA_MK2.get(), createTankLoot(6, 1));
+        add(ModEntities.MERKAVA_MK3.get(), createTankLoot(8, 1));
+        add(ModEntities.M109G.get(), createArtilleryLoot(7, ModItems.MEDIUM_ARMAMENT_MODULE.get(), 1));
+        add(ModEntities.TPZ1_FUCHS.get(), createLightVehicleLoot(3));
+        add(ModEntities.VAB.get(), createLightVehicleLoot(3));
+        add(ModEntities.AMX_10P.get(), createLightVehicleLoot(3, ModItems.TRACK.get()));
+        add(ModEntities.MCV_80_WARRIOR.get(), createLightVehicleLoot(4, ModItems.TRACK.get()));
+        add(ModEntities.LUCHS_A1.get(), createLightVehicleLoot(3, ModItems.WHEEL.get()));
+        add(ModEntities.P51D.get(), createWarbirdLoot(3));
+        add(ModEntities.SPITFIRE_MK9.get(), createWarbirdLoot(3));
+        add(ModEntities.YAK3.get(), createWarbirdLoot(3));
+        add(ModEntities.BF109G6.get(), createWarbirdLoot(3));
+        add(ModEntities.A6M2.get(), createWarbirdLoot(3));
+        add(ModEntities.JU87B2.get(), createWarbirdLoot(4));
+        add(ModEntities.JU87_POD.get(), createWarbirdLoot(4));
+        add(ModEntities.BF109G2.get(), createWarbirdLoot(3));
+        add(ModEntities.IL2M3.get(), createWarbirdLoot(4));
+        add(ModEntities.M106.get(), createTankLoot(3, 1));
+        add(ModEntities.M163.get(), createTankLoot(3, 1));
+
         // 主战坦克
         add(ModEntities.ZTZ99A.get(), createTankLoot(6, 1));
         add(ModEntities.ZTZ99BH.get(), createTankLoot(8, 1));
@@ -259,17 +288,21 @@ public class ModWreckageLootProvider extends SbwWreckageLootProvider {
     }
 
     private WreckageLootData.Builder createArtilleryLoot(int steelAmount) {
+        return createArtilleryLoot(steelAmount, ModItems.CANNON_CORE.get(), 2);
+    }
+
+    private WreckageLootData.Builder createArtilleryLoot(int steelAmount, Item armament, int amount) {
         var builder = new WreckageLootData.Builder();
         var pool1 = new WreckageLootData.Pool.Builder(1, "@Default", WreckageLootData.Pool.Type.COMPLETE);
         pool1.source(ModDamageTypes.REPAIR_TOOL);
         pool1.addEntry(new WreckageLootData.Entry(ModItems.STEEL_BLOCK.get(), steelAmount, 1.0));
-        pool1.addEntry(new WreckageLootData.Entry(ModItems.CANNON_CORE.get(), 2, 0.5));
+        pool1.addEntry(new WreckageLootData.Entry(armament, amount, 0.5));
         pool1.addEntry(new WreckageLootData.Entry(ModItems.TRACK.get(), 1, 0.5));
         pool1.addEntry(new WreckageLootData.Entry(ModItems.LARGE_MOTOR.get(), 1, 0.5));
-        
+
         var pool2 = new WreckageLootData.Pool.Builder(1, "@Default", WreckageLootData.Pool.Type.COMPLETE);
         pool2.addEntry(new WreckageLootData.Entry(ModItems.STEEL_BLOCK.get(), steelAmount, 0.5));
-        
+
         builder.addPool(pool1.build());
         builder.addPool(pool2.build());
         return builder;
@@ -311,6 +344,23 @@ public class ModWreckageLootProvider extends SbwWreckageLootProvider {
         return builder;
     }
 
+    private WreckageLootData.Builder createWarbirdLoot(int steelAmount) {
+        var builder = new WreckageLootData.Builder();
+        var pool1 = new WreckageLootData.Pool.Builder(1, "@Default", WreckageLootData.Pool.Type.COMPLETE);
+        pool1.source(ModDamageTypes.REPAIR_TOOL);
+        pool1.addEntry(new WreckageLootData.Entry(ModItems.STEEL_BLOCK.get(), steelAmount, 1.0));
+        pool1.addEntry(new WreckageLootData.Entry(ModItems.LARGE_PROPELLER.get(), 1, 0.5));
+        pool1.addEntry(new WreckageLootData.Entry(ModItems.LARGE_MOTOR.get(), 1, 0.5));
+        pool1.addEntry(new WreckageLootData.Entry(ModItems.MEDIUM_BATTERY_PACK.get(), 1, 0.5));
+
+        var pool2 = new WreckageLootData.Pool.Builder(1, "@Default", WreckageLootData.Pool.Type.COMPLETE);
+        pool2.addEntry(new WreckageLootData.Entry(ModItems.STEEL_BLOCK.get(), steelAmount, 0.5));
+
+        builder.addPool(pool1.build());
+        builder.addPool(pool2.build());
+        return builder;
+    }
+
     private WreckageLootData.Builder createSpecialLoot(int steelAmount) {
         var builder = new WreckageLootData.Builder();
         var pool1 = new WreckageLootData.Pool.Builder(1, "@Default", WreckageLootData.Pool.Type.COMPLETE);
@@ -333,17 +383,21 @@ public class ModWreckageLootProvider extends SbwWreckageLootProvider {
     }
 
     private WreckageLootData.Builder createLightVehicleLoot(int steelAmount) {
+        return createLightVehicleLoot(steelAmount, ModItems.WHEEL.get());
+    }
+
+    private WreckageLootData.Builder createLightVehicleLoot(int steelAmount, Item runningGear) {
         var builder = new WreckageLootData.Builder();
         var pool1 = new WreckageLootData.Pool.Builder(1, "@Default", WreckageLootData.Pool.Type.COMPLETE);
         pool1.source(ModDamageTypes.REPAIR_TOOL);
         pool1.addEntry(new WreckageLootData.Entry(ModItems.STEEL_BLOCK.get(), steelAmount, 1.0));
-        pool1.addEntry(new WreckageLootData.Entry(ModItems.WHEEL.get(), 1, 0.5));
+        pool1.addEntry(new WreckageLootData.Entry(runningGear, 1, 0.5));
         pool1.addEntry(new WreckageLootData.Entry(ModItems.LARGE_MOTOR.get(), 1, 0.5));
         pool1.addEntry(new WreckageLootData.Entry(ModItems.SMALL_BATTERY_PACK.get(), 1, 0.2));
-        
+
         var pool2 = new WreckageLootData.Pool.Builder(1, "@Default", WreckageLootData.Pool.Type.COMPLETE);
         pool2.addEntry(new WreckageLootData.Entry(ModItems.STEEL_BLOCK.get(), steelAmount, 0.5));
-        
+
         builder.addPool(pool1.build());
         builder.addPool(pool2.build());
         return builder;

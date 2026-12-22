@@ -228,6 +228,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import com.redabysslucia.dragonrise_reforge.entities.IedEntity;
 
+import java.util.List;
+
 @net.minecraftforge.fml.common.Mod.EventBusSubscriber(bus = net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus.MOD)
 public class ModEntities {
 
@@ -1905,6 +1907,82 @@ public class ModEntities {
     public static final RegistryObject<EntityType<Ef2000Entity>> EF2000 = register("ef2000",
             EntityType.Builder.<Ef2000Entity>of(Ef2000Entity::new, MobCategory.MISC)
                     .setTrackingRange(512).setUpdateInterval(1).fireImmune().sized(4.5f, 2.9f));
+
+    public static final RegistryObject<EntityType<WarbirdEntity>> A6M2 = register("a6m2", warbird());
+    public static final RegistryObject<EntityType<WarbirdEntity>> BF109G2 = register("bf109g2", warbird());
+    public static final RegistryObject<EntityType<WarbirdEntity>> BF109G6 = register("bf109g6", warbird());
+    public static final RegistryObject<EntityType<WarbirdEntity>> IL2M3 = register("il2m3", warbird());
+    public static final RegistryObject<EntityType<WarbirdEntity>> JU87_POD = register("ju87_pod", warbird());
+    public static final RegistryObject<EntityType<WarbirdEntity>> JU87B2 = register("ju87b2", warbird());
+    public static final RegistryObject<EntityType<WarbirdEntity>> P51D = register("p51d", warbird());
+    public static final RegistryObject<EntityType<WarbirdEntity>> SPITFIRE_MK9 = register("spitfire_mk9", warbird());
+    public static final RegistryObject<EntityType<WarbirdEntity>> YAK3 = register("yak3", warbird());
+    public static final List<RegistryObject<EntityType<WarbirdEntity>>> WARBIRDS = List.of(
+            P51D, SPITFIRE_MK9, YAK3, BF109G6, A6M2, JU87B2, BF109G2, IL2M3, JU87_POD);
+
+    private static EntityType.Builder<WarbirdEntity> warbird() {
+        return EntityType.Builder.of(WarbirdEntity::new, MobCategory.MISC)
+                .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(2.4f, 2.04f);
+    }
+
+    public static final RegistryObject<EntityType<RoadTransportEntity>> AMX_10P =
+            register("amx_10p", transport(3.432f, 3.084f, 7.0));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> AMX_30B =
+            register("amx_30b", transport(3.8f, 3.1f, 0.0));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> CHALLENGER_1_MK3 =
+            register("challenger_1_mk3", transport(4.1f, 3.2f, 0.0));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> CHIEFTAIN_MK10 =
+            register("chieftain_mk10", transport(4.1f, 3.2f, 0.0));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> LEOPARD_1 =
+            register("leopard_1", transport(4.0f, 3.0f, 0.0));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> LUCHS_A1 =
+            register("luchs_a1", transport(3.5f, 3.2f, 10.0));
+    public static final RegistryObject<EntityType<M106Entity>> M106 = register("m106",
+            EntityType.Builder.of(M106Entity::new, MobCategory.MISC)
+                    .setTrackingRange(512)
+                    .setUpdateInterval(2)
+                    .fireImmune()
+                    .sized(4.0f, 3.6f)
+    );
+    public static final RegistryObject<EntityType<RoadTransportEntity>> M109G =
+            register("m109g", transport(4.0f, 3.3f, 0.0));
+    public static final RegistryObject<EntityType<M113Entity>> M163 = register("m163",
+            EntityType.Builder.of(M113Entity::new, MobCategory.MISC)
+                    .setTrackingRange(512)
+                    .setUpdateInterval(2)
+                    .fireImmune()
+                    .sized(4.0f, 3.75f)
+    );
+    public static final RegistryObject<EntityType<RoadTransportEntity>> M48GA2_448_EDGE =
+            register("m48ga2_448_edge", transport(4.1f, 3.1f, 0.0));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> MCV_80_WARRIOR =
+            register("mcv_80_warrior", transport(3.696f, 3.336f, 0.0));
+    public static final RegistryObject<EntityType<MerkavaMk1Entity>> MERKAVA_MK1 = register("merkava_mk1",
+            EntityType.Builder.of(MerkavaMk1Entity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.0f, 3.3f));
+    public static final RegistryObject<EntityType<MerkavaMk2Entity>> MERKAVA_MK2 = register("merkava_mk2",
+            EntityType.Builder.of(MerkavaMk2Entity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.0f, 3.3f));
+    public static final RegistryObject<EntityType<MerkavaMk3Entity>> MERKAVA_MK3 = register("merkava_mk3",
+            EntityType.Builder.of(MerkavaMk3Entity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.1f, 3.3f));
+    public static final RegistryObject<EntityType<ZTZ59AEntity>> T55A = register("t55a",
+            EntityType.Builder.of(ZTZ59AEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512)
+                    .setUpdateInterval(1)
+                    .fireImmune()
+                    .sized(3.7f, 3.13f)
+    );
+    public static final RegistryObject<EntityType<RoadTransportEntity>> TPZ1_FUCHS =
+            register("tpz1_fuchs", transport(3.684f, 2.952f, 10.0));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> VAB =
+            register("vab", transport(2.916f, 2.58f, 7.92));
+
+    private static EntityType.Builder<RoadTransportEntity> transport(float width, float height, double swimKmh) {
+        return EntityType.Builder.<RoadTransportEntity>of(
+                        (type, level) -> new RoadTransportEntity(type, level, swimKmh), MobCategory.MISC)
+                .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(width, height);
+    }
 
     private static <T extends Entity> RegistryObject<EntityType<T>> register(String name, EntityType.Builder<T> entityTypeBuilder) {
         return REGISTRY.register(name, () -> entityTypeBuilder.build(Dragonrise_reforge.MODID + ":" + name));

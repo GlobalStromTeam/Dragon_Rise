@@ -188,6 +188,23 @@ public class ModTabs {
                         output.accept(ContainerBlockItem.createInstance(ModEntities.K1A1.get()));
 
                         //以色列 坦克
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.AMX_10P.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.AMX_30B.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.CHALLENGER_1_MK3.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.CHIEFTAIN_MK10.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.LEOPARD_1.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.LUCHS_A1.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.M106.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.M109G.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.M163.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.M48GA2_448_EDGE.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.MCV_80_WARRIOR.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.MERKAVA_MK1.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.MERKAVA_MK2.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.MERKAVA_MK3.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.T55A.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.TPZ1_FUCHS.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.VAB.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.MERKAVA_MK4.get()));
 
                         //虚构/特殊
@@ -245,6 +262,7 @@ public class ModTabs {
                         output.accept(ContainerBlockItem.createInstance(ModEntities.LCM.get()));
                         //美国 固定翼
                         output.accept(ContainerBlockItem.createInstance(ModEntities.F4U.get()));
+                        ModEntities.WARBIRDS.forEach(type -> output.accept(ContainerBlockItem.createInstance(type.get())));
 
                         //英国 坦克
                         output.accept(ContainerBlockItem.createInstance(ModEntities.COMET.get()));
