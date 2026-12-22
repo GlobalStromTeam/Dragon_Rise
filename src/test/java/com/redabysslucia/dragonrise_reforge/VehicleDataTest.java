@@ -171,6 +171,8 @@ public final class VehicleDataTest {
             throw new IllegalStateException("Unresolved automation controller");
         checkReferences(source, skeleton, ids);
         checkRoofGunners(data, skeleton);
+        if (Set.of("dragonrise_reforge:mi4", "dragonrise_reforge:mi8").contains(data.getId()))
+            checkMilRig(data, geometry, skeleton);
         if (source.has("OBB") && source.getAsJsonArray("OBB").asList().stream()
                 .anyMatch(entry -> entry.getAsJsonObject().has("Bone"))) {
             checkArmorModel(data, source, geometry, skeleton);
@@ -182,6 +184,40 @@ public final class VehicleDataTest {
                 checkRoofGunners(data, skinSkeleton);
                 checkArmorModel(data, source, skin, skinSkeleton);
             }
+        }
+    }
+
+    private static void checkMilRig(DefaultVehicleData data, JsonObject geometry, VehicleSkeleton skeleton) {
+        var patterns = VehicleModelReloadListener.INSTANCE.preservedBones(data.getPhysics().getTracked());
+        var baked = BakedBedrockModel.bake(GsonUtil.CLIENT_GSON.fromJson(geometry, BedrockModelPOJO.class),
+                BakerOptions.defaults().withPreservedBoneRegexes(patterns));
+        var model = new VehicleModelInstance(baked);
+        model.resetPose();
+        for (String rotor : List.of("move_propeller", "move_tailPropeller"))
+            if (model.getBone(rotor) == null) throw new IllegalStateException("Merged rotor " + rotor);
+        if (model.getBone("move_windscreen") == null)
+            throw new IllegalStateException(data.getId() + " glazing merged into the opaque fuselage");
+        for (var turret : data.getTurrets()) {
+            String side = turret.getId(), pitch = turret.getPitchBone(), yaw = turret.getYawBone();
+            String muzzle = "dummy_dr_" + side + "_muzzle";
+            for (String bone : List.of(yaw, pitch, muzzle, "dummy_dr_" + side + "_eye", "dummy_dr_" + side + "_sight")) {
+                if (model.getBone(bone) == null) throw new IllegalStateException("Merged PKM bone " + bone);
+                if (bone.startsWith("dummy_") && !skeleton.isDescendantOf(bone, List.of(pitch)))
+                    throw new IllegalStateException("Detached PKM anchor " + bone);
+            }
+            String other = "dummy_dr_" + (side.equals("left") ? "right" : "left") + "_muzzle";
+            var fixed = skeleton.anchor(other);
+            for (int offset = -56; offset <= 56; offset += 4) {
+                skeleton.rotateYaw(yaw, (float) Math.toRadians(turret.getDefaultBarrelDirection().y + offset));
+                for (int elevation = -42; elevation <= 23; elevation += 5) {
+                    skeleton.rotatePitch(pitch, (float) Math.toRadians(elevation));
+                    var bore = skeleton.anchor(pitch).transformPosition(new org.joml.Vector3d(0, 0, -.805));
+                    var tip = skeleton.anchor(muzzle).getTranslation(new org.joml.Vector3d());
+                    if (bore.distance(tip) > 1e-5 || !fixed.equals(skeleton.anchor(other), 1e-8))
+                        throw new IllegalStateException("Misaligned or coupled PKM " + side);
+                }
+            }
+            skeleton.pose(0f, java.util.Map.of());
         }
     }
 

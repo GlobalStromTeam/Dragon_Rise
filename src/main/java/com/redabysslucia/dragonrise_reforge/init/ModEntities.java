@@ -1709,6 +1709,12 @@ public class ModEntities {
                     .fireImmune()
                     .sized(4.0f, 2.9f)
     );
+    public static final RegistryObject<EntityType<VehicleEntity>> MI4 = register("mi4",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.6f, 3.8f));
+    public static final RegistryObject<EntityType<VehicleEntity>> MI8 = register("mi8",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.0f, 4.1f));
     public static final RegistryObject<EntityType<Mi24vEntity>> MI24V = register("mi24v",
             EntityType.Builder.of(Mi24vEntity::new, MobCategory.MISC)
                     .setTrackingRange(512)

@@ -107,6 +107,8 @@ public class ModTabs {
                         output.accept(ContainerBlockItem.createInstance(ModEntities.ZSU234.get()));
                         //俄罗斯 直升机
                         output.accept(ContainerBlockItem.createInstance(ModEntities.KA50.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.MI4.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.MI8.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.MI24V.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.MI24P.get()));
                         //俄罗斯 固定翼

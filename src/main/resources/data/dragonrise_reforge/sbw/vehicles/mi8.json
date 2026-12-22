@@ -1,0 +1,841 @@
+{
+  "ID": "dragonrise_reforge:mi8",
+  "MaxHealth": 350,
+  "MaxEnergy": 10000000,
+  "DamageModifiers": [
+    "All - 10",
+    "minecraft:lava + 10",
+    "minecraft:arrow * 0.1",
+    "minecraft:trident * 0.2",
+    "minecraft:mob_attack * 0.3",
+    "minecraft:mob_attack_no_aggro * 0.3",
+    "minecraft:mob_projectile * 0.2",
+    "#superbwarfare:melee * 0.2",
+    "minecraft:lava * 2.6",
+    "@minecraft:tnt * 3",
+    "@minecraft:tnt_minecart * 3",
+    "minecraft:explosion * 3.5",
+    "minecraft:player_explosion * 3.5",
+    "superbwarfare:projectile_hit * 0.6",
+    "superbwarfare:grapeshot_hit * 0.5",
+    "#superbwarfare:projectile * 0.03",
+    "#superbwarfare:projectile_absolute * 0.3",
+    "superbwarfare:vehicle_strike * 6",
+    "superbwarfare:laser * 0.35",
+    "@superbwarfare:cannon_shell * 1.5",
+    "@superbwarfare:small_cannon_shell * 0.75",
+    "@superbwarfare:gun_grenade * 2.2",
+    "@superbwarfare:c4 * 2.5",
+    "@superbwarfare:rgo_grenade * 6",
+    "@superbwarfare:hand_grenade * 5",
+    "@superbwarfare:mortar_shell * 3",
+    "@#superbwarfare:at_rocket * 1.5",
+    "All * 0.77",
+    "@#superbwarfare:aerial_bomb * 2"
+  ],
+  "EngineType": "Helicopter",
+  "EngineInfo": {
+    "EnergyCostRate": 320,
+    "IdleEnergyCostRate": 38.4,
+    "EngineStartEnergy": 640,
+    "CollectiveRate": 0.8,
+    "RotationInertia": 1.0,
+    "PitchSpeed": 0.64,
+    "YawSpeed": 0.7,
+    "RollSpeed": 0.62,
+    "Speed": 0.895,
+    "EngineStartSound": "superbwarfare:mi_28_engine_start",
+    "EngineStartTicks": 122,
+    "EngineSoundVolume": 1,
+    "HelicopterSounds": {
+      "EngineStart": {
+        "Range": 96,
+        "Volume": 0.65
+      },
+      "EngineIdle": {
+        "Range": 256,
+        "Volume": 0.68
+      },
+      "EngineRun": {
+        "Range": 256,
+        "Volume": 1.0
+      },
+      "EngineStop": {
+        "Range": 256,
+        "Volume": 0.26
+      },
+      "HeliCrash": {
+        "Range": 256,
+        "Volume": 0.6
+      }
+    }
+  },
+  "EngineSound": "superbwarfare:mi_28_engine",
+  "Type": "Helicopter",
+  "HudType": "@Helicopter",
+  "Mass": 11.1,
+  "PassengerRenderScale": 0.78,
+  "AllowFreeCam": true,
+  "HasDecoy": false,
+  "SmokeDecoy": false,
+  "HUDColor": "0xFFC700",
+  "DestroyInfo": {
+    "ExplosionDamage": 400,
+    "ExplosionRadius": 11,
+    "CrashPassengers": true
+  },
+  "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/mi8_icon.png",
+  "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/ussr_aircraft.png",
+  "Seats": [
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat0",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": false,
+      "RotateWithVehicle": false,
+      "CameraPos": {
+        "ThirdPersonPosition": "dummy_dr_seat0_third",
+        "HasFirstPersonFreeCamera": false,
+        "HasThirdPersonFreeCamera": false,
+        "Position": "dummy_dr_seat0_eye"
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat0_exit",
+        "CanEject": false
+      },
+      "Sensitivity": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat1",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "ThirdPersonPosition": "dummy_dr_seat1_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true,
+        "Position": "dummy_dr_seat1_eye"
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat1_exit",
+        "CanEject": false
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat2",
+      "IsEnclosed": false,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "ThirdPersonPosition": "dummy_dr_seat2_third",
+        "HasFirstPersonFreeCamera": false,
+        "HasThirdPersonFreeCamera": true,
+        "Position": "dummy_dr_left_eye",
+        "ZoomPosition": "dummy_dr_left_sight",
+        "Direction": "Barrel:left",
+        "ZoomDirection": "Barrel:left"
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat2_exit",
+        "CanEject": false
+      },
+      "Turrets": [
+        "left"
+      ],
+      "Weapons": [
+        "PKM_left"
+      ],
+      "MinYaw": -56,
+      "MaxYaw": 56,
+      "MinPitch": -42,
+      "MaxPitch": 23,
+      "Sensitivity": [
+        0.7,
+        0.85,
+        1
+      ],
+      "CanRotateBody": true
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat3",
+      "IsEnclosed": false,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "ThirdPersonPosition": "dummy_dr_seat3_third",
+        "HasFirstPersonFreeCamera": false,
+        "HasThirdPersonFreeCamera": true,
+        "Position": "dummy_dr_right_eye",
+        "ZoomPosition": "dummy_dr_right_sight",
+        "Direction": "Barrel:right",
+        "ZoomDirection": "Barrel:right"
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat3_exit",
+        "CanEject": false
+      },
+      "Turrets": [
+        "right"
+      ],
+      "Weapons": [
+        "PKM_right"
+      ],
+      "MinYaw": -56,
+      "MaxYaw": 56,
+      "MinPitch": -42,
+      "MaxPitch": 23,
+      "Sensitivity": [
+        0.7,
+        0.85,
+        1
+      ],
+      "CanRotateBody": true
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat4",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "ThirdPersonPosition": "dummy_dr_seat4_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true,
+        "Position": "dummy_dr_seat4_eye"
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat4_exit",
+        "CanEject": false
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat5",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "ThirdPersonPosition": "dummy_dr_seat5_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true,
+        "Position": "dummy_dr_seat5_eye"
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat5_exit",
+        "CanEject": false
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat6",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "ThirdPersonPosition": "dummy_dr_seat6_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true,
+        "Position": "dummy_dr_seat6_eye"
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat6_exit",
+        "CanEject": false
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat7",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "ThirdPersonPosition": "dummy_dr_seat7_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true,
+        "Position": "dummy_dr_seat7_eye"
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat7_exit",
+        "CanEject": false
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat8",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "ThirdPersonPosition": "dummy_dr_seat8_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true,
+        "Position": "dummy_dr_seat8_eye"
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat8_exit",
+        "CanEject": false
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat9",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "ThirdPersonPosition": "dummy_dr_seat9_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true,
+        "Position": "dummy_dr_seat9_eye"
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat9_exit",
+        "CanEject": false
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat10",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "ThirdPersonPosition": "dummy_dr_seat10_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true,
+        "Position": "dummy_dr_seat10_eye"
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat10_exit",
+        "CanEject": false
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat11",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "ThirdPersonPosition": "dummy_dr_seat11_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true,
+        "Position": "dummy_dr_seat11_eye"
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat11_exit",
+        "CanEject": false
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat12",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "ThirdPersonPosition": "dummy_dr_seat12_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true,
+        "Position": "dummy_dr_seat12_eye"
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat12_exit",
+        "CanEject": false
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat13",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "ThirdPersonPosition": "dummy_dr_seat13_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true,
+        "Position": "dummy_dr_seat13_eye"
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat13_exit",
+        "CanEject": false
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55
+    }
+  ],
+  "Wheels": [
+    {
+      "Side": "Left",
+      "Index": 0,
+      "Position": [
+        0.151,
+        0.301,
+        3.42
+      ],
+      "Radius": 0.301,
+      "Width": 0.162
+    },
+    {
+      "Side": "Left",
+      "Index": 1,
+      "Position": [
+        2.165,
+        0.427,
+        -1
+      ],
+      "Radius": 0.427,
+      "Width": 0.36
+    },
+    {
+      "Side": "Right",
+      "Index": 0,
+      "Position": [
+        -0.151,
+        0.301,
+        3.42
+      ],
+      "Radius": 0.301,
+      "Width": 0.162
+    },
+    {
+      "Side": "Right",
+      "Index": 1,
+      "Position": [
+        -2.165,
+        0.427,
+        -1
+      ],
+      "Radius": 0.427,
+      "Width": 0.36
+    }
+  ],
+  "Physics": {
+    "Air": {
+      "ReferenceComFoot": [
+        0,
+        2.34,
+        0.27
+      ]
+    }
+  },
+  "OBB": [
+    {
+      "Position": [
+        0,
+        2.052,
+        5.184
+      ],
+      "Size": [
+        0.726,
+        0.537,
+        0.366
+      ]
+    },
+    {
+      "Position": [
+        0,
+        2.176,
+        4.441
+      ],
+      "Size": [
+        1.071,
+        0.814,
+        0.421
+      ]
+    },
+    {
+      "Position": [
+        0,
+        2.18,
+        3.3
+      ],
+      "Size": [
+        1.225,
+        0.998,
+        0.808
+      ]
+    },
+    {
+      "Position": [
+        0,
+        1.011,
+        1.88
+      ],
+      "Size": [
+        1.321,
+        0.149,
+        0.76
+      ]
+    },
+    {
+      "Position": [
+        0,
+        3.132,
+        1.88
+      ],
+      "Size": [
+        1.339,
+        0.163,
+        0.76
+      ]
+    },
+    {
+      "Position": [
+        0,
+        2.117,
+        -0.8
+      ],
+      "Size": [
+        1.33,
+        1.133,
+        1.92
+      ]
+    },
+    {
+      "Position": [
+        0,
+        2.244,
+        -3.26
+      ],
+      "Size": [
+        1.04,
+        0.961,
+        0.579
+      ]
+    },
+    {
+      "Position": [
+        0,
+        2.617,
+        -4.174
+      ],
+      "Size": [
+        0.734,
+        0.611,
+        0.484
+      ]
+    },
+    {
+      "Position": [
+        0,
+        3.663,
+        1.187
+      ],
+      "Size": [
+        0.967,
+        0.493,
+        2.305
+      ],
+      "Part": "MainEngine"
+    },
+    {
+      "Position": [
+        1.546,
+        1.2,
+        -0.56
+      ],
+      "Size": [
+        0.258,
+        0.283,
+        1.535
+      ]
+    },
+    {
+      "Position": [
+        -1.546,
+        1.2,
+        -0.56
+      ],
+      "Size": [
+        0.258,
+        0.283,
+        1.535
+      ]
+    },
+    {
+      "Position": [
+        0,
+        2.874,
+        -5.76
+      ],
+      "Size": [
+        0.442,
+        0.467,
+        1.43
+      ]
+    },
+    {
+      "Position": [
+        0,
+        2.701,
+        -8.312
+      ],
+      "Size": [
+        0.333,
+        0.342,
+        1.141
+      ]
+    },
+    {
+      "Position": [
+        0,
+        2.582,
+        -10.595
+      ],
+      "Size": [
+        0.247,
+        0.268,
+        1.15
+      ]
+    },
+    {
+      "Position": [
+        0,
+        3.287,
+        -12.098
+      ],
+      "Size": [
+        0.172,
+        0.933,
+        0.301
+      ],
+      "CustomRotate": [
+        -36,
+        0,
+        0
+      ]
+    },
+    {
+      "Position": [
+        0,
+        0,
+        0.098
+      ],
+      "Size": [
+        0.093,
+        0.092,
+        0.528
+      ],
+      "Part": "Turret",
+      "Turret": "left",
+      "Transform": "Barrel:left",
+      "Rotation": "Barrel:left"
+    },
+    {
+      "Position": [
+        0,
+        0,
+        0.098
+      ],
+      "Size": [
+        0.093,
+        0.092,
+        0.528
+      ],
+      "Part": "Turret",
+      "Turret": "right",
+      "Transform": "Barrel:right",
+      "Rotation": "Barrel:right"
+    }
+  ],
+  "Weapons": {
+    "PKM_left": {
+      "DefaultFireMode": "Auto",
+      "AvailableFireModes": "Auto",
+      "Projectile": "superbwarfare:projectile",
+      "DefaultZoom": 2,
+      "RPM": 650,
+      "Damage": 9.5,
+      "Spread": 0.5,
+      "BypassesArmor": 0.3,
+      "Velocity": 20.625,
+      "Crosshair": "@VehicleCommonGun",
+      "CrosshairColor": "0xFFC700",
+      "HeatPerShoot": 2.05,
+      "NaturalCooldown": 1,
+      "SoundInfo": {
+        "Fire1P": "dragonrise_reforge:pkt_fire_1p",
+        "Fire3P": "dragonrise_reforge:pkt_fire_3p",
+        "Fire3PFar": "dragonrise_reforge:pkt_fire_3p_far",
+        "Fire3PVeryFar": "dragonrise_reforge:pkt_fire_3p_very_far",
+        "Change": "dragonrise_reforge:change_weapon",
+        "VehicleReload": "dragonrise_reforge:coax_reload_8s",
+        "VehicleReloadSoundTime": 0,
+        "CancellableSounds": [
+          "dragonrise_reforge:coax_reload_8s"
+        ],
+        "VehicleReload3p": "minecraft:intentionally_empty"
+      },
+      "SoundRadius": 12,
+      "AmmoType": "@RifleAmmo",
+      "Name": "dragonrise_reforge:pkm_left",
+      "ShootPos": {
+        "Positions": [
+          "dummy_dr_left_muzzle"
+        ],
+        "Directions": [
+          "Barrel:left"
+        ]
+      },
+      "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/gun_7_62mm.png",
+      "Magazine": 100,
+      "EmptyReloadTime": 160
+    },
+    "PKM_right": {
+      "DefaultFireMode": "Auto",
+      "AvailableFireModes": "Auto",
+      "Projectile": "superbwarfare:projectile",
+      "DefaultZoom": 2,
+      "RPM": 650,
+      "Damage": 9.5,
+      "Spread": 0.5,
+      "BypassesArmor": 0.3,
+      "Velocity": 20.625,
+      "Crosshair": "@VehicleCommonGun",
+      "CrosshairColor": "0xFFC700",
+      "HeatPerShoot": 2.05,
+      "NaturalCooldown": 1,
+      "SoundInfo": {
+        "Fire1P": "dragonrise_reforge:pkt_fire_1p",
+        "Fire3P": "dragonrise_reforge:pkt_fire_3p",
+        "Fire3PFar": "dragonrise_reforge:pkt_fire_3p_far",
+        "Fire3PVeryFar": "dragonrise_reforge:pkt_fire_3p_very_far",
+        "Change": "dragonrise_reforge:change_weapon",
+        "VehicleReload": "dragonrise_reforge:coax_reload_8s",
+        "VehicleReloadSoundTime": 0,
+        "CancellableSounds": [
+          "dragonrise_reforge:coax_reload_8s"
+        ],
+        "VehicleReload3p": "minecraft:intentionally_empty"
+      },
+      "SoundRadius": 12,
+      "AmmoType": "@RifleAmmo",
+      "Name": "dragonrise_reforge:pkm_right",
+      "ShootPos": {
+        "Positions": [
+          "dummy_dr_right_muzzle"
+        ],
+        "Directions": [
+          "Barrel:right"
+        ]
+      },
+      "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/gun_7_62mm.png",
+      "Magazine": 100,
+      "EmptyReloadTime": 160
+    }
+  },
+  "Turrets": [
+    {
+      "Id": "left",
+      "YawBone": "turret_left_yaw",
+      "PitchBone": "turret_left_pitch",
+      "DefaultBarrelDirection": [
+        0,
+        90
+      ],
+      "TurretYawRange": [
+        -56,
+        56
+      ],
+      "BarrelPitchRange": [
+        -42,
+        23
+      ],
+      "TurnSpeed": [
+        4.5,
+        4.5
+      ],
+      "Stabilized": false,
+      "StabilizerType": "None",
+      "HasTurnSounds": false
+    },
+    {
+      "Id": "right",
+      "YawBone": "turret_right_yaw",
+      "PitchBone": "turret_right_pitch",
+      "DefaultBarrelDirection": [
+        0,
+        -90
+      ],
+      "TurretYawRange": [
+        -56,
+        56
+      ],
+      "BarrelPitchRange": [
+        -42,
+        23
+      ],
+      "TurnSpeed": [
+        4.5,
+        4.5
+      ],
+      "Stabilized": false,
+      "StabilizerType": "None",
+      "HasTurnSounds": false
+    }
+  ]
+}

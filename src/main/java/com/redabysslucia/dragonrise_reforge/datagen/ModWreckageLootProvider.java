@@ -134,6 +134,8 @@ public class ModWreckageLootProvider extends SbwWreckageLootProvider {
         add(ModEntities.NH90.get(), createAircraftLoot(3, mediumPack, null));
         add(ModEntities.Z20.get(), createAircraftLoot(3, mediumPack, null));
         add(ModEntities.UH60.get(), createAircraftLoot(3, mediumPack, null));
+        add(ModEntities.MI4.get(), createAircraftLoot(3, mediumPack, null));
+        add(ModEntities.MI8.get(), createAircraftLoot(4, mediumPack, null));
 
         // 固定翼飞机
         add(ModEntities.J10.get(), createAircraftLoot(5, largePack, mediumModule));

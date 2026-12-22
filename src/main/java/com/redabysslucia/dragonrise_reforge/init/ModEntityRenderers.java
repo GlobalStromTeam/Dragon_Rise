@@ -414,6 +414,8 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.MV3_ARMED.get(), Mv3ArmedRenderer::new);
                 event.registerEntityRenderer(ModEntities.MV3_SUPPLY.get(), Mv3SupplyRenderer::new);
                 event.registerEntityRenderer(ModEntities.F15E.get(), F15eRenderer::new);
+                event.registerEntityRenderer(ModEntities.MI4.get(), ctx -> new MilHelicopterRenderer(ctx, "mi4"));
+                event.registerEntityRenderer(ModEntities.MI8.get(), ctx -> new MilHelicopterRenderer(ctx, "mi8"));
                 event.registerEntityRenderer(ModEntities.MI24V.get(), Mi24vRenderer::new);
                 event.registerEntityRenderer(ModEntities.IK_LOCUST.get(), IkLocustRenderer::new);
                 event.registerEntityRenderer(ModEntities.IK_FIGHTCAT.get(), IkFightcatRenderer::new);
