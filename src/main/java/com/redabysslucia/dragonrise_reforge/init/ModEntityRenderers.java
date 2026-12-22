@@ -397,6 +397,7 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.CLUSTER_CHARGE.get(), ClusterChargeRenderer::new);
                 event.registerEntityRenderer(ModEntities.R6_DRONE.get(), R6DroneRenderer::new);
                 event.registerEntityRenderer(ModEntities.ATTACK_DRONE.get(), R6DroneRenderer::new);
+                event.registerEntityRenderer(ModEntities.IR_STROBE.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
                 event.registerEntityRenderer(ModEntities.SIGNAL_FLARE.get(), SignalFlareRenderer::new);
                 event.registerEntityRenderer(ModEntities.STAR_SHELL.get(), StarShellRenderer::new);
                 event.registerEntityRenderer(ModEntities.URAL4320_ZU23.get(), Ural4320Zu23Renderer::new);

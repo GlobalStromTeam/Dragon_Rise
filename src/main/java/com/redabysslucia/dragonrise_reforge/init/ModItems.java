@@ -123,6 +123,11 @@ public class ModItems {
     public static final RegistryObject<Item> CLUSTER_CHARGE = REGISTRY.register("cluster_charge", () -> new ClusterChargeItem(new Item.Properties()));
     public static final RegistryObject<Item> R6_DRONE = REGISTRY.register("r6_drone", () -> new R6DroneDeployerItem(new Item.Properties()));
     public static final RegistryObject<Item> ATTACK_DRONE = REGISTRY.register("attack_drone", () -> new AttackDroneDeployerItem(new Item.Properties()));
+    public static final RegistryObject<Item> IR_LASER_POINTER = REGISTRY.register("ir_laser_pointer",
+            () -> new InfraredItem(InfraredItem.Mode.POINTER));
+    public static final RegistryObject<Item> IR_LASER_LIGHT = REGISTRY.register("ir_laser_light",
+            () -> new InfraredItem(InfraredItem.Mode.ILLUMINATOR));
+    public static final RegistryObject<Item> IR_STROBE = REGISTRY.register("ir_strobe", InfraredStrobeItem::new);
     public static final RegistryObject<Item> SIGNAL_FLARE = REGISTRY.register("signal_flare",
             () -> new SignalFlareItem(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> SIGNAL_GUN = REGISTRY.register("signal_gun",

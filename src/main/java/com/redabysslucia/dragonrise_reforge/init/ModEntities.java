@@ -231,6 +231,7 @@ import com.redabysslucia.dragonrise_reforge.entities.special.CyborgTankEntity;
 import com.redabysslucia.dragonrise_reforge.entities.special.ClusterChargeEntity;
 import com.redabysslucia.dragonrise_reforge.entities.special.AttackDroneEntity;
 import com.redabysslucia.dragonrise_reforge.entities.special.R6DroneEntity;
+import com.redabysslucia.dragonrise_reforge.entities.special.InfraredStrobeEntity;
 import com.redabysslucia.dragonrise_reforge.entities.special.SignalFlareEntity;
 import com.redabysslucia.dragonrise_reforge.entities.special.StarShellEntity;
 import com.redabysslucia.dragonrise_reforge.entities.Ah1fEntity;
@@ -1641,6 +1642,9 @@ public class ModEntities {
                     .setUpdateInterval(1)
                     .sized(0.4f, 0.2f)
     );
+    public static final RegistryObject<EntityType<InfraredStrobeEntity>> IR_STROBE = register("ir_strobe",
+            EntityType.Builder.<InfraredStrobeEntity>of(InfraredStrobeEntity::new, MobCategory.MISC)
+                    .clientTrackingRange(6).updateInterval(1).sized(0.2F, 0.25F));
     public static final RegistryObject<EntityType<SignalFlareEntity>> SIGNAL_FLARE = register("signal_flare",
             EntityType.Builder.<SignalFlareEntity>of((type, level) -> new SignalFlareEntity(type, level), MobCategory.MISC)
                     .setTrackingRange(128)

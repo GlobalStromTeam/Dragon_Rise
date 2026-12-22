@@ -334,6 +334,9 @@ public class ModTabs {
                         //土制遥控炸弹 / 男孩牌手机（官方 C4 与起爆器的换皮）
                         output.accept(ModItems.IED.get());
                         output.accept(ModItems.PHONE.get());
+                        output.accept(ModItems.IR_LASER_POINTER.get());
+                        output.accept(ModItems.IR_LASER_LIGHT.get());
+                        output.accept(ModItems.IR_STROBE.get());
                         output.accept(ModItems.SIGNAL_FLARE.get());
                         output.accept(ModItems.SIGNAL_GUN.get());
                         //便携电台（Java 立体模型物品）
