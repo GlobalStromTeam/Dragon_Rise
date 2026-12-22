@@ -401,7 +401,7 @@
   "Type":  "Airplane",
   "EngineType":  "Aircraft",
   "EngineInfo":  {
-    "HasGear": false,
+    "HasGear": true,
     "EnergyCostRate": 812,
     "Increment": 0.4,
     "Decrement": 1,
@@ -416,9 +416,10 @@
   },
   "EngineSound":  "dragonrise_reforge:jet_engine",
   "Wheels": [
-    {"Side": "Right", "Index": 0, "Position": [-0.243, 0.2685, 4.63], "Radius": 0.2685, "Width": 0.08055},
-    {"Side": "Right", "Index": 1, "Position": [-2.58, 0.2685, -0.74], "Radius": 0.2685, "Width": 0.08055},
-    {"Side": "Left", "Index": 0, "Position": [2.58, 0.2685, -0.74], "Radius": 0.2685, "Width": 0.08055}
+    {"Side": "Right", "Index": 0, "Position": [0.0, 0.248851, 1.503125], "Radius": 0.25, "Width": 0.098852},
+    {"Side": "Left", "Index": 0, "Position": [-0.03125, 0.248851, -1.121875], "Radius": 0.25, "Width": 0.098852},
+    {"Side": "Right", "Index": 1, "Position": [-2.25, 0.217601, -1.809375], "Radius": 0.1875, "Width": 0.051977},
+    {"Side": "Left", "Index": 1, "Position": [2.25, 0.217601, -1.809375], "Radius": 0.1875, "Width": 0.051977}
   ],
   "Physics": {
     "Air": {
