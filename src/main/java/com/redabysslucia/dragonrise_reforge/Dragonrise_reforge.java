@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import com.redabysslucia.dragonrise_reforge.client.outline.render.OutlineRenderer;
 import com.redabysslucia.dragonrise_reforge.init.ModBlocks;
 import com.redabysslucia.dragonrise_reforge.init.ModEntities;
+import com.redabysslucia.dragonrise_reforge.raid.VillageRaids;
 import com.redabysslucia.dragonrise_reforge.init.ModItems;
 import com.redabysslucia.dragonrise_reforge.init.ModParticleTypes;
 import com.redabysslucia.dragonrise_reforge.init.ModRecipeSerializers;
@@ -38,6 +39,7 @@ public class Dragonrise_reforge {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
 
         ModBlocks.REGISTRY.register(bus);
+        VillageRaids.EFFECTS.register(bus);
         // Keep the original structure IDs and commands for existing city worlds.
         if (!ModList.get().isLoaded("drcity")) {
             CityModule.register(bus);

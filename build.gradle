@@ -105,9 +105,10 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 // 只有显式指定隔离世界才加载 GameTest。普通开发客户端及发行包不带夹具。
 if (cityGameTest) {
     sourceSets.main.java.srcDir 'tools/city300/forge/src/check/java'
+    sourceSets.main.java.srcDir 'tools/raids/check/java'
     sourceSets.main.resources.srcDir 'tools/city300/forge/src/check/resources'
     tasks.named('jar') {
-        exclude '**/WorldCheck*.class', '**/CampCheck*.class', 'data/drcity/structures/probe.nbt'
+        exclude '**/WorldCheck*.class', '**/CampCheck*.class', '**/RaidCheck*.class', 'data/drcity/structures/probe.nbt'
     }
 } else if (project.hasProperty('drGameTestDir')) {
     sourceSets.main.java.srcDir 'src/gameTest/java'

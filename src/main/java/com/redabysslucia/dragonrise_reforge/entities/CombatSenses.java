@@ -3,6 +3,7 @@ package com.redabysslucia.dragonrise_reforge.entities;
 import com.atsuishio.superbwarfare.data.mob_guns.MobGunData;
 import com.atsuishio.superbwarfare.data.vehicle.subdata.VehicleType;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
+import com.redabysslucia.dragonrise_reforge.raid.VillageRaids;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
@@ -99,7 +100,8 @@ final class CombatSenses extends Goal {
 
     private boolean hostile(LivingEntity other) {
         boolean opponent = mob instanceof PeacekeeperEntity ? other instanceof TerroristEntity
-                : other instanceof PeacekeeperEntity || (other instanceof Player p && !p.isCreative());
+                : other instanceof PeacekeeperEntity || (other instanceof Player p && !p.isCreative())
+                || VillageRaids.attacksResident(mob, other);
         return BattleOrders.opponent(mob, other, opponent) && other.isAlive() && !other.isSpectator() && other.level() == mob.level()
                 && other.getRootVehicle() != mob.getRootVehicle() && !mob.isAlliedTo(other);
     }
@@ -366,7 +368,7 @@ final class CombatSenses extends Goal {
             boolean counterArmor = canFightTank(car);
             double closestTank = Double.MAX_VALUE;
             double best = current == null || seenAt != now ? Double.MAX_VALUE : rank(current, origin) * 0.75;
-            var candidates = CombatWork.of(mob.level()).nearby(origin, radius, false,
+            var candidates = CombatWork.of(mob.level()).nearby(origin, radius, VillageRaids.isRaider(mob),
                     BattleOrders.extraTargets(mob));
             if (BattleOrders.target(mob) instanceof LivingEntity preferred && BattleOrders.designated(mob, preferred)
                     && !candidates.contains(preferred)) {

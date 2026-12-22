@@ -3,6 +3,7 @@ package com.redabysslucia.dragonrise_reforge.entities;
 import com.atsuishio.superbwarfare.data.mob_guns.MobGunState;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
 import com.redabysslucia.dragonrise_reforge.events.DefenderAdvancement;
+import com.redabysslucia.dragonrise_reforge.raid.VillageRaids;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -81,6 +82,8 @@ public class TerroristEntity extends Monster implements ArmedNpc {
         super.die(source);
         if (!firstDeath || !dead || hasDeathEffect()) return;
         if (!BattleOrders.tagged(this, "dr_mission") && source.getEntity() instanceof ServerPlayer player) DefenderAdvancement.check(player);
+        var killer = CombatSenses.sourceOf(source.getEntity());
+        VillageRaids.killed(this, killer == null ? CombatSenses.sourceOf(source.getDirectEntity()) : killer);
         combat.died(source, enclosed);
     }
 
@@ -103,6 +106,7 @@ public class TerroristEntity extends Monster implements ArmedNpc {
         if (!level.isClientSide) {
             targetSelector.addGoal(0, combat.senses);
             goalSelector.addGoal(1, combat.escort);
+            goalSelector.addGoal(2, new RaidAdvanceGoal(this));
             if (role == Role.DRIVER) goalSelector.addGoal(-1, new BoardPatrolCarGoal(this));
             goalSelector.addGoal(0, role.launcher() ? new LauncherAttackGoal(this) : new InfantryCombatGoal(this));
         }
