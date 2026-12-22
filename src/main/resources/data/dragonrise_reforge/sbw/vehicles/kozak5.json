@@ -21,10 +21,7 @@
     "Increment": 0.015,
     "Decrement": 0.02,
     "SteeringSpeed": 0.12,
-    "EngineSoundVolume": 0.6,
-    "SeatOverlays": {
-      "1": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
-    }
+    "EngineSoundVolume": 0.6
   },
   "Weapons": {
     "MachineGun": {
@@ -64,6 +61,7 @@
   },
   "Seats": [
     {
+      "HasNightVision": true,
       "IsEnclosed": false,
       "Position": "dummy_dr_seat0",
       "MinPitch": -10,
@@ -80,6 +78,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "IsEnclosed": false,
       "Position": "dummy_dr_seat1",
       "MinPitch": -20,
@@ -99,6 +98,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "IsEnclosed": false,
       "Position": "dummy_dr_seat2",
       "MinPitch": -10,
@@ -115,6 +115,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "IsEnclosed": false,
       "Position": "dummy_dr_seat3",
       "MinPitch": -10,
@@ -131,6 +132,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "IsEnclosed": false,
       "Position": "dummy_dr_seat4",
       "MinPitch": -10,

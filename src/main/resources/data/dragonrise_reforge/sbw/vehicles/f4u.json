@@ -32,6 +32,7 @@
             ],
   "Seats":  [
     {
+      "HasNightVision": false,
       "IsEnclosed": true,
       "Position": "dummy_dr_seat0",
       "CanRotateHead": false,
@@ -57,7 +58,7 @@
         "Rocket",
         "Bomb"
       ],
-      "HasThermalImaging": true
+      "HasThermalImaging": false
     }
   ],
   "Weapons":  {
@@ -302,10 +303,7 @@
     "Resistance": 1.2,
     "GearRotateAngle": 85,
     "EngineStartSound": "dragonrise_reforge:plane_start1",
-    "EngineSoundVolume": 0.8,
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
-    }
+    "EngineSoundVolume": 0.8
   },
   "EngineSound":  "dragonrise_reforge:plane_loop",
   "Wheels": [

@@ -74,6 +74,14 @@ public final class VehicleDataTest {
                 try {
                     var source = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
                     source.remove("ID"); // The only top-level exception in SBW DataValidator.
+                    // The DR data pack listener consumes these seat extensions separately.
+                    // Keep SBW's strict decoder for every other field.
+                    var seats = source.get("Seats");
+                    if (seats != null && seats.isJsonArray()) {
+                        for (var seat : seats.getAsJsonArray()) checkSeatExtensions(seat);
+                    } else {
+                        checkSeatExtensions(seats);
+                    }
                     var data = json.decodeFromString(codec, source.toString());
                     data.setId(id);
                     data.limit();
@@ -112,6 +120,24 @@ public final class VehicleDataTest {
         out.printf("Vehicles: %d passed, %d failed. Weapons: %d, ground: %d, tracked: %d, air: %d%n",
                 vehicles, failed, weapons, ground, tracked, air);
         if (vehicles == 0 || failed != 0) throw new AssertionError("Vehicle data regression");
+    }
+
+    private static void checkSeatExtensions(JsonElement seat) {
+        if (seat == null || !seat.isJsonObject()) return;
+        var vision = seat.getAsJsonObject().remove("HasNightVision");
+        if (vision == null || !vision.isJsonPrimitive() || !vision.getAsJsonPrimitive().isBoolean())
+            throw new IllegalStateException("Expected an explicit boolean HasNightVision on " + seat.getAsJsonObject().get("Position"));
+        var texture = seat.getAsJsonObject().remove("OverlayTexture");
+        if (texture == null) return;
+        if (!texture.isJsonPrimitive() || !texture.getAsJsonPrimitive().isString())
+            throw new IllegalStateException("Invalid seat overlay " + texture);
+        String raw = texture.getAsString().trim();
+        // An empty string explicitly disables the overlay (for example, the FAV).
+        if (Set.of("", "none", "off", "false", "null", "-").contains(raw.toLowerCase(java.util.Locale.ROOT))) return;
+        var id = net.minecraft.resources.ResourceLocation.tryParse(raw);
+        if (id == null || !Files.isRegularFile(RESOURCES.resolve("assets")
+                .resolve(id.getNamespace()).resolve(id.getPath())))
+            throw new IllegalStateException("Missing seat overlay " + texture);
     }
 
     private static JsonObject asset(JsonElement path) throws Exception {

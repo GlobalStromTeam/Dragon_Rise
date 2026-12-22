@@ -24,6 +24,7 @@
   ],
   "Seats": [
     {
+      "HasNightVision": true,
       "Position": "dummy_dr_seat0",
       "Sensitivity": [
         0,
@@ -49,6 +50,7 @@
       ]
     },
     {
+      "HasNightVision": true,
       "Position": "dummy_dr_seat1",
       "Sensitivity": [
         0.59,
@@ -65,6 +67,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "Position": "dummy_dr_seat2",
       "Sensitivity": [
         0.59,
@@ -81,6 +84,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "Position": "dummy_dr_seat3",
       "Sensitivity": [
         0.59,
@@ -97,6 +101,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "Position": "dummy_dr_seat2",
       "Sensitivity": [
         0.59,
@@ -113,6 +118,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "Position": "dummy_dr_seat3",
       "Sensitivity": [
         0.59,
@@ -129,6 +135,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "Position": "dummy_dr_seat2",
       "Sensitivity": [
         0.59,
@@ -145,6 +152,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "Position": "dummy_dr_seat3",
       "Sensitivity": [
         0.59,
@@ -161,6 +169,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "Position": "dummy_dr_seat2",
       "Sensitivity": [
         0.59,
@@ -195,10 +204,7 @@
     "LiftSpeed": 1.0,
     "Speed": 0.85,
     "EngineStartSound": "superbwarfare:mi_28_engine_start",
-    "EngineSoundVolume": 2,
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
-    }
+    "EngineSoundVolume": 2
   },
   "EngineSound": "superbwarfare:mi_28_engine",
   "Mass": 14.0,

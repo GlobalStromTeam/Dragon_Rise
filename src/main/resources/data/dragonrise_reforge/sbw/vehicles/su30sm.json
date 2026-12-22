@@ -812,6 +812,7 @@
   ],
   "Seats": [
     {
+      "HasNightVision": true,
       "IsEnclosed": true,
       "Position": "dummy_dr_seat0",
       "CanRotateHead": false,
@@ -841,6 +842,7 @@
       "HasThermalImaging": true
     },
     {
+      "HasNightVision": true,
       "IsEnclosed": true,
       "Position": "dummy_dr_seat1",
       "CanRotateHead": true,
@@ -1569,11 +1571,7 @@
     "SpeedRate": 1.2,
     "GearRotateAngle": 85,
     "EngineStartSound": "dragonrise_reforge:jet_engine_start",
-    "EngineSoundVolume": 0.8,
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
-      "1": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png"
-    }
+    "EngineSoundVolume": 0.8
   },
   "EngineSound": "dragonrise_reforge:jet_engine",
   "Wheels": [

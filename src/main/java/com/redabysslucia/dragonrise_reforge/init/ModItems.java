@@ -90,6 +90,14 @@ public class ModItems {
     public static final RegistryObject<Item> RUSSIAN_SOLDIER_CHEST = REGISTRY.register("russian_soldier_chest", RussianSoldierChest::new);
     public static final RegistryObject<Item> RUSSIAN_SOLDIER_PANTS = REGISTRY.register("russian_soldier_pants", RussianSoldierPants::new);
 
+    public static final RegistryObject<Item> PVS_14 = goggles("pvs_14", 1);
+    public static final RegistryObject<Item> PVS_31A = goggles("pvs_31a", 2);
+    public static final RegistryObject<Item> GPNVG_18 = goggles("gpnvg_18", 4);
+
+    private static RegistryObject<Item> goggles(String id, int lenses) {
+        return REGISTRY.register(id, () -> new NightVisionGogglesItem(id, lenses));
+    }
+
     public static final RegistryObject<Item> TERRORIST_SPAWN_EGG = REGISTRY.register("terrorist_spawn_egg",
         () -> new ForgeSpawnEggItem(() -> ModEntities.TERRORIST.get(), -11584987, -14014413, new Item.Properties()));
     public static final RegistryObject<Item> TERRORIST_SNIPER_SPAWN_EGG = REGISTRY.register("terrorist_sniper_spawn_egg",

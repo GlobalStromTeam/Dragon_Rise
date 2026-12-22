@@ -48,6 +48,7 @@
   ],
   "Seats":  [
     {
+      "HasNightVision": true,
       "HidePassenger": false,
       "Position": "dummy_dr_seat0",
       "CanRotateHead": false,
@@ -59,6 +60,7 @@
         "Direction": "Barrel:main",
         "HasFirstPersonFreeCamera": false
       },
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
       "Weapons": [
         "Cannon",
         "Missile",
@@ -80,6 +82,7 @@
       ]
     },
     {
+      "HasNightVision": true,
       "HidePassenger": false,
       "BanHand": true,
       "Position": "dummy_dr_seat1",
@@ -95,6 +98,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": false,
       "BanHand": true,
       "Position": "dummy_dr_seat2",
@@ -105,6 +109,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": false,
       "BanHand": true,
       "Position": "dummy_dr_seat3",
@@ -115,6 +120,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": false,
       "BanHand": true,
       "Position": "dummy_dr_seat4",
@@ -125,6 +131,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": false,
       "BanHand": true,
       "Position": "dummy_dr_seat5",
@@ -135,6 +142,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": false,
       "BanHand": true,
       "Position": "dummy_dr_seat6",
@@ -145,6 +153,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": false,
       "BanHand": true,
       "Position": "dummy_dr_seat7",
@@ -155,6 +164,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": false,
       "BanHand": true,
       "Position": "dummy_dr_seat8",
@@ -355,10 +365,7 @@
     "MaxBackwardSpeedRate": 0.35,
     "Increment": 0.005,
     "Decrement": 0.015,
-    "SteeringSpeed": 0.1,
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
-    }
+    "SteeringSpeed": 0.1
   },
   "HasDecoy":  true,
   "Mass":  22.9,

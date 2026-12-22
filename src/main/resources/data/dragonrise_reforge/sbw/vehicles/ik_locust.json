@@ -283,6 +283,7 @@
   ],
   "Seats": [
     {
+      "HasNightVision": true,
       "HidePassenger": true,
       "Position": "dummy_dr_seat0",
       "Sensitivity": [
@@ -315,6 +316,7 @@
       ]
     },
     {
+      "HasNightVision": true,
       "HidePassenger": true,
       "Position": "dummy_dr_seat1",
       "Sensitivity": [
@@ -614,11 +616,7 @@
     "Resistance": 1.2,
     "HasGear": true,
     "EngineStartSound": "dragonrise_reforge:jet_engine_start",
-    "EngineSoundVolume": 2,
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
-      "1": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png"
-    }
+    "EngineSoundVolume": 2
   },
   "EngineSound": "dragonrise_reforge:jet_engine",
   "Mass": 8.2,

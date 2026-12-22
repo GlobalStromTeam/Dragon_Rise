@@ -48,6 +48,7 @@
   ],
   "Seats": [
     {
+      "HasNightVision": true,
       "HidePassenger": true,
       "CameraPos": {
         "Position": "dummy_dr_ztz99a_seat0_eye",
@@ -55,6 +56,7 @@
         "Direction": "Barrel:main",
         "HasFirstPersonFreeCamera": true
       },
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos3.png",
       "Position": "dummy_dr_ztz99a_seat0",
       "Weapons": [
         "Cannon",
@@ -79,6 +81,7 @@
       ]
     },
     {
+      "HasNightVision": true,
       "HidePassenger": false,
       "IsEnclosed": false,
       "Pose": "MachineGunStand",
@@ -110,6 +113,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "BanHand": true,
       "Position": "dummy_dr_ztz99a_seat2",
       "MinYaw": -95,
@@ -121,6 +125,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "BanHand": true,
       "Position": "dummy_dr_ztz99a_seat3",
       "MinYaw": -95,
@@ -363,10 +368,6 @@
           "shift_rpm": 3200
         }
       ]
-    },
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos3.png",
-      "1": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png"
     }
   },
   "HasDecoy": true,

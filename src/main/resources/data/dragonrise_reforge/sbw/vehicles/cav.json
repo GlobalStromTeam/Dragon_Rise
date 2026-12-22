@@ -18,11 +18,7 @@
     "MaxBackwardSpeedRate": 0.6,
     "Increment": 0.012,
     "Decrement": 0.01,
-    "SteeringSpeed": 0.3,
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
-      "1": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png"
-    }
+    "SteeringSpeed": 0.3
   },
   "DamageModifiers": [
     "All - 100",
@@ -253,7 +249,9 @@
   },
   "Seats": [
     {
+      "HasNightVision": true,
       "HidePassenger": true,
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
       "Position": "dummy_dr_seat0",
       "Weapons": [
         "Cannon",
@@ -274,6 +272,7 @@
       ]
     },
     {
+      "HasNightVision": true,
       "HidePassenger": true,
       "Position": "dummy_dr_seat1",
       "MinPitch": -20,
@@ -295,11 +294,13 @@
         "HasFirstPersonFreeCamera": false,
         "Direction": "Barrel:station"
       },
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png",
       "Turrets": [
         "station"
       ]
     },
     {
+      "HasNightVision": false,
       "BanHand": true,
       "Position": "dummy_dr_seat2",
       "MinPitch": -40,
@@ -308,6 +309,7 @@
       "MaxYaw": 50
     },
     {
+      "HasNightVision": false,
       "BanHand": true,
       "Position": "dummy_dr_seat3",
       "MinPitch": -40,
@@ -316,6 +318,7 @@
       "MaxYaw": 50
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "BanHand": true,
       "Position": "dummy_dr_seat4",
@@ -328,6 +331,7 @@
       }
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "BanHand": true,
       "Position": "dummy_dr_seat5",
@@ -340,6 +344,7 @@
       }
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "BanHand": true,
       "Position": "dummy_dr_seat5",
@@ -352,6 +357,7 @@
       }
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "BanHand": true,
       "Position": "dummy_dr_seat5",

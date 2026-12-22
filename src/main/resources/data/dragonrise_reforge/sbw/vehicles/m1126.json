@@ -144,6 +144,7 @@
   ],
   "Seats": [
     {
+      "HasNightVision": true,
       "HidePassenger": true,
       "BanHand": true,
       "CanRotateHead": false,
@@ -165,6 +166,7 @@
       ]
     },
     {
+      "HasNightVision": true,
       "HidePassenger": true,
       "CameraPos": {
         "Position": "dummy_dr_seat1_eye",
@@ -172,6 +174,7 @@
         "Direction": "Barrel:main",
         "HasFirstPersonFreeCamera": false
       },
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
       "Position": "dummy_dr_seat1",
       "Weapons": [
         "MachineGun"
@@ -195,6 +198,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "BanHand": true,
       "Position": "dummy_dr_seat2",
@@ -212,6 +216,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "BanHand": true,
       "Position": "dummy_dr_seat3",
@@ -229,6 +234,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "BanHand": true,
       "Position": "dummy_dr_seat3",
@@ -246,6 +252,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "BanHand": true,
       "Position": "dummy_dr_seat3",
@@ -263,6 +270,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "BanHand": true,
       "Position": "dummy_dr_seat3",
@@ -280,6 +288,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "BanHand": true,
       "Position": "dummy_dr_seat3",
@@ -297,6 +306,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "BanHand": true,
       "Position": "dummy_dr_seat3",
@@ -314,6 +324,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "BanHand": true,
       "Position": "dummy_dr_seat3",
@@ -388,10 +399,7 @@
     "MaxBackwardSpeedRate": 0.5,
     "Increment": 0.0087,
     "Decrement": 0.005,
-    "SteeringSpeed": 0.1,
-    "SeatOverlays": {
-      "1": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
-    }
+    "SteeringSpeed": 0.1
   },
   "HasDecoy": true,
   "Mass": 23,

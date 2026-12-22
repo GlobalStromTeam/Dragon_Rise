@@ -6,8 +6,7 @@ import org.apache.commons.lang3.tuple.Pair;
 /**
  * 模组配置：客户端一份、服务端一份。
  *
- * <p><b>客户端</b>（{@code config/dragonrise_reforge-client.toml}）：玩家自己决定要不要开"载具操作高级模式"。
- * Forge 会自动在「Mod 列表 → Dragon Rise → Config」里生成这一项的开关界面，不需要自己写 Screen。
+ * <p><b>客户端</b>（{@code config/dragonrise_reforge-client.toml}）：驾驶偏好与载具夜视颜色。
  *
  * <p><b>服务端</b>（{@code <世界>/serverconfig/dragonrise_reforge-server.toml}）：
  * 管理员可以强制所有人开或关。优先级：
@@ -46,6 +45,10 @@ public final class DragonriseConfig {
 
     // ------------------------------------------------------------------ 客户端
 
+    public enum NightVisionColor {
+        GREEN, BLUE, BLACK_WHITE, RED
+    }
+
     public static final class Client {
         /** 是否启用载具操作高级模式（手动换挡） */
         public final ForgeConfigSpec.BooleanValue advancedDriving;
@@ -53,6 +56,7 @@ public final class DragonriseConfig {
         public final ForgeConfigSpec.BooleanValue hardcoreDriving;
         /** 高速转向限制：轮式载具跑高速时转向变钝 */
         public final ForgeConfigSpec.BooleanValue highSpeedSteerLimit;
+        public final ForgeConfigSpec.EnumValue<NightVisionColor> nightVisionColor;
 
         private Client(ForgeConfigSpec.Builder builder) {
             builder.comment(
@@ -71,6 +75,12 @@ public final class DragonriseConfig {
                     .comment("高速转向限制：轮式载具在高车速时转向幅度收窄（防高速甩尾 / 翻车）。",
                             "思路同 1.21.1 桑塔纳的高速转向限制，对所有 Wheel 载具生效")
                     .define("highSpeedSteerLimit", false);
+            builder.pop();
+
+            builder.push("vehicle");
+            this.nightVisionColor = builder
+                    .comment("头戴和载具夜视颜色（默认按 J 开关）：GREEN 绿色、BLUE 蓝色、BLACK_WHITE 黑白、RED 红色。")
+                    .defineEnum("nightVisionColor", NightVisionColor.GREEN);
             builder.pop();
         }
     }

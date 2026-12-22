@@ -24,10 +24,7 @@
     "GearRotateAngle": 85,
     "HasGear": true,
     "EnergyCostRate": 256,
-    "EngineSoundVolume": 0.9,
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
-    }
+    "EngineSoundVolume": 0.9
   },
   "Type": "Airplane",
   "HudType": "@Aircraft",
@@ -35,6 +32,7 @@
   "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/cn_aircraft.png",
   "Seats": [
     {
+      "HasNightVision": true,
       "IsEnclosed": true,
       "HidePassenger": true,
       "Position": "dummy_dr_seat0",
@@ -64,6 +62,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "IsEnclosed": true,
       "HidePassenger": true,
       "Position": "dummy_dr_seat1",
@@ -88,6 +87,7 @@
       "Weapons": []
     },
     {
+      "HasNightVision": false,
       "IsEnclosed": true,
       "HidePassenger": true,
       "Position": "dummy_dr_seat2",
@@ -112,6 +112,7 @@
       "Weapons": []
     },
     {
+      "HasNightVision": false,
       "IsEnclosed": true,
       "HidePassenger": true,
       "Position": "dummy_dr_seat3",

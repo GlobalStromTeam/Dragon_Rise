@@ -87,6 +87,7 @@
             ],
   "Seats":  [
     {
+      "HasNightVision": false,
       "IsEnclosed": false,
       "BanHand": true,
       "Position": "dummy_dr_seat0",
@@ -101,6 +102,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "IsEnclosed": false,
       "Position": "dummy_dr_seat1",
       "MinPitch": -60,
@@ -114,6 +116,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "IsEnclosed": false,
       "Position": "dummy_dr_seat2",
       "CanRotateBody": true,
@@ -121,6 +124,7 @@
         "Position": "dummy_dr_seat2_eye",
         "Direction": "Barrel:main"
       },
+      "OverlayTexture": "",
       "MinPitch": -5,
       "MaxPitch": 45,
       "MinYaw": -30,
@@ -144,6 +148,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "IsEnclosed": false,
       "Position": "dummy_dr_seat3",
       "CanRotateBody": true,
@@ -154,6 +159,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "IsEnclosed": false,
       "Position": "dummy_dr_seat4",
       "CanRotateBody": true,
@@ -164,6 +170,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "IsEnclosed": false,
       "Position": "dummy_dr_seat5",
       "CanRotateBody": true,
@@ -224,10 +231,7 @@
     "Increment": 0.015,
     "Decrement": 0.02,
     "SteeringSpeed": 0.12,
-    "EngineSoundVolume": 0.6,
-    "SeatOverlays": {
-      "2": ""
-    }
+    "EngineSoundVolume": 0.6
   },
   "Mass":  0.8,
   "DamageModifiers":  [

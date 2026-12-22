@@ -67,6 +67,7 @@
   ],
   "Seats": [
     {
+      "HasNightVision": true,
       "HidePassenger": true,
       "CameraPos": {
         "ZoomPosition": "dummy_dr_seat0_eye",
@@ -74,6 +75,7 @@
         "Position": "dummy_dr_seat0_eye",
         "HasFirstPersonFreeCamera": false
       },
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
       "Position": "dummy_dr_seat0",
       "Weapons": [
         "Rocket"
@@ -202,10 +204,7 @@
     "Increment": 0.0087,
     "Decrement": 0.01,
     "SteeringSpeed": 0.05,
-    "EngineSoundVolume": 1.0,
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
-    }
+    "EngineSoundVolume": 1.0
   },
   "Mass": 0.8,
   "DamageModifiers": [

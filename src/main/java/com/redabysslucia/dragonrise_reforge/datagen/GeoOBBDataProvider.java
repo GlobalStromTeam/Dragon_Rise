@@ -224,14 +224,21 @@ public class GeoOBBDataProvider implements DataProvider {
                 if (bone.has("pivot")) names.add(bone.get("name").getAsString());
             }
         }
+        JsonObject engineInfo = vehicle.has("EngineInfo") && vehicle.get("EngineInfo").isJsonObject()
+                ? vehicle.getAsJsonObject("EngineInfo") : null;
+        JsonObject legacyOverlays = engineInfo != null && engineInfo.has("SeatOverlays")
+                && engineInfo.get("SeatOverlays").isJsonObject()
+                ? engineInfo.getAsJsonObject("SeatOverlays") : null;
+        if (engineInfo != null && engineInfo.has("SeatOverlays")) {
+            engineInfo.remove("SeatOverlays");
+            if (engineInfo.size() == 0) vehicle.remove("EngineInfo");
+        }
         JsonArray seats = asArray(vehicle.get("Seats"));
         for (int i = 0; i < seats.size(); i++) {
             JsonObject seat = seats.get(i).getAsJsonObject();
-            if (seat.has("OverlayTexture")) {
-                JsonObject overlays = object(object(vehicle, "EngineInfo"), "SeatOverlays");
-                String key = Integer.toString(i);
-                JsonElement previous = seat.remove("OverlayTexture");
-                if (!overlays.has(key)) overlays.add(key, previous);
+            if (legacyOverlays != null && !seat.has("OverlayTexture")) {
+                JsonElement overlay = legacyOverlays.get(Integer.toString(i));
+                if (overlay != null && !overlay.isJsonNull()) seat.add("OverlayTexture", overlay);
             }
             String stem = "seat" + i;
             String position = findBone(names, id, stem, "SeatsPos" + (i + 1));

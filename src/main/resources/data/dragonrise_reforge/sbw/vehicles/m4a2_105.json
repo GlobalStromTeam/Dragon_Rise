@@ -58,6 +58,7 @@
   ],
   "Seats": [
     {
+      "HasNightVision": false,
       "BanHand": true,
       "HidePassenger": true,
       "Position": "dummy_dr_seat0",
@@ -76,6 +77,7 @@
         "ZoomPosition": "dummy_dr_seat0_eye",
         "HasFirstPersonFreeCamera": false
       },
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png",
       "ThirdPersonCameraPos": [
         -0.8669625,
         1.5,
@@ -83,6 +85,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "CameraPos": {
         "Direction": "Barrel:main",
@@ -90,6 +93,7 @@
         "ZoomPosition": "dummy_dr_seat1_eye",
         "HasFirstPersonFreeCamera": false
       },
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/shermancroos.png",
       "Position": "dummy_dr_seat1",
       "Weapons": [
         "Cannon",
@@ -292,11 +296,7 @@
     "Increment": 0.0077,
     "Decrement": 0.01,
     "SteeringSpeed": 0.1,
-    "EngineSoundVolume": 1.0,
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png",
-      "1": "dragonrise_reforge:textures/overlay/vehicle/hud/shermancroos.png"
-    }
+    "EngineSoundVolume": 1.0
   },
   "HasDecoy": true,
   "Mass": 32,

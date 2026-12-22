@@ -12,10 +12,7 @@
     "MouseToBarrel": 0.5,
     "LockBodyPitch": true,
     "CameraFollowBarrel": true,
-    "ThirdPersonHud": true,
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
-    }
+    "ThirdPersonHud": true
   },
   "Type": "RC",
   "HudType": "@Aircraft",
@@ -24,6 +21,7 @@
   "UsePassengerCreativeAmmoBox": true,
   "Seats": [
     {
+      "HasNightVision": false,
       "IsEnclosed": true,
       "HidePassenger": true,
       "Position": "dummy_dr_seat0",

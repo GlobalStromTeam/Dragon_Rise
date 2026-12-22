@@ -54,6 +54,7 @@
   ],
   "Seats": [
     {
+      "HasNightVision": true,
       "Position": "dummy_dr_seat0",
       "HidePassenger": true,
       "IsEnclosed": true,
@@ -71,6 +72,7 @@
         "Direction": "Barrel:main",
         "HasFirstPersonFreeCamera": false
       },
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
       "Turrets": [
         "main"
       ],
@@ -81,6 +83,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "Position": "dummy_dr_seat1",
       "HidePassenger": true,
       "IsEnclosed": true,
@@ -99,6 +102,7 @@
         "Direction": "Barrel:station",
         "HasFirstPersonFreeCamera": false
       },
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png",
       "Turrets": [
         "station"
       ],
@@ -109,6 +113,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "IsEnclosed": true,
       "BanHand": true,
@@ -131,6 +136,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "IsEnclosed": true,
       "BanHand": true,
@@ -153,6 +159,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "IsEnclosed": true,
       "BanHand": true,
@@ -175,6 +182,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "IsEnclosed": true,
       "BanHand": true,
@@ -197,6 +205,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "IsEnclosed": true,
       "BanHand": true,
@@ -219,6 +228,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "IsEnclosed": true,
       "BanHand": true,
@@ -255,11 +265,7 @@
     "Increment": 0.009,
     "Decrement": 0.039,
     "SteeringSpeed": 0.195,
-    "EngineSoundVolume": 1.0,
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
-      "1": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png"
-    }
+    "EngineSoundVolume": 1.0
   },
   "HasDecoy": true,
   "Mass": 22.9,

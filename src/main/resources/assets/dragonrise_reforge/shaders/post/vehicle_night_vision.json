@@ -1,0 +1,18 @@
+{
+  "targets": ["swap", "infrared"],
+  "passes": [
+    {
+      "name": "dragonrise_reforge:vehicle_night_vision",
+      "intarget": "minecraft:main",
+      "outtarget": "swap",
+      "auxtargets": [
+        {"name": "InfraredSampler", "id": "infrared"}
+      ]
+    },
+    {
+      "name": "blit",
+      "intarget": "swap",
+      "outtarget": "minecraft:main"
+    }
+  ]
+}

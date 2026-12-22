@@ -52,7 +52,7 @@ public class Dragonrise_reforge {
         ModParticleTypes.REGISTRY.register(bus);
         DragonVehicleDeployer.register(bus);
 
-        // 配置：客户端（玩家自己开高级模式）+ 服务端（管理员强制策略）
+        // 配置：客户端（驾驶偏好、夜视颜色）+ 服务端（管理员强制策略）
         net.minecraftforge.fml.ModLoadingContext.get().registerConfig(
                 net.minecraftforge.fml.config.ModConfig.Type.CLIENT,
                 com.redabysslucia.dragonrise_reforge.config.DragonriseConfig.CLIENT_SPEC);
@@ -91,14 +91,6 @@ public class Dragonrise_reforge {
                 ModNetwork.register();
         }
 
-        //夜的视
-
-//        public static final Lazy<KeyMapping> SWITCH_MODE_KEY = Lazy.of(() -> new KeyMapping(
-//                "DR Mode", KeyConflictContext.IN_GAME,
-//                InputConstants.getKey("key.keyboard.x"), "Realistic Night Vision"
-//        ));
-
-
         public void dragonrise_reforge() {
                 MinecraftForge.EVENT_BUS.register(this);
                 FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setupClient);
@@ -116,10 +108,4 @@ public class Dragonrise_reforge {
                         }
                 });
         }
-
-//        @SubscribeEvent
-//        public void registerKeyMappings(RegisterKeyMappingsEvent event) {
-//                event.register(SWITCH_MODE_KEY.get());
-//        }
-
 }

@@ -128,6 +128,7 @@
   ],
   "Seats":  [
     {
+      "HasNightVision": false,
       "HidePassenger": false,
       "Position": "dummy_dr_seat0",
       "ThirdPersonCameraPos": [
@@ -137,6 +138,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": false,
       "Position": "dummy_dr_seat1",
       "MinPitch": -10,
@@ -162,6 +164,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": false,
       "Position": "dummy_dr_seat2",
       "ThirdPersonCameraPos": [
@@ -171,6 +174,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": false,
       "Position": "dummy_dr_seat3",
       "ThirdPersonCameraPos": [
@@ -180,6 +184,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": false,
       "Position": "dummy_dr_seat4",
       "ThirdPersonCameraPos": [
@@ -249,10 +254,7 @@
     "Increment": 0.015,
     "Decrement": 0.039,
     "SteeringSpeed": 0.14,
-    "EngineSoundVolume": 1.0,
-    "SeatOverlays": {
-      "1": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
-    }
+    "EngineSoundVolume": 1.0
   },
   "HasDecoy":  true,
   "Mass":  20,

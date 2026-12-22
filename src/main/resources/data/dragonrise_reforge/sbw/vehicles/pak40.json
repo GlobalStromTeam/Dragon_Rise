@@ -4,6 +4,7 @@
   "MaxEnergy":  0,
   "Seats":  [
     {
+      "HasNightVision": false,
       "Position": "dummy_dr_seat0",
       "Sensitivity": [
         0.4,
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "Position": "dummy_dr_seat1",
       "MinPitch": -10,
       "MaxPitch": 25,
@@ -36,6 +38,7 @@
         "Position": "dummy_dr_seat1_eye",
         "HasFirstPersonFreeCamera": false
       },
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/zf3x8.png",
       "Weapons": [
         "Cannon"
       ],
@@ -140,10 +143,7 @@
     "Decrement": 0.08,
     "SteeringSpeed": 0.03,
     "UpStep": 1.0,
-    "EngineSoundVolume": 0.3,
-    "SeatOverlays": {
-      "1": "dragonrise_reforge:textures/overlay/vehicle/hud/zf3x8.png"
-    }
+    "EngineSoundVolume": 0.3
   },
   "DestroyInfo":  {
     "ExplosionDamage": 100,

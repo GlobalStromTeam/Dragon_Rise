@@ -1,17 +1,19 @@
 package com.redabysslucia.dragonrise_reforge.network.message;
 
 import com.redabysslucia.dragonrise_reforge.client.overlay.SeatOverlayTextureLoader;
+import com.redabysslucia.dragonrise_reforge.client.VehicleNightVision;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.network.NetworkEvent;
 
+import java.util.BitSet;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
 /**
- * 座位 HUD 覆盖表同步（服务器 → 客户端）。
+ * 座位 HUD 覆盖表与夜视设备同步（服务器 → 客户端）。
  *
  * <p>载具座位数据（{@code data/<ns>/sbw/vehicles/*.json}）只存在于服务端资源包，
  * 客户端资源管理器看不到 {@code data/}，所以由服务端解析完
@@ -21,9 +23,12 @@ import java.util.function.Supplier;
 public class SeatOverlaySyncMessage {
 
     private final Map<ResourceLocation, Map<Integer, String>> table;
+    private final Map<ResourceLocation, BitSet> nightVision;
 
-    public SeatOverlaySyncMessage(Map<ResourceLocation, Map<Integer, String>> table) {
+    public SeatOverlaySyncMessage(Map<ResourceLocation, Map<Integer, String>> table,
+                                  Map<ResourceLocation, BitSet> nightVision) {
         this.table = table == null ? Map.of() : table;
+        this.nightVision = nightVision;
     }
 
     public static void encode(SeatOverlaySyncMessage msg, FriendlyByteBuf buf) {
@@ -37,6 +42,7 @@ public class SeatOverlaySyncMessage {
                 buf.writeUtf(seat.getValue() == null ? "" : seat.getValue());
             }
         }
+        buf.writeMap(msg.nightVision, FriendlyByteBuf::writeResourceLocation, FriendlyByteBuf::writeBitSet);
     }
 
     public static SeatOverlaySyncMessage decode(FriendlyByteBuf buf) {
@@ -53,7 +59,10 @@ public class SeatOverlaySyncMessage {
             }
             table.put(id, perSeat);
         }
-        return new SeatOverlaySyncMessage(table);
+        // 旧服务端只发送 HUD 表，未同步设备时所有座位默认关闭。
+        Map<ResourceLocation, BitSet> nightVision = buf.isReadable()
+                ? buf.readMap(FriendlyByteBuf::readResourceLocation, FriendlyByteBuf::readBitSet) : Map.of();
+        return new SeatOverlaySyncMessage(table, nightVision);
     }
 
     public static void handle(SeatOverlaySyncMessage msg, Supplier<NetworkEvent.Context> ctx) {
@@ -62,6 +71,7 @@ public class SeatOverlaySyncMessage {
                 return;
             }
             SeatOverlayTextureLoader.replaceAll(msg.table);
+            VehicleNightVision.syncSeats(msg.nightVision);
         });
         ctx.get().setPacketHandled(true);
     }

@@ -342,6 +342,9 @@ public class ModTabs {
                         output.accept(ModItems.R6_DRONE.get());
                         output.accept(ModItems.ATTACK_DRONE.get());
                         //单兵护甲（按套装）
+                        output.accept(ModItems.PVS_14.get());
+                        output.accept(ModItems.PVS_31A.get());
+                        output.accept(ModItems.GPNVG_18.get());
                         output.accept(ModItems.CNCHEST.get());
                         output.accept(ModItems.CN21.get());
                         output.accept(ModItems.CNFAST.get());

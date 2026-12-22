@@ -3,12 +3,14 @@
   "MaxEnergy": 5000000,
   "Seats": [
     {
+      "HasNightVision": true,
       "HidePassenger": true,
       "Position": "dummy_dr_seat0",
       "CameraPos": {
         "ZoomPosition": "dummy_dr_seat0_aim",
         "Direction": "Barrel:main"
       },
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
       "MinPitch": -15,
       "MaxPitch": 30,
       "MinYaw": -30,
@@ -170,10 +172,7 @@
     "Increment": 0.005,
     "Decrement": 0.007,
     "SteeringSpeed": 0.07,
-    "EngineSoundVolume": 0.7,
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
-    }
+    "EngineSoundVolume": 0.7
   },
   "EngineSound": "superbwarfare:plz_05_engine",
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/bkan1c_icon.png",

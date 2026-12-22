@@ -35,6 +35,7 @@
   ],
   "Seats": [
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "BanHand": true,
       "Position": "dummy_dr_seat0",
@@ -50,6 +51,7 @@
         "ZoomPosition": "dummy_dr_seat0_aim",
         "HasFirstPersonFreeCamera": true
       },
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
       "ThirdPersonCameraPos": [
         -0.8669625,
         1.5,
@@ -57,6 +59,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "BanHand": true,
       "Position": "dummy_dr_seat1",
@@ -77,6 +80,7 @@
         "ZoomPosition": "dummy_dr_seat1_aim",
         "HasFirstPersonFreeCamera": true
       },
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png",
       "Turrets": [
         "main"
       ],
@@ -87,6 +91,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "BanHand": true,
       "Position": "dummy_dr_seat2",
@@ -117,6 +122,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "BanHand": true,
       "Position": "dummy_dr_seat3",
@@ -139,6 +145,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "HidePassenger": true,
       "BanHand": true,
       "Position": "dummy_dr_seat4",
@@ -378,11 +385,7 @@
     "Increment": 0.005,
     "Decrement": 0.055,
     "SteeringSpeed": 0.05,
-    "EngineSoundVolume": 0.8,
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
-      "1": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png"
-    }
+    "EngineSoundVolume": 0.8
   },
   "HasDecoy": true,
   "Mass": 48,

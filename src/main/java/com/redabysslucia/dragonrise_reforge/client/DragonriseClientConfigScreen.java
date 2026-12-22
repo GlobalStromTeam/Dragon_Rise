@@ -1,16 +1,19 @@
 package com.redabysslucia.dragonrise_reforge.client;
 
 import com.redabysslucia.dragonrise_reforge.config.DragonriseConfig;
+import com.redabysslucia.dragonrise_reforge.config.DragonriseConfig.NightVisionColor;
+import com.redabysslucia.dragonrise_reforge.init.ModKeyMappings;
 import com.redabysslucia.dragonrise_reforge.powertrain.AdvancedDriving;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 /**
- * 客户端设置：一行「驾驶模式 —— 开关」。
+ * 客户端设置：驾驶模式、转向设置和载具夜视颜色。
  *
  * <p>三态循环：自动 → 高级 → 进阶 → 自动。
  * <ul>
@@ -31,6 +34,7 @@ public class DragonriseClientConfigScreen extends Screen {
 
     private Button modeButton;
     private Button steerLimitButton;
+    private CycleButton<NightVisionColor> nightVisionButton;
 
     public DragonriseClientConfigScreen(Screen parent) {
         super(Component.literal("客户端设置"));
@@ -63,6 +67,16 @@ public class DragonriseClientConfigScreen extends Screen {
         }).bounds(toggleX, y + ROW_HEIGHT, TOGGLE_WIDTH, 20).build();
         steerLimitButton.active = !AdvancedDriving.steerForcedByServer();
         addRenderableWidget(steerLimitButton);
+
+        nightVisionButton = addRenderableWidget(CycleButton.builder(VehicleNightVision::colorName)
+                .withValues(NightVisionColor.values())
+                .withInitialValue(DragonriseConfig.CLIENT.nightVisionColor.get())
+                .displayOnlyValue()
+                .create(toggleX, y + 2 * ROW_HEIGHT, TOGGLE_WIDTH, 20,
+                        Component.translatable("dragonrise_reforge.night_vision.color"), (button, color) -> {
+                            DragonriseConfig.CLIENT.nightVisionColor.set(color);
+                            DragonriseConfig.CLIENT_SPEC.save();
+                        }));
 
         addRenderableWidget(Button.builder(Component.literal("返回"), b -> {
             if (this.minecraft != null) {
@@ -146,10 +160,16 @@ public class DragonriseClientConfigScreen extends Screen {
 
         gui.drawString(this.font, Component.literal("驾驶模式"), left, y + 6, 0xFFFFFF, false);
         gui.drawString(this.font, Component.literal("转向设置"), left, y + ROW_HEIGHT + 6, 0xFFFFFF, false);
+        gui.drawString(this.font, Component.translatable("dragonrise_reforge.night_vision.color"),
+                left, y + 2 * ROW_HEIGHT + 6, 0xFFFFFF, false);
 
         super.render(gui, mouseX, mouseY, partialTick);
 
-        if (steerLimitButton != null && steerLimitButton.isMouseOver(mouseX, mouseY)) {
+        if (nightVisionButton.isHoveredOrFocused()) {
+            drawHint(gui, Component.translatable("dragonrise_reforge.night_vision.hint",
+                            ModKeyMappings.NIGHT_VISION.getKeybind().getTranslatedKeyMessage()).getString(),
+                    Component.translatable("dragonrise_reforge.night_vision.loiter_hint").getString());
+        } else if (steerLimitButton != null && steerLimitButton.isMouseOver(mouseX, mouseY)) {
             if (isSteerLimitOn()) {
                 drawHint(gui,
                         "进阶：轮式载具高速时舵角收窄 —— 0 km/h 满舵 0.9 rad，72 km/h 以上只剩 0.12 rad。",

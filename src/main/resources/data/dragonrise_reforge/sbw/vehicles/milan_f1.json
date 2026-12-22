@@ -8,6 +8,7 @@
   "VehicleContainerType": "One",
   "Seats": [
     {
+      "HasNightVision": false,
       "Position": "dummy_dr_seat0",
       "Weapons": [
         "Missile"
@@ -20,6 +21,7 @@
         "Direction": "Barrel:main",
         "HasFirstPersonFreeCamera": false
       },
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
       "Turrets": [
         "main"
       ]
@@ -84,10 +86,5 @@
         45
       ]
     }
-  ],
-  "EngineInfo": {
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
-    }
-  }
+  ]
 }

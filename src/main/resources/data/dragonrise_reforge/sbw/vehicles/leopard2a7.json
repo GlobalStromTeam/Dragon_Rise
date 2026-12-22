@@ -67,6 +67,7 @@
   ],
   "Seats": [
     {
+      "HasNightVision": true,
       "BanHand": true,
       "HidePassenger": true,
       "Position": "dummy_dr_seat0",
@@ -80,6 +81,7 @@
         "Direction": "Barrel:main",
         "HasFirstPersonFreeCamera": false
       },
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
       "CanRotateHead": false,
       "MinPitch": -9,
       "MaxPitch": 20,
@@ -99,6 +101,7 @@
       ]
     },
     {
+      "HasNightVision": true,
       "BanHand": true,
       "HidePassenger": true,
       "Position": "dummy_dr_seat1",
@@ -111,6 +114,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "BanHand": true,
       "Position": "dummy_dr_seat2",
       "MinYaw": -95,
@@ -122,6 +126,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "BanHand": true,
       "Position": "dummy_dr_seat3",
       "MinYaw": -95,
@@ -253,10 +258,7 @@
     "Increment": 0.005,
     "Decrement": 0.012,
     "SteeringSpeed": 0.1,
-    "EngineSoundVolume": 0.6,
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
-    }
+    "EngineSoundVolume": 0.6
   },
   "HasDecoy": true,
   "Mass": 67.5,

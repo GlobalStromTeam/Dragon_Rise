@@ -81,6 +81,7 @@
   ],
   "Seats": [
     {
+      "HasNightVision": false,
       "Position": "dummy_dr_test_ship_seat0",
       "Sensitivity": [
         0,
@@ -112,6 +113,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "Position": "dummy_dr_test_ship_seat1",
       "Sensitivity": [
         0.59,
@@ -409,11 +411,7 @@
     "SinkSpeedRate": 0.01,
     "DragHorizontal": 0.03,
     "DragVertical": 0.03,
-    "EngineSoundVolume": 1,
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
-      "1": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png"
-    }
+    "EngineSoundVolume": 1
   },
   "EngineSound": "superbwarfare:mi_28_engine",
   "Mass": 8.2,

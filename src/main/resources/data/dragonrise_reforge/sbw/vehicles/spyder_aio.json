@@ -27,13 +27,11 @@
       "max_rpm": 2400,
       "forward_gears": 6,
       "reverse_gears": 2
-    },
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
     }
   },
   "Seats": [
     {
+      "HasNightVision": true,
       "HidePassenger": true,
       "Position": "dummy_dr_seat0",
       "Weapons": [
@@ -47,6 +45,7 @@
         "ZoomPosition": "dummy_dr_seat0_eye",
         "HasFirstPersonFreeCamera": false
       },
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
       "CanRotateHead": false,
       "MinPitch": -5,
       "MaxPitch": 75,
@@ -66,6 +65,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "IsEnclosed": true,
       "BanHand": true,
       "HidePassenger": true,
@@ -82,6 +82,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "IsEnclosed": true,
       "BanHand": true,
       "HidePassenger": true,
@@ -98,6 +99,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "IsEnclosed": true,
       "BanHand": true,
       "HidePassenger": true,

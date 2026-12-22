@@ -3,6 +3,7 @@
   "MaxHealth": 100,
   "MaxEnergy": 0,
   "Seats": {
+    "HasNightVision": false,
     "Position": "dummy_dr_seat0",
     "MinPitch": -10,
     "MaxPitch": 30,
@@ -24,7 +25,8 @@
       -0.4,
       1.1,
       -1.6
-    ]
+    ],
+    "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
   },
   "UsePassengerCreativeAmmoBox": true,
   "Weapons": {
@@ -135,10 +137,5 @@
         30
       ]
     }
-  ],
-  "EngineInfo": {
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
-    }
-  }
+  ]
 }

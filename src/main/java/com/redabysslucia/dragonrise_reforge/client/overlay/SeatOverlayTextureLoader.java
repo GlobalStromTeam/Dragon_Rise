@@ -16,6 +16,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.slf4j.Logger;
 
+import java.util.BitSet;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -24,14 +25,25 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * 座位级 HUD 覆盖贴图加载器：把 {@link VehicleBackgroundOverlay} 从硬编码改成<b>数据包驱动</b>。
  *
- * <p>SBW 0.8.10 在 EngineInfo.SeatOverlays 中按从零开始的座位序号配置贴图。
- * 读取旧数据包时仍接受 Seats 中的 OverlayTexture。</p>
+ * <p>字段位置：载具数据包（{@code data/<ns>/sbw/vehicles/*.json}）的 {@code Seats} 数组，
+ * 每个座位对象里插一个字符串字段（和 {@code Transform} / {@code Weapons} 同级）：</p>
  * <pre>
- * "EngineInfo": {
- *   "SeatOverlays": {
- *     "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
- *   }
- * }
+ *   "Seats": [
+ *     {
+ *       "HidePassenger": true,
+ *       "CameraPos": { ... },
+ *       "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png",
+ *       "Transform": "Turret",
+ *       "Position": [0.0, -1.010193, 1.811999],
+ *       "Weapons": ["Cannon", "MachineGun"],
+ *       "CanRotateHead": false,
+ *       "MinPitch": -5,
+ *       "MaxPitch": 25,
+ *       "Sensitivity": [0.42, 0.7, 0.9],
+ *       "HasThermalImaging": true,
+ *       "HasNightVision": true
+ *     }
+ *   ]
  * </pre>
  *
  * <p>取值三种写法：</p>
@@ -43,8 +55,11 @@ import java.util.concurrent.ConcurrentHashMap;
  *       （写出来是为了让"这个座位故意不要叠层"一眼可见；不写字段效果一样，都是没有叠层）</li>
  * </ul>
  *
- * <p><b>没有默认规则</b>：只有显式配置贴图的座位才会显示叠层，新载具必须手填字段，
+ * <p><b>没有默认规则</b>：只有写了 {@code OverlayTexture} 的座位才会显示叠层，新载具必须手填字段，
  * 不填 = 没有。常用两张：{@code normalcroos1.png}（第 1 武器位圆镜）、{@code testcroos2.png}（第 2 武器位观察窗）。</p>
+ *
+ * <p>飞行载具默认不配置该字段；如果飞行载具的某个座位显式写了 {@code OverlayTexture}，
+ * 同样会正常显示。</p>
  *
  * <p>数据在哪一侧：{@code data/} 属于<b>服务端</b>资源包，客户端资源管理器只看 {@code assets/}，
  * 所以这里按卓越前线 {@code DataLoader} 的做法注册在服务端资源重载上，再用
@@ -76,6 +91,9 @@ public final class SeatOverlayTextureLoader extends SimpleJsonResourceReloadList
     /** 载具 ID → （座位号 → 贴图 ResourceLocation 字符串；空串 = 显式关闭） */
     private static final Map<ResourceLocation, Map<Integer, String>> RAW = new ConcurrentHashMap<>();
 
+    // 只在服务端重载时构造。夜视独立于 HUD 贴图，飞机等没有叠层的座位也可配置。
+    private static volatile Map<ResourceLocation, BitSet> nightVision = Map.of();
+
     private static volatile int revision;
     private static volatile int configuredVehicles;
     private static volatile int configuredSeats;
@@ -95,16 +113,17 @@ public final class SeatOverlayTextureLoader extends SimpleJsonResourceReloadList
     /** 数据包重载 / 玩家进服之后把表推给客户端 */
     @SubscribeEvent
     public static void onDatapackSync(OnDatapackSyncEvent event) {
-        var snapshot = snapshot();
+        var message = new com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage(
+                snapshot(), nightVision);
         var target = event.getPlayer();
         if (target != null) {
             com.redabysslucia.dragonrise_reforge.network.ModNetwork.PACKET_HANDLER.send(
                     net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> target),
-                    new com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage(snapshot));
+                    message);
         } else {
             com.redabysslucia.dragonrise_reforge.network.ModNetwork.PACKET_HANDLER.send(
                     net.minecraftforge.network.PacketDistributor.ALL.noArg(),
-                    new com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage(snapshot));
+                    message);
         }
     }
 
@@ -112,6 +131,7 @@ public final class SeatOverlayTextureLoader extends SimpleJsonResourceReloadList
     protected void apply(Map<ResourceLocation, JsonElement> data, ResourceManager resourceManager,
                          ProfilerFiller profiler) {
         Map<ResourceLocation, Map<Integer, String>> parsed = new HashMap<>();
+        Map<ResourceLocation, BitSet> equipped = new HashMap<>();
         int seats = 0;
         int invalid = 0;
 
@@ -132,9 +152,6 @@ public final class SeatOverlayTextureLoader extends SimpleJsonResourceReloadList
             ResourceLocation fileId = entry.getKey();
             ResourceLocation idField = vehicleId(json, fileId);
 
-            JsonElement engine = json.get("EngineInfo");
-            JsonElement overlays = engine != null && engine.isJsonObject()
-                    ? engine.getAsJsonObject().get("SeatOverlays") : null;
             Map<Integer, String> perSeat = new HashMap<>();
             int index = 0;
             for (JsonObject seatObject : seatArray) {
@@ -142,9 +159,15 @@ public final class SeatOverlayTextureLoader extends SimpleJsonResourceReloadList
                 if (seatObject == null) {
                     continue;
                 }
-                String raw = overlays != null && overlays.isJsonObject()
-                        ? text(overlays.getAsJsonObject(), Integer.toString(seatIndex)) : null;
-                if (raw == null) raw = text(seatObject, FIELD_ALIASES);
+                JsonElement vision = seatObject.get("HasNightVision");
+                if (vision != null && Dragonrise_reforge.MODID.equals(fileId.getNamespace())) {
+                    if (!vision.isJsonPrimitive() || !vision.getAsJsonPrimitive().isBoolean()) {
+                        LOGGER.warn("{} {} Seats[{}].HasNightVision 必须为布尔值，已关闭", LOG_TAG, fileId, seatIndex);
+                    } else if (vision.getAsBoolean()) {
+                        equipped.computeIfAbsent(fileId, key -> new BitSet()).set(seatIndex);
+                    }
+                }
+                String raw = text(seatObject, FIELD_ALIASES);
                 if (raw == null) {
                     continue;
                 }
@@ -170,6 +193,9 @@ public final class SeatOverlayTextureLoader extends SimpleJsonResourceReloadList
 
         RAW.clear();
         RAW.putAll(parsed);
+        nightVision = Map.copyOf(equipped);
+        LOGGER.info("{} 载具夜视：{} 辆载具 / {} 个座位", LOG_TAG, equipped.size(),
+                equipped.values().stream().mapToInt(BitSet::cardinality).sum());
         configuredVehicles = parsed.size();
         configuredSeats = seats;
         revision++;
@@ -247,6 +273,7 @@ public final class SeatOverlayTextureLoader extends SimpleJsonResourceReloadList
 
     public static void clear() {
         RAW.clear();
+        nightVision = Map.of();
         configuredVehicles = 0;
         configuredSeats = 0;
         revision++;

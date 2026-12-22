@@ -23,6 +23,7 @@
   ],
   "Seats": [
     {
+      "HasNightVision": true,
       "BanHand": true,
       "HidePassenger": true,
       "IsEnclosed": false,
@@ -36,6 +37,7 @@
         "ZoomPosition": "dummy_dr_seat0_aim",
         "HasFirstPersonFreeCamera": true
       },
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png",
       "ThirdPersonCameraPos": [
         0,
         1,
@@ -43,6 +45,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "BanHand": true,
       "IsEnclosed": false,
       "Position": "dummy_dr_seat1",
@@ -76,6 +79,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "BanHand": true,
       "HidePassenger": true,
       "IsEnclosed": false,
@@ -93,6 +97,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "BanHand": true,
       "HidePassenger": true,
       "IsEnclosed": false,
@@ -110,6 +115,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "BanHand": true,
       "HidePassenger": true,
       "IsEnclosed": false,
@@ -127,6 +133,7 @@
       ]
     },
     {
+      "HasNightVision": false,
       "BanHand": true,
       "HidePassenger": true,
       "IsEnclosed": false,
@@ -202,10 +209,7 @@
     "MaxBackwardSpeedRate": 0.35,
     "Increment": 0.005,
     "Decrement": 0.015,
-    "SteeringSpeed": 0.1,
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png"
-    }
+    "SteeringSpeed": 0.1
   },
   "Mass": 0.8,
   "DamageModifiers": [

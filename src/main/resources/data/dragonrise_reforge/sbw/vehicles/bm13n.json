@@ -21,10 +21,7 @@
     "Increment": 0.015,
     "Decrement": 0.02,
     "SteeringSpeed": 0.1,
-    "EngineSoundVolume": 0.6,
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
-    }
+    "EngineSoundVolume": 0.6
   },
   "Weapons": {
     "Rocket": {
@@ -100,6 +97,7 @@
   },
   "Seats": [
     {
+      "HasNightVision": false,
       "IsEnclosed": false,
       "BanHand": true,
       "RotateWithVehicle": true,
@@ -123,9 +121,11 @@
         0,
         2.2,
         7.5
-      ]
+      ],
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
     },
     {
+      "HasNightVision": false,
       "IsEnclosed": false,
       "BanHand": true,
       "RotateWithVehicle": true,

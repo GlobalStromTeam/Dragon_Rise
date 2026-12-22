@@ -397,6 +397,7 @@
   ],
   "Seats": [
     {
+      "HasNightVision": false,
       "IsEnclosed": true,
       "Position": "dummy_dr_seat0",
       "CanRotateHead": false,
@@ -1021,10 +1022,7 @@
     "SpeedRate": 1.15,
     "GearRotateAngle": 85,
     "EngineStartSound": "dragonrise_reforge:jet_engine_start",
-    "EngineSoundVolume": 0.8,
-    "SeatOverlays": {
-      "0": "dragonrise_reforge:textures/overlay/vehicle/hud/normalcroos1.png"
-    }
+    "EngineSoundVolume": 0.8
   },
   "EngineSound": "dragonrise_reforge:jet_engine",
   "MouseSensitivity": 0.25,
