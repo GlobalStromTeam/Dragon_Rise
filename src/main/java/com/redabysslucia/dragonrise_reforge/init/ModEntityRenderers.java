@@ -3,6 +3,7 @@ package com.redabysslucia.dragonrise_reforge.init;
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.Vn20Renderer;
 
 
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.S75DvinaRenderer;
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.SpyderAioRenderer;
 
 
@@ -492,6 +493,8 @@ public class ModEntityRenderers {
         event.registerEntityRenderer(ModEntities.MERKAVA_MK2.get(), MerkavaMk2Renderer::new);
         event.registerEntityRenderer(ModEntities.MERKAVA_MK3.get(), MerkavaMk3Renderer::new);
         event.registerEntityRenderer(ModEntities.NAMER_30.get(), Namer30Renderer::new);
+        event.registerEntityRenderer(ModEntities.S75_DVINA.get(), S75DvinaRenderer::new);
+        event.registerEntityRenderer(ModEntities.V750.get(), context -> new BasicProjectileRenderer<>(context, 1f));
         event.registerEntityRenderer(ModEntities.SPYDER_AIO.get(), SpyderAioRenderer::new);
         event.registerEntityRenderer(ModEntities.VN20.get(), Vn20Renderer::new);
         }

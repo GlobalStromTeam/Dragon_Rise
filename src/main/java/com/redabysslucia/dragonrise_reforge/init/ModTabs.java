@@ -96,6 +96,7 @@ public class ModTabs {
                         output.accept(ContainerBlockItem.createInstance(ModEntities.R2S25M.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.PROJECT640.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.AKM.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.S75_DVINA.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.BRDM2.get()));
                         //俄罗斯 车辆
                         output.accept(ContainerBlockItem.createInstance(ModEntities.URAL4320_ZU23.get()));

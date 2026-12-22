@@ -184,6 +184,7 @@ public class ModWreckageLootProvider extends SbwWreckageLootProvider {
         add(ModEntities.SPACEBAG.get(), createDefaultLoot());
         add(ModEntities.CAMEL.get(), createDefaultLoot());
         add(ModEntities.NPDS114.get(), createDefaultLoot());
+        add(ModEntities.S75_DVINA.get(), createDefaultLoot());
         add(ModEntities.NPDS514.get(), createDefaultLoot());
         add(ModEntities.NPDS810.get(), createDefaultLoot());
         add(ModEntities.TESTSHIP.get(), createDefaultLoot());

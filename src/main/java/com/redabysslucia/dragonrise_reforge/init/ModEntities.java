@@ -3,6 +3,8 @@ package com.redabysslucia.dragonrise_reforge.init;
 import com.redabysslucia.dragonrise_reforge.entities.Vn20Entity;
 
 
+import com.redabysslucia.dragonrise_reforge.entities.projectile.V750Entity;
+import com.redabysslucia.dragonrise_reforge.entities.S75DvinaEntity;
 import com.redabysslucia.dragonrise_reforge.entities.SpyderAioEntity;
 
 
@@ -2069,6 +2071,12 @@ public class ModEntities {
     public static final RegistryObject<EntityType<Namer30Entity>> NAMER_30 = register("namer_30",
             EntityType.Builder.of(Namer30Entity::new, MobCategory.MISC)
                     .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.3f, 3.6f));
+    public static final RegistryObject<EntityType<S75DvinaEntity>> S75_DVINA = register("s75_dvina",
+            EntityType.Builder.of(S75DvinaEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(1).fireImmune().sized(4.6f, 3.2f));
+    public static final RegistryObject<EntityType<V750Entity>> V750 = register("v750",
+            EntityType.Builder.<V750Entity>of(V750Entity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(1).fireImmune().sized(0.5f, 0.5f));
     public static final RegistryObject<EntityType<SpyderAioEntity>> SPYDER_AIO = register("spyder_aio",
             EntityType.Builder.of(SpyderAioEntity::new, MobCategory.MISC)
                     .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.2f, 4.2f));
