@@ -290,6 +290,7 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.WLSC.get(), WLSCRenderer::new);
                 event.registerEntityRenderer(ModEntities.J20VTOL.get(), J20VTOLRenderer::new);
                 event.registerEntityRenderer(ModEntities.AV8B.get(), AV8BRenderer::new);
+                event.registerEntityRenderer(ModEntities.MV22B.get(), Mv22bRenderer::new);
                 event.registerEntityRenderer(ModEntities.Q5.get(), Q5Renderer::new);
                 event.registerEntityRenderer(ModEntities.MK19.get(), MK19Renderer::new);
                 event.registerEntityRenderer(ModEntities.ZU23.get(), ZU23Renderer::new);

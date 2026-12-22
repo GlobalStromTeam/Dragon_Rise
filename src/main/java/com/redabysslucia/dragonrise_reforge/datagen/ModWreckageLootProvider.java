@@ -170,6 +170,7 @@ public class ModWreckageLootProvider extends SbwWreckageLootProvider {
         add(ModEntities.F4U.get(), createAircraftLoot(3, mediumPack, mediumModule));
         add(ModEntities.REFALE.get(), createAircraftLoot(5, largePack, mediumModule));
         add(ModEntities.AV8B.get(), createAircraftLoot(4, largePack, mediumModule));
+        add(ModEntities.MV22B.get(), createAircraftLoot(5, largePack, null));
         add(ModEntities.syy651.get(), createAircraftLoot(4, largePack, mediumModule));
 
         // 特种车辆

@@ -149,6 +149,7 @@ public class ModTabs {
                         output.accept(ContainerBlockItem.createInstance(ModEntities.F16C.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.F35B.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.AV8B.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.MV22B.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.FA18E.get()));
 
                         //法国 坦克

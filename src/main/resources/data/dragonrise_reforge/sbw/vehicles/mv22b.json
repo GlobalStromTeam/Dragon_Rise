@@ -1,0 +1,507 @@
+{
+  "ID": "dragonrise_reforge:mv22b",
+  "Type": "Airplane",
+  "EngineType": "Aircraft",
+  "MaxHealth": 400,
+  "MaxEnergy": 10000000,
+  "Mass": 16.5,
+  "PassengerRenderScale": 0.78,
+  "MouseSensitivity": 0.25,
+  "AllowFreeCam": true,
+  "HasDecoy": true,
+  "SmokeDecoy": false,
+  "SendHitParticles": false,
+  "DamageModifiers": [
+    "minecraft:arrow * 1.5",
+    "minecraft:trident * 1.5",
+    "minecraft:mob_attack * 2.5",
+    "minecraft:mob_attack_no_aggro * 2",
+    "minecraft:mob_projectile * 1.5",
+    "minecraft:lava - -7",
+    "minecraft:lava * 2.66",
+    "@minecraft:tnt * 5",
+    "@minecraft:tnt_minecart * 5",
+    "minecraft:explosion * 6",
+    "minecraft:player_explosion * 6",
+    "superbwarfare:custom_explosion * 3.4",
+    "superbwarfare:projectile_explosion * 3",
+    "superbwarfare:mine * 0.75",
+    "superbwarfare:projectile_hit * 1.5",
+    "superbwarfare:grapeshot_hit * 0.75",
+    "superbwarfare:laser * 0.75",
+    "#superbwarfare:projectile * 0.25",
+    "#superbwarfare:projectile_absolute * 0.85",
+    "superbwarfare:vehicle_strike * 6",
+    "@superbwarfare:rgo_grenade * 5",
+    "@superbwarfare:hand_grenade * 5",
+    "@superbwarfare:mortar_shell * 5",
+    "@superbwarfare:igla_9k38_missile * 1.3",
+    "@superbwarfare:gun_grenade * 1.5",
+    "@#superbwarfare:at_rocket * 3",
+    "$entity.getSourceAngle(source, 0.25) * damage * (entity.getHealth() > 0.1 ? 0.4 : 0.05)"
+  ],
+  "DestroyInfo": {
+    "ExplosionDamage": 400,
+    "ExplosionRadius": 10,
+    "CrashPassengers": true
+  },
+  "Seats": [
+    {
+      "HasNightVision": true,
+      "Position": "dummy_dr_seat0",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": false,
+      "CameraPos": {
+        "Position": "dummy_dr_seat0_eye",
+        "ThirdPersonPosition": "dummy_dr_seat0_third",
+        "HasFirstPersonFreeCamera": false,
+        "HasThirdPersonFreeCamera": false
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat0_exit",
+        "CanEject": false
+      },
+      "Sensitivity": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "HasNightVision": true,
+      "Position": "dummy_dr_seat1",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "CameraPos": {
+        "Position": "dummy_dr_seat1_eye",
+        "ThirdPersonPosition": "dummy_dr_seat1_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat1_exit",
+        "CanEject": false
+      }
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat2",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "CameraPos": {
+        "Position": "dummy_dr_seat2_eye",
+        "ThirdPersonPosition": "dummy_dr_seat2_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat2_exit",
+        "CanEject": false
+      }
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat3",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "CameraPos": {
+        "Position": "dummy_dr_seat3_eye",
+        "ThirdPersonPosition": "dummy_dr_seat3_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat3_exit",
+        "CanEject": false
+      }
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat4",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "CameraPos": {
+        "Position": "dummy_dr_seat4_eye",
+        "ThirdPersonPosition": "dummy_dr_seat4_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat4_exit",
+        "CanEject": false
+      }
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat5",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "CameraPos": {
+        "Position": "dummy_dr_seat5_eye",
+        "ThirdPersonPosition": "dummy_dr_seat5_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat5_exit",
+        "CanEject": false
+      }
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat6",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "CameraPos": {
+        "Position": "dummy_dr_seat6_eye",
+        "ThirdPersonPosition": "dummy_dr_seat6_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat6_exit",
+        "CanEject": false
+      }
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat7",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "CameraPos": {
+        "Position": "dummy_dr_seat7_eye",
+        "ThirdPersonPosition": "dummy_dr_seat7_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat7_exit",
+        "CanEject": false
+      }
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat8",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "CameraPos": {
+        "Position": "dummy_dr_seat8_eye",
+        "ThirdPersonPosition": "dummy_dr_seat8_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat8_exit",
+        "CanEject": false
+      }
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat9",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "CameraPos": {
+        "Position": "dummy_dr_seat9_eye",
+        "ThirdPersonPosition": "dummy_dr_seat9_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat9_exit",
+        "CanEject": false
+      }
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat10",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "CameraPos": {
+        "Position": "dummy_dr_seat10_eye",
+        "ThirdPersonPosition": "dummy_dr_seat10_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat10_exit",
+        "CanEject": false
+      }
+    },
+    {
+      "HasNightVision": false,
+      "Position": "dummy_dr_seat11",
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "CameraPos": {
+        "Position": "dummy_dr_seat11_eye",
+        "ThirdPersonPosition": "dummy_dr_seat11_third",
+        "HasFirstPersonFreeCamera": true,
+        "HasThirdPersonFreeCamera": true
+      },
+      "DismountInfo": {
+        "Position": "dummy_dr_seat11_exit",
+        "CanEject": false
+      }
+    }
+  ],
+  "OBB": [
+    {
+      "Size": [
+        1.25,
+        1.3125,
+        3.4375
+      ],
+      "Position": [
+        0.0,
+        2.0,
+        0.5625
+      ]
+    },
+    {
+      "Size": [
+        1.125,
+        1.125,
+        1.0
+      ],
+      "Position": [
+        0.0,
+        1.875,
+        5.0
+      ]
+    },
+    {
+      "Size": [
+        0.75,
+        0.5,
+        0.6875
+      ],
+      "Position": [
+        0.0,
+        1.375,
+        6.6875
+      ]
+    },
+    {
+      "Size": [
+        1.0625,
+        0.9375,
+        0.875
+      ],
+      "Position": [
+        0.0,
+        2.125,
+        -3.75
+      ]
+    },
+    {
+      "Size": [
+        0.75,
+        0.625,
+        0.75
+      ],
+      "Position": [
+        0.0,
+        2.5,
+        -5.375
+      ]
+    },
+    {
+      "Size": [
+        0.4375,
+        0.3125,
+        1.0625
+      ],
+      "Position": [
+        0.0,
+        2.8125,
+        -7.1875
+      ]
+    },
+    {
+      "Size": [
+        2.625,
+        0.125,
+        0.75
+      ],
+      "Position": [
+        0.0,
+        3.0,
+        -8.5
+      ]
+    },
+    {
+      "Size": [
+        0.5625,
+        0.5625,
+        2.4375
+      ],
+      "Position": [
+        1.6875,
+        1.1875,
+        -0.625
+      ]
+    },
+    {
+      "Size": [
+        0.125,
+        1.5625,
+        0.8125
+      ],
+      "Position": [
+        2.6875,
+        3.75,
+        -8.75
+      ]
+    },
+    {
+      "Size": [
+        2.625,
+        0.1875,
+        1.125
+      ],
+      "Position": [
+        3.8125,
+        3.5,
+        0.4375
+      ]
+    },
+    {
+      "Size": [
+        0.625,
+        0.8125,
+        0.8125
+      ],
+      "Position": [
+        7.125,
+        3.625,
+        0.5
+      ],
+      "Part": "MainEngine"
+    },
+    {
+      "Size": [
+        0.5625,
+        0.5625,
+        2.4375
+      ],
+      "Position": [
+        -1.6875,
+        1.1875,
+        -0.625
+      ]
+    },
+    {
+      "Size": [
+        0.125,
+        1.5625,
+        0.8125
+      ],
+      "Position": [
+        -2.6875,
+        3.75,
+        -8.75
+      ]
+    },
+    {
+      "Size": [
+        2.625,
+        0.1875,
+        1.125
+      ],
+      "Position": [
+        -3.8125,
+        3.5,
+        0.4375
+      ]
+    },
+    {
+      "Size": [
+        0.625,
+        0.8125,
+        0.8125
+      ],
+      "Position": [
+        -7.125,
+        3.625,
+        0.5
+      ],
+      "Part": "MainEngine"
+    }
+  ],
+  "EngineInfo": {
+    "HasGear": true,
+    "EnergyCostRate": 535,
+    "Increment": 1.0,
+    "Decrement": 0.88,
+    "PitchSpeed": 0.85,
+    "YawSpeed": 0.9,
+    "RollSpeed": 0.76,
+    "LiftSpeed": 1.24,
+    "SpeedRate": 0.9,
+    "Resistance": 1.1,
+    "GearRotateAngle": 85,
+    "EngineStartSound": "dragonrise_reforge:plane_start1",
+    "EngineSoundVolume": 0.8
+  },
+  "EngineSound": "dragonrise_reforge:plane_loop",
+  "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/mv22b_icon.png",
+  "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/us_aircraft.png",
+  "HudType": "@Aircraft",
+  "Weapons": {},
+  "Wheels": [
+    {
+      "Side": "Left",
+      "Index": 0,
+      "Position": [
+        0.0,
+        0.25,
+        5.625
+      ],
+      "Radius": 0.25,
+      "Width": 0.18
+    },
+    {
+      "Side": "Right",
+      "Index": 0,
+      "Position": [
+        -1.75,
+        0.3125,
+        -1.5625
+      ],
+      "Radius": 0.3125,
+      "Width": 0.18
+    },
+    {
+      "Side": "Left",
+      "Index": 1,
+      "Position": [
+        1.75,
+        0.3125,
+        -1.5625
+      ],
+      "Radius": 0.3125,
+      "Width": 0.18
+    }
+  ],
+  "Physics": {
+    "Air": {
+      "ReferenceComFoot": [
+        0,
+        2.25,
+        0.5
+      ]
+    }
+  }
+}

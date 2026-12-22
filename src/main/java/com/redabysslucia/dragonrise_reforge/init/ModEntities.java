@@ -537,6 +537,14 @@ public class ModEntities {
     );
 
 
+    public static final RegistryObject<EntityType<Mv22bEntity>> MV22B = register("mv22b",
+            EntityType.Builder.of(Mv22bEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512)
+                    .setUpdateInterval(2)
+                    .fireImmune()
+                    .sized(2.7f, 3.4f)
+    );
+
     public static final RegistryObject<EntityType<AV8BEntity>> AV8B = register("av8b",
             EntityType.Builder.of(AV8BEntity::new, MobCategory.MISC)
                     .setTrackingRange(512)
