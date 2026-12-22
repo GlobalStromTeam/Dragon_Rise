@@ -9,6 +9,7 @@ import com.atsuishio.superbwarfare.tools.InventoryTool;
 import com.redabysslucia.dragonrise_reforge.config.SupplyStationConfig;
 import com.redabysslucia.dragonrise_reforge.config.SupplyStationDataLoader;
 import com.redabysslucia.dragonrise_reforge.init.ModSounds;
+import com.redabysslucia.dragonrise_reforge.events.BattleScores;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -280,7 +281,7 @@ public class AmmoSupplyStationEntity extends VehicleEntity {
         AABB searchBox = this.getBoundingBox().inflate(range);
         return this.level().getEntitiesOfClass(
                 VehicleEntity.class, searchBox,
-                v -> v.isAlive()
+                v -> v.isAlive() && !v.isWreck() && BattleOrders.compatible(this, v)
                     && v.distanceToSqr(this) <= range * range
                     && v.getPassengers().stream().anyMatch(p -> p instanceof Player)
         );
@@ -352,7 +353,7 @@ public class AmmoSupplyStationEntity extends VehicleEntity {
         return current < target;
     }
 
-    private int countBonusItem(VehicleEntity vehicle, Item bonusItem) {
+    private static int countBonusItem(VehicleEntity vehicle, Item bonusItem) {
         var handlerOpt = vehicle.getCapability(ForgeCapabilities.ITEM_HANDLER).resolve();
         if (handlerOpt.isEmpty()) {
             return 0;
@@ -405,13 +406,10 @@ public class AmmoSupplyStationEntity extends VehicleEntity {
     }
 
     private void performSupply() {
-        SupplyStationConfig config = SupplyStationDataLoader.getConfig();
         List<VehicleEntity> vehicles = findNearbyVehicles();
 
         for (VehicleEntity vehicle : vehicles) {
-            resupplyVehicle(vehicle);
-            healVehicle(vehicle, config);
-            supplyBonusItem(vehicle, config);
+            supply(vehicle, getNonMagazineFillAmount(), true);
         }
 
         this.level().playSound(null, this.blockPosition(),
@@ -419,7 +417,24 @@ public class AmmoSupplyStationEntity extends VehicleEntity {
                 1.0f, 1.0f);
     }
 
-    private void healVehicle(VehicleEntity vehicle, SupplyStationConfig config) {
+    /** The command shares the station's inventory rules, without the repair pulse. */
+    public static boolean resupply(VehicleEntity vehicle) {
+        return supply(vehicle, DEFAULT_NON_MAGAZINE_FILL, false);
+    }
+
+    private static boolean supply(VehicleEntity vehicle, int fill, boolean repair) {
+        if (vehicle.level().isClientSide || vehicle.isWreck() || vehicle.getHealth() <= 0) return false;
+        SupplyStationConfig config = SupplyStationDataLoader.getConfig();
+        float hp = vehicle.getHealth();
+        boolean changed = resupplyVehicle(vehicle, fill);
+        if (repair) healVehicle(vehicle, config);
+        changed |= supplyBonusItem(vehicle, config);
+        changed |= vehicle.getHealth() > hp;
+        if (changed) BattleScores.supplied(vehicle);
+        return changed;
+    }
+
+    private static void healVehicle(VehicleEntity vehicle, SupplyStationConfig config) {
         String vehicleId = getVehicleId(vehicle);
         SupplyStationConfig.ResupplyRule vehicleRule = config.getRuleForVehicle(vehicleId);
         float healPercent = vehicleRule.healPercent;
@@ -437,47 +452,47 @@ public class AmmoSupplyStationEntity extends VehicleEntity {
         vehicle.setHealth(newHealth);
     }
 
-    private void supplyBonusItem(VehicleEntity vehicle, SupplyStationConfig config) {
+    private static boolean supplyBonusItem(VehicleEntity vehicle, SupplyStationConfig config) {
         String vehicleId = getVehicleId(vehicle);
         SupplyStationConfig.ResupplyRule vehicleRule = config.getRuleForVehicle(vehicleId);
         String bonusItemId = config.getEffectiveBonusItem(vehicleRule);
         if (bonusItemId.isEmpty()) {
-            return;
+            return false;
         }
 
         ResourceLocation itemLocation = ResourceLocation.tryParse(bonusItemId);
         if (itemLocation == null) {
-            return;
+            return false;
         }
 
         Item bonusItem = ForgeRegistries.ITEMS.getValue(itemLocation);
         if (bonusItem == null) {
-            return;
+            return false;
         }
 
         int target = config.getEffectiveBonusItemCount(vehicleRule);
         int current = countBonusItem(vehicle, bonusItem);
         int toAdd = target - current;
         if (toAdd <= 0) {
-            return;
+            return false;
         }
 
         var handlerOpt = vehicle.getCapability(ForgeCapabilities.ITEM_HANDLER).resolve();
         if (handlerOpt.isEmpty()) {
-            return;
+            return false;
         }
 
         IItemHandler handler = handlerOpt.get();
         ItemStack stack = new ItemStack(bonusItem, toAdd);
-        InventoryTool.insertItem(handler, stack, toAdd);
+        return InventoryTool.insertItem(handler, stack, toAdd) > 0;
     }
 
-    private String getVehicleId(VehicleEntity vehicle) {
+    private static String getVehicleId(VehicleEntity vehicle) {
         ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(vehicle.getType());
         return key != null ? key.toString() : "";
     }
 
-    private String getAmmoKey(AmmoConsumer consumer) {
+    private static String getAmmoKey(AmmoConsumer consumer) {
         if (consumer == null) {
             return "";
         }
@@ -489,7 +504,7 @@ public class AmmoSupplyStationEntity extends VehicleEntity {
         return key != null ? key.toString() : "";
     }
 
-    private int countBackupAmmoForConsumer(VehicleEntity vehicle, GunData gunData, AmmoConsumer consumer) {
+    private static int countBackupAmmoForConsumer(VehicleEntity vehicle, GunData gunData, AmmoConsumer consumer) {
         var handlerOpt = vehicle.getCapability(ForgeCapabilities.ITEM_HANDLER).resolve();
         if (handlerOpt.isEmpty()) return 0;
         IItemHandler handler = handlerOpt.get();
@@ -498,12 +513,11 @@ public class AmmoSupplyStationEntity extends VehicleEntity {
         return itemCount * loadAmount;
     }
 
-    private boolean resupplyVehicle(VehicleEntity vehicle) {
+    private static boolean resupplyVehicle(VehicleEntity vehicle, int globalFallbackFill) {
         SupplyStationConfig config = SupplyStationDataLoader.getConfig();
         String vehicleId = getVehicleId(vehicle);
         SupplyStationConfig.ResupplyRule vehicleRule = config.getRuleForVehicle(vehicleId);
 
-        int globalFallbackFill = getNonMagazineFillAmount();
         boolean anyResupplied = false;
 
         for (int seat = 0; seat < vehicle.getMaxPassengers(); seat++) {
@@ -541,7 +555,7 @@ public class AmmoSupplyStationEntity extends VehicleEntity {
         return anyResupplied;
     }
 
-    private boolean resupplyWeapon(VehicleEntity vehicle, GunData gunData,
+    private static boolean resupplyWeapon(VehicleEntity vehicle, GunData gunData,
                                     SupplyStationConfig config, SupplyStationConfig.ResupplyRule vehicleRule,
                                     int globalFallbackFill, AmmoConsumer consumer) {
         String ammoKey = getAmmoKey(consumer);
@@ -560,7 +574,7 @@ public class AmmoSupplyStationEntity extends VehicleEntity {
         return resupplyFixedWeapon(vehicle, gunData, config, vehicleRule, ammoKey, globalFallbackFill, consumer);
     }
 
-    private boolean resupplyMagazineWeapon(VehicleEntity vehicle, GunData gunData,
+    private static boolean resupplyMagazineWeapon(VehicleEntity vehicle, GunData gunData,
                                             String ammoKey, AmmoConsumer consumer) {
         int magazine = gunData.get(GunProp.MAGAZINE);
         int currentAmmo = gunData.ammo.get();
@@ -576,11 +590,10 @@ public class AmmoSupplyStationEntity extends VehicleEntity {
             return false;
         }
 
-        supplyBackupAmmoToVehicle(vehicle, ammoNeeded, consumer);
-        return true;
+        return supplyBackupAmmoToVehicle(vehicle, ammoNeeded, consumer);
     }
 
-    private boolean resupplyFixedWeapon(VehicleEntity vehicle, GunData gunData,
+    private static boolean resupplyFixedWeapon(VehicleEntity vehicle, GunData gunData,
                                          SupplyStationConfig config, SupplyStationConfig.ResupplyRule vehicleRule,
                                          String ammoKey, int globalFallbackFill, AmmoConsumer consumer) {
         SupplyStationConfig.AmmoTypeRule ammoRule = config.getAmmoRule(vehicleRule, ammoKey);
@@ -595,11 +608,10 @@ public class AmmoSupplyStationEntity extends VehicleEntity {
         }
 
         int ammoToAdd = fillAmount - totalAmmo;
-        supplyBackupAmmoToVehicle(vehicle, ammoToAdd, consumer);
-        return true;
+        return supplyBackupAmmoToVehicle(vehicle, ammoToAdd, consumer);
     }
 
-    private boolean resupplyPackageWeapon(VehicleEntity vehicle, GunData gunData,
+    private static boolean resupplyPackageWeapon(VehicleEntity vehicle, GunData gunData,
                                            SupplyStationConfig.AmmoTypeRule ammoRule) {
         String customItemId = ammoRule.customItem;
         if (customItemId == null || customItemId.isEmpty()) {
@@ -630,17 +642,10 @@ public class AmmoSupplyStationEntity extends VehicleEntity {
 
         IItemHandler handler = handlerOpt.get();
         ItemStack stack = new ItemStack(customItem, toAdd);
-        int inserted = InventoryTool.insertItem(handler, stack, toAdd);
-        if (inserted < toAdd) {
-            int remaining = toAdd - inserted;
-            stack.setCount(remaining);
-            InventoryTool.insertItem(handler, stack, remaining);
-        }
-
-        return inserted > 0;
+        return InventoryTool.insertItem(handler, stack, toAdd) > 0;
     }
 
-    private void supplyBackupAmmoToVehicle(VehicleEntity vehicle, int ammoAmount, AmmoConsumer consumer) {
+    private static boolean supplyBackupAmmoToVehicle(VehicleEntity vehicle, int ammoAmount, AmmoConsumer consumer) {
         int loadAmount = consumer.getLoadAmount();
         if (loadAmount <= 0) {
             loadAmount = 1;
@@ -648,26 +653,21 @@ public class AmmoSupplyStationEntity extends VehicleEntity {
 
         int itemsNeeded = (ammoAmount + loadAmount - 1) / loadAmount;
         if (itemsNeeded <= 0) {
-            return;
+            return false;
         }
 
         var handlerOpt = vehicle.getCapability(ForgeCapabilities.ITEM_HANDLER).resolve();
         if (handlerOpt.isEmpty()) {
-            return;
+            return false;
         }
 
         IItemHandler handler = handlerOpt.get();
         ItemStack ammoStack = consumer.stack().copy();
         if (ammoStack.isEmpty()) {
-            return;
+            return false;
         }
 
-        int inserted = InventoryTool.insertItem(handler, ammoStack, itemsNeeded);
-        if (inserted < itemsNeeded) {
-            int remaining = itemsNeeded - inserted;
-            ammoStack.setCount(remaining);
-            InventoryTool.insertItem(handler, ammoStack, remaining);
-        }
+        return InventoryTool.insertItem(handler, ammoStack, itemsNeeded) > 0;
     }
 
     @Override
