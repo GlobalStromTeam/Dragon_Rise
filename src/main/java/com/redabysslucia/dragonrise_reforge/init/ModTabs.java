@@ -169,14 +169,14 @@ public class ModTabs {
                         output.accept(ContainerBlockItem.createInstance(ModEntities.M109G.get()));
                         //德国 防空
                         output.accept(ContainerBlockItem.createInstance(ModEntities.FLARAKPZ1.get()));
-                        //德国/荷兰 装甲车辆（Kraka 车族与黄鼠狼米兰型，SBC 轻型车）
+                        //德国/荷兰 装甲车辆（克拉卡-640 车族与黄鼠狼米兰型）
                         output.accept(ContainerBlockItem.createInstance(ModEntities.LUCHS_A1.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.TPZ1_FUCHS.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.MARDER_1A1_MILAN_F1.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.MARDER_1A2_MILAN_F1.get()));
-                        output.accept(ContainerBlockItem.createInstance(ModEntities.KRAKA_MILAN_F1.get()));
-                        output.accept(ContainerBlockItem.createInstance(ModEntities.KRAKA_COMMANDER.get()));
-                        output.accept(ContainerBlockItem.createInstance(ModEntities.SBC.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.KARAK_640_MILAN_F1.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.KARAK_640_COMMANDER.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.KARAK_640.get()));
 
                         //英国 坦克
                         output.accept(ContainerBlockItem.createInstance(ModEntities.CHALLENGER_DS.get()));

@@ -15,12 +15,14 @@ import com.rhythm.dragon_vehicle_deployer.DragonVehicleDeployer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.MissingMappingsEvent;
 import org.slf4j.Logger;
 
 @SuppressWarnings("removal")
@@ -70,6 +72,17 @@ public class Dragonrise_reforge {
 
         MinecraftForge.EVENT_BUS.register(this);
     }
+
+        @SubscribeEvent
+        public void remapLegacyVehicles(MissingMappingsEvent event) {
+                for (var mapping : event.getMappings(ForgeRegistries.Keys.ENTITY_TYPES, MODID)) {
+                        switch (mapping.getKey().getPath()) {
+                                case "sbc" -> mapping.remap(ModEntities.KARAK_640.get());
+                                case "kraka_commander" -> mapping.remap(ModEntities.KARAK_640_COMMANDER.get());
+                                case "kraka_milan_f1" -> mapping.remap(ModEntities.KARAK_640_MILAN_F1.get());
+                        }
+                }
+        }
 
         private void commonSetup(final FMLCommonSetupEvent event) {
                 // Some common setup code

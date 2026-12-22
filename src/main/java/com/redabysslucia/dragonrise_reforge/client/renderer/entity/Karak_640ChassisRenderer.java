@@ -7,8 +7,8 @@ import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.util.Mth;
 
-public class KrakaChassisRenderer extends GeoVehicleRenderer<VehicleEntity> {
-    public KrakaChassisRenderer(EntityRendererProvider.Context context) {
+public class Karak_640ChassisRenderer extends GeoVehicleRenderer<VehicleEntity> {
+    public Karak_640ChassisRenderer(EntityRendererProvider.Context context) {
         super(context);
     }
 

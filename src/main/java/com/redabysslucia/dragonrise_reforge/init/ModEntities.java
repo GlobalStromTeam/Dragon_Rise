@@ -255,7 +255,7 @@ import com.atsuishio.superbwarfare.entity.projectile.Mk82Entity;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.redabysslucia.dragonrise_reforge.entities.FixedWingJetEntity;
 import com.redabysslucia.dragonrise_reforge.entities.Marder1a1Entity;
-import com.redabysslucia.dragonrise_reforge.entities.SbcEntity;
+import com.redabysslucia.dragonrise_reforge.entities.Karak_640Entity;
 import com.redabysslucia.dragonrise_reforge.entities.atmg.MilanF1Entity;
 
 import java.util.EnumMap;
@@ -1477,11 +1477,11 @@ public class ModEntities {
                     .sized(4.0f, 2.9f)
     );
 
-    // ---- Kraka / Marder / Milan / SBC：自 1.20.1/lab 同步 ----
-    public static final RegistryObject<EntityType<VehicleEntity>> KRAKA_COMMANDER = register("kraka_commander",
+    // ---- Karak_640 / Marder / Milan：自 1.20.1/lab 同步 ----
+    public static final RegistryObject<EntityType<VehicleEntity>> KARAK_640_COMMANDER = register("karak_640_commander",
             EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
                     .setTrackingRange(128).setUpdateInterval(2).sized(1.9f, 1.7f));
-    public static final RegistryObject<EntityType<VehicleEntity>> KRAKA_MILAN_F1 = register("kraka_milan_f1",
+    public static final RegistryObject<EntityType<VehicleEntity>> KARAK_640_MILAN_F1 = register("karak_640_milan_f1",
             EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
                     .setTrackingRange(128).setUpdateInterval(2).sized(1.9f, 1.7f));
     public static final RegistryObject<EntityType<Marder1a1Entity>> MARDER_1A1_MILAN_F1 = register("marder_1a1_milan_f1",
@@ -1493,8 +1493,8 @@ public class ModEntities {
     public static final RegistryObject<EntityType<MilanF1Entity>> MILAN_F1 = register("milan_f1",
             EntityType.Builder.of(MilanF1Entity::new, MobCategory.MISC)
                     .setTrackingRange(128).setUpdateInterval(2).sized(1.0f, 1.3f));
-    public static final RegistryObject<EntityType<SbcEntity>> SBC = register("sbc",
-            EntityType.Builder.of(SbcEntity::new, MobCategory.MISC)
+    public static final RegistryObject<EntityType<Karak_640Entity>> KARAK_640 = register("karak_640",
+            EntityType.Builder.of(Karak_640Entity::new, MobCategory.MISC)
                     .setTrackingRange(128)
                     .setUpdateInterval(2)
                     .sized(1.9f, 1.6f));
