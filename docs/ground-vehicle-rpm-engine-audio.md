@@ -98,7 +98,7 @@
 配套脚本（沿用项目 node 脚本习惯，输出到 `build/`）：
 
 ```js
-// tools/vehicle_engine_audio_audit.mjs [--fix]
+// 旧版引擎音效审计脚本的计算规则
 // 扫描 data/dragonrise_reforge/sbw/vehicles/*.json：
 //   EngineType ∈ {Track, Wheel} 但缺 EngineSound / EngineSoundVolume 的报告出来
 //   --fix 时按预设分档表写入 EngineSoundVolume，不触碰其它字段
@@ -404,7 +404,7 @@ public final class VehicleAudioProfiles extends SimpleJsonResourceReloadListener
 
 | 文件 | 作用 |
 |---|---|
-| `tools/vehicle_engine_audio_audit.mjs` | 地面载具引擎音效审计/补齐（`--fix` 按「传动 × 质量」写 `EngineSoundVolume`，文本插入保持原格式） |
+| 本地音效审计脚本（未随仓库分发） | 按传动类型和质量补齐地面载具的 `EngineSoundVolume` |
 | `client/audio/VehicleAudioProfile.java` | 每车音频参数（默认值见 8.1，可 `override()` 覆盖） |
 | `client/audio/VehicleRpm.java` | 转速状态机（客户端，96 格内推进） |
 | `client/audio/VehicleRpmTicker.java` | `ClientTickEvent.END` 驱动 |
@@ -420,7 +420,7 @@ public final class VehicleAudioProfiles extends SimpleJsonResourceReloadListener
 ### 8.3 数据补齐结果
 
 - 审计前：107 台地面载具中 **30 台**缺 `EngineInfo.EngineSoundVolume`；
-- 执行 `node tools/vehicle_engine_audio_audit.mjs --fix` 后：**107/107 全部具备**；
+- 经当时的音效审计脚本补齐后，**107/107 全部具备**；
 - 仍缺 `EngineSound` 的只有 `pak40.json`（牵引炮，无发动机运行状态，引擎层不会生成实例，属预期）；
 - 报告：`build/vehicle_engine_audio/report_before.md`、`report_fix.md`、`report_after.md`。
 

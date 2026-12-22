@@ -59,16 +59,8 @@
 | `pak40` | 1 号位用 `zf3x8.png`，0 号位无叠层 |
 | `fav_a`、`sx1` | 2 号位显式关闭 |
 
-## 4. 批量维护
+## 4. 验证贴图
 
-先用以下命令只读检查。核对脚本会检查每个座位的 `OverlayTexture`、确认没有残留的 `EngineInfo.SeatOverlays`、统计飞行载具的显式配置，并核对指定车型的显示结果。
+在项目根目录运行 `./gradlew vehicleDataTest`。该任务检查座位扩展字段的类型，并确认启用的贴图路径指向已有资源。
 
-```bash
-node tools/seat_overlay/verify_resolution.mjs
-node tools/seat_overlay/seat_overlay_apply.mjs --dry-run
-node tools/seat_overlay/seat_overlay_apply.mjs --dry-run --defaults
-node tools/seat_overlay/seat_overlay_apply.mjs --dry-run --defaults --include-flight
-```
-
-去掉 `--dry-run` 后，脚本会写入缺失的座位 `OverlayTexture` 并生成 `tools/seat_overlay/seat_overlay_report.md`；碰到旧版 `EngineInfo.SeatOverlays` 会先搬回对应座位并删掉旧字段。默认只补上表列出的车型。加入 `--defaults` 会额外为其他非飞行载具的前两个武器位依次补入 `normalcroos1.png` 和 `testcroos2.png`。飞行载具默认跳过，不会被 `--defaults` 自动写入；手动配置的座位会保留。确实需要为飞行载具批量生成默认贴图时，可显式加上 `--include-flight`（例如 `--defaults --include-flight`）。已配置的座位与显式关闭的座位都会保留。
-
+迁移旧配置时，将 `EngineInfo.SeatOverlays` 中的贴图按从 0 开始的座位序号填入对应的 `OverlayTexture`，保留已有配置和显式关闭的座位。移除旧字段后，在游戏中换座确认显示效果。

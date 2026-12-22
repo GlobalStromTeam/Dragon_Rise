@@ -139,3 +139,34 @@ datagen_output.txt
 
 # 本地 maven 仓库：存放 sbw_addition 等需要 remap 的生产版 jar（jar 本身已被 *.jar 忽略，这里忽略整个目录）
 local_repo/
+
+# 本地开发环境与启动脚本
+/.vscode/
+/_runclient.bat
+/update_sbw_addition.bat
+/.ruff_cache/
+__pycache__/
+*.pyc
+*.bak
+
+# 美术工程、建模工具与第三方研究资料
+/art/
+/tools/
+/sbw_research/
+
+# 数据生成与审计输出
+/datagen_ai_prompts/
+/datagen_vehicle_report.md
+/vehicle-weapon-audit/
+
+# 本地移植记录、设计草稿与旧版说明
+/1.21兼容移植方案.html
+/MERGE-PROGRESS-1.21.1.md
+/leopard2a7-接入说明.md
+/启动游戏.md
+/使用说明.md
+/docs/battlefield-editor-proposal.md
+/docs/dragon-rise-style.html
+
+# 模组使用 src/main/resources/pack.mcmeta
+/pack.mcmeta

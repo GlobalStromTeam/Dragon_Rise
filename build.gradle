@@ -104,9 +104,8 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 // 只有显式指定隔离世界才加载 GameTest。普通开发客户端及发行包不带夹具。
 if (cityGameTest) {
-    sourceSets.main.java.srcDir 'tools/city300/forge/src/check/java'
-    sourceSets.main.java.srcDir 'tools/raids/check/java'
-    sourceSets.main.resources.srcDir 'tools/city300/forge/src/check/resources'
+    sourceSets.main.java.srcDir 'src/cityGameTest/java'
+    sourceSets.main.resources.srcDir 'src/cityGameTest/resources'
     tasks.named('jar') {
         exclude '**/WorldCheck*.class', '**/CampCheck*.class', '**/RaidCheck*.class', 'data/drcity/structures/probe.nbt'
     }
@@ -304,9 +303,9 @@ tasks.withType(JavaCompile).configureEach {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 护甲 geo 规范校验（与 1.21.1 工程同一套规则：SBM 的 armor 骨枢轴约定）
-//   ./gradlew armorGeoCheck   → node tools/armor_geo_norm.mjs --check
-//   ./gradlew armorGeoFix     → node tools/armor_geo_norm.mjs --fix
-// 规则说明见 ../Dragon_Rise_1211/tools/README.md 与 ../Dragon_Rise_1211/docs/护甲模型规范.md
+//   ./gradlew armorGeoCheck   → node gradle/armor_geo_norm.mjs --check
+//   ./gradlew armorGeoFix     → node gradle/armor_geo_norm.mjs --fix
+// 规则说明见 docs/护甲模型规范.md
 // 典型事故：armorBody 枢轴写成 22（应为 24）会让整块胸甲飘到头部。
 // ─────────────────────────────────────────────────────────────────────────────
 def nodeAvailable = {
@@ -321,7 +320,7 @@ tasks.register('armorGeoCheck', Exec) {
     group = 'verification'
     description = '校验护甲 geo 是否符合 SBM 枢轴/骨骼规范（不合规则失败）'
     workingDir = projectDir
-    commandLine 'node', 'tools/armor_geo_norm.mjs', '--check'
+    commandLine 'node', 'gradle/armor_geo_norm.mjs', '--check'
     onlyIf { nodeAvailable() }
 }
 
@@ -329,7 +328,7 @@ tasks.register('armorGeoFix', Exec) {
     group = 'verification'
     description = '把护甲 geo 的枢轴自动修到规范值（先备份到 build/armor_geo_backup/）'
     workingDir = projectDir
-    commandLine 'node', 'tools/armor_geo_norm.mjs', '--fix'
+    commandLine 'node', 'gradle/armor_geo_norm.mjs', '--fix'
     onlyIf { nodeAvailable() }
 }
 
