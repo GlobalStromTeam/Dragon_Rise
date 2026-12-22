@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M1A2 SEPv2 · 乘员舱</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef0e9;color:#20312e;font:15px "Microsoft YaHei",sans-serif;display:flex;height:100dvh;flex-flow:column}
+header,footer,nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:17px 24px}header{border-bottom:1px solid #c8cec7}
+small{font:bold 11px Arial;letter-spacing:2px;color:#91532b;display:block;margin-bottom:5px}strong{font-size:20px}
+button{font:inherit;border:none;background:none;color:#354c44;cursor:pointer;border-radius:4px;padding:8px 11px}
+button:hover{background:#d8dfd6}button.on{background:#263e36;color:white}
+main{position:relative;flex:1;min-height:0;background:radial-gradient(#fafaf5,#dbe0d8)}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}footer{border-top:1px solid #c8cec7;color:#586961;font-size:14px}
+#message{position:absolute;top:40%;width:100%;text-align:center;pointer-events:none}
+#reset{padding:5px 12px;border:1px solid #b4c2b8}#hint{margin-right:auto}
+@media(max-width:850px){header,footer{padding:9px 12px}nav{gap:2px}button{padding:6px;font-size:13px}strong{font-size:16px}small{display:none}footer{font-size:12px}}
+</style>
+<header><div><small>DRAGON RISE</small><strong>M1A2 SEPv2</strong></div><nav aria-label="观察位置"></nav></header>
+<main><canvas></canvas><div id="message">正在读取内嵌模型…</div></main>
+<footer><span id="hint"></span><button id="reset">复位</button></footer>
+<script>
+'use strict';
+const scenes=/*DATA*/, cams=/*POV*/;
+const views=[['整车','full',-128,24],['剖视','cut',-22,62],['吊篮','basket',20,39],['驾驶舱','driver',-25,50],
+ ['战斗室','central'],['驾驶员','pilot'],['炮手','sight'],['车长','command'],['装填手','loading'],['尾舱','doors']];
+const cv=document.querySelector('canvas'), message=document.querySelector('#message');
+const gl=cv.getContext('webgl',{alpha:true,antialias:true});
+function launch(){
+ if(!gl)throw Error('此浏览器未启用 WebGL，请打开同目录的 preview.png 查看剖视图。');
+ const program=gl.createProgram();
+ function stage(type,text){
+   const s=gl.createShader(type); gl.shaderSource(s,text);gl.compileShader(s);
+   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+   gl.attachShader(program,s);
+ }
+ stage(gl.VERTEX_SHADER,`
+ attribute vec3 p,n;
+ attribute vec2 t;
+ uniform vec3 right,up,back,base;
+ uniform vec2 scale;
+ uniform float perspective;
+ varying vec2 uv;
+ varying float shade;
+ void main(){
+   vec3 v=p-base;
+   vec3 pos=vec3(dot(v,right),dot(v,up),dot(v,back));
+   if(perspective>0.5){
+     float d=-pos.z;
+     gl_Position=vec4(pos.xy*scale,d*1.001-0.60,d);
+   }else{
+     gl_Position=vec4(pos.xy*scale,-pos.z/240.,1.);
+   }
+   uv=t;
+   shade=0.72+0.22*dot(n,back)+0.19*dot(n,up)+0.10*dot(n,right)+0.045*perspective;
+ }`);
+ stage(gl.FRAGMENT_SHADER,`
+ precision highp float;
+ varying vec2 uv;
+ varying float shade;
+ uniform sampler2D atlas;
+ void main(){
+   vec4 c=texture2D(atlas,uv);
+   if(c.a<0.5)discard;
+   gl_FragColor=vec4(c.rgb*shade,1.);
+ }`);
+ gl.linkProgram(program);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.frontFace(gl.CW);
+ const loc=k=>gl.getUniformLocation(program,k);
+ const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);
+ for(const [k,len,offset] of [['p',3,0],['t',2,12],['n',3,20]]){
+    let a=gl.getAttribLocation(program,k);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,len,gl.FLOAT,false,32,offset);
+ }
+ const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
+ const tex=gl.createTexture(), target=gl.TEXTURE_2D;gl.bindTexture(target,tex);
+ for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(target,k,gl.NEAREST);
+ for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(target,k,gl.CLAMP_TO_EDGE);
+ const rad=Math.PI/180,clamp=(v,l,h)=>Math.min(h,Math.max(l,v));
+ let id=2,yaw,tilt,zoom,eye,fov,points,count,scene,panX,panY,fit,requested=false;
+ function select(i){
+    id=i;let [name,key,a,b]=views[i],source=key;
+    zoom=1;panX=0;panY=0;eye=null;
+    if(cams[key]){
+       let look;[eye,look,fov]=cams[key];source='full';
+       const [x,y,z]=eye.map((v,j)=>v-look[j]);
+       yaw=Math.atan2(x,z);tilt=Math.atan2(y,Math.hypot(x,z));
+    }else{yaw=a*rad;tilt=b*rad}
+    if(scene!==source){
+       scene=source;points=new Float32Array(Uint8Array.from(atob(scenes[source]),s=>s.charCodeAt(0)).buffer);
+       gl.bufferData(gl.ARRAY_BUFFER,points,gl.STATIC_DRAW);
+       const idx=[];
+       for(let j=0;j<points.length/8;j+=4)idx.push(j,j+1,j+2,j,j+2,j+3);
+       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);count=idx.length;
+    }
+    for(const [j,button] of buttons.entries()){button.classList.toggle('on',i===j);button.setAttribute('aria-pressed',i===j)}
+    document.querySelector('#hint').textContent=eye?'拖动环视 · 滚轮调整视野 · 双击复位':'拖动旋转 · 右键平移 · 滚轮缩放 · 双击复位';
+    fit=null;draw();
+ }
+ function draw(){
+    requested=false;if(!points)return;
+    const dpr=Math.min(devicePixelRatio,2),W=Math.round(cv.clientWidth*dpr),H=Math.round(cv.clientHeight*dpr);
+    if(!W||!H)return;
+    if(W!==cv.width||H!==cv.height){cv.width=W;cv.height=H;gl.viewport(0,0,W,H);fit=null}
+    const s=Math.sin(yaw),c=Math.cos(yaw),v=Math.sin(tilt),u=Math.cos(tilt);
+    const right=[c,0,-s],up=[-s*v,u,-c*v],back=[s*u,v,c*u];
+    gl.uniform3fv(loc('right'),right);gl.uniform3fv(loc('up'),up);gl.uniform3fv(loc('back'),back);
+    gl.uniform1f(loc('perspective'),eye?1:0);
+    if(eye){
+       const k=1/Math.tan(clamp(fov/zoom,32,131)*rad/2);
+       gl.uniform2f(loc('scale'),k,k*W/H);gl.uniform3fv(loc('base'),eye);
+    }else{
+       if(!fit){
+          let l=Infinity,r=-l,b=l,t=-l;
+          for(let j=0;j<points.length;j+=8){
+            let x=c*points[j]-s*points[j+2],y=up[0]*points[j]+up[1]*points[j+1]+up[2]*points[j+2];
+            l=Math.min(x,l);r=Math.max(x,r);b=Math.min(y,b);t=Math.max(y,t);
+          }
+          fit={base:right.map((q,i)=>q*(l+r)/2+up[i]*(t+b)/2),k:.922*Math.min(W/(r-l),H/(t-b))};
+          // Centre the orbit on the model along the view direction as well.
+          const focus={full:[0,28,-17],cut:[0,22,-7],basket:[0,26,-15],driver:[0,15,-52]}[scene];
+          const z=back.reduce((acc,n,i)=>acc+n*focus[i],0);
+          fit.base=fit.base.map((q,i)=>q+back[i]*z);
+       }
+       let k=fit.k*zoom;
+       gl.uniform2f(loc('scale'),2*k/W,2*k/H);
+       gl.uniform3fv(loc('base'),fit.base.map((n,i)=>n+(-right[i]*panX+up[i]*panY)*dpr/k));
+    }
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0);
+ }
+ function redraw(){if(!requested){requested=true;requestAnimationFrame(draw)}}
+ const buttons=views.map(([name],i)=>{
+    const b=document.createElement('button');b.textContent=name;b.onclick=()=>select(i);
+    document.querySelector('nav').append(b);return b;
+ });
+ let drag;
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,e.button]};
+ cv.onlostpointercapture=()=>{drag=null};
+ cv.oncontextmenu=e=>e.preventDefault();
+ cv.onpointermove=e=>{
+    if(!drag)return;
+    let dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag[0]=e.clientX;drag[1]=e.clientY;
+    if(!eye&&drag[2]===2){panX+=dx;panY+=dy}
+    else{yaw-=dx*.007;tilt=clamp(tilt+dy*(eye ? .005 : .006),-1.55,1.55)}
+    redraw();
+ };
+ cv.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-.0013*e.deltaY),eye ? .78 : .3,eye?3.25:7);redraw()},{passive:false});
+ cv.ondblclick=document.querySelector('#reset').onclick=()=>select(id);
+ window.onresize=redraw;
+ const image=new Image();
+ image.onload=()=>{
+   gl.texImage2D(target,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
+   const start=views.findIndex(v=>v[1]===location.hash.slice(1));
+   select(start<0?2:start);message.hidden=true;
+ };
+ image.src='/*ATLAS*/';
+}
+try{launch()}catch(e){message.textContent=e.message}
+</script></html>
