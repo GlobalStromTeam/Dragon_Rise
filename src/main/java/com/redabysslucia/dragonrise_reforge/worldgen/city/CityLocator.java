@@ -22,12 +22,17 @@ import java.util.Optional;
 public final class CityLocator {
     private static final List<String> IDS=List.of("oasis","elms","market");
     private static final List<String> BASES=List.of("base_plains","base_desert");
+    private static final List<String> HIDEOUTS=List.of("hideout_plains","hideout_desert","hideout_savanna");
     private CityLocator() {}
 
     static void register(RegisterCommandsEvent event) {
         var find=Commands.literal("find").executes(c -> locate(c.getSource(),IDS));
         var camp=Commands.literal("camp").executes(c -> locateCamp(c.getSource(),IDS));
         var base=Commands.literal("base").executes(c -> locateBase(c.getSource(),BASES));
+        var hideout=Commands.literal("hideout").executes(c -> locateHideout(c.getSource(),HIDEOUTS));
+        for (String id:HIDEOUTS) {
+            hideout.then(Commands.literal(id.substring("hideout_".length())).executes(c -> locateHideout(c.getSource(),List.of(id))));
+        }
         for (String id:BASES) {
             base.then(Commands.literal(id.substring("base_".length())).executes(c -> locateBase(c.getSource(),List.of(id))));
         }
@@ -35,7 +40,7 @@ public final class CityLocator {
             find.then(Commands.literal(id).executes(c -> locate(c.getSource(),List.of(id))));
             camp.then(Commands.literal(id).executes(c -> locateCamp(c.getSource(),List.of(id))));
         }
-        event.getDispatcher().register(Commands.literal("drcity").requires(s -> s.hasPermission(2)).then(find).then(camp).then(base));
+        event.getDispatcher().register(Commands.literal("drcity").requires(s -> s.hasPermission(2)).then(find).then(camp).then(base).then(hideout));
     }
 
     public record Hit(String city,BlockPos position) {}
@@ -57,7 +62,7 @@ public final class CityLocator {
         for (String id:ids) {
             var key=ResourceKey.create(Registries.STRUCTURE,ResourceLocation.fromNamespaceAndPath("drcity",id));
             registry.getHolder(key).filter(h -> h.value() instanceof CityStructure ||
-                    (!camp && h.value() instanceof BaseStructure)).ifPresent(choices::add);
+                    (!camp && (h.value() instanceof BaseStructure || h.value() instanceof HideoutStructure))).ifPresent(choices::add);
         }
         if (choices.isEmpty()) return Optional.empty();
         // Each query uses one random-spread set. Respect frequency and the
@@ -119,6 +124,25 @@ public final class CityLocator {
                     .mapToInt(p -> ((RandomSpreadStructurePlacement)p).spacing()).min().orElse(0)>Math.sqrt(distance)+reach) break;
         }
         return Optional.ofNullable(best);
+    }
+
+    private static int locateHideout(CommandSourceStack source,List<String> ids) {
+        var origin=BlockPos.containing(source.getPosition());
+        var result=search(source.getServer().overworld(),origin,ids);
+        if (result.isEmpty()) {
+            source.sendFailure(Component.literal("搜索范围内未找到恐怖分子据点。请在主世界的新区块中查找。"));
+            return 0;
+        }
+        var hit=result.get();
+        String name=switch (hit.city()) {
+            case "hideout_desert" -> "沙漠土堡";
+            case "hideout_plains" -> "平原帐篷营地";
+            default -> "草原哨站";
+        };
+        int x=hit.position().getX()+8, z=hit.position().getZ()+8;
+        int distance=(int)Math.hypot(x-origin.getX(),z-origin.getZ());
+        source.sendSuccess(() -> Component.literal(name+" · 主世界  [ "+x+" , ~ , "+z+" ]   距离 "+distance+" 格"),false);
+        return 1;
     }
 
     private static int locateBase(CommandSourceStack source,List<String> ids) {

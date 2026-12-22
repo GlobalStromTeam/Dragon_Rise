@@ -58,9 +58,10 @@ final class BasePiece extends StructurePiece {
 
     // Rotate the small palette once. The four views share the same column data.
     private static CityPiece.Layout[] load(String module) {
-        if (!module.matches("(plains|desert)/[a-z_]+")) throw new IllegalArgumentException("Unknown base module "+module);
+        if (!module.matches("(plains|desert|hideouts)/[a-z_]+")) throw new IllegalArgumentException("Unknown base module "+module);
         int side = size(module);
-        var raw = CityPiece.Layout.load("/data/drcity/bases/"+module+".nbt", side, side);
+        String root = module.startsWith("hideouts/") ? "/data/drcity/" : "/data/drcity/bases/";
+        var raw = CityPiece.Layout.load(root+module+".nbt", side, side);
         return Arrays.stream(Rotation.values()).map(turn -> {
             BlockState[] states = Arrays.stream(raw.states()).map(state -> state.rotate(turn)).toArray(BlockState[]::new);
             return new CityPiece.Layout(states, raw.columns(), raw.fade(), raw.height());
@@ -79,7 +80,7 @@ final class BasePiece extends StructurePiece {
     @Override public void postProcess(WorldGenLevel level, StructureManager manager, ChunkGenerator generator,
             RandomSource random, BoundingBox clip, ChunkPos chunk, BlockPos origin) {
         var layout = CACHE.computeIfAbsent(module, BasePiece::load)[turn.ordinal()];
-        boolean desert = module.startsWith("desert/");
+        boolean desert = module.startsWith("desert/") || module.equals("hideouts/desert");
         var sub = (desert ? Blocks.SANDSTONE : Blocks.DIRT).defaultBlockState();
         var natural = (desert ? Blocks.SAND : Blocks.GRASS_BLOCK).defaultBlockState();
         String role = module.substring(module.indexOf('/')+1);
@@ -87,6 +88,7 @@ final class BasePiece extends StructurePiece {
             case "barracks", "signals", "depot" -> role;
             case "roads" -> "gate";
             case "clinic" -> "aid";
+            case "desert", "plains", "savanna" -> "hideout";
             default -> "salvage";
         };
         var loot = ResourceLocation.fromNamespaceAndPath("drcity", "chests/base/"+table);
@@ -109,8 +111,11 @@ final class BasePiece extends StructurePiece {
                 int top = Byte.toUnsignedInt(layout.columns()[base]);
                 CityPiece.writeColumn(level,pos,x,z,terrain,old,y,layout,base,top,fade,sub,natural);
                 for (int h=1; h<layout.height(); h++) {
-                    if (layout.states()[Byte.toUnsignedInt(layout.columns()[base+h])].is(Blocks.BARREL))
+                    var block = layout.states()[Byte.toUnsignedInt(layout.columns()[base+h])];
+                    if (block.is(Blocks.BARREL))
                         RandomizableContainerBlockEntity.setLootTable(level, random, pos.set(x,y+h,z), loot);
+                    else if (block.is(Blocks.STRUCTURE_VOID))
+                        HideoutStructure.guard(level, new BlockPos(x,y+h,z), h > 1, random);
                 }
             }
         }
