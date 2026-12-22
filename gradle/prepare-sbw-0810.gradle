@@ -1,0 +1,40 @@
+// Run via -I against the SBW source tree, not as a plugin of the add-on.
+gradle.projectsEvaluated {
+    def upstream = gradle.rootProject
+    def target = upstream.findProperty('dragonRiseLibs')
+    if (!target || !new File(target.toString()).isAbsolute()) {
+        throw new GradleException('Pass -PdragonRiseLibs=<absolute path to Dragon Rise libs>')
+    }
+    if (upstream.property('mod_version') != '0.8.10-snapshot'
+            || upstream.property('minecraft_version') != '1.20.1'
+            || upstream.property('spark_core_version') != '1.20.1-1.4.8') {
+        throw new GradleException('Expected SBW 0.8.10-snapshot for 1.20.1 with Spark Core 1.4.8')
+    }
+    // SBW keeps the same mod version across snapshots. Use the actual checkout for the jar name.
+    def revision = upstream.file('.git').exists() ? upstream.providers.exec {
+        workingDir upstream.projectDir
+        commandLine 'git', 'rev-parse', 'HEAD'
+    }.standardOutput.asText.get().trim().take(8) : upstream.findProperty('sbw_revision')
+    if (!(revision ==~ /[0-9a-f]{8}/)) {
+        throw new GradleException('For a source archive, pass -Psbw_revision=<first 8 characters of its commit>')
+    }
+    upstream.tasks.register('prepareDragonRise', Copy) {
+        def devJar = upstream.tasks.named('jar', Jar)
+        dependsOn devJar
+        from(devJar.flatMap { it.archiveFile }) {
+            rename { "superbwarfare-${upstream.property('mod_version')}-${revision}-dev.jar" }
+        }
+        // Keep resolution lazy until ModDevGradle has generated its mappings on a fresh checkout.
+        // The JarJar copies still use SRG names.
+        ['spark_core-1.20.1-1.4.8', 'lumenfx-forge-1.20.1-0.4.7', 'ApricityUI-forge-1.20.1-1.3.0'].each { module ->
+            def devLib = upstream.configurations.compileClasspath.filter { it.name == module + '.jar' }
+            from(devLib) {
+                rename { module + '-dev.jar' }
+            }
+            doFirst {
+                if (devLib.files.size() != 1) throw new GradleException("Expected one remapped ${module}.jar")
+            }
+        }
+        into target
+    }
+}

@@ -1,35 +1,57 @@
 package com.redabysslucia.dragonrise_reforge.client.hud;
 
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
-import com.atsuishio.superbwarfare.tools.FormatTool;
 import com.redabysslucia.dragonrise_reforge.client.driving.VehicleRpm;
 import com.redabysslucia.dragonrise_reforge.powertrain.AdvancedDriving;
+import com.sighs.apricityui.init.Document;
+import com.sighs.apricityui.init.Element;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
 
 import java.util.Locale;
 
-/** 绘制转速和挡位（旧 HUD 紧跟车速文字，主武器 HUD 由 LandVehicleHudMixin 调用）。渲染期间不推进状态。 */
+/** 车速面板和主武器 HUD 共用同一份转速、挡位和告警颜色。 */
 public final class VehicleHUD {
-    private static final int SPEED_TEXT_X = 85;
-    private static final int RPM_GAP = 6;
+    private static final String RPM_ROW = "dragonrise-rpm";
     private static final int GEAR_GAP = 4;
     private static final int GEAR_COLOR = 0xFF00FF66;
 
     private VehicleHUD() {}
 
-    public static void render(GuiGraphics gui, VehicleEntity vehicle, int screenHeight,
-                              float partialTick, int armorPlateHeight) {
-        if (!AdvancedDriving.ground(vehicle)) return;
-        Font font = Minecraft.getInstance().font;
-        if (font == null) return;
+    public static void updateDrivingPanel(Document document, Player player, VehicleEntity vehicle) {
+        Element row = document.getElementById(RPM_ROW);
+        if (player != vehicle.getFirstPassenger() || !AdvancedDriving.ground(vehicle)) {
+            if (row != null) row.remove();
+            return;
+        }
+        // 随 SBW 的车速栏一起缩放、避让护甲条。换座和资源重载后以当前文档为准。
+        if (row == null) {
+            Element driving = document.getElementById("driving");
+            if (driving == null || driving.parentElement == null) return;
+            row = document.createElement("div");
+            row.setAttribute("id", RPM_ROW);
+            row.setClassName("panel strip");
+            row.setInlineStyleProperty("font-size", "12px");
+            row.setInnerHTML("<span></span><span></span>");
+            row.getLastElementChild().setInlineStyleProperty("color", cssColor(GEAR_COLOR));
+            driving.parentElement.insertBefore(row, driving);
+        }
+        VehicleRpm rpm = VehicleRpm.of(vehicle);
+        float shown = rpm.rpmLerp(Minecraft.getInstance().getFrameTime());
+        Element value = row.getFirstElementChild();
+        Element gear = row.getLastElementChild();
+        String text = Math.round(shown) + " RPM";
+        if (!text.equals(value.getTextContent())) value.setTextContent(text);
+        if (!rpm.gearName().equals(gear.getTextContent())) gear.setTextContent(rpm.gearName());
+        String color = cssColor(RpmWarning.color(rpm.slot(), shown, rpm.shiftRpm()));
+        if (!color.equals(value.getInlineStylePropertyValue("color"))) value.setInlineStyleProperty("color", color);
+    }
 
-        int y = screenHeight - 22 - armorPlateHeight;
-        String speedText = FormatTool.format0D(vehicle.getAbsoluteSpeed() * 72.0, " KM/H");
-        int x = SPEED_TEXT_X + font.width(speedText) + RPM_GAP;
-        renderReadout(gui, font, VehicleRpm.of(vehicle), x, y, partialTick);
+    private static String cssColor(int argb) {
+        return String.format(Locale.ROOT, "#%06x", argb & 0xFFFFFF);
     }
 
     /** 在指定屏幕坐标绘制「转速 + 挡位」，转速按换挡红线着色，挡位固定绿色。 */
@@ -37,12 +59,9 @@ public final class VehicleHUD {
         if (!AdvancedDriving.ground(vehicle)) return;
         Font font = Minecraft.getInstance().font;
         if (font == null) return;
-        renderReadout(gui, font, VehicleRpm.of(vehicle), x, y, partialTick);
-    }
-
-    private static void renderReadout(GuiGraphics gui, Font font, VehicleRpm rpm, int x, int y, float partialTick) {
+        VehicleRpm rpm = VehicleRpm.of(vehicle);
         float shown = rpm.rpmLerp(partialTick);
-        String rpmText = String.format(Locale.ROOT, "%.0f RPM", shown);
+        String rpmText = Math.round(shown) + " RPM";
         int color = RpmWarning.color(rpm.slot(), shown, rpm.shiftRpm());
         gui.drawString(font, Component.literal(rpmText), x, y, color, false);
         int gearX = x + font.width(rpmText) + GEAR_GAP;

@@ -6,6 +6,7 @@
   "refmap": "dragonrise_reforge.refmap.json",
   "plugin": "com.redabysslucia.dragonrise_reforge.mixin.DragonriseMixinPlugin",
   "mixins": [
+    "ChargingStationRegistrationMixin",
     "MouseMoveMessageSeatOneOnlyMixin",
     "VehicleMovementMessageSeatOneOnlyMixin",
     "VehicleMovementMessageAdvancedMixin",

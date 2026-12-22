@@ -93,7 +93,7 @@ public final class GroundComEnforcer {
                     station.getCenter().subtract(delta),
                     station.getRadius(), station.getHalfWidth(), station.getHalfLength(),
                     station.getSteerable(), station.getContactRadius(), station.getName(),
-                    station.getRigidSuspension(), station.getSuspensionOverride()
+                    station.getRigidSuspension(), station.getSuspensionOverride(), station.getDriven()
             ));
         }
 

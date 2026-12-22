@@ -166,15 +166,17 @@ dependencies {
     testCompileOnly files(zipTree(sbwDev).matching { include 'META-INF/jarjar/rhino-*.jar' })
     // 内嵌 Spark 使用 SRG 字段名，离线物理测试需要与 SBW 一起转换的开发版。
     def sparkDev = file('libs/spark_core-1.20.1-1.4.8-dev.jar')
-    def runtimeMods = files('libs/lumenfx-forge-1.20.1-0.4.7-dev.jar', 'libs/ApricityUI-forge-1.20.1-1.3.0-dev.jar')
-    (runtimeMods + files(sparkDev)).each { jarFile ->
+    def apricityDev = file('libs/ApricityUI-forge-1.20.1-1.3.0-dev.jar')
+    def lumenDev = file('libs/lumenfx-forge-1.20.1-0.4.7-dev.jar')
+    files(sparkDev, apricityDev, lumenDev).each { jarFile ->
         if (!jarFile.isFile()) {
             throw new GradleException("缺少 ${jarFile.name}，请按 docs/sbw-0810.md 准备开发依赖。")
         }
     }
-    implementation files(sparkDev)
+    // 新版载具车速面板由 ApricityUI 绘制，转速与挡位直接接入同一文档。
+    implementation files(sparkDev, apricityDev)
     // 否则 Forge 开发服会加载内嵌 SRG 版，在资源重载阶段触发 NoSuchMethodError。
-    runtimeOnly runtimeMods
+    runtimeOnly files(lumenDev)
     compileOnly('org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.6.3') { transitive = false }
     compileOnly('org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.6.3') { transitive = false }
     implementation fg.deobf("curse.maven:kotlin-for-forge-351264:5402061")
