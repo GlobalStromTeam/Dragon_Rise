@@ -4,5 +4,5 @@ scoreboard players add @s dr_spawn 1
 scoreboard players operation @s dr_spawn %= #ring dr_def
 scoreboard players operation @s dr_left -= #added dr_def
 scoreboard players operation #live dr_def += #added dr_def
-execute if score #added dr_def matches 2 run scoreboard players set @s dr_tank 0
+execute if score #added dr_def matches 2 run scoreboard players remove @s dr_tank 1
 scoreboard players operation #field dr_def += #added dr_def
