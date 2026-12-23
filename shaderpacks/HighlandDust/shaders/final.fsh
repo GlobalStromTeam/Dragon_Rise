@@ -38,6 +38,13 @@ void main(){
     float veil = mix(haze,0.99*horizon,sky)*outdoors;
     vec3 dust = mix(vec3(0.135,0.145,0.17),vec3(0.81,0.752,0.627),day);
     dust = mix(dust,fogColor,0.12+rainStrength*0.32);
+    // Work in display RGB, before dust. Preserve black, night and submerged views.
+    if (isEyeInWater == 0 && day > 0.0) {
+        float value = max(scene.r,max(scene.g,scene.b));
+        float toe = 0.048 * smoothstep(0.0,0.17,value) * (1.0-smoothstep(0.17,0.54,value));
+        float shoulder = 0.065 * smoothstep(0.63,1.0,value);
+        scene *= 1.0 + day * (toe-shoulder) / max(value,0.001);
+    }
     float luma = dot(scene,vec3(0.299,0.587,0.114));
     vec3 dry = mix(scene,vec3(luma),0.20*veil)*vec3(1.015,1.0,0.965);
     vec3 result = mix(mix(scene,dry,smoothstep(start,start+29.0,distanceXZ)*outdoors),dust,veil);
