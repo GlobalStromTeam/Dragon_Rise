@@ -1,0 +1,1 @@
+execute if loaded ~ ~ ~ positioned over motion_blocking_no_leaves align xyz positioned ~0.5 ~ ~0.5 if entity @s[distance=..90] if block ~ ~-1 ~ #dr_defense:ground run function dr_defense:internal/range
