@@ -17,6 +17,7 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.player.CriticalHitEvent;
 import net.minecraftforge.eventbus.api.Event;
@@ -48,6 +49,16 @@ public final class CombatantState {
         movement = new SquadMovement(mob);
         escort = new TankEscort(mob, movement);
         this.deathData = deathData;
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void preserveAssignedWeapon(EntityJoinLevelEvent event) {
+        if (event.getLevel().isClientSide() || event.loadedFromDisk()
+                || !(event.getEntity() instanceof TerroristEntity npc) || npc.role != TerroristEntity.Role.RIFLEMAN
+                || npc.getMainHandItem().isEmpty() || MobGunState.INSTANCE.selectionKey(npc) != null) return;
+        // SBW's join handler restores a keyed loadout instead of issuing a new random weapon.
+        // Its bind(false) resolves a unique matching gun by the held item, leaving the stack intact.
+        MobGunState.INSTANCE.setSelectionKey(npc, Dragonrise_reforge.MODID + ":assigned");
     }
 
     void equip() {
