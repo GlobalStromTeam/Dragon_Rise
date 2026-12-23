@@ -1,4 +1,4 @@
-data merge entity @s {Marker:1b,DisabledSlots:4144959,Invisible:1b,Small:1b,Invulnerable:1b,NoGravity:1b,Silent:1b}
+function dr_defense:internal/label
 scoreboard players add #next dr_owner 1
 scoreboard players operation @s dr_owner = #next dr_owner
 scoreboard players set @s dr_def 0

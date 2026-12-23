@@ -1,5 +1,6 @@
 scoreboard players operation @s dr_seen = #clock dr_def
 execute unless score @s dr_owner matches 1.. run function dr_defense:internal/init
+execute if score @s dr_def matches 0 run scoreboard players set @s dr_ready 0
 scoreboard players operation #id dr_owner = @s dr_owner
 scoreboard players set #live dr_def 0
 execute as @e[tag=dr_def_unit,distance=..96] if score @s dr_owner = #id dr_owner run scoreboard players add #live dr_def 1

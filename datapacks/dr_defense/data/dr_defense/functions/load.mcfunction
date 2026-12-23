@@ -4,7 +4,8 @@ scoreboard players set #previous dr_def 8
 scoreboard players add #clock dr_def 0
 scoreboard players set #delay dr_def 0
 scoreboard players set #sweep dr_def 0
-scoreboard players set #prep dr_def 240
-scoreboard players set #step dr_def 12
+scoreboard players set #prep dr_def 120
+scoreboard players set #base dr_def 5
 scoreboard players set #ring dr_def 48
 scoreboard players set #roles dr_def 8
+execute as @e[type=minecraft:armor_stand,tag=dr_defense_site,tag=dr_defense_trigger,tag=!dr_def_label] run function dr_defense:internal/label

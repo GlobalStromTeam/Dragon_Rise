@@ -24,3 +24,4 @@ execute if score #previous dr_def matches 6.. unless score #active dr_def matche
 execute if score #previous dr_def matches 7.. unless score #active dr_def matches 7.. run bossbar set dr_defense:p7 players
 execute if score #previous dr_def matches 8.. unless score #active dr_def matches 8.. run bossbar set dr_defense:p8 players
 scoreboard players operation #previous dr_def = #active dr_def
+execute as @e[type=minecraft:armor_stand,tag=dr_defense_site,tag=dr_defense_trigger,tag=!dr_defense_done] at @s run particle minecraft:end_rod ~ ~1.8 ~ 0.08 0.55 0.08 0.01 4 normal @a[distance=..32]
