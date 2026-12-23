@@ -81,6 +81,10 @@ public final class PeacekeeperEntity extends PathfinderMob implements ArmedNpc {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (AirSupport.orphan(this)) {
+            discard();
+            return;
+        }
         BattleOrders.move(this);
     }
 

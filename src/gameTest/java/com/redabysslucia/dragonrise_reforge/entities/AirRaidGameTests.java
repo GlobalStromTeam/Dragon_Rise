@@ -1,6 +1,7 @@
 package com.redabysslucia.dragonrise_reforge.entities;
 
 import com.atsuishio.superbwarfare.entity.projectile.SmallRocketEntity;
+import com.atsuishio.superbwarfare.entity.projectile.IglaMissileEntity;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.mojang.authlib.GameProfile;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
@@ -33,6 +34,36 @@ public final class AirRaidGameTests {
     private static UUID owner;
     private static boolean rocket, bomb;
 
+    @GameTest(template = "dr_sbw_floor", batch = "ai_air_defense", timeoutTicks = 330)
+    public static void antiAirLock(GameTestHelper test) {
+        var player = player(test);
+        var state = new Object() { AC130Entity ac; int tick; TerroristEntity enemy; };
+        test.onEachTick(() -> {
+            if (++state.tick < 20) return;
+            if (state.ac == null) {
+                state.ac = AirSupport.call(player, 15);
+                if (state.ac == null) return;
+                var gunner = (PeacekeeperEntity) state.ac.getNthEntity(1);
+                state.enemy = test.spawn(ModEntities.TERRORIST_ANTI_AIR.get(), 10, 2, 10);
+                state.enemy.addTag("dr_hold");
+                test.assertTrue(LauncherAttackGoal.targetFor(state.enemy, gunner) == state.ac, "Ignored friendly aircraft");
+                test.assertTrue(!AirSupport.eligible(state.ac, gunner, state.enemy, state.ac.getShootPos(1, 1)),
+                        "Would fire next to a player");
+            }
+            var enemy = state.enemy;
+            for (var m : enemy.level().getEntitiesOfClass(IglaMissileEntity.class, enemy.getBoundingBox().inflate(90))) {
+                if (m.getOwner() != enemy) continue;
+                test.assertTrue(state.ac.getStringUUID().equals(m.getTargetUUID()), "Wrong initial AA lock");
+                m.discard();
+                enemy.discard();
+                AirSupport.dismiss(state.ac);
+                remove(player);
+                test.succeed();
+                return;
+            }
+        });
+    }
+
     @GameTest(template = "dr_sbw_floor", batch = "ai_crew", timeoutTicks = 100)
     public static void pilotCleanup(GameTestHelper test) {
         var v = test.spawn(ModEntities.MI24P.get(), 10, 3, 10);
@@ -46,6 +77,49 @@ public final class AirRaidGameTests {
         pilot.discard();
         v.discard();
         test.succeed();
+    }
+
+    @GameTest(template = "dr_sbw_floor", batch = "ai_support", timeoutTicks = 840)
+    public static void gunship(GameTestHelper test) {
+        var p = player(test);
+        var state = new Object() { AC130Entity ac; int tick, start; Vec3 center; TerroristEntity a, b; boolean crossed; };
+        test.onEachTick(() -> {
+            int t = state.tick++;
+            if (t < 20) return;
+            if (state.ac == null) {
+                state.ac = AirSupport.call(p, 32);
+                if (state.ac == null) {
+                    if (t > 100) {
+                        remove(p);
+                        test.fail("Cannot spawn AC-130");
+                    }
+                    return;
+                }
+                state.center = p.position();
+                state.start = t;
+                p.setPos(p.position().add(0, 0, 18));
+                state.a = test.spawn(ModEntities.TERRORIST.get(), 5, 2, 5);
+                state.a.setNoAi(true);
+                state.b = test.spawn(ModEntities.TERRORIST_DRIVER.get(), 19, 2, 6);
+                state.b.setNoAi(true);
+                test.assertTrue(AirSupport.call(p, 32) == null, "Duplicate aircraft");
+            }
+            var ac = state.ac;
+            state.crossed |= ac.getX() > state.center.x + 20;
+            if (!ac.isRemoved()) {
+                test.assertTrue(ac.position().subtract(state.center).horizontalDistance() < 95
+                        && ac.getY() - state.center.y > 16, "Gunship left the support area " + t);
+                test.assertTrue(ac.getLoiterActive() && Math.abs(ac.getLoiterCenterX() - state.center.x) < .01
+                        && Math.abs(ac.getLoiterCenterZ() - state.center.z) < .01, "Orbit center moved");
+            }
+            if (ac.isRemoved() || t > 770) {
+                remove(p);
+                test.assertTrue(!state.a.isAlive() && !state.b.isAlive(), "Did not destroy both contacts");
+                test.assertTrue(ac.isRemoved() && state.crossed && t - state.start >= 638 && !ac.isVehicle(),
+                        "No orbit, early exit or orphaned crew " + t);
+                test.succeed();
+            }
+        });
     }
 
     @SubscribeEvent
