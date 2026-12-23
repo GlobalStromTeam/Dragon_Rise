@@ -31,6 +31,22 @@ public final class NightVisionGogglesItem extends ArmorItem {
         texture = new ResourceLocation(Dragonrise_reforge.MODID, "textures/armor/" + id + ".png");
     }
 
+    @Override
+    public boolean canBeDepleted() {
+        return false;
+    }
+
+    // 旧存档可能仍有 Damage 标签，读取时忽略，直接写入耐久时也不累积损耗。
+    @Override
+    public int getDamage(ItemStack stack) {
+        return 0;
+    }
+
+    @Override
+    public void setDamage(ItemStack stack, int damage) {
+        stack.removeTagKey("Damage");
+    }
+
     public int lenses() {
         return lenses;
     }
