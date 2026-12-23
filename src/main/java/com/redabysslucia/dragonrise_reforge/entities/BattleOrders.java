@@ -119,13 +119,25 @@ public final class BattleOrders {
     }
 
     static boolean directed(PathfinderMob mob) {
-        return holding(mob) || order(mob) != null;
+        return holding(mob) || order(mob) != null || pursuit(mob) != null;
+    }
+
+    private static RaidPursuit pursuit(PathfinderMob mob) {
+        if (!(mob instanceof TerroristEntity npc) || npc.disperse == null || holding(mob)
+                || tagged(mob, "dr_passive") || !(tagged(mob, "dr_def_unit") || tagged(mob, "dr_danger_raid")))
+            return null;
+        var data = order(mob);
+        if (data != null && !"attack".equals(data.getString("Mode"))) return null;
+        if (npc.pursuit == null) npc.pursuit = new RaidPursuit(npc);
+        return npc.pursuit;
     }
 
     // null = allow normal movement. A zero offset orders a stop.
     static Vec3 destination(PathfinderMob mob) {
         var root = mob.getRootVehicle();
         if (holding(mob)) return root.position();
+        var raid = pursuit(mob);
+        if (raid != null) return raid.destination();
         var data = order(mob);
         if (data == null) return null;
         if ("defend".equals(data.getString("Mode"))) {
@@ -141,7 +153,13 @@ public final class BattleOrders {
     }
 
     static void move(PathfinderMob mob) {
-        if (mob.isPassenger() || !directed(mob)) return;
+        if (mob.isPassenger()) return;
+        var raid = pursuit(mob);
+        if (raid != null) {
+            raid.walk();
+            return;
+        }
+        if (!directed(mob)) return;
         var pos = destination(mob);
         if (pos == null) return;
         if (pos.equals(mob.position())) {

@@ -40,6 +40,7 @@ public class TerroristEntity extends Monster implements ArmedNpc {
     private final CombatantState combat;
     final DisperseGoal disperse;
     final TankShelter shelter;
+    RaidPursuit pursuit;
 
     public enum Role {
         RIFLEMAN("terrorist", "rifleman"),
