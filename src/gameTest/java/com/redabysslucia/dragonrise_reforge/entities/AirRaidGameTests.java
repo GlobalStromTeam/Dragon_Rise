@@ -13,6 +13,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.level.FullChunkStatus;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.entity.Entity;
@@ -232,7 +233,13 @@ public final class AirRaidGameTests {
         test.onEachTick(() -> {
             int t = ++state.tick;
             if (state.plane == null) {
-                if (t < 25 || !level.isPositionEntityTicking(p.blockPosition().north(88))) return;
+                // Match the function's "execute if loaded" gate. At the edge of a fresh test
+                // field the ticket may tick before the entity section has finished loading.
+                if (t < 25) return;
+                var pos = new ChunkPos(p.blockPosition().north(88));
+                var chunk = level.getChunkSource().getChunkNow(pos.x, pos.z);
+                if (chunk == null || chunk.getFullStatus() != FullChunkStatus.ENTITY_TICKING
+                        || !level.areEntitiesLoaded(pos.toLong())) return;
                 var source = level.getServer().createCommandSourceStack().withLevel(level).withPermission(2)
                         .withPosition(p.position()).withSuppressedOutput();
                 level.getServer().getCommands().performPrefixedCommand(source, "function dragonrise_reforge:spawn/mig29m_patrol");
