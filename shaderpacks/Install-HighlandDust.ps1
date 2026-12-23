@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Stop'
 $run = Join-Path (Split-Path $PSScriptRoot -Parent) 'run'
 $packs = Join-Path $run 'shaderpacks'
 $cfg = Join-Path $run 'config/oculus.properties'
-$name = 'HighlandDust-1.0.zip'
+$name = 'HighlandDust-1.1.zip'
 New-Item -ItemType Directory -Path $packs,(Split-Path $cfg -Parent) -Force | Out-Null
 $target = Join-Path $packs $name
 if (Test-Path $target) { throw "Move the existing pack to a backup first: $target" }
