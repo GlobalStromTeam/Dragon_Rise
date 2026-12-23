@@ -1,3 +1,4 @@
+function dr_defense:internal/mode
 function dr_defense:internal/label
 scoreboard players add #next dr_owner 1
 scoreboard players operation @s dr_owner = #next dr_owner

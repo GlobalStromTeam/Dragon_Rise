@@ -1,3 +1,4 @@
+scoreboard players reset @s dr_max
 execute if entity @s[type=minecraft:armor_stand,tag=dr_defense_trigger] if score @s dr_owner matches 1.. run function dr_defense:internal/cleanup
 scoreboard players reset @s dr_owner
 scoreboard players reset @s dr_left

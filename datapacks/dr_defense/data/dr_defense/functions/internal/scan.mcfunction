@@ -10,6 +10,7 @@ execute in minecraft:the_end as @a[distance=0..,gamemode=!creative,gamemode=!spe
 # 只查询生存、冒险玩家周围。多人相交时以盔甲架本刻时间戳去重。
 scoreboard players add #clock dr_def 1
 scoreboard players set #active dr_def 0
+execute as @e[type=minecraft:armor_stand,tag=dr_defense_site,tag=dr_defense_trigger] unless score @s dr_max matches 1.. run function dr_defense:internal/mode
 execute in minecraft:overworld as @a[distance=0..,gamemode=!creative,gamemode=!spectator,nbt=!{Health:0.0f}] at @s run function dr_defense:internal/near
 execute in minecraft:the_nether as @a[distance=0..,gamemode=!creative,gamemode=!spectator,nbt=!{Health:0.0f}] at @s run function dr_defense:internal/near
 execute in minecraft:the_end as @a[distance=0..,gamemode=!creative,gamemode=!spectator,nbt=!{Health:0.0f}] at @s run function dr_defense:internal/near
