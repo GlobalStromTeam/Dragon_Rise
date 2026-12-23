@@ -1,0 +1,1 @@
+tellraw @s [{"text":"区域解放 · 全服共享，无需布点","color":"aqua"},"\n/function dr_liberation:start 开启或继续","\n/function dr_liberation:status 查看","\n/function dr_liberation:reset 停止并清零，保留总分和布点","\n/scoreboard players set #goal dr_liberation 100","\n/scoreboard players set #score dr_liberation 25"]
