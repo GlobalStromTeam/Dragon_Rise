@@ -167,6 +167,10 @@ dependencies {
     runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:5.14.1+1.20.1")
     compileOnly fg.deobf("top.theillusivec4.curios:curios-forge:5.14.1+1.20.1:api")
 
+    if (file('libs/xaerominimap-forge-1.20.1-26.6.0.jar').isFile()) {
+        runtimeOnly fg.deobf('local.xaero:xaerominimap-forge-1.20.1:26.6.0')
+    }
+
     implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20.1:4.4.6')
     // SBW 0.8.10 的 ModDevGradle devlibs 已是开发命名，不能再交给 fg.deobf。
     def sbwDev = file("libs/superbwarfare-${sbw_version}-${sbw_revision}-dev.jar")
