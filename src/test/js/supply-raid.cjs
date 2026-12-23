@@ -264,3 +264,49 @@ tick(3618)
 assert(target.isAlive() && ordinary.isAlive())
 assert.equal(notices.length,2)
 console.log('Untagged native interaction and tag revocation passed')
+// Run the real radio landing path and inspect tags at insertion, before spawned fires.
+const radioLevel={
+  getTime:()=>time,getMaxBuildHeight:()=>320,getRandom:()=>({nextDouble:()=>0}),
+  hasChunkAt:()=>true,players:[],playSound:noop,
+  createEntity:type=>({type,tags:[],addTag(t){this.tags.push(t)},setPositionAndRotation:noop,
+    setPos:noop,setSmokeColor:noop,setSmokeSeconds:noop}),
+  addFreshEntity(entity){landed.push(entity);return true}
+}
+const landed=[]
+let openRadio, supportApi, calls=0
+const radio=vm.createContext({
+  Java:{loadClass:id=>id.endsWith('.AirSupport')?supportApi:Mock},ItemEvents:{rightClicked:(id,f)=>openRadio=f},Text:{...ctx.Text,aqua:String},Item:ctx.Item,
+  global:{drSite:()=>player,drClear:()=>true,drPoints:ctx.global.drPoints,drPay:ctx.global.drPay}
+})
+vm.runInContext(fs.readFileSync('run/kubejs/server_scripts/radio.js','utf8'),radio)
+radio.drCall({...player,level:radioLevel,server:{...server,persistentData:{getLong:()=>0,putLong:noop}}})
+assert.equal(landed[0].type,'dragonrise_reforge:ammo_supply_station')
+assert.deepEqual(landed[0].tags,['dr_airdrop','dr_supply_shop'])
+assert.deepEqual(landed[1].tags,[])
+console.log('Radio landing tags passed')
+
+const radioPlayer={...player,uuid:'radio-user',openChestGUI(title,rows,setup){
+  assert.equal(rows,1)
+  slots={}
+  setup({getSlot(x,y){assert.equal(y,0);return slots[x]={setItem(item){this.item=item},setLeftClicked(cb){this.click=cb}}}})
+}}
+function orderSupport(){
+  openRadio({player:radioPlayer,hand:{name:()=>'MAIN_HAND'},success:noop})
+  assert(slots[2].click)
+  assert(slots[6].item.name.includes('12 点 / 60 秒'))
+  slots[6].click()
+  slots[6].click()
+}
+orderSupport()
+assert.equal(ctx.global.drPoints(radioPlayer),0)
+ctx.global.drPay(radioPlayer,25)
+orderSupport()
+assert.equal(ctx.global.drPoints(radioPlayer),25)
+supportApi={call:()=>null}
+orderSupport()
+assert.equal(ctx.global.drPoints(radioPlayer),25)
+supportApi={call:(p,t)=>{assert.equal(p,radioPlayer);assert.equal(t,60);calls++;return {}}}
+orderSupport()
+assert.equal(calls,1)
+assert.equal(ctx.global.drPoints(radioPlayer),13)
+console.log('Radio support: unavailable, rejected, low funds and single charge passed')
