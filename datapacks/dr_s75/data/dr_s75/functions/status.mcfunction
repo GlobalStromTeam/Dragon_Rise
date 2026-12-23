@@ -1,0 +1,1 @@
+tellraw @a [{"text":"区域解放度 ","color":"aqua"},{"score":{"name":"#score","objective":"dr_s75"}},"/",{"score":{"name":"#goal","objective":"dr_s75"}}," · 任务 S-75 剩余 ",{"score":{"name":"#left","objective":"dr_s75"}}]
