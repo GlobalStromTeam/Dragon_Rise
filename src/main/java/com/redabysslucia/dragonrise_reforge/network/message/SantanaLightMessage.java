@@ -13,7 +13,7 @@ import java.util.function.Supplier;
  *
  * <p>V 键在客户端触发，但动画与循环音是靠实体同步数据驱动的：
  * 状态位存在 {@link SantanaEntity#dr$isLightOn()}，由服务端改、再同步给所有客户端，
- * 这样旁观者也能看到动画、听到循环音。服务端只接受"自己正坐在该车里"的玩家请求。
+ * 这样旁观者也能看到动画、听到循环音。服务端只接受"自己正在驾驶该车"的玩家请求。
  */
 public class SantanaLightMessage {
 
@@ -34,15 +34,12 @@ public class SantanaLightMessage {
     public static void handle(SantanaLightMessage msg, Supplier<NetworkEvent.Context> ctx) {
         ctx.get().enqueueWork(() -> {
             ServerPlayer player = ctx.get().getSender();
-            if (player == null) {
+            if (player == null || !player.isAlive() || player.isSpectator()) {
                 return;
             }
-            Entity vehicle = player.level().getEntity(msg.entityId);
-            if (!(vehicle instanceof SantanaEntity santana)) {
-                return;
-            }
-            // 只有驾驶 / 乘坐该车的人才能开关
-            if (player.getVehicle() != santana) {
+            Entity vehicle = player.getVehicle();
+            if (!(vehicle instanceof SantanaEntity santana) || santana.getId() != msg.entityId
+                    || !santana.isAlive() || santana.isWreck() || santana.getActiveDriver() != player) {
                 return;
             }
             santana.dr$toggleLight();

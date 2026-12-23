@@ -23,7 +23,7 @@ public final class Mv22bDisplayHandler {
         boolean vertical = plane.getCurrentEngineType() == EngineType.HELICOPTER;
         int angle = Math.round(90f * (1f - plane.getConversion(event.getPartialTick())));
         var message = Component.translatable("hud.dragonrise_reforge.mv22b." + (vertical ? "vtol" : "airplane"),
-                ModKeyMappings.ENGINE_CHANGE_MODE_TOGGLE.getKeybind().getTranslatedKeyMessage(), angle);
+                ModKeyMappings.VEHICLE_SPECIAL.getKeybind().getTranslatedKeyMessage(), angle);
         var gui = event.getGuiGraphics();
         gui.drawString(mc.font, message, 8, gui.guiHeight() - 62, 0xB0C9D0);
     }

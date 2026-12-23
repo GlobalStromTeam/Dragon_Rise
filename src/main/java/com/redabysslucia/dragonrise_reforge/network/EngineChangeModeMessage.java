@@ -21,7 +21,7 @@ public class EngineChangeModeMessage {
     public static void handler(EngineChangeModeMessage message, java.util.function.Supplier<net.minecraftforge.network.NetworkEvent.Context> ctx) {
         ctx.get().enqueueWork(() -> {
             var player = ctx.get().getSender();
-            if (player == null) return;
+            if (player == null || player.isSpectator()) return;
             var vehicle = player.getVehicle();
             if (vehicle instanceof VariableEngineVehicle vtol && player.isAlive()
                     && vtol.isAlive() && !vtol.isWreck() && vtol.getActiveDriver() == player) {

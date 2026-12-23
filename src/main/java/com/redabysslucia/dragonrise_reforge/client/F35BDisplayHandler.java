@@ -30,7 +30,7 @@ public final class F35BDisplayHandler {
         var display = Component.translatable("hud.dragonrise_reforge.f35b.bay",
                 Math.round(100 * jet.getBayProgress(event.getPartialTick())));
         var mode = Component.translatable("hud.dragonrise_reforge.f35b.flight",
-                ModKeyMappings.ENGINE_CHANGE_MODE_TOGGLE.getKeybind().getTranslatedKeyMessage(),
+                ModKeyMappings.VEHICLE_SPECIAL.getKeybind().getTranslatedKeyMessage(),
                 Math.round(100 * jet.getVtolProgress(event.getPartialTick())));
         var gui = event.getGuiGraphics();
         gui.drawString(mc.font, mode, 8, gui.guiHeight() - 62, 0xB0C9D0);
