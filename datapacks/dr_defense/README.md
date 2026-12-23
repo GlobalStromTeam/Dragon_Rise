@@ -9,7 +9,7 @@
 - `/function dr_defense:remove` 删除 16 格内最近的任务点并清理本点部队。可用 `/execute positioned X Y Z run function dr_defense:remove` 指定查找中心。
 - `/scoreboard players get @e[type=minecraft:armor_stand,tag=dr_defense_trigger,sort=nearest,limit=1] dr_def` 查询已开到第几波。改查 `dr_left` 可查看未部署人数。
 - 人工终止最近一场可用 `/kill @e[type=minecraft:armor_stand,tag=dr_defense_site,tag=dr_defense_trigger,tag=!dr_defense_done,distance=..16,sort=nearest,limit=1]`。同区块的记录点每半秒核实所属编号，删除后仅清理本场，跳过胜利结算。区块卸载不算终止，未加载残兵重新加载后复查。保留玩家在乘或已记录接管的坦克。请勿同时删除内部记录实体 dr_def_watch。
-- 旧版生成蛋仍可使用。旧计时版未完成的任务点首次进入时直接开始第一波。已完成的点需要先重置。
+- 旧版生成蛋仍可使用。旧计时版未完成的任务点首次进入时直接开始第一波。末波胜利后下一次扫描自动清除盔甲架和发光玻璃，旧完成点加载时也会清理。再次挑战请重新布点。
 
 ## 参战和准备
 
