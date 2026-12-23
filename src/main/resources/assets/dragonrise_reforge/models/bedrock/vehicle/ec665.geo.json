@@ -7701,7 +7701,7 @@
 				{"name": "dummy_dr_seat0_exit", "pivot": [-40.0, 8.0, -40.0]},
 				{"name": "dummy_dr_seat1", "pivot": [0.0, 22.0, 12.8]},
 				{"name": "dummy_dr_seat1_eye", "pivot": [0.0, 46.0, 11.0]},
-				{"name": "dummy_dr_seat1_aim", "pivot": [0.0, 55.25, 11.725]},
+				{"parent": "turret", "name": "dummy_dr_seat1_aim", "pivot": [3, 16, -47]},
 				{"name": "dummy_dr_seat1_exit", "pivot": [-40.0, 4.8, -57.0]},
 				{"name": "dummy_dr_Cannon_muzzle0", "parent": "barrel", "pivot": [0.007104, 13.953552, -67.3]},
 				{"name": "dummy_dr_Rocket_muzzle0", "pivot": [32.5, 17.45, 34.55]},
