@@ -74,7 +74,13 @@ tick(0)
 assert(!ordinary.persistentData.contains('dr_expires'))
 open({player,target:ordinary,hand:{name:()=>'MAIN_HAND'},success:()=>assert.fail('native interaction intercepted')})
 assert.equal(slots,undefined)
-assert.equal(legacyStation.persistentData.dr_expires,2400)
+assert.equal(legacyStation.persistentData.dr_expires,3600)
+assert.equal(target.persistentData.dr_expires,3600)
+delete legacyStation.persistentData.dr_station_duration
+legacyStation.persistentData.dr_expires=2400
+spawn({entity:legacyStation})
+spawn({entity:legacyStation})
+assert.equal(legacyStation.persistentData.dr_expires,3600)
 legacyStation.removed=true
 const shop = ()=>open({player,target,hand:{name:()=>'MAIN_HAND'},success:noop})
 const ids = keys=>keys.map(k=>slots[k].item.id)
@@ -221,32 +227,62 @@ console.log('Four ammo types, cooldown, full capacity, failed and partial writes
 const first=target, notices=[]
 player.tell=m=>notices.push(m)
 server.players.push({tell:m=>notices.push(m),isFake:()=>true})
-time=2199
-tick(3611)
-assert.equal(notices.length,0)
-time=2200
-tick(3612)
+const ended=[]
+ctx.global.drSupplyStationEnded=station=>{
+  assert(station.isAlive())
+  ended.push(station.uuid)
+}
+function reloadStation(){
+  // Re-evaluate the real shop script with a fresh registry and the same entity NBT.
+  const callbacks=[]
+  const fresh=vm.createContext({
+    Java:ctx.Java, global:{...ctx.global,drStations:{}}, Text:ctx.Text, Item:ctx.Item,
+    ItemEvents:{entityInteracted:noop}, EntityEvents:{spawned:noop,death:noop},
+    ServerEvents:{tick:f=>callbacks.push(f)}
+  })
+  vm.runInContext(fs.readFileSync('run/kubejs/server_scripts/ammo_supply_station.js','utf8'),fresh)
+  callbacks.forEach(f=>f({server}))
+}
+for(const seconds of [60,30,15]){
+  const previous=notices.length
+  time=3600-seconds*20-1
+  tick(3611)
+  assert.equal(notices.length,previous)
+  time++
+  tick(3612)
+  reloadStation()
+  tick(3613)
+  assert.equal(first.persistentData.dr_expires,3600)
+  assert.equal(notices.length,previous+2)
+  assert(notices.slice(previous).every(m=>m.includes('X 10，Z 15') && m.includes(seconds+' 秒')))
+}
+time=3400
 tick(3613)
-assert.equal(notices.length,2)
-assert(notices.every(m=>m.includes('10 秒')))
+assert.equal(notices.length,6)
 target=station('same-position')
 shop()
 assert(slots[26].item.name.includes('0/5 · 下次 1 击杀点'))
 const replacement=target, menu=player.containerMenu
-time=2400
+time=3599
+tick(3614)
+assert(first.isAlive())
+time=3600
 tick(3614)
 assert(first.removed && replacement.isAlive())
+assert.deepEqual(ended,['one'])
 assert.equal(player.containerMenu,menu)
-time=4599
+time=6999
 const cash=ctx.global.drPoints(player)
 slots[19].click()
 shop()
-time=4600
+time=7000
 slots[1].click()
 assert.equal(sounds.length,4)
 slots[26].click()
 tick(3616)
 assert(replacement.removed)
+reloadStation()
+assert.deepEqual(ended,['one','same-position'])
 assert.equal(player.containerMenu,player.inventoryMenu)
 assert.equal(ctx.global.drPoints(player),cash)
 assert.equal(replacement.persistentData.getInt('dr_refresh_count_p'),0)
@@ -259,10 +295,16 @@ slots[26].click()
 assert.equal(ctx.global.drPoints(player),cash)
 tick(3617)
 assert.equal(player.containerMenu,player.inventoryMenu)
-time+=2500
+time+=3700
 tick(3618)
 assert(target.isAlive() && ordinary.isAlive())
-assert.equal(notices.length,2)
+assert.equal(notices.length,6)
+assert.deepEqual(ended,['one','same-position'])
+delete ctx.global.drSupplyStationEnded
+target=station('without-callback')
+time+=3600
+tick(3619)
+assert(target.removed)
 console.log('Untagged native interaction and tag revocation passed')
 // Run the real radio landing path and inspect tags at insertion, before spawned fires.
 const radioLevel={
