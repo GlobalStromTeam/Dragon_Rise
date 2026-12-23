@@ -11,15 +11,29 @@ import com.redabysslucia.dragonrise_reforge.entities.PeacekeeperEntity.Uniform;
 import com.redabysslucia.dragonrise_reforge.entities.TerroristEntity.DeathEffect;
 import com.redabysslucia.dragonrise_reforge.init.ModEntities;
 import com.redabysslucia.dragonrise_reforge.init.ModItems;
+import com.redabysslucia.dragonrise_reforge.init.ModTabs;
+import com.redabysslucia.dragonrise_reforge.item.PeacekeeperSpawnEgg;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -28,9 +42,79 @@ import org.joml.Vector3f;
 import java.util.EnumSet;
 import java.util.List;
 
+@Mod.EventBusSubscriber(modid = Dragonrise_reforge.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 @GameTestHolder(Dragonrise_reforge.MODID)
 @PrefixGameTestTemplate(false)
 public final class PeacekeeperGameTests {
+    private static boolean simulateOtherTab, injected;
+
+    @SubscribeEvent
+    public static void offerLegacyEggs(BuildCreativeModeTabContentsEvent event) {
+        if (!simulateOtherTab || !event.getTabKey().equals(CreativeModeTabs.SPAWN_EGGS)) return;
+        injected = true;
+        for (var old : ModItems.PEACEKEEPER_EGGS.values()) {
+            var stack = old.get().getDefaultInstance();
+            stack.getOrCreateTag().putBoolean("LegacyTest", true);
+            event.accept(stack, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
+        }
+    }
+
+    @GameTest(template = "dr_sbw_floor", batch = "peacekeeper_creative")
+    public static void creativeEggs(GameTestHelper test) {
+        var level = test.getLevel();
+        var unified = ModItems.PEACEKEEPER_SPAWN_EGG.get();
+        var old = ModItems.PEACEKEEPER_EGGS.values().stream().map(egg -> egg.get()).toList();
+        injected = false;
+        simulateOtherTab = true;
+        try {
+            for (boolean operator : List.of(false, true)) {
+                CreativeModeTabs.tryRebuildTabContents(level.enabledFeatures(), operator, level.registryAccess());
+                for (var tab : CreativeModeTabs.allTabs()) {
+                    test.assertTrue(tab.getDisplayItems().stream().noneMatch(s -> old.contains(s.getItem()))
+                            && tab.getSearchTabDisplayItems().stream().noneMatch(s -> old.contains(s.getItem())),
+                            "Legacy egg in " + tab.getDisplayName().getString());
+                }
+                test.assertTrue(ModTabs.MISC_TAB.get().getDisplayItems().stream().filter(s -> s.is(unified)).count() == 1,
+                        "Expected one egg in miscellaneous");
+                test.assertTrue(CreativeModeTabs.searchTab().getDisplayItems().stream().filter(s -> s.is(unified)).count() == 1,
+                        "Expected one egg in creative search");
+            }
+            test.assertTrue(injected && old.size() == 12, "Legacy test entries not exercised");
+        } finally {
+            simulateOtherTab = false;
+        }
+        test.succeed();
+    }
+
+    @GameTest(template = "dr_sbw_floor", batch = "peacekeeper_egg")
+    public static void biomeEgg(GameTestHelper test) {
+        var level = test.getLevel();
+        var biomes = level.registryAccess().registryOrThrow(Registries.BIOME);
+        var europe = PeacekeeperSpawnEgg.pool(biomes.getHolderOrThrow(Biomes.PLAINS));
+        var africa = PeacekeeperSpawnEgg.pool(biomes.getHolderOrThrow(Biomes.SAVANNA));
+        var asia = PeacekeeperSpawnEgg.pool(biomes.getHolderOrThrow(Biomes.DESERT));
+        var all = EnumSet.copyOf(europe);
+        all.addAll(asia);
+        all.addAll(africa);
+        test.assertTrue(all.size() == 12 && europe.containsAll(List.of(Uniform.FRANCE, Uniform.ITALY))
+                && africa.containsAll(List.of(Uniform.GHANA, Uniform.NEPAL))
+                && asia.containsAll(List.of(Uniform.CHINA, Uniform.INDONESIA)), "Incorrect regional pools");
+        var player = test.makeMockPlayer();
+        var egg = ModItems.PEACEKEEPER_SPAWN_EGG.get().getDefaultInstance();
+        player.setItemInHand(InteractionHand.MAIN_HAND, egg);
+        var pos = test.absolutePos(new BlockPos(10, 2, 10));
+        level.setBlockAndUpdate(pos.below(), Blocks.STONE.defaultBlockState());
+        var hit = new BlockHitResult(Vec3.atBottomCenterOf(pos), Direction.UP, pos.below(), false);
+        egg.getItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
+        var soldiers = level.getEntitiesOfClass(PeacekeeperEntity.class, new AABB(pos).inflate(1));
+        test.assertTrue(soldiers.size() == 1 && egg.isEmpty(), "Unified egg failed to spawn once");
+        var soldier = soldiers.get(0);
+        test.assertTrue(PeacekeeperSpawnEgg.pool(level.getBiome(pos)).contains(soldier.uniform)
+                && soldier.getPickResult().is(ModItems.PEACEKEEPER_SPAWN_EGG.get()), "Wrong biome or pick result");
+        soldier.discard();
+        test.succeed();
+    }
+
     @GameTest(template = "dr_sbw_floor", batch = "peacekeeper_squads")
     public static void regionalSquads(GameTestHelper test) {
         var level = test.getLevel();

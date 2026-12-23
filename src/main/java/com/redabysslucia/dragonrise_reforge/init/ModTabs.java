@@ -6,10 +6,19 @@ import com.rhythm.dragon_vehicle_deployer.DragonVehicleDeployer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+
+@Mod.EventBusSubscriber(modid = Dragonrise_reforge.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 @SuppressWarnings("unused")
 public class ModTabs {
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Dragonrise_reforge.MODID);
@@ -433,8 +442,21 @@ public class ModTabs {
                         output.accept(ModItems.TERRORIST_ANTI_AIR_SPAWN_EGG.get());
                         output.accept(ModItems.TERRORIST_DRIVER_SPAWN_EGG.get());
                         output.accept(ModItems.TERRORIST_PILOT_SPAWN_EGG.get());
-                        for (var egg : ModItems.PEACEKEEPER_EGGS.values()) output.accept(egg.get());
+                        output.accept(ModItems.PEACEKEEPER_SPAWN_EGG.get());
                     }
                     ).build()
     );
+
+    // Other tabs can enumerate registered eggs, including items with custom NBT.
+    // Remove both display and search-only entries before Forge builds its search index.
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void hideLegacyPeacekeeperEggs(BuildCreativeModeTabContentsEvent event) {
+        var legacy = new HashSet<Item>();
+        ModItems.PEACEKEEPER_EGGS.values().forEach(egg -> legacy.add(egg.get()));
+        var remove = new ArrayList<ItemStack>();
+        for (var entry : event.getEntries()) {
+            if (legacy.contains(entry.getKey().getItem())) remove.add(entry.getKey());
+        }
+        remove.forEach(event.getEntries()::remove);
+    }
 }

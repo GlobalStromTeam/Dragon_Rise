@@ -1,6 +1,8 @@
 package com.redabysslucia.dragonrise_reforge.entities;
 
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
+import com.redabysslucia.dragonrise_reforge.init.ModItems;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -52,6 +54,10 @@ public final class PeacekeeperEntity extends PathfinderMob implements ArmedNpc {
             SynchedEntityData.defineId(PeacekeeperEntity.class, EntityDataSerializers.COMPOUND_TAG);
     public final Uniform uniform;
     private final CombatantState combat;
+
+    @Override public ItemStack getPickResult() {
+        return ModItems.PEACEKEEPER_SPAWN_EGG.get().getDefaultInstance();
+    }
 
     public PeacekeeperEntity(EntityType<PeacekeeperEntity> type, Level level, Uniform uniform) {
         super(type, level);
