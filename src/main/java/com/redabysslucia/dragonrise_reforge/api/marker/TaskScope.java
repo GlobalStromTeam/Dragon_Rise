@@ -7,11 +7,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
@@ -35,10 +37,18 @@ public final class TaskScope extends Item {
 
     @Mod.EventBusSubscriber(modid = Dragonrise_reforge.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
     public static final class Registration {
+        private static final ResourceLocation ID = new ResourceLocation(Dragonrise_reforge.MODID, "task_scope");
+
         @SubscribeEvent
         public static void register(RegisterEvent event) {
-            event.register(ForgeRegistries.Keys.ITEMS,
-                    new ResourceLocation(Dragonrise_reforge.MODID, "task_scope"), TaskScope::new);
+            event.register(ForgeRegistries.Keys.ITEMS, ID, TaskScope::new);
+        }
+
+        @SubscribeEvent
+        public static void addOperatorItem(BuildCreativeModeTabContentsEvent event) {
+            if (!event.getTabKey().equals(CreativeModeTabs.OP_BLOCKS) || !event.hasPermissions()) return;
+            var stack = new ItemStack(ForgeRegistries.ITEMS.getValue(ID));
+            if (!event.getEntries().contains(stack)) event.accept(stack);
         }
     }
 
