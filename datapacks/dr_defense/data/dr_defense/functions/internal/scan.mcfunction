@@ -2,6 +2,7 @@ function dr_defense:internal/watch
 scoreboard players set #delay dr_def 0
 scoreboard players add #sweep dr_def 1
 execute if score #sweep dr_def matches 10.. run function dr_defense:internal/sweep
+execute as @e[tag=dr_armor_crew,tag=dr_def_owned] run function dr_defense:internal/check_seat
 scoreboard players set #field dr_def 0
 execute store result score #field dr_def if entity @e[tag=dr_def_unit]
 scoreboard players set #players dr_def 0

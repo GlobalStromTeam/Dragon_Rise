@@ -1,11 +1,12 @@
 # 区域防守 · 三、六、十波袭击（龙之崛起 Forge 1.20.1）
 
-本数据包使用龙之崛起的 NPC、T-55A 和 /dr 指令。无需额外 KubeJS。放入目标世界的 datapacks/dr_defense 后执行 `/reload`，再通过 `/datapack list enabled` 确认。不要在和平难度布点。
+本数据包使用龙之崛起的 NPC、T-55A 和 /dr 指令。纯装甲版另需配套的 KubeJS 脚本 dr_armor_defense.js 判断车辆损毁、接管和高亮。放入目标世界的 datapacks/dr_defense 后执行 `/reload`，再通过 `/datapack list enabled` 确认。不要在和平难度布点。
 
 ## 管理员操作
 
 - `/function dr_defense:place` 领取原来的十波史莱姆蛋。`/function dr_defense:place6` 领取六波蛋，`/function dr_defense:place3` 领取三波蛋。重置保留档位。用它右键地面上表面布置隐身发光的待机点。不要对准刷怪笼。建议用创造模式布点。
 - 纯步兵版领取命令为 `/function dr_defense:infantry3`、`/function dr_defense:infantry6` 和 `/function dr_defense:infantry10`。也可以用管理员指南针第二排领取。青色名称、岩浆怪蛋外观，落地仍为任务史莱姆，布点和重置方式相同。
+- 纯装甲版领取命令为 `/function dr_defense:armor3`、`/function dr_defense:armor6` 和 `/function dr_defense:armor10`，或用管理员指南针第三排。村民蛋外观，实际布置任务史莱姆。每波每名有效玩家对应两辆敌方 T-55A，每辆只带驾驶员和炮手，玩家开坦克不额外增加。单点最多同时八辆、十六名乘员。剩余数按坦克计算，含待部署车辆。击毁、接管或连续约十秒没有任务乘员时不再计入，脱离任务车的乘员自动清除。已接管车辆保留。
 - `/function dr_defense:reset` 把 16 格内最近的任务盔甲架恢复成待机史莱姆并清理本点部队。最近的是待机点时保持原状。若圈内有人，下次检测会立即开战。
 - `/function dr_defense:remove` 删除 16 格内最近的任务点并清理本点部队。可用 `/execute positioned X Y Z run function dr_defense:remove` 指定查找中心。
 - `/scoreboard players get @e[type=minecraft:armor_stand,tag=dr_defense_trigger,sort=nearest,limit=1] dr_def` 查询已开到第几波。改查 `dr_left` 可查看未部署人数。
