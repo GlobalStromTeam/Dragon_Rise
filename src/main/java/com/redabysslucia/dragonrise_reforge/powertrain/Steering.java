@@ -25,7 +25,12 @@ public final class Steering {
             value = Math.max(-limit, Math.min(limit, value));
         }
         // 转速→转向速度：怠速时按 steer_speed_floor 缩小，转速拉起后很快回到 1（原速）。
-        return value * steerSpeedFactor(vehicle);
+        double factor = steerSpeedFactor(vehicle);
+        if (type == EngineType.TRACK && vehicle.getActiveDriver() instanceof net.minecraft.world.entity.player.Player) {
+            factor = trackedFactor(VehiclePowertrain.signedMps(vehicle) * 3.6,
+                    VehiclePowertrain.specFor(vehicle).steerSpeedFloor(), factor);
+        }
+        return value * factor;
     }
 
     /**
@@ -40,6 +45,12 @@ public final class Steering {
     public static double steerSpeedFactor(VehicleEntity vehicle) {
         PowertrainSpec spec = VehiclePowertrain.specFor(vehicle);
         return steerSpeedFactor(spec, VehiclePowertrain.instantRpm(vehicle));
+    }
+
+    // 履带原地升转不能直接解锁满舵。使用前向速度，忽略侧滑和坡面小幅往返漂移。
+    static double trackedFactor(double kmh, double floor, double original) {
+        double t = Math.max(0, Math.min(1, (Math.abs(kmh) - 2.5) / 9.5));
+        return floor + (original - floor) * t * t * (3 - 2 * t);
     }
 
     public static float steerSpeedFactor(PowertrainSpec spec, float rpm) {
