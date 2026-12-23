@@ -1,0 +1,10 @@
+scoreboard players add #active dr_def 1
+execute if score #active dr_def matches 1 run function dr_defense:internal/bar1
+execute if score #active dr_def matches 2 run function dr_defense:internal/bar2
+execute if score #active dr_def matches 3 run function dr_defense:internal/bar3
+execute if score #active dr_def matches 4 run function dr_defense:internal/bar4
+execute if score #active dr_def matches 5 run function dr_defense:internal/bar5
+execute if score #active dr_def matches 6 run function dr_defense:internal/bar6
+execute if score #active dr_def matches 7 run function dr_defense:internal/bar7
+execute if score #active dr_def matches 8 run function dr_defense:internal/bar8
+execute if score #active dr_def matches 9.. run title @a[gamemode=!creative,gamemode=!spectator,distance=..12,nbt=!{Health:0.0f}] actionbar [{"text":"防守进度 "},{"score":{"name":"@s","objective":"dr_def"}},{"text":" / "},{"score":{"name":"#goal","objective":"dr_def"}}]
