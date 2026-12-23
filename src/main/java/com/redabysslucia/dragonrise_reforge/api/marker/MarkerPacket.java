@@ -12,16 +12,27 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
-// Empty id clears the connection, absent point removes an id. No persistent server state.
+import java.util.UUID;
+
+// A non-null owner routes the update to the independent task scope layer.
 @Mod.EventBusSubscriber(modid = Dragonrise_reforge.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
-public record MarkerPacket(ResourceLocation dimension, String id, Point point) {
+public record MarkerPacket(ResourceLocation dimension, String id, Point point, UUID scopeOwner) {
+    MarkerPacket(ResourceLocation dimension, String id, Point point) {
+        this(dimension, id, point, null);
+    }
     record Point(double x, double y, double z, int rgb, String label) {}
 
-    private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation(Dragonrise_reforge.MODID, "world_markers"), () -> "1", "1"::equals, "1"::equals);
+    static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
+            new ResourceLocation(Dragonrise_reforge.MODID, "world_markers"), () -> "2", "2"::equals, "2"::equals);
 
     @SubscribeEvent
     public static void setup(FMLCommonSetupEvent event) {
+        CHANNEL.messageBuilder(ScopeAction.class, 1, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(ScopeAction::encode).decoder(ScopeAction::decode)
+                .consumerMainThread((packet, context) -> {
+                    var sender = context.get().getSender();
+                    if (sender != null) TaskScope.act(sender, packet);
+                }).add();
         CHANNEL.messageBuilder(MarkerPacket.class, 0, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(MarkerPacket::encode).decoder(MarkerPacket::decode)
                 .consumerMainThread((packet, context) -> MarkerRenderer.apply(packet)).add();
@@ -34,6 +45,7 @@ public record MarkerPacket(ResourceLocation dimension, String id, Point point) {
     void encode(FriendlyByteBuf buf) {
         buf.writeResourceLocation(dimension);
         buf.writeUtf(id, 128);
+        buf.writeNullable(scopeOwner, FriendlyByteBuf::writeUUID);
         buf.writeBoolean(point != null);
         if (point != null) {
             buf.writeDouble(point.x).writeDouble(point.y).writeDouble(point.z).writeInt(point.rgb);
@@ -42,8 +54,11 @@ public record MarkerPacket(ResourceLocation dimension, String id, Point point) {
     }
 
     static MarkerPacket decode(FriendlyByteBuf buf) {
-        return new MarkerPacket(buf.readResourceLocation(), buf.readUtf(128), buf.readBoolean()
+        var dimension = buf.readResourceLocation();
+        var id = buf.readUtf(128);
+        var owner = buf.readNullable(FriendlyByteBuf::readUUID);
+        return new MarkerPacket(dimension, id, buf.readBoolean()
                 ? new Point(buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readInt(), buf.readUtf(128))
-                : null);
+                : null, owner);
     }
 }

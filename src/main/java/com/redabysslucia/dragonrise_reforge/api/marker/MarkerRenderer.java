@@ -10,6 +10,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RenderGuiEvent;
@@ -37,7 +38,9 @@ public final class MarkerRenderer {
     static void apply(MarkerPacket packet) {
         var level = Minecraft.getInstance().level;
         if (level == null || !level.dimension().location().equals(packet.dimension())) return;
-        if (packet.id().isEmpty()) markers.clear();
+        if (packet.scopeOwner() != null) {
+            ScopeClient.apply(packet);
+        } else if (packet.id().isEmpty()) markers.clear();
         else if (packet.point() == null) markers.remove(packet.id());
         else markers.put(packet.id(), packet.point());
         visible.clear();
@@ -55,25 +58,32 @@ public final class MarkerRenderer {
 
     private static void reset() {
         markers.clear();
+        ScopeClient.reset();
         visible.clear();
     }
 
     @SubscribeEvent
     public static void project(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES || markers.isEmpty()
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES || (markers.isEmpty() && ScopeClient.empty())
                 || ShaderCompat.isRenderingShadowPass()) return;
         visible.clear();
-        var window = Minecraft.getInstance().getWindow();
         var camera = event.getCamera().getPosition();
         var matrix = new Matrix4f(event.getProjectionMatrix()).mul(event.getPoseStack().last().pose());
-        for (var p : markers.values()) {
-            var v = matrix.transform(new Vector4f((float) (p.x() - camera.x()), (float) (p.y() - camera.y()),
-                    (float) (p.z() - camera.z()), 1));
-            // Ignore far clipping so distant objectives remain visible beyond loaded chunks.
-            if (!(v.w > 0.05F && Math.abs(v.x) <= v.w && Math.abs(v.y) <= v.w)) continue;
-            visible.add(new ScreenPoint(Math.round((1 + v.x / v.w) * window.getGuiScaledWidth() / 2),
-                    Math.round((1 - v.y / v.w) * window.getGuiScaledHeight() / 2), p));
-        }
+        for (var p : markers.values()) projectPoint(matrix, camera, p, null);
+        ScopeClient.project(packet -> projectPoint(matrix, camera, packet.point(), packet));
+    }
+
+    private static void projectPoint(Matrix4f matrix, Vec3 camera,
+                                     MarkerPacket.Point p, MarkerPacket packet) {
+        var window = Minecraft.getInstance().getWindow();
+        var v = matrix.transform(new Vector4f((float) (p.x() - camera.x()), (float) (p.y() - camera.y()),
+                (float) (p.z() - camera.z()), 1));
+        // Ignore far clipping so distant objectives remain visible beyond loaded chunks.
+        if (!(v.w > 0.05F && Math.abs(v.x) <= v.w && Math.abs(v.y) <= v.w)) return;
+        var screen = new ScreenPoint(Math.round((1 + v.x / v.w) * window.getGuiScaledWidth() / 2),
+                Math.round((1 - v.y / v.w) * window.getGuiScaledHeight() / 2), p);
+        visible.add(screen);
+        if (packet != null) ScopeClient.consider(packet, screen.x, screen.y);
     }
 
     @SubscribeEvent
@@ -97,12 +107,14 @@ public final class MarkerRenderer {
             RenderSystem.depthMask(false);
             for (var s : visible) {
                 var vertices = batch.getBuffer(RenderType.textBackgroundSeeThrough());
-                frame(vertices, pose, s.x, s.y, 8, 4, 0x151820);
-                frame(vertices, pose, s.x, s.y, 7, 2, s.point.rgb());
+                boolean hover = ScopeClient.selected(s.point);
+                int rgb = hover ? ScopeClient.highlight(s.point.rgb()) : s.point.rgb();
+                frame(vertices, pose, s.x, s.y, hover ? 10 : 8, hover ? 5 : 4, 0x151820);
+                frame(vertices, pose, s.x, s.y, hover ? 9 : 7, hover ? 3 : 2, rgb);
                 String label = s.point.label();
                 if (!label.isEmpty()) {
                     font.drawInBatch(label, s.x - font.width(label) / 2f, s.y - 10 - font.lineHeight,
-                            0xFF000000 | s.point.rgb(), true, pose, batch, Font.DisplayMode.SEE_THROUGH,
+                            0xFF000000 | rgb, true, pose, batch, Font.DisplayMode.SEE_THROUGH,
                             0, LightTexture.FULL_BRIGHT);
                 }
             }
