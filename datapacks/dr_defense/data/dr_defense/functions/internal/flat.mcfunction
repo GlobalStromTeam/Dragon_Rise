@@ -1,4 +1,4 @@
-# 朝南车体 5×7，四层净空；整片不满足则换点。
+# 中心地面已在 attempt 检查，车体 5×7 范围内只检查四层净空。
 scoreboard players set #safe dr_def 1
 execute if score #safe dr_def matches 1 positioned ~ ~ ~-3 run function dr_defense:internal/strip
 execute if score #safe dr_def matches 1 positioned ~ ~ ~-2 run function dr_defense:internal/strip
