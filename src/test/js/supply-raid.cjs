@@ -28,7 +28,7 @@ const ctx = vm.createContext({
   Text:{gold:String,red:String,green:String,yellow:String,translate:id=>({append:s=>id+s})},
   Item:{exists:()=>true,of:id=>({id,getItem:()=>suppliers[id],isEmpty:()=>false,withName(name){this.name=name;return this}})}
 })
-for (const name of ['dr_supply','ammo_supply_station']) {
+for (const name of ['dr_supply','ammo_supply_station','dr_danger']) {
   vm.runInContext(fs.readFileSync('run/kubejs/server_scripts/'+name+'.js','utf8'),ctx)
 }
 const tag = {
@@ -121,6 +121,56 @@ slots[10].click()
 tick(0)
 assert.equal(received,parts()[0])
 assert.equal(ctx.global.drPoints(player),10-cost)
+ctx.global.drSite=()=>player
+const waves=ctx.global.drWaves
+for(let i=1;i<=450;i++){
+  ctx.global.drShot(player)
+  assert.equal(waves.length,Number(i>=100)+Number(i>=250)+Number(i>=450))
+}
+tick(5)
+assert(packets.some(a=>a[2]==='§e升档进度 / 250' && a[3]===0))
+assert(packets.some(a=>a[0]==='REMOVE' && a[2]==='§e升档进度 / 100'))
+const [a,b,c]=waves
+assert.deepEqual([a.total,b.total,c.total],[5,6,7])
+a.members.slice(1).forEach(m=>m.dead=true)
+tick(20)
+assert.equal(a.bar.progress,0.2)
+assert.equal(b.bar.progress,1)
+tick(1200)
+assert(!a.members[0].potionEffects.lit)
+tick(1220)
+assert(a.members[0].potionEffects.lit)
+assert(!b.members[0].potionEffects.lit)
+a.members[0].dead=true
+tick(1225)
+assert.equal(a.bar.progress,0)
+assert.equal(a.bar.players.size,0)
+assert.equal(waves.length,2)
+assert(b.bar.players.has(player))
+console.log('Shop, thresholds, raids and BossBar passed')
+for(let i=451;i<=1350;i++) ctx.global.drShot(player)
+tick(1240)
+const last=waves[waves.length-1]
+assert.equal(last.tier,6)
+assert.equal(last.total,9)
+last.members.slice(2).forEach(m=>m.dead=true)
+tick(1260)
+last.members[1].dead=true
+tick(2400)
+tick(2460)
+assert(!last.members[0].potionEffects.lit)
+tick(3600)
+assert(last.members[0].potionEffects.lit)
+player.getDistanceSq=()=>97*97
+tick(3605)
+assert.equal(last.bar.players.size,0)
+delete tag.dr_tier
+delete tag.dr_tier_start
+tag.dr_global_risk=342
+ctx.global.drShot(player)
+const legacy=ctx.drProgress(server)
+assert.deepEqual([legacy.tier,legacy.progress,legacy.limit],[3,43,250])
+console.log('Spawn cap, timer reset, range and legacy save passed')
 const suppliers={}, cooldowns=new Map(), sounds=[]
 player.getCooldowns=()=>({
   isOnCooldown:item=>cooldowns.has(item),
