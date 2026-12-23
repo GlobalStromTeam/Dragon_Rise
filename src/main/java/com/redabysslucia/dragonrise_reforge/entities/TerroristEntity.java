@@ -44,7 +44,8 @@ public class TerroristEntity extends Monster implements ArmedNpc {
         SNIPER("terrorist_sniper", "sniper"),
         ANTI_TANK("terrorist_anti_tank", "anti_tank"),
         ANTI_AIR("terrorist_anti_air", "anti_air"),
-        DRIVER("terrorist_driver", "driver");
+        DRIVER("terrorist_driver", "driver"),
+        PILOT("terrorist_pilot", "driver");
 
         public final String id;
         public final ResourceLocation skin;
@@ -108,6 +109,7 @@ public class TerroristEntity extends Monster implements ArmedNpc {
             goalSelector.addGoal(1, combat.escort);
             goalSelector.addGoal(2, new RaidAdvanceGoal(this));
             if (role == Role.DRIVER) goalSelector.addGoal(-1, new BoardPatrolCarGoal(this));
+            if (role == Role.PILOT) goalSelector.addGoal(-1, new PilotGoal(this));
             goalSelector.addGoal(0, role.launcher() ? new LauncherAttackGoal(this) : new InfantryCombatGoal(this));
         }
         xpReward = 40;
@@ -144,6 +146,10 @@ public class TerroristEntity extends Monster implements ArmedNpc {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (role == Role.PILOT && AirRaid.orphan(this)) {
+            discard();
+            return;
+        }
         BattleOrders.move(this);
     }
 

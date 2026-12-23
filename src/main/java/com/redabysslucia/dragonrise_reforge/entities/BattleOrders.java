@@ -154,7 +154,7 @@ public final class BattleOrders {
     }
 
     public static boolean supportsCrew(VehicleEntity car, boolean friendly) {
-        return friendly ? PatrolTankEntity.peacekeeperTank(car) : ArmoredCarGoal.supports(car);
+        return friendly ? PatrolTankEntity.peacekeeperTank(car) : ArmoredCarGoal.supports(car) || AirRaid.supports(car);
     }
 
     /** Only assemble crews for hulls whose AI knows the real seat and weapon layout. */
@@ -162,6 +162,7 @@ public final class BattleOrders {
         if (!(car.level() instanceof ServerLevel level) || car.isWreck() || car.isVehicle()
                 || car.getHealth() <= 0 || car.getLocked()) return false;
         if (!supportsCrew(car, friendly)) return false;
+        if (AirRaid.supports(car)) return AirRaid.crew(car, null);
         var un = ModEntities.PEACEKEEPERS.get(PeacekeeperEntity.Uniform.CHINA).get();
         PathfinderMob driver = friendly ? un.create(level) : ModEntities.TERRORIST_DRIVER.get().create(level);
         PathfinderMob gunner = friendly ? un.create(level) : ModEntities.TERRORIST.get().create(level);

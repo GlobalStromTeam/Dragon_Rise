@@ -115,6 +115,8 @@ public class ModItems {
         () -> new ForgeSpawnEggItem(ModEntities.TERRORIST_ANTI_AIR, 0x3c4850, 0x82bbb8, new Item.Properties()));
     public static final RegistryObject<Item> TERRORIST_DRIVER_SPAWN_EGG = REGISTRY.register("terrorist_driver_spawn_egg",
         () -> new ForgeSpawnEggItem(ModEntities.TERRORIST_DRIVER, 0x292b30, 0xe9a94e, new Item.Properties()));
+    public static final RegistryObject<Item> TERRORIST_PILOT_SPAWN_EGG = REGISTRY.register("terrorist_pilot_spawn_egg",
+        () -> new ForgeSpawnEggItem(ModEntities.TERRORIST_PILOT, 0x293644, 0x8ed7ee, new Item.Properties()));
     public static final Map<PeacekeeperEntity.Uniform, RegistryObject<Item>> PEACEKEEPER_EGGS =
             new EnumMap<>(PeacekeeperEntity.Uniform.class);
     static {

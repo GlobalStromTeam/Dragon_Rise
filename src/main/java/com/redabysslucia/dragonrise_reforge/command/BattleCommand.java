@@ -8,6 +8,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
 import com.redabysslucia.dragonrise_reforge.entities.AmmoSupplyStationEntity;
+import com.redabysslucia.dragonrise_reforge.entities.AirRaid;
 import com.redabysslucia.dragonrise_reforge.entities.ArmedNpc;
 import com.redabysslucia.dragonrise_reforge.entities.BattleOrders;
 import com.redabysslucia.dragonrise_reforge.events.BattleScores;
@@ -41,7 +42,7 @@ public final class BattleCommand {
     private static final List<String> SQUADS = List.of("infantry", "anti_tank", "peacekeepers_asia",
             "peacekeepers_africa", "peacekeepers_europe", "peacekeepers_armor");
     private static final List<String> VEHICLES = List.of("t55a_patrol", "ba10_patrol", "amx56_patrol",
-            "leopard_1_patrol", "t72b3_patrol", "convoy", "reinforcements");
+            "leopard_1_patrol", "t72b3_patrol", "mig29m_patrol", "convoy", "reinforcements");
     private BattleCommand() {}
 
     @SubscribeEvent
@@ -90,6 +91,14 @@ public final class BattleCommand {
         root.then(vehicle);
 
         var spawn = literal("spawn");
+        var air = literal("air");
+        for (String model : List.of("mi24v", "mi24p", "mig29m"))
+            air.then(literal(model).then(argument("target", EntityArgument.player()).executes(c -> {
+                var plane = AirRaid.spawn(c.getSource().getLevel(), model, EntityArgument.getPlayer(c, "target"));
+                if (plane == null) throw error("air");
+                return report(c, model, 1);
+            })));
+        spawn.then(air);
         for (String kind : List.of("squad", "vehicle")) {
             var branch = literal(kind);
             for (String name : kind.equals("squad") ? SQUADS : VEHICLES)

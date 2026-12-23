@@ -432,6 +432,7 @@ public class ModTabs {
                         output.accept(ModItems.TERRORIST_ANTI_TANK_SPAWN_EGG.get());
                         output.accept(ModItems.TERRORIST_ANTI_AIR_SPAWN_EGG.get());
                         output.accept(ModItems.TERRORIST_DRIVER_SPAWN_EGG.get());
+                        output.accept(ModItems.TERRORIST_PILOT_SPAWN_EGG.get());
                         for (var egg : ModItems.PEACEKEEPER_EGGS.values()) output.accept(egg.get());
                     }
                     ).build()

@@ -60,6 +60,9 @@ public final class CombatantState {
         if (mob.level().isClientSide || !(mob.getVehicle() instanceof VehicleEntity car)) return;
         senses.clearAlert();
         if (ArmoredCarGoal.isDriving(mob, car)) ArmoredCarGoal.release(car);
+        if (mob instanceof TerroristEntity npc && car.getActiveDriver() == npc) {
+            if (PilotGoal.controls(npc, car)) PilotGoal.release(car);
+        }
         if (PatrolTankEntity.gunner(mob, car)) car.setAiTurretTarget("station", null);
     }
 

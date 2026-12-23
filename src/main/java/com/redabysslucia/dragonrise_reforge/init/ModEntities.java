@@ -1407,8 +1407,9 @@ public class ModEntities {
     public static final RegistryObject<EntityType<TerroristEntity>> TERRORIST_ANTI_TANK = terrorist(TerroristEntity.Role.ANTI_TANK);
     public static final RegistryObject<EntityType<TerroristEntity>> TERRORIST_ANTI_AIR = terrorist(TerroristEntity.Role.ANTI_AIR);
     public static final RegistryObject<EntityType<TerroristEntity>> TERRORIST_DRIVER = terrorist(TerroristEntity.Role.DRIVER);
+    public static final RegistryObject<EntityType<TerroristEntity>> TERRORIST_PILOT = terrorist(TerroristEntity.Role.PILOT);
     public static final List<RegistryObject<EntityType<TerroristEntity>>> TERRORISTS =
-            List.of(TERRORIST, TERRORIST_SNIPER, TERRORIST_ANTI_TANK, TERRORIST_ANTI_AIR, TERRORIST_DRIVER);
+            List.of(TERRORIST, TERRORIST_SNIPER, TERRORIST_ANTI_TANK, TERRORIST_ANTI_AIR, TERRORIST_DRIVER, TERRORIST_PILOT);
 
     public static final Map<PeacekeeperEntity.Uniform, RegistryObject<EntityType<PeacekeeperEntity>>> PEACEKEEPERS =
             new EnumMap<>(PeacekeeperEntity.Uniform.class);

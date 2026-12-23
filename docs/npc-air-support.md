@@ -1,0 +1,30 @@
+# 飞行员
+
+## 在游戏内验证
+
+以下命令需要权限等级 2。先在主世界开阔地测试，保持附近区块正常模拟。敌机只会选择同一维度内可见、能攻击的生存或冒险模式玩家。
+
+```mcfunction
+/function dragonrise_reforge:spawn/mig29m_patrol
+/dr spawn air mig29m @p
+/dr spawn air mi24v @p
+/dr spawn air mi24p @p
+```
+
+第一条是独立的米格-29M 巡逻函数，也可用 `/dr spawn vehicle mig29m_patrol`。它在执行点北面 88 格、上方 48 格的已加载区块召唤一架向南飞行的米格，机上有 `dragonrise_reforge:terrorist_pilot`、燃料和两枚 GB-500。请为它预留空域。初始速度 1.95 格/刻，起落架已收起。首次地形同步可能让 SBW 暂时清零速度，物理体开始积分时会补足初速。原来的 `t55a_patrol` 保持不变。
+
+另外三条从目标附近寻找空域，可用于地形复杂的位置。米-24V 用火箭，米-24P 近距离还能用机炮。米格-29M 用第四挂架的 GB-500 对可见地面目标投弹，投弹后飞越并脱离。飞行员读机头、速度和前方地形，失去视野后只保留最后看到的位置，搜索其他目标，连续 160 刻未发现目标后结束本次出击。任务飞机最长存续 120 秒，失去驾驶员、耗尽能源或即将飞出实体模拟区时也会退出。
+
+已有飞机可用 `/dr vehicle crew @e[type=dragonrise_reforge:mi24v,sort=nearest,limit=1] terrorist` 安排驾驶员。空机需要自行准备能源和弹药。米格请使用空中生成函数，外部米格需已在空中且第四挂架选中 GB-500。单独刷出的飞行员在地面作为持手枪的步兵行动，只有坐在这三种飞机的 0 号席时才启用飞行控制。
+
+## KubeJS 接入
+
+服务端脚本可以直接调用下列入口。传入 `ServerLevel` 和同维度的 `ServerPlayer`。返回值为载具或 `null`。脚本可把袭击标签加到返回的载具上，驾驶员在 0 号席。任务结束时传入原载具即可，只处理本接口或空中函数创建的任务机。玩家已接管的飞机会保留。
+
+```js
+const DrAirRaid = Java.loadClass('com.redabysslucia.dragonrise_reforge.entities.AirRaid')
+const plane = DrAirRaid.spawn(player.level, 'mi24v', player) // 也接受 mi24p、mig29m
+if (plane) plane.addTag('my_raid')
+// 结束袭击时
+if (plane) DrAirRaid.dismiss(plane)
+```

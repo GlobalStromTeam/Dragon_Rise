@@ -77,6 +77,10 @@ execute positioned 120 65 200 run function dragonrise_reforge:spawn/t55a_patrol
 | `dr spawn vehicle` | `t55a_patrol`、`ba10_patrol`、`t72b3_patrol`、`amx56_patrol`、`leopard_1_patrol` | 指定巡逻车辆、乘员和补给 |
 | `dr spawn vehicle` | `convoy` | 前后各一辆 BA-10，中间一辆 T-55A，沿 Z 轴间隔 10 格 |
 | `dr spawn vehicle` | `reinforcements` | 一辆 BA-10 和一个步兵班 |
+| `dr spawn vehicle` | `mig29m_patrol` | 在执行点北面 88 格、上方 48 格生成带飞行员、已有初速的米格-29M |
+| `dr spawn air` | `mi24v @p`、`mi24p @p`、`mig29m @p` | 在目标附近寻找已加载的空域并派出一架敌机 |
+
+独立召唤可用 `/function dragonrise_reforge:spawn/mig29m_patrol`。详见[飞行员、驾驶员和维和人员](npc-air-support.md)。
 
 车队预设只负责布置车辆，各车按自己的 AI 活动。请预留平坦空间并加载整个部署区域。原有车队预设沿用生存行为，需要免凶兆时给相关车组成员添加 `dr_mission`。
 
@@ -130,7 +134,7 @@ execute store result score #hp bridge run dr vehicle health @e[tag=truck,limit=1
 execute store result score #ammo bridge run dr vehicle ammo @e[tag=truck,limit=1] 0
 ```
 
-修复车体、轮组、引擎和炮塔，不复活残骸。补给沿用补给站的数据包规则，补弹和附加物资，不修车。上锁用 `true`，解锁用 `false`。操作返回实际变化的车辆数。组建车组要求空车且未上锁，敌军支持 BA-10、T-55A，维和兵支持 T-72B3、豹 1、AMX-56。车组命令不附赠弹药或燃料。查询选一辆车，座位从 0 开始，省略时查询 0 号座。有效查询可能返回 0，读取数值请用 `execute store result`。
+修复车体、轮组、引擎和炮塔，不复活残骸。补给沿用补给站的数据包规则，补弹和附加物资，不修车。上锁用 `true`，解锁用 `false`。操作返回实际变化的车辆数。组建车组要求空车且未上锁，敌军支持 BA-10、T-55A、米-24V、米-24P 和米格-29M，维和兵支持 T-72B3、豹 1、AMX-56。车组命令不附赠弹药或燃料。查询选一辆车，座位从 0 开始，省略时查询 0 号座。有效查询可能返回 0，读取数值请用 `execute store result`。
 
 ```mcfunction
 dr raid start ~ ~ ~ 2

@@ -1,0 +1,2 @@
+# Spawn north of the command position, already flying south. Pylon 4 carries two GB-500s.
+execute positioned ~ ~48 ~-88 if loaded ~ ~ ~ run summon dragonrise_reforge:mig29m ~ ~ ~ {Tags:["dr_mig29m_start"],Rotation:[0f,0f],Motion:[0.0d,0.0d,1.95d],Energy:10000000,Power:0.45f,GearUp:1b,SelectedWeapon:[I;4],WeaponState:{Pylon4:{tag:{GunData:{Ammo:2,SelectedAmmoType:2}}}},Passengers:[{id:"dragonrise_reforge:terrorist_pilot",PersistenceRequired:1b}]}

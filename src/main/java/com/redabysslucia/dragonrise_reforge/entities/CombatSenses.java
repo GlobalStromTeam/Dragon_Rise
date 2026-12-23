@@ -316,6 +316,13 @@ final class CombatSenses extends Goal {
 
     @Override
     public void tick() {
+        // SBW automatically pulls the trigger for any Mob with a vanilla target. These drivers
+        // use private contacts so only the pilot's validated shot can leave an aircraft.
+        if (mob.getVehicle() instanceof VehicleEntity hull && mob instanceof TerroristEntity npc
+                && PilotGoal.controls(npc, hull)) {
+            resetOrder();
+            return;
+        }
         int now = mob.tickCount;
         VehicleEntity car = mob.getVehicle() instanceof VehicleEntity v
                 && (ArmoredCarGoal.isDriving(mob, v) || PatrolTankEntity.gunner(mob, v)) ? v : null;
