@@ -8,4 +8,4 @@ scoreboard players set #prep dr_def 120
 scoreboard players set #base dr_def 5
 scoreboard players set #ring dr_def 48
 scoreboard players set #roles dr_def 8
-execute as @e[type=minecraft:armor_stand,tag=dr_defense_site,tag=dr_defense_trigger,tag=!dr_def_label] run function dr_defense:internal/label
+execute as @e[type=minecraft:armor_stand,tag=dr_defense_site,tag=dr_defense_trigger,tag=!dr_def_glow] run function dr_defense:internal/label
