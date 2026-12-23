@@ -178,4 +178,34 @@ public final class AirRaidGameTests {
             }
         });
     }
+
+    @GameTest(template = "dr_sbw_floor", batch = "ai_steal", timeoutTicks = 540)
+    public static void unattendedCar(GameTestHelper test) {
+        var car = test.spawn(ModEntities.SANTANA.get(), 11, 2, 9);
+        var start = car.position();
+        car.setEnergy(car.getMaxEnergy());
+        var first = test.spawn(ModEntities.TERRORIST_DRIVER.get(), 3, 2, 9);
+        var second = test.spawn(ModEntities.TERRORIST_DRIVER.get(), 19, 2, 9);
+        var p = player(test);
+        test.assertTrue(car.boardSeat(p, 1), "No player passenger");
+        test.runAfterDelay(35, () -> {
+            test.assertTrue(car.getNthEntity(1) == p && car.getActiveDriver() == null, "Occupied car claimed");
+            p.stopRiding();
+            car.setLocked(true);
+        });
+        test.runAfterDelay(70, () -> {
+            test.assertTrue(!car.isVehicle(), "Locked car claimed");
+            car.setLocked(false);
+            remove(p);
+        });
+        test.succeedWhen(() -> {
+            test.assertTrue((car.getActiveDriver() == first || car.getActiveDriver() == second)
+                    && car.getPassengers().size() == 1 && car.getNthEntity(0) == car.getActiveDriver(), "Driver failed to claim car");
+            test.assertTrue(car.getEnergy() < car.getMaxEnergy() && car.position().subtract(start).horizontalDistance() > 1,
+                    "Driver never drove");
+            first.discard();
+            second.discard();
+            car.discard();
+        });
+    }
 }

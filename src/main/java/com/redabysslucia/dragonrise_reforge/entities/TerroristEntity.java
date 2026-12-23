@@ -108,7 +108,10 @@ public class TerroristEntity extends Monster implements ArmedNpc {
             targetSelector.addGoal(0, combat.senses);
             goalSelector.addGoal(1, combat.escort);
             goalSelector.addGoal(2, new RaidAdvanceGoal(this));
-            if (role == Role.DRIVER) goalSelector.addGoal(-1, new BoardPatrolCarGoal(this));
+            if (role == Role.DRIVER) {
+                goalSelector.addGoal(-1, new BoardPatrolCarGoal(this));
+                goalSelector.addGoal(-1, new GroundDriverGoal(this));
+            }
             if (role == Role.PILOT) goalSelector.addGoal(-1, new PilotGoal(this));
             goalSelector.addGoal(0, role.launcher() ? new LauncherAttackGoal(this) : new InfantryCombatGoal(this));
         }

@@ -319,7 +319,7 @@ final class CombatSenses extends Goal {
         // SBW automatically pulls the trigger for any Mob with a vanilla target. These drivers
         // use private contacts so only the pilot's validated shot can leave an aircraft.
         if (mob.getVehicle() instanceof VehicleEntity hull && mob instanceof TerroristEntity npc
-                && PilotGoal.controls(npc, hull)) {
+                && (PilotGoal.controls(npc, hull) || GroundDriverGoal.controls(npc, hull))) {
             resetOrder();
             return;
         }

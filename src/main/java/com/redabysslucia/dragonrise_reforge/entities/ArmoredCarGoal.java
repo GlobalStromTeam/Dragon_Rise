@@ -117,6 +117,11 @@ final class ArmoredCarGoal extends Goal {
                 else if (post != null && !weapons.hasContact())
                     input(car, navigator.support(tank, senses.bearing(), senses.armorReport(), post));
                 else input(car, navigator.search(tank, report, armor, rally, weapons.hasContact()));
+            } else if (car instanceof Ba10Entity && driver instanceof TerroristEntity npc
+                    && npc.role == TerroristEntity.Role.DRIVER && !car.getTags().contains("dr_patrol")
+                    && !BattleOrders.tagged(driver, "dr_passive") && !car.isWreck() && car.getEnergy() > 0
+                    && routeClear(car, FORWARD)) {
+                input(car, car.getDeltaMovement().horizontalDistance() < .22 ? FORWARD : 0);
             } else car.processInput(BRAKE);
             return;
         }
@@ -180,11 +185,12 @@ final class ArmoredCarGoal extends Goal {
         return keys;
     }
 
-    private static boolean routeClear(VehicleEntity car, short direction) {
+    static boolean routeClear(VehicleEntity car, short direction) {
         var forward = car.getForwardDirection();
         double lookAhead = direction == FORWARD ? 4.5 : -4.5;
         Vec3 start = car.position().add(0, 1.1, 0);
         Vec3 end = start.add(forward.x * lookAhead, 0, forward.z * lookAhead);
+        if (LoadedFlight.limit(car.level(), start, end.subtract(start)) < 1) return false;
         return !blocked(car, start, end) && blocked(car, end, end.add(0, -3.5, 0));
     }
 

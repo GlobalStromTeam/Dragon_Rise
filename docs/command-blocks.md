@@ -105,7 +105,7 @@ tag @e[type=dragonrise_reforge:peacekeeper_china] add dr_aggressive
 | `dr_infinite_ammo` | 武装 NPC 或载具拥有无限备用弹药，仍有装填和射速限制 |
 | `dr_no_drop` | 关闭武装 NPC 的死亡物品与经验掉落，阻止载具残骸战利品生成 |
 | `dr_no_omen`、`dr_mission` | 击杀带标签的敌军不授予袭击凶兆。任务标记不隔离原版击杀统计 |
-| `dr_patrol`、`dr_un_patrol` | 允许匹配的巡逻驾驶员认领空车，沿用原有车型限制 |
+| `dr_patrol`、`dr_un_patrol` | 标记阵营巡逻车辆。敌方驾驶员还会寻找未上锁的闲置地面车辆，维和巡逻车除外 |
 | `dr_watch.组名` | 直接贴在要统计的实体上。组名用 1 至 32 个英文字母、数字、下划线、点或短横线 |
 
 `dr ai` 作用于选中的武装 NPC 及选中载具上的武装乘员。命令会替换之前的行为指令和个人的驻守、停火、积极搜索标签。车体上的显式标签仍然生效。需要多个行为叠加时使用原版 `tag`。以下命令是独立示例，`squad`、`leader`、`enemy` 是地图作者自行添加的标签。

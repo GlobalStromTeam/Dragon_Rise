@@ -61,6 +61,7 @@ public final class CombatantState {
         senses.clearAlert();
         if (ArmoredCarGoal.isDriving(mob, car)) ArmoredCarGoal.release(car);
         if (mob instanceof TerroristEntity npc && car.getActiveDriver() == npc) {
+            if (GroundDriverGoal.controls(npc, car)) car.processInput((short) 0);
             if (PilotGoal.controls(npc, car)) PilotGoal.release(car);
         }
         if (PatrolTankEntity.gunner(mob, car)) car.setAiTurretTarget("station", null);

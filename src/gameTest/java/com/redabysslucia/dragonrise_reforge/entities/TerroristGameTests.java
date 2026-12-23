@@ -588,10 +588,12 @@ public final class TerroristGameTests {
         tank.setEnergy(tank.getMaxEnergy());
         other.setEnergy(other.getMaxEnergy());
         other.addTag("dr_patrol");
+        tank.setLocked(true);
         var driver = test.spawn(ModEntities.TERRORIST_DRIVER.get(), 14, 3, 11);
         test.runAfterDelay(27, () -> {
             if (driver.isPassenger() || ArmoredCarGoal.supports(other))
-                test.fail("Driver claimed an unassigned tank or a Type 59");
+                test.fail("Driver claimed a locked tank or an unsupported patrol vehicle");
+            tank.setLocked(false);
             tank.addTag("dr_patrol");
         });
         test.runAfterDelay(94, () -> {
@@ -873,11 +875,13 @@ public final class TerroristGameTests {
         car.setEnergy(car.getMaxEnergy());
         var driver = test.spawn(ModEntities.TERRORIST_DRIVER.get(), 14, 3, 11);
         var open = test.spawn(ModEntities.FAVA.get(), 4, 3, 4);
+        car.setLocked(true);
         var passenger = test.spawn(ModEntities.TERRORIST.get(), 5, 3, 4);
         if (!open.boardSeat(passenger, 0) || passenger.hiddenInVehicle() || passenger.canUseHands())
             test.fail("Exposed seat should show its occupant without the handheld weapon");
         test.runAfterDelay(24, () -> {
-            if (driver.isPassenger()) test.fail("Driver took an unassigned car");
+            if (driver.isPassenger()) test.fail("Driver took a locked car");
+            car.setLocked(false);
             car.addTag("dr_patrol");
         });
         test.runAfterDelay(78, () -> {
