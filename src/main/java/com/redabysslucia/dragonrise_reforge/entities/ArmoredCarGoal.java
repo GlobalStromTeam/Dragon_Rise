@@ -62,6 +62,7 @@ final class ArmoredCarGoal extends Goal {
     @Override
     public void stop() {
         resetMovement();
+        if (driver instanceof TerroristEntity npc && npc.shelter != null) npc.shelter.reset();
         navigator.stop();
         weapons.forget();
         search.reset();
@@ -79,6 +80,16 @@ final class ArmoredCarGoal extends Goal {
         LivingEntity visible = weapons.tick(car);
         if (visible == null && !weapons.hasContact()) search.idle(car, driver);
         else search.reset();
+        if (car instanceof PatrolTankEntity tank && driver instanceof TerroristEntity npc && npc.shelter != null) {
+            var cover = npc.shelter.destination(npc, tank);
+            if (cover != null) {
+                resetMovement();
+                tank.reportAim(weapons.firingPoint(tank));
+                input(tank, cover.subtract(tank.position()).horizontalDistanceSqr() < 1.7
+                        ? BRAKE : navigator.ordered(tank, cover));
+                return;
+            }
+        }
         var order = BattleOrders.destination(driver);
         if (order != null) {
             resetMovement();

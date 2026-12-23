@@ -33,6 +33,7 @@ public final class CombatWork {
     private final Long2ByteOpenHashMap flat = new Long2ByteOpenHashMap();
     final Long2IntOpenHashMap tankHeights = new Long2IntOpenHashMap();
     private int paths = 16, coverPlans = 5, routes = 3;
+    private int dispersals = 4, shelterSearches = 1;
 
     private CombatWork() {}
 
@@ -51,6 +52,8 @@ public final class CombatWork {
     boolean path() { return paths-- > 0; }
     boolean coverPlan() { return coverPlans-- > 0; }
     boolean route() { return routes-- > 0; }
+    boolean disperse() { return dispersals-- > 0; }
+    boolean shelterSearch() { return shelterSearches-- > 0; }
 
     // Cache raid contacts separately so ordinary patrols don't scan all the villagers.
     // One broad phase per 64-block cell and sensor range. Each observer still checks

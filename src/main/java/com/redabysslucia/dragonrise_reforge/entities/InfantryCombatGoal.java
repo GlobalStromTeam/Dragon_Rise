@@ -122,7 +122,8 @@ class InfantryCombatGoal extends Goal {
         boolean checkLane = ready || (mob.tickCount + mob.getId()) % 5 == 0;
         boolean blocked = near && visible && checkLane && FireLanes.blocked(mob, from, point, blastRadius());
         boolean following = state.escort.follow(seen, false, near);
-        if (!following) state.movement.tick(seen, false, near, blocked);
+        boolean separated = mob instanceof TerroristEntity npc && npc.disperse != null && npc.disperse.holding();
+        if (!following && !separated) state.movement.tick(seen, false, near, blocked);
         boolean screened = following && checkLane && state.escort.screened(seen);
         // Only a real obstruction at our own cover prepares a shot. An ally or a distant
         // wall crossing the sight line in the open should not accelerate target acquisition.

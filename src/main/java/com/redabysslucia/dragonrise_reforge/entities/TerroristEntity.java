@@ -38,6 +38,8 @@ public class TerroristEntity extends Monster implements ArmedNpc {
     private static final EntityDataAccessor<CompoundTag> DEATH_DATA =
             SynchedEntityData.defineId(TerroristEntity.class, EntityDataSerializers.COMPOUND_TAG);
     private final CombatantState combat;
+    final DisperseGoal disperse;
+    final TankShelter shelter;
 
     public enum Role {
         RIFLEMAN("terrorist", "rifleman"),
@@ -104,7 +106,10 @@ public class TerroristEntity extends Monster implements ArmedNpc {
         super(type, level);
         this.role = role;
         combat = new CombatantState(this, role.skin, DEATH_DATA);
+        disperse = role == Role.ANTI_AIR || role == Role.PILOT ? null : new DisperseGoal(this);
+        shelter = role == Role.DRIVER ? new TankShelter() : null;
         if (!level.isClientSide) {
+            if (disperse != null) goalSelector.addGoal(-2, disperse);
             targetSelector.addGoal(0, combat.senses);
             goalSelector.addGoal(1, combat.escort);
             goalSelector.addGoal(2, new RaidAdvanceGoal(this));
@@ -120,6 +125,7 @@ public class TerroristEntity extends Monster implements ArmedNpc {
 
     @Override
     public boolean canAttack(@NotNull LivingEntity target) {
+        if (disperse != null && AirThreat.airborne(target)) return false;
         if (!BattleOrders.opponent(this, target, !(target instanceof TerroristEntity)) || !super.canAttack(target)) return false;
         return !role.launcher() || (target instanceof PeacekeeperEntity && !target.isPassenger())
                 || LauncherAttackGoal.targetFor(this, target) != null;
@@ -153,7 +159,7 @@ public class TerroristEntity extends Monster implements ArmedNpc {
             discard();
             return;
         }
-        BattleOrders.move(this);
+        if (disperse == null || !disperse.active()) BattleOrders.move(this);
     }
 
     @Override

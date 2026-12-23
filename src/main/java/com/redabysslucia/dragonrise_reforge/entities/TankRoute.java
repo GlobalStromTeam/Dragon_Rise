@@ -48,6 +48,15 @@ final class TankRoute {
 
     /** Return the furthest straight leg of the best local route, or null if boxed in. */
     Vec3 waypoint(Vec3 start, Vec3 goal) {
+        return waypoint(start, goal, false);
+    }
+
+    boolean reaches(Vec3 start, Vec3 goal) {
+        return goal.subtract(start).horizontalDistanceSqr() <= HORIZON * HORIZON
+                && waypoint(start, goal, true) != null;
+    }
+
+    private Vec3 waypoint(Vec3 start, Vec3 goal, boolean requireArrival) {
         Vec3 direction = goal.subtract(start).multiply(1, 0, 1);
         double distance = direction.length();
         Vec3 end = start.add(direction.normalize().scale(Math.min(HORIZON, distance)));
@@ -84,6 +93,7 @@ final class TankRoute {
                 }
             }
         }
+        if (requireArrival && (best.remaining > 1.5 || !straight(Vec3.atBottomCenterOf(best.pos), goal))) return null;
         for (Node step = best; step.previous != null; step = step.previous) {
             Vec3 point = Vec3.atBottomCenterOf(step.pos);
             if (straight(start, point)) return point;
@@ -104,6 +114,15 @@ final class TankRoute {
             if (y == BLOCKED) return false;
         }
         return true;
+    }
+
+    // Extend the five-wide driving envelope one block at each end for the parked hull.
+    Vec3 parkingSpot(int x, int y, int z, boolean alongZ) {
+        int floor = footprint(x, y, z);
+        if (floor == BLOCKED) return null;
+        int dx = alongZ ? 0 : 1, dz = 1 - dx;
+        if (footprint(x+dx, floor, z+dz) == BLOCKED || footprint(x-dx, floor, z-dz) == BLOCKED) return null;
+        return new Vec3(x + .5, floor, z + .5);
     }
 
     // Check the full width, not just a centre ray. Reject cliffs, deep water and low roofs.

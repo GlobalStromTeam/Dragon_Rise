@@ -59,7 +59,9 @@ public final class BattleOrders {
                 || designated(mob, other);
     }
 
-    static boolean holding(PathfinderMob mob) { return tagged(mob, "dr_hold"); }
+    static boolean holding(PathfinderMob mob) {
+        return tagged(mob, "dr_hold") || mob instanceof TerroristEntity npc && npc.disperse != null && npc.disperse.holding();
+    }
 
     static boolean standGround(PathfinderMob mob) {
         return holding(mob) || tagged(mob, "dr_no_retreat");

@@ -100,6 +100,8 @@ final class CombatSenses extends Goal {
     }
 
     private boolean hostile(LivingEntity other) {
+        // Do not turn an aircraft hit into a ground reinforcement rally at the impact site.
+        if (mob instanceof TerroristEntity npc && npc.disperse != null && AirThreat.airborne(other)) return false;
         boolean opponent = mob instanceof PeacekeeperEntity ? other instanceof TerroristEntity
                 : other instanceof PeacekeeperEntity || (other instanceof Player p && !p.isCreative())
                 || VillageRaids.attacksResident(mob, other);
