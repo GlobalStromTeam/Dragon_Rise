@@ -59,6 +59,7 @@ public final class VehicleRpm {
     private float rpm;
     private float rpmO;
     private float power;
+    private final PivotRpm pivot = new PivotRpm();
     private float lastYaw = Float.NaN;
     private float steer;
     private int gear;
@@ -92,17 +93,18 @@ public final class VehicleRpm {
             if (mc.player != null && vehicle.distanceToSqr(mc.player) > MAX_TRACK_DISTANCE_SQR) continue;
             seen.add(vehicle);
             var sample = of(vehicle);
-            float previousYaw = sample.lastYaw;
             sample.update(vehicle);
-            // AT 的换挡状态始终为 AUTO，驾驶辅助则由本机偏好和服务端策略共同决定。
             if (AdvancedDriving.isDriver(vehicle, mc.player)
-                    && vehicle.computed().getEngineType() == com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType.TRACK
-                    && vehicle.leftInputDown() != vehicle.rightInputDown()
-                    && !vehicle.forwardInputDown() && !vehicle.backInputDown() && !VehiclePowertrain.braking(vehicle)
-                    && Math.abs(Mth.wrapDegrees(vehicle.getYRot() - previousYaw)) > 0.01f) {
-                sample.rpm = PivotRpm.apply(sample.rpm, sample.spec.idleRpm(),
-                        Math.min(sample.shiftRpm, sample.spec.maxRpm()), sample.spec.steerDroop(),
-                        sample.steer, VehiclePowertrain.signedMps(vehicle) * 3.6, AdvancedDriving.isActive());
+                    && vehicle.computed().getEngineType() == com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType.TRACK) {
+                // 只看有效转向输入。坡面履带受阻时偏航很小，发动机仍在承担负载。
+                boolean pivot = vehicle.leftInputDown() != vehicle.rightInputDown()
+                        && !vehicle.forwardInputDown() && !vehicle.backInputDown() && !VehiclePowertrain.braking(vehicle)
+                        && DrivingState.manualSlot(vehicle) != Transmission.NEUTRAL;
+                sample.rpm = sample.pivot.tick(sample.rpm, sample.spec.idleRpm(),
+                        Math.min(sample.shiftRpm, sample.spec.maxRpm()), pivot,
+                        VehiclePowertrain.signedMps(vehicle) * 3.6, AdvancedDriving.isActive());
+            } else {
+                sample.pivot.reset();
             }
         }
         LIVE.keySet().retainAll(seen);
