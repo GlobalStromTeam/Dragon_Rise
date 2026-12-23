@@ -13,7 +13,6 @@ import net.minecraft.util.Mth;
  * 本包所有直升机的旋翼骨骼均已加 move_ 前缀，按骨骼名自适应旋转：
  *  - 标准型：move_propeller（主旋翼，绕 Y）+ move_tailPropeller（尾桨，绕 X ×6）
  *  - KA-50：move_propeller0 / move_propeller1（共轴反转双旋翼，绕 Y）
- *  - AC-130：move_propeller1 ~ move_propeller4（四台发动机，绕 Z）
  *  - SD-905：move_propeller / move_propeller2（两侧双旋翼，绕 Y 反转，无尾桨）
  *  - NH-90：move_propeller2 为桨毂父骨骼，只转桨叶 move_propeller（绕 Y）+ move_tailPropeller
  *  - Mi-24V：move_propeller（桨叶，绕 Y）+ move_tailpropeller（小写尾桨，绕 X ×6）
@@ -42,15 +41,6 @@ public class RotorVehicleRenderer<T extends VehicleEntity> extends GeoVehicleRen
                         return;
                 }
 
-                // AC-130 四台发动机
-                if (instance.getBone("move_propeller3") != null) {
-                        rotateZ(instance, "move_propeller1", rot);
-                        rotateZ(instance, "move_propeller2", rot);
-                        rotateZ(instance, "move_propeller3", rot);
-                        rotateZ(instance, "move_propeller4", rot);
-                        return;
-                }
-
                 // 主旋翼
                 BoneState propeller = instance.getBone("move_propeller");
                 if (propeller != null) {
@@ -70,13 +60,6 @@ public class RotorVehicleRenderer<T extends VehicleEntity> extends GeoVehicleRen
                         if (p2 != null) {
                                 p2.rotation.rotateY(rot);
                         }
-                }
-        }
-
-        private static void rotateZ(VehicleModelInstance instance, String boneName, float angle) {
-                BoneState bone = instance.getBone(boneName);
-                if (bone != null) {
-                        bone.rotation.rotateZ(angle);
                 }
         }
 }

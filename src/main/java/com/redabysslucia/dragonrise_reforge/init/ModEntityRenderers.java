@@ -46,7 +46,6 @@ import com.redabysslucia.dragonrise_reforge.client.renderer.entity.projectile.Ty
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.projectile.Lj11Renderer;
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.projectile.Akd10Renderer;
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.projectile.Agm114Renderer;
-import com.redabysslucia.dragonrise_reforge.client.renderer.entity.projectile.Ac130MissileRenderer;
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.projectile.Sd905BombRenderer;
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.projectile.LegacyHvarRenderer;
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.projectile.LegacyR60Renderer;
@@ -223,7 +222,6 @@ public class ModEntityRenderers {
         event.registerEntityRenderer(ModEntities.LEGACY_LJ11.get(), Lj11Renderer::new);
         event.registerEntityRenderer(ModEntities.LEGACY_AKD10.get(), Akd10Renderer::new);
         event.registerEntityRenderer(ModEntities.LEGACY_AGM114.get(), Agm114Renderer::new);
-        event.registerEntityRenderer(ModEntities.LEGACY_AC130_MISSILE.get(), Ac130MissileRenderer::new);
         event.registerEntityRenderer(ModEntities.LEGACY_SD905_BOMB.get(), Sd905BombRenderer::new);
         event.registerEntityRenderer(ModEntities.LEGACY_HVAR.get(), LegacyHvarRenderer::new);
         event.registerEntityRenderer(ModEntities.LEGACY_R60.get(), LegacyR60Renderer::new);
@@ -321,7 +319,6 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.MAUS.get(), MausRenderer::new);
                 event.registerEntityRenderer(ModEntities.T3485.get(), T3485Renderer::new);
                 event.registerEntityRenderer(ModEntities.PERSHING.get(), PershingRenderer::new);
-                event.registerEntityRenderer(ModEntities.AC130.get(), AC130Renderer::new);
                 event.registerEntityRenderer(ModEntities.TUNGUSKA.get(), TunguskaRenderer::new);
                 event.registerEntityRenderer(ModEntities.WLHGZU23.get(), WLHGZU23Renderer::new);
                 event.registerEntityRenderer(ModEntities.syy651.get(), syy651Renderer::new);

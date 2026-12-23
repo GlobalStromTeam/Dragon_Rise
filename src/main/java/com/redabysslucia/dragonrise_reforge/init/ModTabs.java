@@ -155,7 +155,6 @@ public class ModTabs {
                         output.accept(ContainerBlockItem.createInstance(ModEntities.AH1F.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.UH60.get()));
                         //美国 固定翼
-                        output.accept(ContainerBlockItem.createInstance(ModEntities.AC130.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.F14.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.F15E.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.F16C.get()));

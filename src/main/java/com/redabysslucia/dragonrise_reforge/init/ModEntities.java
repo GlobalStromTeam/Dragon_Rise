@@ -46,7 +46,6 @@ import com.redabysslucia.dragonrise_reforge.entities.projectile.Ty90Entity;
 import com.redabysslucia.dragonrise_reforge.entities.projectile.Lj11Entity;
 import com.redabysslucia.dragonrise_reforge.entities.projectile.Akd10Entity;
 import com.redabysslucia.dragonrise_reforge.entities.projectile.Agm114Entity;
-import com.redabysslucia.dragonrise_reforge.entities.projectile.Ac130MissileEntity;
 import com.redabysslucia.dragonrise_reforge.entities.projectile.Sd905BombEntity;
 import com.redabysslucia.dragonrise_reforge.entities.projectile.LegacyHvarEntity;
 import com.redabysslucia.dragonrise_reforge.entities.projectile.LegacyR60Entity;
@@ -1112,14 +1111,6 @@ public class ModEntities {
                     .sized(4.0f, 2.7f)
     );
 
-    public static final RegistryObject<EntityType<AC130Entity>> AC130 = register("ac130",
-            EntityType.Builder.of(AC130Entity::new, MobCategory.MISC)
-                    .setTrackingRange(512)
-                    .setUpdateInterval(2)
-                    .fireImmune()
-                    .sized(6.0f, 4.0f)
-    );
-
     public static final RegistryObject<EntityType<TunguskaEntity>> TUNGUSKA = register("tunguska",
             EntityType.Builder.of(TunguskaEntity::new, MobCategory.MISC)
                     .setTrackingRange(512)
@@ -1918,10 +1909,6 @@ public class ModEntities {
 
     public static final RegistryObject<EntityType<Sd905BombEntity>> LEGACY_SD905_BOMB = register("sd905_bomb",
             EntityType.Builder.<Sd905BombEntity>of(Sd905BombEntity::new, MobCategory.MISC)
-                    .setTrackingRange(512).setUpdateInterval(1).fireImmune().sized(0.5f, 0.5f));
-
-    public static final RegistryObject<EntityType<Ac130MissileEntity>> LEGACY_AC130_MISSILE = register("ac130_missile",
-            EntityType.Builder.<Ac130MissileEntity>of(Ac130MissileEntity::new, MobCategory.MISC)
                     .setTrackingRange(512).setUpdateInterval(1).fireImmune().sized(0.5f, 0.5f));
 
     public static final RegistryObject<EntityType<Agm114Entity>> LEGACY_AGM114 = register("agm114",

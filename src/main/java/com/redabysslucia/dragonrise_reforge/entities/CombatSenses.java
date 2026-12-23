@@ -2,6 +2,7 @@ package com.redabysslucia.dragonrise_reforge.entities;
 
 import com.atsuishio.superbwarfare.data.mob_guns.MobGunData;
 import com.atsuishio.superbwarfare.data.vehicle.subdata.VehicleType;
+import com.atsuishio.superbwarfare.entity.vehicle.Ac130hEntity;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.redabysslucia.dragonrise_reforge.raid.VillageRaids;
 import net.minecraft.world.entity.Entity;
@@ -320,7 +321,7 @@ final class CombatSenses extends Goal {
         // use private contacts so only the pilot's validated shot can leave an aircraft.
         if (mob.getVehicle() instanceof VehicleEntity hull && (mob instanceof TerroristEntity npc
                 && (PilotGoal.controls(npc, hull) || GroundDriverGoal.controls(npc, hull))
-                || hull instanceof AC130Entity ac && AirSupport.crew(ac, mob))) {
+                || hull instanceof Ac130hEntity ac && AirSupport.crew(ac, mob))) {
             resetOrder();
             return;
         }

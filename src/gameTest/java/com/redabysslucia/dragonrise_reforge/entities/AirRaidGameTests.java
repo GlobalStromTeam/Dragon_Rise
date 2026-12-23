@@ -1,7 +1,8 @@
 package com.redabysslucia.dragonrise_reforge.entities;
 
 import com.atsuishio.superbwarfare.entity.projectile.SmallRocketEntity;
-import com.atsuishio.superbwarfare.entity.projectile.IglaMissileEntity;
+import com.redabysslucia.dragonrise_reforge.entities.projectile.V750Entity;
+import com.atsuishio.superbwarfare.entity.vehicle.Ac130hEntity;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.mojang.authlib.GameProfile;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
@@ -34,28 +35,36 @@ public final class AirRaidGameTests {
     private static UUID owner;
     private static boolean rocket, bomb;
 
-    @GameTest(template = "dr_sbw_floor", batch = "ai_air_defense", timeoutTicks = 330)
-    public static void antiAirLock(GameTestHelper test) {
+    @GameTest(template = "dr_sbw_floor", batch = "ai_air_defense", timeoutTicks = 470)
+    public static void s75SupportLock(GameTestHelper test) {
         var player = player(test);
-        var state = new Object() { AC130Entity ac; int tick; TerroristEntity enemy; };
+        var level = test.getLevel();
+        var pos = test.absolutePos(new BlockPos(11, 3, 4));
+        var source = level.getServer().createCommandSourceStack().withLevel(level).withPosition(pos.getCenter());
+        level.getServer().getCommands().performPrefixedCommand(source, "function dragonrise_reforge:spawn/s75_dvina");
+        var sites = level.getEntitiesOfClass(S75DvinaEntity.class, new net.minecraft.world.phys.AABB(pos).inflate(3));
+        test.assertTrue(sites.size() == 1, "Missing S-75");
+        var site = sites.get(0);
+        var enemy = (TerroristEntity) site.getNthEntity(0);
+        test.assertTrue(enemy != null && site.getAmmoCount("AAMissile") == 1, "S-75 lacks crew or missile");
+        var state = new Object() { Ac130hEntity ac; int tick; };
         test.onEachTick(() -> {
             if (++state.tick < 20) return;
             if (state.ac == null) {
-                state.ac = AirSupport.call(player, 15);
+                state.ac = AirSupport.call(player, 22);
                 if (state.ac == null) return;
-                var gunner = (PeacekeeperEntity) state.ac.getNthEntity(1);
-                state.enemy = test.spawn(ModEntities.TERRORIST_ANTI_AIR.get(), 10, 2, 10);
-                state.enemy.addTag("dr_hold");
-                test.assertTrue(LauncherAttackGoal.targetFor(state.enemy, gunner) == state.ac, "Ignored friendly aircraft");
-                test.assertTrue(!AirSupport.eligible(state.ac, gunner, state.enemy, state.ac.getShootPos(1, 1)),
+                var gunner = (PeacekeeperEntity) state.ac.getNthEntity(2);
+                test.assertTrue(LauncherAttackGoal.targetFor(enemy, gunner) == null, "Infantry AA range changed");
+                test.assertTrue(!AirSupport.eligible(state.ac, gunner, enemy, state.ac.getShootPos(2, 1)),
                         "Would fire next to a player");
             }
-            var enemy = state.enemy;
-            for (var m : enemy.level().getEntitiesOfClass(IglaMissileEntity.class, enemy.getBoundingBox().inflate(90))) {
+            for (var m : level.getEntitiesOfClass(V750Entity.class, site.getBoundingBox().inflate(90))) {
                 if (m.getOwner() != enemy) continue;
-                test.assertTrue(state.ac.getStringUUID().equals(m.getTargetUUID()), "Wrong initial AA lock");
+                test.assertTrue(state.ac.getStringUUID().equals(m.getTargetUUID()) && site.getAmmoCount("AAMissile") == 0,
+                        "Expected a crew-fired V-750 targeting the native support aircraft");
                 m.discard();
                 enemy.discard();
+                site.discard();
                 AirSupport.dismiss(state.ac);
                 remove(player);
                 test.succeed();
@@ -79,15 +88,15 @@ public final class AirRaidGameTests {
         test.succeed();
     }
 
-    @GameTest(template = "dr_sbw_floor", batch = "ai_support", timeoutTicks = 840)
+    @GameTest(template = "dr_sbw_floor", batch = "ai_support", timeoutTicks = 1440)
     public static void gunship(GameTestHelper test) {
         var p = player(test);
-        var state = new Object() { AC130Entity ac; int tick, start; Vec3 center; TerroristEntity a, b; boolean crossed; };
+        var state = new Object() { Ac130hEntity ac; int tick, start; Vec3 center; TerroristEntity a, b; boolean crossed; };
         test.onEachTick(() -> {
             int t = state.tick++;
             if (t < 20) return;
             if (state.ac == null) {
-                state.ac = AirSupport.call(p, 32);
+                state.ac = AirSupport.call(p, 60);
                 if (state.ac == null) {
                     if (t > 100) {
                         remove(p);
@@ -96,29 +105,61 @@ public final class AirRaidGameTests {
                     return;
                 }
                 state.center = p.position();
+                assertNative(test, state.ac, state.center);
                 state.start = t;
                 p.setPos(p.position().add(0, 0, 18));
                 state.a = test.spawn(ModEntities.TERRORIST.get(), 5, 2, 5);
                 state.a.setNoAi(true);
                 state.b = test.spawn(ModEntities.TERRORIST_DRIVER.get(), 19, 2, 6);
                 state.b.setNoAi(true);
-                test.assertTrue(AirSupport.call(p, 32) == null, "Duplicate aircraft");
+                test.assertTrue(AirSupport.call(p, 60) == null, "Duplicate aircraft");
             }
             var ac = state.ac;
             state.crossed |= ac.getX() > state.center.x + 20;
             if (!ac.isRemoved()) {
-                test.assertTrue(ac.position().subtract(state.center).horizontalDistance() < 95
-                        && ac.getY() - state.center.y > 16, "Gunship left the support area " + t);
+                test.assertTrue(Math.abs(ac.position().subtract(state.center).horizontalDistance() - 150) < 25
+                        && Math.abs(ac.getY() - state.center.y - 150) < 25, "Gunship left the support area " + t + " delta=" + ac.position().subtract(state.center));
                 test.assertTrue(ac.getLoiterActive() && Math.abs(ac.getLoiterCenterX() - state.center.x) < .01
                         && Math.abs(ac.getLoiterCenterZ() - state.center.z) < .01, "Orbit center moved");
             }
-            if (ac.isRemoved() || t > 770) {
+            if (ac.isRemoved() || t > 1370) {
                 remove(p);
                 test.assertTrue(!state.a.isAlive() && !state.b.isAlive(), "Did not destroy both contacts");
-                test.assertTrue(ac.isRemoved() && state.crossed && t - state.start >= 638 && !ac.isVehicle(),
+                test.assertTrue(ac.isRemoved() && state.crossed && t - state.start >= 1198 && !ac.isVehicle(),
                         "No orbit, early exit or orphaned crew " + t);
                 test.succeed();
             }
+        });
+    }
+
+
+    private static void assertNative(GameTestHelper test, Ac130hEntity ac, Vec3 center) {
+        test.assertTrue(ac.getType().clientTrackingRange() * 16 >= 150, "Tracking range too short");
+        test.assertTrue(ac.getType() == com.atsuishio.superbwarfare.init.ModEntities.AC_130H.get()
+                && "superbwarfare:ac_130h".equals(net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(ac.getType()).toString()),
+                "Wrong AC-130 registry id");
+        test.assertTrue(ac.getY() == center.y + 150 && ac.position().subtract(center).horizontalDistance() == 150
+                && ac.getLoiterRadius() == 150 && ac.getLoiterActive() && Math.abs(ac.getLoiterCenterY() - ac.getY()) < .01,
+                "Wrong support orbit");
+        test.assertTrue(ac.getActiveDriver() instanceof PeacekeeperEntity && ac.getNthEntity(2) instanceof PeacekeeperEntity
+                && "Bofors".equals(ac.getGunName(2)), "Native crew or gun seat mismatch");
+    }
+
+    @GameTest(template = "dr_sbw_floor", batch = "support_airport", timeoutTicks = 230)
+    public static void airport(GameTestHelper test) {
+        var p = player(test);
+        p.setPos(p.getX(), 144, p.getZ());
+        var ac = AirSupport.call(p, 6);
+        test.assertTrue(ac != null, "Cannot call at Y=144");
+        assertNative(test, ac, p.position());
+        test.assertTrue(ac.getY() == 294, "Spawn height clamped");
+        var start = ac.position();
+        remove(p);
+        test.runAfterDelay(90, () -> test.assertTrue(!ac.isRemoved() && ac.distanceToSqr(start) > 9,
+                "Flight did not continue outside player simulation"));
+        test.runAfterDelay(130, () -> {
+            test.assertTrue(ac.isRemoved() && !ac.isVehicle(), "Airport flight or crew leaked");
+            test.succeed();
         });
     }
 
