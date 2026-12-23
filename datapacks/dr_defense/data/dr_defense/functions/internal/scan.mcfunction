@@ -1,3 +1,4 @@
+function dr_defense:internal/watch
 scoreboard players set #delay dr_def 0
 scoreboard players add #sweep dr_def 1
 execute if score #sweep dr_def matches 10.. run function dr_defense:internal/sweep

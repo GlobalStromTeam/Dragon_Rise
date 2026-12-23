@@ -8,3 +8,4 @@ scoreboard players set @s dr_spawn 0
 scoreboard players set @s dr_tank 0
 scoreboard players set @s dr_wait 0
 scoreboard players set @s dr_last 0
+function dr_defense:internal/register

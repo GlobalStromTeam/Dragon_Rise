@@ -11,3 +11,5 @@ scoreboard players set #roles dr_def 8
 execute as @e[type=minecraft:armor_stand,tag=dr_defense_site,tag=dr_defense_trigger,tag=!dr_def_glow] run function dr_defense:internal/label
 execute unless data storage dr_defense:state modes run scoreboard objectives add dr_max dummy
 data modify storage dr_defense:state modes set value 1b
+execute unless data storage dr_defense:state live run data modify storage dr_defense:state live set value []
+function dr_defense:internal/watch
