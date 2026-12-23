@@ -3,6 +3,7 @@ package com.redabysslucia.dragonrise_reforge.entities;
 import com.atsuishio.superbwarfare.data.gun.FireMode;
 import com.atsuishio.superbwarfare.data.gun.GunData;
 import com.atsuishio.superbwarfare.data.gun.GunProp;
+import com.atsuishio.superbwarfare.data.gun.GunType;
 import com.atsuishio.superbwarfare.data.gun.ShootParameters;
 import com.atsuishio.superbwarfare.data.mob_guns.MobGunData;
 import com.atsuishio.superbwarfare.tools.ProjectileSpreadTool;
@@ -13,12 +14,14 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
 
 /** Handles positioning and the trigger together, while SBW owns gun state and projectile effects. */
 class InfantryCombatGoal extends Goal {
+    private static final int CLOSE_RANGE = 16;
     final PathfinderMob mob;
     private final CombatantState state;
     private Entity lock;
@@ -60,6 +63,19 @@ class InfantryCombatGoal extends Goal {
 
     Entity weaponTarget(LivingEntity target) { return target.getRootVehicle(); }
     double blastRadius() { return 0; }
+
+    // SBW resolves the selected mode against AvailableFireModes. Do not change the selector,
+    // infer automatic fire from the weapon's name, or shorten a bolt/reload operation.
+    private int closeAimLimit(Entity target, GunData gun, FireMode mode) {
+        if (!(mob instanceof TerroristEntity npc) || npc.role != TerroristEntity.Role.RIFLEMAN
+                || !(target instanceof Player) || mob.distanceToSqr(target) > CLOSE_RANGE * CLOSE_RANGE
+                || mode != FireMode.AUTO && mode != FireMode.SEMI && mode != FireMode.BURST) return -1;
+        GunType type = gun.get(GunProp.GUN_TYPE);
+        if (type == GunType.SNIPER) return 12;
+        if (type == GunType.RIFLE || type == GunType.MACHINE_GUN || type == GunType.SMG
+                || type == GunType.HANDGUN || type == GunType.SHOTGUN) return 5;
+        return -1;
+    }
 
     @Override
     public void tick() {
@@ -109,9 +125,14 @@ class InfantryCombatGoal extends Goal {
 
         Vec3 from = mob.getEyePosition();
         Vec3 point = CombatSenses.aimPoint(target);
+        var mode = gun.selectedFireModeInfo().mode;
+        int limit = closeAimLimit(target, gun, mode);
+        int aim = limit < 0 ? loadout.getAimTime() : Math.min(loadout.getAimTime(), limit);
+        boolean automatic = limit >= 0 && mode == FireMode.AUTO && gun.get(GunProp.BOLT_ACTION_TIME) <= 0
+                && gun.get(GunProp.MAGAZINE) > 1 && !gun.reloading() && gun.hasEnoughAmmoToShoot(mob);
         // Request a fresh sight ray and a lane check BEFORE allowing a prepared shot.
         boolean quick = coverReady && (state.movement.peeking() || state.escort.peeking());
-        boolean ready = (quick || aimTicks + 1 >= loadout.getAimTime()) && mob.tickCount >= nextShot;
+        boolean ready = (quick || aimTicks + 1 >= aim) && mob.tickCount >= nextShot;
         boolean visible = state.senses.infantrySight(enemy, from, point, ready);
         Vec3 seen = visible ? point : state.senses.lastSeen();
         if (seen == null) {
@@ -119,11 +140,15 @@ class InfantryCombatGoal extends Goal {
             return;
         }
         boolean near = mob.distanceToSqr(target) <= Math.min(loadout.getShootDistance(), CombatSenses.FIRE * CombatSenses.FIRE);
-        boolean checkLane = ready || (mob.tickCount + mob.getId()) % 5 == 0;
+        boolean checkLane = automatic || ready || (mob.tickCount + mob.getId()) % 5 == 0;
         boolean blocked = near && visible && checkLane && FireLanes.blocked(mob, from, point, blastRadius());
-        boolean following = state.escort.follow(seen, false, near);
+        // Keep an open lane for this magazine. Emergency evasion above still takes priority.
+        // A blocked lane or an empty magazine immediately lets the cover goals move again.
+        boolean sustain = automatic && near && visible && !blocked && !state.escort.screened(seen);
+        boolean following = !sustain && state.escort.follow(seen, false, near);
         boolean separated = mob instanceof TerroristEntity npc && npc.disperse != null && npc.disperse.holding();
-        if (!following && !separated) state.movement.tick(seen, false, near, blocked);
+        if (sustain) mob.getNavigation().stop();
+        else if (!following && !separated) state.movement.tick(seen, false, near, blocked);
         boolean screened = following && checkLane && state.escort.screened(seen);
         // Only a real obstruction at our own cover prepares a shot. An ally or a distant
         // wall crossing the sight line in the open should not accelerate target acquisition.
@@ -135,18 +160,17 @@ class InfantryCombatGoal extends Goal {
             return;
         }
         if (quick && ready && (following ? state.escort.peeking() : state.movement.peeking()))
-            aimTicks = loadout.getAimTime();
-        if (++aimTicks < loadout.getAimTime() || mob.tickCount < nextShot || !gun.canShoot(mob)) return;
+            aimTicks = aim;
+        if (++aimTicks < aim || mob.tickCount < nextShot || !gun.canShoot(mob)) return;
         double rpm = gun.get(GunProp.RPM) * gun.get(GunProp.RPM_MULTIPLIER);
         if (rpm <= 0) return;
-        var mode = gun.selectedFireModeInfo().mode;
         double interval = 1200.0 / rpm;
         if (mode == FireMode.SEMI || mode == FireMode.BURST && gun.burstAmount.get() == 0)
             interval += loadout.getSemiFireInterval() / 50.0;
         if (fire(gun, loadout, target, from, point)) {
             nextShot = mob.tickCount + Math.max(1, (int)Math.ceil(interval));
             coverReady = false;
-            if (blastRadius() == 0) {
+            if (!sustain && blastRadius() == 0) {
                 if (following) state.escort.afterShot();
                 else state.movement.afterShot();
             }
