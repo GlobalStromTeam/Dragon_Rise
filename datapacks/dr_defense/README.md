@@ -4,8 +4,8 @@
 
 ## 管理员指令
 
-- `/function dr_defense:place` 在执行位置布置一个隐身发光、无 AI、不可推动的最小史莱姆。建议用创造模式布点，生存或冒险模式的布点者也会触发。
-- `/function dr_defense:reset` 将 16 格内最近的活动或已完成防守点恢复为待机史莱姆。若最近的是待机点，保持原状。有人在圈内时下一刻会重新启动。
+- `/function dr_defense:place` 给执行指令的玩家一枚「区域防守 · 待机点」史莱姆生成蛋，领取时不布点。手持专用蛋右键普通地面上表面，放置隐身发光、无 AI、不可推动的最小史莱姆。不要对准刷怪笼。建议用创造模式布点，生存或冒险模式的布点者也会触发。普通史莱姆生成蛋不参与防守。
+- `/function dr_defense:reset` 将 16 格内最近的活动或已完成防守点直接恢复为待机史莱姆，不发蛋。若最近的是待机点，保持原状。有人在圈内时下一刻会重新启动。
 - `/function dr_defense:remove` 移除 16 格内最近的一个任务点。多点靠近时可用 `/execute positioned X Y Z run function dr_defense:remove` 指定查找中心。
 - `/scoreboard players get @e[type=minecraft:armor_stand,tag=dr_defense_trigger,sort=nearest,limit=1] dr_def` 查询最近任务盔甲架的累计防守刻数。
 
