@@ -91,7 +91,19 @@ public final class VehicleRpm {
             if (!(entity instanceof VehicleEntity vehicle) || !AdvancedDriving.ground(vehicle)) continue;
             if (mc.player != null && vehicle.distanceToSqr(mc.player) > MAX_TRACK_DISTANCE_SQR) continue;
             seen.add(vehicle);
-            of(vehicle).update(vehicle);
+            var sample = of(vehicle);
+            float previousYaw = sample.lastYaw;
+            sample.update(vehicle);
+            // AT 的换挡状态始终为 AUTO，驾驶辅助则由本机偏好和服务端策略共同决定。
+            if (AdvancedDriving.isDriver(vehicle, mc.player)
+                    && vehicle.computed().getEngineType() == com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType.TRACK
+                    && vehicle.leftInputDown() != vehicle.rightInputDown()
+                    && !vehicle.forwardInputDown() && !vehicle.backInputDown() && !VehiclePowertrain.braking(vehicle)
+                    && Math.abs(Mth.wrapDegrees(vehicle.getYRot() - previousYaw)) > 0.01f) {
+                sample.rpm = PivotRpm.apply(sample.rpm, sample.spec.idleRpm(),
+                        Math.min(sample.shiftRpm, sample.spec.maxRpm()), sample.spec.steerDroop(),
+                        sample.steer, VehiclePowertrain.signedMps(vehicle) * 3.6, AdvancedDriving.isActive());
+            }
         }
         LIVE.keySet().retainAll(seen);
     }
