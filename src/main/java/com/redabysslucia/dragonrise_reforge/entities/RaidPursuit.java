@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.util.FakePlayer;
 
@@ -14,7 +15,7 @@ final class RaidPursuit {
     private final TerroristEntity mob;
     private UUID player;
     private BlockPos defense, waypoint;
-    private int selectAt, planAt, progressAt, attempts, detourUntil;
+    private int selectAt, planAt, progressAt, attempts, detourUntil, pathNode = -1;
     private int markerSearchAt;
     private Vec3 detour;
     private double best;
@@ -70,6 +71,7 @@ final class RaidPursuit {
             player = selected == null ? null : selected.getUUID();
             planAt = detourUntil = attempts = 0;
             best = Double.POSITIVE_INFINITY;
+            pathNode = -1;
             if (!mob.isPassenger()) mob.getNavigation().stop();
         }
         return selected;
@@ -90,9 +92,18 @@ final class RaidPursuit {
         int now = mob.tickCount;
         if (now < detourUntil && root.position().subtract(detour).horizontalDistanceSqr() > 4) return detour;
         var offset = goal.subtract(root.position());
-        double distance = offset.horizontalDistance();
+        double distance = offset.length();
         boolean tank = root instanceof PatrolTankEntity;
-        if (distance < best - 1 || now - progressAt > 160) {
+        boolean advanced = false;
+        var route = mob.getNavigation().getPath();
+        if (route != null && !route.isDone() && route.canReach()) {
+            int node = route.getNextNodeIndex();
+            if (node > pathNode) {
+                pathNode = node;
+                advanced = true;
+            }
+        }
+        if (distance < best - 1 || now - progressAt > 160 || advanced) {
             best = distance;
             progressAt = now;
         }
@@ -120,7 +131,8 @@ final class RaidPursuit {
             return;
         }
         var delta = goal.subtract(mob.position());
-        if (delta.lengthSqr() < 9 && CombatSenses.clear(mob, mob.getEyePosition(), goal.add(0, 1, 0))) {
+        if (delta.lengthSqr() < 9 && Math.abs(delta.y) < 1.5
+                && CombatSenses.clear(mob, mob.getEyePosition(), goal.add(0, 1, 0))) {
             mob.getNavigation().stop();
             planAt = now + 8;
             return;
@@ -137,9 +149,17 @@ final class RaidPursuit {
         if (!work.path()) return;
         planAt = now + 12 + Math.floorMod(mob.getId(), 6);
         var origin = mob.blockPosition();
-        int reach = loadedRange(origin);
-        if (reach == 0) return;
+        int routeReach = loadedRange(origin);
+        if (routeReach == 0) return;
+        // A complete route to the target's actual floor comes first. The old straight-line
+        // sample often landed on the ground beneath an upper room and then accepted a partial
+        // path to that spot, leaving the pursuer circling the outside wall.
+        var targetFloor = mob.combat().movement.floor(BlockPos.containing(goal));
+        if (targetFloor != null
+                && follow(nav.createPath(targetFloor, 0, routeReach), targetFloor, true)) return;
+        if (!work.path()) return;
         // Bound the vanilla path region, and request a real floor even when a wall occupies the midpoint.
+        int reach = Math.min(routeReach, 26);
         double leg = Math.min(delta.length(), reach - 5);
         var step = delta.normalize().scale(leg);
         for (int n = 0; n < 5; n++) {
@@ -159,19 +179,25 @@ final class RaidPursuit {
                 if (floor == null) floor = mob.combat().movement.floor(pos.atY(origin.getY()));
             }
             if (floor == null || !mob.level().getWorldBorder().isWithinBounds(floor)) continue;
+            if (floor.equals(targetFloor)) continue;
             route = nav.createPath(floor, 0, reach);
-            if (route != null && route.getNodeCount() > 1 && nav.moveTo(route, 1.12)) {
-                waypoint = floor;
-                return;
-            }
+            if (follow(route, floor, false)) return;
             // Budget all additional searches, including failed detours.
             if (!work.path()) return;
         }
     }
 
+    private boolean follow(Path route, BlockPos floor, boolean requireReach) {
+        if (route == null || route.getNodeCount() <= 1 || requireReach && !route.canReach()) return false;
+        if (!mob.getNavigation().moveTo(route, 1.12)) return false;
+        waypoint = floor;
+        pathNode = route.getNextNodeIndex();
+        return true;
+    }
+
     private int loadedRange(BlockPos center) {
         var chunks = mob.level().getChunkSource();
-        outer: for (int reach = 26; reach >= 10; reach -= 8) {
+        outer: for (int reach : new int[]{48, 40, 32, 24, 16, 10}) {
             int radius = reach + 9;
             for (int x = (center.getX()-radius)>>4; x <= (center.getX()+radius)>>4; x++)
                 for (int z = (center.getZ()-radius)>>4; z <= (center.getZ()+radius)>>4; z++)

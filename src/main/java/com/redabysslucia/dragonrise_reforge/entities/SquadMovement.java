@@ -2,6 +2,7 @@ package com.redabysslucia.dragonrise_reforge.entities;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.util.LandRandomPos;
 import net.minecraft.world.level.ClipContext;
@@ -93,6 +94,18 @@ final class SquadMovement {
             threat = enemy;
         }
         Vec3 dir = enemy.subtract(mob.position()).multiply(1, 0, 1).normalize();
+        boolean higherOrLower = !flee && mob.getTarget() != null
+                && Math.abs(mob.getTarget().getRootVehicle().getY() - mob.getY()) > 1.15;
+        if (higherOrLower) {
+            cover = null;
+            nextPlan = 0;
+            if (now >= nextMove) {
+                var goal = floor(BlockPos.containing(mob.getTarget().getRootVehicle().position()));
+                if (goal != null && walk(goal, 1.12)) nextMove = now + 14;
+                else nextMove = now + 8;
+            }
+            return;
+        }
         if (!flee && !closeRange) {
             // Use short waypoints. Never ask the pathfinder to search the entire sight radius.
             cover = null;
@@ -278,10 +291,14 @@ final class SquadMovement {
         for (int y = 0; y <= 2; y++) {
             BlockPos p = y == 0 ? pos : y == 1 ? pos.above() : pos.below();
             var floor = p.below();
-            if (!chunk.getBlockState(floor).isFaceSturdy(level, floor, Direction.UP)
-                    || !chunk.getFluidState(p).isEmpty()) continue;
-            if (chunk.getBlockState(p).getCollisionShape(level, p).isEmpty()
-                    && chunk.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty()) return p;
+            var support = chunk.getBlockState(floor);
+            var here = chunk.getBlockState(p);
+            boolean standable = support.isFaceSturdy(level, floor, Direction.UP)
+                    || support.is(BlockTags.STAIRS) || support.is(BlockTags.SLABS);
+            if (!standable || !chunk.getFluidState(p).isEmpty()) continue;
+            boolean headroom = chunk.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty();
+            if (here.getCollisionShape(level, p).isEmpty() && headroom) return p;
+            if ((here.is(BlockTags.STAIRS) || here.is(BlockTags.SLABS)) && headroom) return p;
         }
         return null;
     }

@@ -145,10 +145,12 @@ class InfantryCombatGoal extends Goal {
         boolean near = mob.distanceToSqr(target) <= Math.min(loadout.getShootDistance(), CombatSenses.FIRE * CombatSenses.FIRE);
         boolean checkLane = automatic || ready || (mob.tickCount + mob.getId()) % 5 == 0;
         boolean blocked = near && visible && checkLane && FireLanes.blocked(mob, from, point, blastRadius());
+        boolean differentLevel = Math.abs(target.getY() - mob.getY()) > 1.15;
         // Keep an open lane for this magazine. Emergency evasion above still takes priority.
         // A blocked lane or an empty magazine immediately lets the cover goals move again.
-        boolean sustain = automatic && near && visible && !blocked && !state.escort.screened(seen);
-        boolean following = !sustain && state.escort.follow(seen, false, near);
+        boolean sustain = automatic && near && visible && !blocked
+                && !state.escort.screened(seen) && !differentLevel;
+        boolean following = !sustain && !differentLevel && state.escort.follow(seen, false, near);
         boolean separated = mob instanceof TerroristEntity npc && npc.disperse != null && npc.disperse.holding();
         if (sustain) mob.getNavigation().stop();
         else if (!following && !separated) state.movement.tick(seen, false, near, blocked);
