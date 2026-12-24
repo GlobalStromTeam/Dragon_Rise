@@ -22,12 +22,14 @@ import java.util.EnumSet;
 /** Handles positioning and the trigger together, while SBW owns gun state and projectile effects. */
 class InfantryCombatGoal extends Goal {
     private static final int CLOSE_RANGE = 16;
+    private static final int AIM_MEMORY = 4;
     final PathfinderMob mob;
     private final CombatantState state;
     private Entity lock;
     private int aimTicks, nextShot, nextMelee;
     private boolean coverReady;
     private String selection;
+    private int lostSight;
 
     InfantryCombatGoal(PathfinderMob mob) {
         this.mob = mob;
@@ -58,6 +60,7 @@ class InfantryCombatGoal extends Goal {
 
     private void resetAim() {
         aimTicks = 0;
+        lostSight = 0;
         coverReady = false;
     }
 
@@ -155,10 +158,19 @@ class InfantryCombatGoal extends Goal {
         if (!near || !following && !state.movement.usingCover()) coverReady = false;
         else if (blastRadius() == 0 && (following ? screened : !visible)) coverReady = true;
         mob.getLookControl().setLookAt(seen.x, seen.y, seen.z, 35, 35);
-        if (!near || !visible || blocked || screened) {
+        if (!near || blocked || screened) {
+            lostSight = 0;
             aimTicks = 0;
             return;
         }
+        if (!visible) {
+            // Short-term memory: keep the aim warm across a brief occlusion so a flickering
+            // line of sight doesn't restart the full aim time. A shot still needs a fresh ray,
+            // so walls and friendly fire lanes keep blocking exactly as before.
+            if (++lostSight > AIM_MEMORY) aimTicks = 0;
+            return;
+        }
+        lostSight = 0;
         if (quick && ready && (following ? state.escort.peeking() : state.movement.peeking()))
             aimTicks = aim;
         if (++aimTicks < aim || mob.tickCount < nextShot || !gun.canShoot(mob)) return;

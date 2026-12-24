@@ -37,6 +37,7 @@ final class CombatSenses extends Goal {
     private Vec3 attackPoint;
     private boolean attackArmor;
     private int nextCall, idleScans;
+    private LivingEntity lastHurtBy;
     private int sightChecked = -1;
     private int sightTarget;
     private Support support;
@@ -107,6 +108,11 @@ final class CombatSenses extends Goal {
                 || VillageRaids.attacksResident(mob, other);
         return BattleOrders.opponent(mob, other, opponent) && other.isAlive() && !other.isSpectator() && other.level() == mob.level()
                 && other.getRootVehicle() != mob.getRootVehicle() && !mob.isAlliedTo(other);
+    }
+
+    private boolean gunInfantry() {
+        return mob instanceof TerroristEntity npc && (npc.role == TerroristEntity.Role.RIFLEMAN
+                || npc.role == TerroristEntity.Role.SNIPER);
     }
 
     static LivingEntity sourceOf(Entity source) {
@@ -340,6 +346,18 @@ final class CombatSenses extends Goal {
             return;
         }
         if (BattleOrders.standGround(mob)) dangerUntil = 0;
+        // Retaliate immediately when a gun infantryman takes a hit instead of waiting for
+        // the next scheduled scan. Target validation still runs through hostile() and
+        // canAttack(), so walls, friendly fire and creative spectators stay excluded.
+        if (car == null) {
+            LivingEntity hurtBy = mob.getLastHurtByMob();
+            if (hurtBy != lastHurtBy) {
+                lastHurtBy = hurtBy;
+                if (hurtBy != null && gunInfantry() && hostile(hurtBy) && mob.canAttack(hurtBy)) {
+                    nextScan = now;
+                }
+            }
+        }
         if (updateAlert(car)) return;
         // A tank already engaging the reported vehicle can finish its manoeuvre while sight lasts.
         if (support != null && (now >= support.until && !(wing != 0 && contact != null && recent(contact)
@@ -375,7 +393,9 @@ final class CombatSenses extends Goal {
         }
 
         if (now >= nextScan) {
-            nextScan = now + (BattleOrders.tagged(mob, "dr_aggressive") ? 4 : 10) + Math.floorMod(mob.getId(), 5);
+            int base = BattleOrders.tagged(mob, "dr_aggressive") ? 4 : gunInfantry() ? 6 : 10;
+            int stagger = gunInfantry() ? Math.floorMod(mob.getId(), 3) : Math.floorMod(mob.getId(), 5);
+            nextScan = now + base + stagger;
             boolean counterArmor = canFightTank(car);
             double closestTank = Double.MAX_VALUE;
             double best = current == null || seenAt != now ? Double.MAX_VALUE : rank(current, origin) * 0.75;
