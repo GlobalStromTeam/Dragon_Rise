@@ -1,14 +1,13 @@
 # 区域解放度
 
-全队共用一条蓝色 BossBar。无需部署 S-75 或防守点即可开启。适用于本工程 Forge 1.20.1。将 dr_liberation 放进世界 datapacks，配套实例脚本为 kubejs/server_scripts/dr_s75.js，独立交付。旧档升级时同时更新 dr_s75，删除旧包中废弃的启动和计分函数，执行 /reload 或重新进入世界。
+全队共用一条蓝色 BossBar。无需布点即可开启。适用于 Forge 1.20.1，使用全局 kubejs/data/dr_liberation 和 kubejs/server_scripts/dr_liberation.js，执行 /reload 生效。
 
 ## 管理员操作
 
 - `/function dr_liberation:help` 仅向执行者列出常用指令。
 - `/function dr_liberation:start` 开启或继续，显示进度条。重复执行保留分数。
 - `/function dr_liberation:status` 全服显示当前状态、分数和总分。
-- `/function dr_liberation:reset` 停止全局计分、隐藏进度条、清零当前分。保留总分、S-75 布点和其他任务状态。
-- `/function dr_s75:reset` 仅清理 S-75 分目标，不改变全局进度。整局重新布点时可依次执行两个重置。
+- `/function dr_liberation:reset` 停止全局计分、隐藏进度条、清零当前分。保留总分和其他任务状态。
 
 ## 手动设置为 25/100
 
@@ -21,7 +20,9 @@
 
 ## 计分
 
-开启后，玩家每击杀一名恐怖分子 NPC、击毁一座任务 S-75 或一辆带敌方标签的 T-55A，各加 1。按伤害归属识别玩家、投射物主人或载具驾驶员。防守波坦克沿用 dr_def_owned。手动标记附近的敌方坦克：
+自然完成区域清剿点全队额外获得 10 点解放度，最多至总分。管理员手动完成、清除、重置均无额外奖励。每个点只结算一次。
+
+开启后，玩家每击杀一名恐怖分子 NPC、击毁一座清剿防空阵地的 S-75 或一辆带敌方标签的 T-55A，各加 1。按伤害归属识别玩家、投射物主人或载具驾驶员。防守波坦克沿用 dr_def_owned。手动标记附近的敌方坦克：
 
 ```mcfunction
 /tag @e[type=dragonrise_reforge:t55a,sort=nearest,distance=..8,limit=1] add dr_s75_enemy
