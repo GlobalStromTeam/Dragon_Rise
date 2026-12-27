@@ -92,17 +92,40 @@
       ]
     },
     {
-      "HasNightVision": true,
       "BanHand": true,
       "HidePassenger": true,
-      "Position": "dummy_dr_seat1",
-      "MinYaw": -95,
-      "MaxYaw": 95,
+      "CameraPos": {
+        "ZoomPosition": "passenger_2_zoom_camera",
+        "Direction": "Barrel:commander",
+        "Position": "passenger_2_camera",
+        "ZoomDirection": "Barrel:commander",
+        "HasFirstPersonFreeCamera": false
+      },
+      "Position": "seat_2",
+      "CanRotateHead": true,
+      "MinPitch": -9,
+      "MaxPitch": 65,
+      "Sensitivity": [
+        0.25,
+        0.75,
+        0.9
+      ],
+      "HasThermalImaging": true,
+      "Turrets": [
+        "commander"
+      ],
       "ThirdPersonCameraPos": [
         0,
-        1.5,
-        5
-      ]
+        3.3,
+        10.8
+      ],
+      "DismountInfo": {
+        "Position": "dismount_roof"
+      },
+      "RotateWithVehicle": true,
+      "IsEnclosed": true,
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png",
+      "HasNightVision": true
     },
     {
       "HasNightVision": false,
@@ -435,6 +458,21 @@
         -10,
         20
       ]
+    },
+    {
+      "Id": "commander",
+      "YawBone": "turret_commander_yaw",
+      "PitchBone": "turret_commander_pitch",
+      "TurnSpeed": [
+        4.5,
+        4.5
+      ],
+      "BarrelPitchRange": [
+        -9,
+        65
+      ],
+      "HasTurnSounds": false,
+      "Parent": "main"
     }
   ]
 }

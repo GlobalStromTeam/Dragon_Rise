@@ -42,6 +42,11 @@ import java.util.Set;
  */
 public final class VehicleDataTest {
     private static final Path RESOURCES = Path.of("src/main/resources");
+    private static final Set<String> OBSERVERS = Set.of("2s38", "bmd4m", "bmpt72", "btr90", "cv90",
+            "k1a1", "l1a2", "leopard2a4", "leopard2a7", "m3a3", "merkava_mk4", "puma", "strv103",
+            "vn20", "zbd04a", "zbd05", "zbl08", "zsu234");
+    private static final Set<String> ARMED_COMMANDERS = Set.of("2s25m", "amx56", "cm34", "m1128",
+            "m1a2sepv1", "project640", "vt4a1", "vt4b", "ztq15", "ztz99a", "ztz99ah", "ztz99bh");
 
     public static void main(String[] args) throws Exception {
         Path dir = args.length > 0 ? Path.of(args[0]) : RESOURCES.resolve("data/dragonrise_reforge/sbw/vehicles");
@@ -173,6 +178,9 @@ public final class VehicleDataTest {
             throw new IllegalStateException("Unresolved automation controller");
         checkReferences(source, skeleton, ids);
         checkRoofGunners(data, skeleton);
+        String name = data.getId().substring(data.getId().indexOf(':') + 1);
+        if (OBSERVERS.contains(name) || ARMED_COMMANDERS.contains(name))
+            checkCommander(data, geometry, skeleton, name);
         if (Set.of("dragonrise_reforge:mi4", "dragonrise_reforge:mi8").contains(data.getId()))
             checkMilRig(data, geometry, skeleton);
         if (source.has("OBB") && source.getAsJsonArray("OBB").asList().stream()
@@ -187,6 +195,68 @@ public final class VehicleDataTest {
                 checkArmorModel(data, source, skin, skinSkeleton);
             }
         }
+    }
+
+    private static void checkCommander(DefaultVehicleData data, JsonObject geometry, VehicleSkeleton skeleton, String name) {
+        boolean armed = ARMED_COMMANDERS.contains(name);
+        var seat = data.seats().get(1);
+        var camera = seat.getCameraPos();
+        var mounts = seat.turrets();
+        if (!seat.getBanHand() || !seat.getHidePassenger() || seat.weapons().isEmpty() == armed
+                || mounts.contains("main") || camera == null || skeleton.bindPivot(seat.getPosition()) == null
+                || skeleton.bindPivot(seat.getDismountInfo().getPosition()) == null)
+            throw new IllegalStateException("Invalid commander seat");
+        boolean front = Set.of("ztz99a", "ztz99ah", "ztz99bh").contains(name);
+        String sight = Set.of("puma", "merkava_mk4", "strv103").contains(name) ? "passenger" : "commander";
+        var expected = !armed ? List.of(sight) : front ? List.of("station", sight, "commander_front")
+                : List.of("station", sight);
+        if (!mounts.equals(expected)) throw new IllegalStateException("Wrong observation mounts " + mounts);
+        var primary = data.getTurrets().stream().filter(t -> t.getId().equals(mounts.get(0))).findFirst().orElseThrow();
+        String direction = armed ? primary.getPitchBone() : "Barrel:" + sight;
+        if (!direction.equals(camera.getDirection()) || !direction.equals(camera.getZoomDirection()))
+            throw new IllegalStateException("Sight is detached from the aiming direction");
+        var baked = BakedBedrockModel.bake(GsonUtil.CLIENT_GSON.fromJson(geometry, BedrockModelPOJO.class),
+                BakerOptions.defaults().withPreservedBoneRegexes(VehicleModelReloadListener.INSTANCE
+                        .preservedBones(data.getPhysics().getTracked())));
+        var model = new VehicleModelInstance(baked);
+        model.resetPose();
+        var main = data.getTurrets().get(0);
+        var barrel = skeleton.anchor(main.getPitchBone());
+        String eye = camera.getPosition(), zoom = camera.getZoomPosition();
+        var start = skeleton.anchor(eye);
+        if (start == null || !start.equals(skeleton.anchor(zoom), 1e-6))
+            throw new IllegalStateException("Zoom moves the commander eye");
+        if ("puma".equals(name)) {
+            for (String bone : List.of("move_gunner_sight", "move_missile_rack", "move_spike_0", "move_spike_1"))
+                if (model.getBone(bone) == null) throw new IllegalStateException("Merged Puma bone " + bone);
+            var first = skeleton.anchor("muzzle_2_0_0");
+            var second = skeleton.anchor("muzzle_2_0_1");
+            skeleton.rotatePitch("move_missile_rack", .4f);
+            if (first == null || second == null || first.equals(second, 1e-6)
+                    || first.equals(skeleton.anchor("muzzle_2_0_0"), 1e-6)
+                    || second.equals(skeleton.anchor("muzzle_2_0_1"), 1e-6)
+                    || !start.equals(skeleton.anchor(eye), 1e-6))
+                throw new IllegalStateException("Puma missile rack and observer must move independently");
+            skeleton.pose(0f, java.util.Map.of());
+        }
+        for (var t : data.getTurrets()) {
+            if (!mounts.contains(t.getId())) continue;
+            if (model.getBone(t.getYawBone()) == null || model.getBone(t.getPitchBone()) == null)
+                throw new IllegalStateException("Baking merged a commander axis " + t.getId());
+            if (t.getId().equals(front ? "commander_front" : sight)
+                    && !skeleton.isDescendantOf(eye, List.of(t.getYawBone())))
+                throw new IllegalStateException("Eye on wrong sight " + eye);
+            if (armed && (!t.getTurnSpeed().equals(primary.getTurnSpeed())
+                    || !t.getBarrelPitchRange().equals(primary.getBarrelPitchRange())
+                    || !t.getTurretYawRange().equals(primary.getTurretYawRange())))
+                throw new IllegalStateException("Sight limits differ from weapon limits");
+            skeleton.rotateYaw(t.getYawBone(), 1.2f);
+            skeleton.rotatePitch(t.getPitchBone(), .2f);
+        }
+        if (start.equals(skeleton.anchor(eye), 1e-6) || !skeleton.anchor(eye).equals(skeleton.anchor(zoom), 1e-6)
+                || !barrel.equals(skeleton.anchor(main.getPitchBone()), 1e-6))
+            throw new IllegalStateException("Sight rotation or main barrel isolation failed");
+        skeleton.pose(0f, java.util.Map.of());
     }
 
     private static void checkMilRig(DefaultVehicleData data, JsonObject geometry, VehicleSkeleton skeleton) {
@@ -251,8 +321,16 @@ public final class VehicleDataTest {
             if (!standing) continue;
             if (seat.getHidePassenger() || Boolean.TRUE.equals(seat.isEnclosed()) || seat.getDamageAbsorbRate() >= 1)
                 throw new IllegalStateException("Protected roof gunner " + seat.getPosition());
+            var feet = skeleton.bindPivot(seat.getPosition());
+            if (data.getId().equals("dragonrise_reforge:challenger_1_mk3")) {
+                // Both finishes share the same hatch rim. The hatch pivot is its hinge, not its centre.
+                if (!skeleton.isDescendantOf(seat.getPosition(), List.of("cupola"))
+                        || skeleton.isDescendantOf(seat.getPosition(), List.of("commanderHatch", "passengerWeaponStation"))
+                        || feet.distance(10.13 / 16, 32.6 / 16, 4.62 / 16) > 1e-6)
+                    throw new IllegalStateException("Challenger roof gunner off the hatch centre: " + feet);
+            }
             // In Bedrock coordinates +Z is behind the breech. Check the player's normal eye level.
-            var eye = skeleton.bindPivot(seat.getPosition()).add(0, 1.62, 0);
+            var eye = feet.add(0, 1.62, 0);
             var joint = skeleton.bindPivot(mount.getPitchBone());
             if (eye.z <= joint.z || eye.y <= joint.y || eye.distance(joint) > 1.4)
                 throw new IllegalStateException("Gunner misplaced relative to " + mount.getPitchBone());

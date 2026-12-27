@@ -1,9 +1,11 @@
 package com.redabysslucia.dragonrise_reforge.powertrain;
 
+import com.atsuishio.superbwarfare.config.server.VehicleConfig;
 import com.atsuishio.superbwarfare.data.vehicle.VehicleData;
 import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType;
 import com.atsuishio.superbwarfare.entity.projectile.ProjectileEntity;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
+import com.atsuishio.superbwarfare.entity.vehicle.model.VehicleBoneRuntime;
 import com.atsuishio.superbwarfare.physics.VehiclePhysics;
 import com.atsuishio.superbwarfare.physics.ground.GroundTransmission;
 import com.atsuishio.superbwarfare.physics.ground.GroundTransmissionInput;
@@ -14,6 +16,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4d;
+import org.joml.Vector3d;
 import org.joml.Vector3f;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
@@ -29,11 +33,12 @@ public final class VehicleGameTests {
     public static void roofGunners(GameTestHelper test) {
         var sequence = test.startSequence();
         var manual = List.of("amx_30b", "challenger_1_mk3", "challenger_ds", "chieftain_mk10",
-                "chonmaho5", "cm34", "leopard_1", "luchs_a1", "m109g", "m10booker", "m1128",
-                "m1a2sepv1", "m48ga2_448_edge", "m4a2", "merkava_mk1", "merkava_mk2", "t72b3",
+                "chonmaho5", "leopard_1", "luchs_a1", "m109g", "m10booker",
+                "m48ga2_448_edge", "m4a2", "merkava_mk1", "merkava_mk2", "t72b3",
                 "t55a", "t80", "t80b", "zlt11", "zsd05", "zsd89a", "zsd89a_covered", "zsl10",
-                "ztd05", "ztz59a", "ztz96a", "ztz99a", "ztz99ah");
-        var enclosed = List.of("2s25m", "k1a1", "m1a2sepv2", "t90mh", "vt4a1", "ztz99bh");
+                "ztd05", "ztz59a", "ztz96a");
+        var enclosed = List.of("2s25m", "k1a1", "m1a2sepv2", "t90mh", "vt4a1", "ztz99bh",
+                "cm34", "m1128", "m1a2sepv1", "ztz99a", "ztz99ah");
         var types = new ArrayList<>(manual);
         types.addAll(enclosed);
         var failures = new ArrayList<String>();
@@ -51,26 +56,29 @@ public final class VehicleGameTests {
                 var gunner = test.spawn(EntityType.HUSK, 11, 5, 11);
                 gunner.setBaby(false);
                 gunner.setNoAi(true);
-                if (!vehicle.boardSeat(gunner, 1) || !vehicle.hasWeapon(1))
+                int gunSeat = id.equals("k1a1") ? 3 : 1;
+                if (!vehicle.boardSeat(gunner, gunSeat) || !vehicle.hasWeapon(gunSeat))
                     test.fail("Cannot operate secondary weapon on " + id);
                 boolean protectedSeat = enclosed.contains(id);
-                if (vehicle.getSeatIndex(gunner) != 1 || vehicle.isEnclosed(gunner) != protectedSeat
+                if (vehicle.getSeatIndex(gunner) != gunSeat || vehicle.isEnclosed(gunner) != protectedSeat
                         || vehicle.hidePassenger(gunner) != protectedSeat || !vehicle.isEnclosed(0))
                     test.fail("Incorrect crew protection on " + id);
-                vehicle.positionRider(gunner, Entity::setPos);
-                if (!protectedSeat) {
-                    var hatch = gunner.position();
+                if (protectedSeat) {
+                    vehicle.positionRider(gunner, Entity::setPos);
+                } else {
+                    var gun = vehicle.firstControlledTurret(gunSeat);
+                    if (gun == null) test.fail("Missing gun mount on " + id);
+                    String parent = gun.getDef().getParent();
+                    var hatch = gunnerInMount(vehicle, gunner, parent);
                     gunner.setYRot(70);
                     gunner.setYBodyRot(40);
-                    var gun = vehicle.firstControlledTurret(1);
-                    if (gun == null) test.fail("Missing gun mount on " + id);
                     // Main turret angles are owned by the physics engine. Exercise secondary yaw directly.
                     float yaw = gun.getYaw();
                     if (gun != vehicle.mainTurretRuntime()) gun.setYaw(yaw + 90);
-                    vehicle.positionRider(gunner, Entity::setPos);
-                    if (gunner.position().distanceToSqr(hatch) > 1e-8
-                            || gunner.getYRot() != 70 || gunner.yBodyRot != 40)
-                        test.fail("Gun moved or turned its operator on " + id);
+                    var moved = gunnerInMount(vehicle, gunner, parent);
+                    if (!(moved.distanceSquared(hatch) <= 1e-8) || gunner.getYRot() != 70 || gunner.yBodyRot != 40)
+                        test.fail("Gunner moved on " + id + ": local offset=" + moved.distance(hatch)
+                                + ", yaw=" + gunner.getYRot() + ", body=" + gunner.yBodyRot);
                     gun.setYaw(yaw);
                 }
                 // SBW rewinds from xOld/yOld/zOld. The initial seat teleport is not target velocity.
@@ -105,6 +113,25 @@ public final class VehicleGameTests {
         sequence.thenExecute(() -> {
             if (!failures.isEmpty()) test.fail("Unexpected gunner damage on " + failures);
         }).thenSucceed();
+    }
+
+    // Seat bones use the physics snapshot, which may already be ahead of the entity's tick position.
+    private static Matrix4d roofFrame(VehicleEntity vehicle, String parent) {
+        if (parent.isBlank()) return VehicleBoneRuntime.modelToWorld(vehicle, 1f);
+        return vehicle.getBoneTransform(vehicle.turretRuntime(parent).getDef().getYawBone(), 1f);
+    }
+
+    private static Vector3d gunnerInMount(VehicleEntity vehicle, Entity gunner, String parent) {
+        double yOffset = VehicleConfig.getPassengerYOffset(gunner.getType());
+        for (int sample = 0; sample < 5; sample++) {
+            var mount = roofFrame(vehicle, parent);
+            vehicle.positionRider(gunner, Entity::setPos);
+            // Spark can publish another physics pose between the two reads.
+            if (mount.equals(roofFrame(vehicle, parent), 1e-12))
+                return mount.invert().transformPosition(new Vector3d(
+                        gunner.getX(), gunner.getY() - yOffset, gunner.getZ()));
+        }
+        throw new IllegalStateException("Unstable gun mount sample on " + vehicle);
     }
 
     @GameTest(batch = "front_step", template = "dr_sbw_floor", timeoutTicks = 1200)

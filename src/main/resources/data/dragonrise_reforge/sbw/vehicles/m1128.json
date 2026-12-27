@@ -165,20 +165,20 @@
       ]
     },
     {
-      "HasNightVision": true,
-      "HidePassenger": false,
-      "IsEnclosed": false,
-      "Pose": "MachineGunStand",
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png",
+      "HidePassenger": true,
       "CameraPos": {
-        "ZoomPosition": "dummy_dr_seat1_aim",
-        "Direction": "Barrel:station"
+        "ZoomPosition": "passenger_2_zoom_camera",
+        "Direction": "passengerWeaponStationPitch",
+        "Position": "passenger_2_camera",
+        "ZoomDirection": "passengerWeaponStationPitch",
+        "HasFirstPersonFreeCamera": false
       },
-      "Position": "dummy_dr_seat1",
+      "Position": "seat_2",
       "Weapons": [
         "PassengerMachineGun"
       ],
       "CanRotateHead": true,
-      "CanRotateBody": true,
       "MinPitch": -6,
       "MaxPitch": 85,
       "MaxYaw": 120,
@@ -190,13 +190,21 @@
       ],
       "HasThermalImaging": true,
       "Turrets": [
-        "station"
+        "station",
+        "commander"
       ],
       "ThirdPersonCameraPos": [
         0,
-        1,
-        3
-      ]
+        3.3,
+        10.8
+      ],
+      "DismountInfo": {
+        "Position": "dismount_rear"
+      },
+      "RotateWithVehicle": true,
+      "HasNightVision": true,
+      "IsEnclosed": true,
+      "BanHand": true
     }
   ],
   "Weapons": {
@@ -494,6 +502,21 @@
         85
       ],
       "HasTurnSounds": false
+    },
+    {
+      "Id": "commander",
+      "YawBone": "turret_commander_yaw",
+      "PitchBone": "turret_commander_pitch",
+      "TurnSpeed": [
+        15.75,
+        8.47
+      ],
+      "BarrelPitchRange": [
+        -6,
+        85
+      ],
+      "HasTurnSounds": false,
+      "Parent": "main"
     }
   ]
 }

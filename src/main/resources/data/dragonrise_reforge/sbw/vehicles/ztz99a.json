@@ -81,20 +81,25 @@
       ]
     },
     {
-      "HasNightVision": true,
-      "HidePassenger": false,
-      "IsEnclosed": false,
-      "Pose": "MachineGunStand",
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png",
+      "ThirdPersonCameraPos": [
+        0,
+        3.3,
+        10.8
+      ],
+      "HidePassenger": true,
       "CameraPos": {
-        "ZoomPosition": "dummy_dr_ztz99a_seat1_aim",
-        "Direction": "Barrel:station"
+        "Position": "gunner_camera",
+        "ZoomPosition": "gunner_zoom_camera",
+        "Direction": "passengerWeaponStationPitch",
+        "ZoomDirection": "passengerWeaponStationPitch",
+        "HasFirstPersonFreeCamera": false
       },
-      "Position": "dummy_dr_ztz99a_seat1",
+      "Position": "seat_2",
       "Weapons": [
         "PassengerMachineGun"
       ],
-      "CanRotateHead": true,
-      "CanRotateBody": true,
+      "CanRotateHead": false,
       "MinPitch": -6,
       "MaxPitch": 85,
       "Sensitivity": [
@@ -102,15 +107,18 @@
         0.75,
         0.9
       ],
+      "DismountInfo": {
+        "Position": "dismount_roof"
+      },
       "HasThermalImaging": true,
       "Turrets": [
-        "station"
+        "station",
+        "commander",
+        "commander_front"
       ],
-      "ThirdPersonCameraPos": [
-        -0.8669625,
-        1.5,
-        4
-      ]
+      "HasNightVision": true,
+      "IsEnclosed": true,
+      "BanHand": true
     },
     {
       "HasNightVision": false,
@@ -571,6 +579,36 @@
         85
       ],
       "HasTurnSounds": false
+    },
+    {
+      "Id": "commander",
+      "YawBone": "turret_commander_yaw",
+      "PitchBone": "turret_commander_pitch",
+      "TurnSpeed": [
+        15.75,
+        8.47
+      ],
+      "BarrelPitchRange": [
+        -6,
+        85
+      ],
+      "HasTurnSounds": false,
+      "Parent": "main"
+    },
+    {
+      "Id": "commander_front",
+      "YawBone": "turret_commander_front_yaw",
+      "PitchBone": "turret_commander_front_pitch",
+      "TurnSpeed": [
+        15.75,
+        8.47
+      ],
+      "BarrelPitchRange": [
+        -6,
+        85
+      ],
+      "HasTurnSounds": false,
+      "Parent": "main"
     }
   ]
 }

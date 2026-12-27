@@ -2875,18 +2875,6 @@
 							}
 						},
 						{
-							"origin": [-7.93672, 41.78485, 17.6181],
-							"size": [3.525, 9.73382, 3.5555],
-							"uv": {
-								"north": {"uv": [314, 535], "uv_size": [4, 12]},
-								"east": {"uv": [310, 535], "uv_size": [4, 12]},
-								"south": {"uv": [322, 535], "uv_size": [4, 12]},
-								"west": {"uv": [318, 535], "uv_size": [4, 12]},
-								"up": {"uv": [314, 531], "uv_size": [4, 4]},
-								"down": {"uv": [318, 535], "uv_size": [4, -4]}
-							}
-						},
-						{
 							"origin": [-0.20281, 47.33485, 18.08971],
 							"size": [0.5625, 28.10882, 0.5625],
 							"pivot": [-16.14031, 45.78157, 48.95502],
@@ -4559,7 +4547,44 @@
 				{"name": "dummy_dr_Cannon_muzzle0", "parent": "barrel", "pivot": [0.344952, 41.797208, -27.382896]},
 				{"name": "dummy_dr_MachineGun_muzzle0", "parent": "barrel", "pivot": [4.905608, 41.909384, 4.867104]},
 				{"name": "dummy_dr_Missile_muzzle0", "parent": "turret", "pivot": [-18.422, 45.254, 26.511]},
-				{"name": "dummy_dr_Missile_muzzle1", "parent": "turret", "pivot": [20.522, 45.254, 26.511]}
+				{"name": "dummy_dr_Missile_muzzle1", "parent": "turret", "pivot": [20.522, 45.254, 26.511]},
+				{
+				  "name": "dismount_rear",
+				  "parent": "root",
+				  "pivot": [
+				    0.0,
+				    8.0,
+				    86.292738
+				  ]
+				},
+				{
+				  "name": "commander_seat",
+				  "parent": "turret",
+				  "pivot": [
+				    -7.0,
+				    13.0,
+				    23.0
+				  ]
+				},
+				{"name":"turret_commander_yaw","parent":"deco5","pivot":[-6.17,44.0,19.4],"cubes":[{"origin":[-7.93672,41.78485,17.6181],"size":[3.525,9.73382,3.5555],"uv":{"north":{"uv":[314,535],"uv_size":[4,12]},"east":{"uv":[310,535],"uv_size":[4,12]},"south":{"uv":[322,535],"uv_size":[4,12]},"west":{"uv":[318,535],"uv_size":[4,12]},"up":{"uv":[314,531],"uv_size":[4,4]},"down":{"uv":[318,535],"uv_size":[4,-4]}}}]},
+				{
+				  "name": "turret_commander_pitch",
+				  "parent": "turret_commander_yaw",
+				  "pivot": [
+				    -6.17,
+				    48.55,
+				    19.4
+				  ]
+				},
+				{
+				  "name": "commander_camera",
+				  "parent": "turret_commander_yaw",
+				  "pivot": [
+				    -6.17,
+				    48.55,
+				    17.02
+				  ]
+				}
 			]
 		}
 	]

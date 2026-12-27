@@ -80,6 +80,7 @@ public class VehicleBackgroundOverlay implements IGuiOverlay {
         RenderHelper.INSTANCE.blit(guiGraphics.pose(), texture, k - (2 * w / 7), l, w, j, -1, 0f);
 
         poseStack.popPose();
+        CommanderOptics.render(player, guiGraphics, screenWidth, screenHeight);
     }
 
     // ------------------------------------------------------------------ 贴图解析

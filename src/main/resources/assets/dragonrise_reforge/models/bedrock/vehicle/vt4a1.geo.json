@@ -2210,18 +2210,6 @@
 					"pivot": [20.25, 23.9418, 8.1937],
 					"cubes": [
 						{
-							"origin": [-14.1, 42.6918, -10.0313],
-							"size": [4.275, 7.725, 4.5],
-							"uv": {
-								"north": {"uv": [17, 704], "uv_size": [6, 10]},
-								"east": {"uv": [704, 75], "uv_size": [6, 10]},
-								"south": {"uv": [704, 150], "uv_size": [6, 10]},
-								"west": {"uv": [155, 704], "uv_size": [6, 10]},
-								"up": {"uv": [708, 696], "uv_size": [6, 6]},
-								"down": {"uv": [709, 119], "uv_size": [6, -6]}
-							}
-						},
-						{
 							"origin": [-15.6, 42.6918, -11.5313],
 							"size": [6.75, 1.5, 6.75],
 							"uv": {
@@ -4821,7 +4809,53 @@
 				{"name": "dummy_dr_seat4", "pivot": [-26.0, 8.0, 82.0]},
 				{"name": "dummy_dr_Cannon_muzzle0", "parent": "barrel", "pivot": [0.312032, 32.894328, -128.8931]},
 				{"name": "dummy_dr_MachineGun_muzzle0", "parent": "barrel", "pivot": [-7.130336, 33.465912, -39.25926]},
-				{"name": "dummy_dr_PassengerMachineGun_muzzle0", "parent": "passengerWeaponStationPitch", "pivot": [-14.06248, 52.5426, -11.337148]}
+				{"name": "dummy_dr_PassengerMachineGun_muzzle0", "parent": "passengerWeaponStationPitch", "pivot": [-14.06248, 52.5426, -11.337148]},
+				{
+				  "name": "dismount_roof",
+				  "pivot": [
+				    0.0,
+				    48.22523,
+				    0.0
+				  ],
+				  "parent": "root"
+				},
+				{
+				  "name": "seat_2",
+				  "pivot": [
+				    -11,
+				    12.050999,
+				    -4.0
+				  ],
+				  "parent": "turret"
+				},
+				{
+				  "name": "passenger_2_camera",
+				  "pivot": [
+				    -11.96,
+				    47.250999,
+				    -10.86
+				  ],
+				  "parent": "turret_commander_yaw"
+				},
+				{
+				  "name": "passenger_2_zoom_camera",
+				  "pivot": [
+				    -11.96,
+				    47.250999,
+				    -10.86
+				  ],
+				  "parent": "turret_commander_yaw"
+				},
+				{"name":"turret_commander_yaw","parent":"deco","pivot":[-11.96,44.190999,-7.78],"cubes":[{"origin":[-14.1,42.6918,-10.0313],"size":[4.275,7.725,4.5],"uv":{"north":{"uv":[17,704],"uv_size":[6,10]},"east":{"uv":[704,75],"uv_size":[6,10]},"south":{"uv":[704,150],"uv_size":[6,10]},"west":{"uv":[155,704],"uv_size":[6,10]},"up":{"uv":[708,696],"uv_size":[6,6]},"down":{"uv":[709,119],"uv_size":[6,-6]}}}]},
+				{
+				  "name": "turret_commander_pitch",
+				  "parent": "turret_commander_yaw",
+				  "pivot": [
+				    -11.96,
+				    47.250999,
+				    -7.78
+				  ]
+				}
 			]
 		}
 	]

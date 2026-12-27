@@ -100,26 +100,40 @@
       ]
     },
     {
-      "HasNightVision": true,
       "HidePassenger": true,
-      "CanRotateHead": false,
+      "CanRotateHead": true,
       "MinPitch": -9,
       "MaxPitch": 65,
       "Sensitivity": [
-        0.57,
+        0.25,
         0.75,
         0.9
       ],
       "HasThermalImaging": true,
-      "Position": "dummy_dr_seat1",
+      "Position": "seat_2",
       "Turrets": [
-        "station"
+        "passenger"
       ],
       "ThirdPersonCameraPos": [
-        -0.8669625,
-        1.5,
-        5
-      ]
+        0,
+        3.3,
+        10.8
+      ],
+      "CameraPos": {
+        "Position": "passenger_2_camera",
+        "ZoomPosition": "passenger_2_camera",
+        "Direction": "Barrel:passenger",
+        "ZoomDirection": "Barrel:passenger",
+        "HasFirstPersonFreeCamera": false
+      },
+      "DismountInfo": {
+        "Position": "dismount_roof"
+      },
+      "IsEnclosed": true,
+      "BanHand": true,
+      "RotateWithVehicle": true,
+      "OverlayTexture": "dragonrise_reforge:textures/overlay/vehicle/hud/testcroos2.png",
+      "HasNightVision": true
     },
     {
       "HasNightVision": true,
@@ -364,42 +378,6 @@
         "Change": "dragonrise_reforge:change_weapon"
       },
       "SoundRadius": 16
-    },
-    "PassengerMachineGun": {
-      "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/gun_12_7mm.png",
-      "DefaultFireMode": "Auto",
-      "AvailableFireModes": "Auto",
-      "Spread": 0.25,
-      "CrosshairColor": "0x00ff66",
-      "Projectile": "superbwarfare:projectile",
-      "DefaultZoom": 3,
-      "RPM": 575,
-      "Damage": 40,
-      "BypassesArmor": 0.2,
-      "Velocity": 28.4333,
-      "Gravity": 0.05,
-      "RecoilForce": 0.05,
-      "HeatPerShoot": 4,
-      "NaturalCooldown": 1,
-      "AmmoType": "@HeavyAmmo",
-      "ShootPos": {
-        "Positions": [
-          "dummy_dr_PassengerMachineGun_muzzle0"
-        ],
-        "Directions": [
-          "Barrel:station"
-        ]
-      },
-      "Crosshair": "@VehicleCommonGun",
-      "Name": "dragonrise_reforge:M2HB",
-      "SoundInfo": {
-        "Fire1P": "dragonrise_reforge:m2hb_fire_1p",
-        "Fire3P": "dragonrise_reforge:m2hb_fire_3p",
-        "Fire3PFar": "dragonrise_reforge:m2hb_fire_3p_far",
-        "Fire3PVeryFar": "dragonrise_reforge:m2hb_fire_3p_very_far",
-        "Change": "dragonrise_reforge:change_weapon"
-      },
-      "SoundRadius": 16
     }
   },
   "HUDColor": "0x00ff66",
@@ -601,18 +579,18 @@
       ]
     },
     {
-      "Id": "station",
-      "YawBone": "dummy_dr_station_yaw",
-      "PitchBone": "dummy_dr_station_pitch",
-      "Parent": "main",
+      "Id": "passenger",
+      "YawBone": "passengerWeaponStationYaw",
+      "PitchBone": "passengerWeaponStationPitch",
       "TurnSpeed": [
-        15.75,
-        8.47
+        4.5,
+        4.5
       ],
       "BarrelPitchRange": [
         -9,
         65
       ],
+      "Parent": "main",
       "HasTurnSounds": false
     }
   ]
