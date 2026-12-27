@@ -87,13 +87,43 @@
   ],
   "VehicleContainerType": "Mini",
   "EngineType": "Fixed",
+  "Physics": { "RecoilFactor": 0.0, "ArticulationEnabled": false },
   "HasLowHealthWarning": false,
   "SelfHurtPercent": 0,
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/spg9_icon.png",
   "ContainerIcon": "superbwarfare:textures/gui/vehicle/type/defense.png",
   "Type": "Defense",
   "OBB": [
-    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.168,0.8785],"Position": [0.0025,0.108,0.8285]},
+    {
+      "Part": "Turret",
+      "Turret": "main",
+      "Transform": "Barrel:main",
+      "Rotation": "Barrel:main",
+      "Size": [
+        0.09,
+        0.168,
+        0.8785
+      ],
+      "Position": [
+        0.0025,
+        0.108,
+        0.8285
+      ],
+      "Bone": "obb_spg9_barrel"
+    },
+    {
+      "Part": "Body",
+      "Size": [
+        0.55,
+        0.105,
+        0.95
+      ],
+      "Position": [
+        0,
+        0.105,
+        -0.35
+      ]
+    },
     {
       "Size": [
         0.078,
@@ -120,7 +150,8 @@
       "Part": "Turret",
       "Transform": "Turret:main",
       "Rotation": "Turret:main",
-      "Turret": "main"
+      "Turret": "main",
+      "Bone": "obb_spg9_turret"
     }
   ],
   "Turrets": [

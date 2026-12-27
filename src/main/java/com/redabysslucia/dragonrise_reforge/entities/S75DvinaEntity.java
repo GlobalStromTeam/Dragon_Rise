@@ -7,7 +7,10 @@ import com.atsuishio.superbwarfare.entity.vehicle.ai.targeting.EntitySnapshotCac
 import com.atsuishio.superbwarfare.entity.vehicle.ai.targeting.TargetAdmission;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleAutomationController;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
+import com.atsuishio.superbwarfare.init.ModSounds;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,7 +26,8 @@ public final class S75DvinaEntity extends VehicleEntity {
     private static final String TURRET = "main";
     private static final double CLEAR_ALTITUDE = 15;
     private VehicleEntity contact;
-    private int lockTicks;
+    private int trackingTicks;
+    private int aimTicks;
 
     public S75DvinaEntity(EntityType<S75DvinaEntity> type, Level level) {
         super(type, level);
@@ -69,19 +73,18 @@ public final class S75DvinaEntity extends VehicleEntity {
             return;
         }
 
-        if (weapon.ammo.get() == 0) {
-            clearContact();
-            if (weapon.shouldStartReloading(getAmmoSupplier())) {
-                modifyGunData(MISSILE, data -> data.startReload());
-            }
-            return;
+        boolean loaded = weapon.ammo.get() > 0;
+        if (!loaded && weapon.shouldStartReloading(getAmmoSupplier())) {
+            modifyGunData(MISSILE, data -> data.startReload());
         }
 
         if (contact != null && !eligible(server, operator, contact, seek)) clearContact();
         if (contact == null) {
             if (tickCount % Math.max(1, seek.getSeekIterative()) != 0) return;
             double best = Double.POSITIVE_INFINITY;
-            for (Entity candidate : EntitySnapshotCache.entities(server, tickCount)) {
+            // The snapshot belongs to the whole level. A later launcher can reach the same
+            // local scan tick as a removed launcher whose snapshot predates this aircraft.
+            for (Entity candidate : EntitySnapshotCache.entities(server, (int) server.getGameTime())) {
                 if (!(candidate instanceof VehicleEntity aircraft) || !aircraft.isAerialVehicle()) continue;
                 double distance = distanceToSqr(aircraft);
                 if (distance < best && eligible(server, operator, aircraft, seek)) {
@@ -91,6 +94,11 @@ public final class S75DvinaEntity extends VehicleEntity {
             }
             if (contact == null) return;
         }
+
+        // Tracking survives an empty rail, reloads and temporary loss of firing alignment.
+        int seekTime = Math.max(1, weapon.get(GunProp.SEEK_TIME));
+        trackingTicks = Math.min(trackingTicks + 1, seekTime);
+        warnCrew(contact, trackingTicks >= seekTime);
 
         Vec3 offset = contact.getBoundingBox().getCenter().subtract(position());
         // Keep the rail above its physical stop, even for aircraft flying below a hilltop site.
@@ -104,19 +112,32 @@ public final class S75DvinaEntity extends VehicleEntity {
         }
         Vec3 aim = horizontal.scale(Math.cos(pitch)).add(0, Math.sin(pitch), 0);
         turretAutoAimFromVector(aim, TURRET);
-        if (aim.dot(getShootVec(MISSILE, 1f).normalize()) < 0.997) {
-            lockTicks = 0;
+        if (!loaded || aim.dot(getShootVec(MISSILE, 1f).normalize()) < 0.997) {
+            aimTicks = 0;
             return;
         }
-        if (++lockTicks >= weapon.get(GunProp.SEEK_TIME) && weapon.canShoot(getAmmoSupplier())) {
+        aimTicks = Math.min(aimTicks + 1, seekTime);
+        if (aimTicks >= seekTime && weapon.canShoot(getAmmoSupplier())) {
             vehicleShoot(operator, MISSILE, contact.getUUID(), null);
-            clearContact();
+            aimTicks = 0;
+        }
+    }
+
+    // Match SBW's vehicle seeker cadence, but only notify players aboard this aircraft.
+    private static void warnCrew(VehicleEntity aircraft, boolean locked) {
+        if (!aircraft.isVehicle() || aircraft.tickCount % (locked ? 2 : 3) != 0) return;
+        var warning = locked ? ModSounds.LOCKED_WARNING.get() : ModSounds.LOCKING_WARNING.get();
+        for (Entity passenger : aircraft.getIndirectPassengers()) {
+            if (passenger instanceof ServerPlayer player) {
+                player.playNotifySound(warning, SoundSource.PLAYERS, 2f, 1f);
+            }
         }
     }
 
     private void clearContact() {
         contact = null;
-        lockTicks = 0;
+        trackingTicks = 0;
+        aimTicks = 0;
     }
 
     private boolean eligible(ServerLevel server, LivingEntity operator, VehicleEntity target, SeekInfo seek) {

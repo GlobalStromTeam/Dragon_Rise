@@ -107,6 +107,10 @@ public final class VehicleDataTest {
                     checkBindings(data, source, manifest);
                     phase = "physics";
                     switch (data.getEngineType()) {
+                        case FIXED -> {
+                            if (!decoded.isEmpty() && !Double.valueOf(0).equals(data.getPhysics().getRecoilFactor()))
+                                throw new IllegalStateException("A fixed weapon can impart recoil to its base");
+                        }
                         case TRACK, WHEEL, WHEELCHAIR -> {
                             if (checkGround(data, source)) tracked++;
                             ground++;

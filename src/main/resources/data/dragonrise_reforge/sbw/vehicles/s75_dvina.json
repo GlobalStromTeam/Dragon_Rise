@@ -126,6 +126,7 @@
     "$entity.getSourceAngle(source, 0.3) * damage"
   ],
   "EngineType": "Fixed",
+  "Physics": { "RecoilFactor": 0.0 },
   "DestroyInfo": {
     "ExplosionDamage": 100,
     "ExplosionRadius": 7
