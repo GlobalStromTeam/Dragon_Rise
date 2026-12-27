@@ -8,6 +8,7 @@ import com.github.mcmodderanchor.simplebedrockmodel.v1.common.resource.pojo.Bedr
 import com.github.mcmodderanchor.simplebedrockmodel.v2.common.model.baked.BakedBedrockModel;
 import com.github.mcmodderanchor.simplebedrockmodel.v2.common.model.baked.BakerOptions;
 import com.redabysslucia.dragonrise_reforge.client.animation.VehicleTrackAnimation;
+import com.redabysslucia.dragonrise_reforge.client.model.entity.VehicleSurfaceSeparationTest;
 import com.atsuishio.superbwarfare.data.DataLoader;
 import com.atsuishio.superbwarfare.data.vehicle.DefaultVehicleData;
 import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType;
@@ -60,6 +61,7 @@ public final class VehicleDataTest {
         // Vanilla redirects stdout to the game logger. Keep Gradle test diagnostics on the console.
         System.setOut(out);
         System.setErr(err);
+        VehicleSurfaceSeparationTest.check();
 
         var json = JsonKt.Json(DataLoader.INSTANCE.getJSON(), builder -> {
             builder.setIgnoreUnknownKeys(false);

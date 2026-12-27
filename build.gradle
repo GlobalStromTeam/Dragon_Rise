@@ -102,6 +102,38 @@ mixin {
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
+// 修复工具不进模组。runData 全量检查，普通构建只在原件或算法变化时重算。
+def vehiclePath = "assets/${mod_id}/models/bedrock/vehicle"
+def vehicleSources = file("src/main/resources/${vehiclePath}")
+def vehicleOutput = layout.buildDirectory.dir("generated/vehicleModels")
+sourceSets {
+    modelData {
+        compileClasspath = sourceSets.main.compileClasspath
+    }
+    test {
+        compileClasspath += sourceSets.modelData.output
+        runtimeClasspath += sourceSets.modelData.output
+    }
+}
+def generateVehicleModels = tasks.register('generateVehicleModels', JavaExec) {
+    group = 'data'
+    description = '检查载具重叠面并生成分层的 Bedrock 模型'
+    classpath = sourceSets.modelData.output + sourceSets.modelData.compileClasspath
+    mainClass = 'com.redabysslucia.dragonrise_reforge.datagen.VehicleModelGenerator'
+    maxHeapSize = '2G'
+    inputs.dir(vehicleSources)
+    outputs.dir(vehicleOutput)
+    outputs.upToDateWhen { !gradle.taskGraph.hasTask(':runData') }
+    args vehicleSources, vehicleOutput.get().asFile
+}
+sourceSets.main.resources.exclude("${vehiclePath}/**/*.geo.json")
+tasks.named('processResources', ProcessResources) {
+    from(generateVehicleModels) {
+        include '**/*.geo.json'
+        into vehiclePath
+    }
+}
+
 // 只有显式指定隔离世界才加载 GameTest。普通开发客户端及发行包不带夹具。
 if (cityGameTest) {
     sourceSets.main.java.srcDir 'src/cityGameTest/java'
