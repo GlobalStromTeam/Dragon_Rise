@@ -5,10 +5,10 @@ import com.redabysslucia.dragonrise_reforge.commander.AttackResult;
 import com.redabysslucia.dragonrise_reforge.commander.AttackTarget;
 import com.redabysslucia.dragonrise_reforge.commander.QuickVoiceChoice;
 import com.redabysslucia.dragonrise_reforge.commander.QuickVoiceGroup;
-import com.redabysslucia.dragonrise_reforge.commander.QuickVoiceOption;
-import com.redabysslucia.dragonrise_reforge.network.ModNetwork;
-import com.redabysslucia.dragonrise_reforge.network.QuickVoiceAttackPacket;
-import com.redabysslucia.dragonrise_reforge.network.QuickVoiceRequestPacket;
+// import com.redabysslucia.dragonrise_reforge.commander.QuickVoiceOption;
+// import com.redabysslucia.dragonrise_reforge.network.ModNetwork;
+// import com.redabysslucia.dragonrise_reforge.network.QuickVoiceAttackPacket;
+// import com.redabysslucia.dragonrise_reforge.network.QuickVoiceRequestPacket;
 
 import java.util.List;
 
@@ -141,6 +141,7 @@ public final class QuickVoiceMenu {
      * @param index 从 0 开始
      */
     public static void select(int index) {
+        /* 旧版快捷语音选项和发包逻辑，保留供迁移。
         List<? extends QuickVoiceChoice> choices = choices();
         if (index < 0 || index >= choices.size()) {
             return;
@@ -180,5 +181,6 @@ public final class QuickVoiceMenu {
                 close();
             }
         }
+        */
     }
 }

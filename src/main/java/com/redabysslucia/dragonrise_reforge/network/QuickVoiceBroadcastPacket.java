@@ -2,7 +2,7 @@ package com.redabysslucia.dragonrise_reforge.network;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.api.distmarker.Dist;
+// import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.network.NetworkEvent;
 import com.redabysslucia.dragonrise_reforge.client.commander.CommanderVoiceAnnouncer;
@@ -80,7 +80,7 @@ public record QuickVoiceBroadcastPacket(int optionId, int bearing, int distance,
     }
 
     /**
-     * 客户端处理：塞进本地播放队列。
+     * 兼容旧服务端，收到语音广播后直接忽略。
      *
      * <p>用 {@link DistExecutor#unsafeRunWhenOn} 把客户端类藏进内层 lambda——
      * 专服加载这个包类时不会去解析 {@link CommanderVoiceAnnouncer}。</p>
@@ -90,6 +90,7 @@ public record QuickVoiceBroadcastPacket(int optionId, int bearing, int distance,
     public void handle(Supplier<NetworkEvent.Context> contextSupplier) {
         NetworkEvent.Context context = contextSupplier.get();
         context.setPacketHandled(true);
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> CommanderVoiceAnnouncer.schedule(this));
+        // 快捷语音停用，旧端的广播不再进入本地播放队列。
+        // DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> CommanderVoiceAnnouncer.schedule(this));
     }
 }

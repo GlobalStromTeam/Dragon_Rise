@@ -143,7 +143,7 @@ public class ModItems {
             () -> new SignalFlareItem(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> SIGNAL_GUN = REGISTRY.register("signal_gun",
             () -> new SignalGunItem(new Item.Properties().stacksTo(1)));
-    /** 便携电台：Java 立体模型物品（models/item/radio.json），右键切换 1~8 频道 */
+    /** 便携电台只保留物品和立体模型。 */
     public static final RegistryObject<Item> RADIO = REGISTRY.register("radio",
             () -> new RadioItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> KEVLAR = REGISTRY.register("kevlar", () -> new Item(new Item.Properties()));

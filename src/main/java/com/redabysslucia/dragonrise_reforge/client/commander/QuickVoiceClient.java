@@ -1,15 +1,15 @@
 package com.redabysslucia.dragonrise_reforge.client.commander;
 
-import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
+// import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
 import com.redabysslucia.dragonrise_reforge.commander.QuickVoiceGroup;
 import com.redabysslucia.dragonrise_reforge.item.RadioGate;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraftforge.api.distmarker.Dist;
+// import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+// import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.glfw.GLFW;
 
 /**
@@ -38,7 +38,8 @@ import org.lwjgl.glfw.GLFW;
  *   <li>退格：退回上一级；Esc：交给原版（弹暂停界面时菜单自动收起）</li>
  * </ul>
  */
-@Mod.EventBusSubscriber(modid = Dragonrise_reforge.MODID, value = Dist.CLIENT)
+// 便携电台停用快捷语音，不再监听按键或拦截快捷栏数字键。
+// @Mod.EventBusSubscriber(modid = Dragonrise_reforge.MODID, value = Dist.CLIENT)
 public final class QuickVoiceClient {
 
     /** 本次 tick 里被 {@link InputEvent.Key} 当作菜单输入处理过的键码（-1 = 没有） */

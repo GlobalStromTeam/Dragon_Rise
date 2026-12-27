@@ -1,19 +1,19 @@
 package com.redabysslucia.dragonrise_reforge.network;
 
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerPlayer;
+// import net.minecraft.network.chat.Component;
+// import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkEvent;
 import com.redabysslucia.dragonrise_reforge.commander.AttackAmmo;
 import com.redabysslucia.dragonrise_reforge.commander.AttackResult;
 import com.redabysslucia.dragonrise_reforge.commander.AttackTarget;
-import com.redabysslucia.dragonrise_reforge.commander.CommanderVoicePhrase;
-import com.redabysslucia.dragonrise_reforge.item.RadioGate;
+// import com.redabysslucia.dragonrise_reforge.commander.CommanderVoicePhrase;
+// import com.redabysslucia.dragonrise_reforge.item.RadioGate;
 
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
+// import java.util.List;
+// import java.util.Map;
+// import java.util.UUID;
+// import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
 /**
@@ -45,11 +45,11 @@ public record QuickVoiceAttackPacket(int stage, int ammoId, int targetId, int re
     /** 第三拍：命中 / 未命中 */
     public static final int STAGE_RESULT = 2;
 
-    /** 同一玩家两次操作的最小间隔（毫秒），防连点 */
-    private static final long SERVER_COOLDOWN_MS = 150L;
+    // 同一玩家两次操作的最小间隔（毫秒），防连点
+    // private static final long SERVER_COOLDOWN_MS = 150L;
 
-    /** 上次收到的操作时间（按玩家） */
-    private static final Map<UUID, Long> LAST_SENT_AT = new ConcurrentHashMap<>();
+    // 上次收到的操作时间（按玩家）
+    // private static final Map<UUID, Long> LAST_SENT_AT = new ConcurrentHashMap<>();
 
     /**
      * 编码。
@@ -75,13 +75,14 @@ public record QuickVoiceAttackPacket(int stage, int ammoId, int targetId, int re
     }
 
     /**
-     * 服务端处理：校验 → 拼这一拍的语音 → 广播。
+     * 兼容旧客户端，收到攻击口令后直接忽略。
      *
      * @param contextSupplier 网络上下文
      */
     public void handle(Supplier<NetworkEvent.Context> contextSupplier) {
         NetworkEvent.Context context = contextSupplier.get();
         context.setPacketHandled(true);
+        /* 旧的攻击口令与广播，保留供迁移。
         ServerPlayer sender = context.getSender();
         if (sender == null) {
             return;
@@ -135,5 +136,6 @@ public record QuickVoiceAttackPacket(int stage, int ammoId, int targetId, int re
         Component message = Component.translatable("message.dragonrise_reforge.voice.attack.result",
                 sender.getDisplayName(), Component.translatable(result.nameKey()));
         VoiceBroadcaster.broadcast(sender, segments, -1, message);
+        */
     }
 }

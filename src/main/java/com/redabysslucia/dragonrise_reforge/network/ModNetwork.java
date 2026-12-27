@@ -38,7 +38,7 @@ public class ModNetwork {
         playToClient(PowertrainSyncMessage.class, PowertrainSyncMessage::encode, PowertrainSyncMessage::decode, PowertrainSyncMessage::handle);
         // 座位 HUD 覆盖表（载具 JSON 的 Seats[i].OverlayTexture）：服务端解析后同步给客户端
         playToClient(com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage.class, com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage::encode, com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage::decode, com.redabysslucia.dragonrise_reforge.network.message.SeatOverlaySyncMessage::handle);
-        // 快捷口令（从 ywzj_redhammer 搬来）：索敌 / 攻击 / 语音时间轴广播
+        // 保留协议 2 的三个快捷语音包编号，旧端发来的消息仅确认接收，后续消息编号不变。
         playToServer(QuickVoiceRequestPacket.class, QuickVoiceRequestPacket::encode,
                 QuickVoiceRequestPacket::decode, (msg, ctx) -> msg.handle(ctx));
         playToServer(QuickVoiceAttackPacket.class, QuickVoiceAttackPacket::encode,

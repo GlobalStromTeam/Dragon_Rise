@@ -2,11 +2,11 @@ package com.redabysslucia.dragonrise_reforge.client.commander;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
-import net.minecraftforge.api.distmarker.Dist;
+// import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
+// import net.minecraftforge.fml.common.Mod;
+// import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
 import com.redabysslucia.dragonrise_reforge.commander.QuickVoiceGroup;
 import org.lwjgl.glfw.GLFW;
 
@@ -20,8 +20,9 @@ import org.lwjgl.glfw.GLFW;
  * {@code bus = Mod.EventBusSubscriber.Bus.MOD}，否则按键永远不会注册（按键无效）。
  * 按键的消费处理在 {@link QuickVoiceClient}（FORGE 总线）。</p>
  */
-@Mod.EventBusSubscriber(modid = Dragonrise_reforge.MODID, value = Dist.CLIENT,
-        bus = Mod.EventBusSubscriber.Bus.MOD)
+// 便携电台停用快捷语音，不注册 Z / X / C。
+// @Mod.EventBusSubscriber(modid = Dragonrise_reforge.MODID, value = Dist.CLIENT,
+//         bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class QuickVoiceKeys {
 
     /** 按键分类 */
@@ -58,9 +59,11 @@ public final class QuickVoiceKeys {
      */
     @SubscribeEvent
     public static void onRegisterKeys(RegisterKeyMappingsEvent event) {
+        /*
         event.register(OPEN_Z);
         event.register(OPEN_X);
         event.register(OPEN_C);
+        */
     }
 
     /**

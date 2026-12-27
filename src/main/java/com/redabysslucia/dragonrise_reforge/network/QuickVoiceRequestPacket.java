@@ -1,19 +1,19 @@
 package com.redabysslucia.dragonrise_reforge.network;
 
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerPlayer;
+// import net.minecraft.network.chat.Component;
+// import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkEvent;
-import com.redabysslucia.dragonrise_reforge.commander.CommanderVoicePhrase;
+// import com.redabysslucia.dragonrise_reforge.commander.CommanderVoicePhrase;
 import com.redabysslucia.dragonrise_reforge.commander.QuickVoiceGroup;
 import com.redabysslucia.dragonrise_reforge.commander.QuickVoiceOption;
-import com.redabysslucia.dragonrise_reforge.sound.VoiceClip;
-import com.redabysslucia.dragonrise_reforge.item.RadioGate;
+// import com.redabysslucia.dragonrise_reforge.sound.VoiceClip;
+// import com.redabysslucia.dragonrise_reforge.item.RadioGate;
 
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
+// import java.util.List;
+// import java.util.Map;
+// import java.util.UUID;
+// import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
 /**
@@ -34,11 +34,11 @@ import java.util.function.Supplier;
  */
 public record QuickVoiceRequestPacket(int groupId, int optionId, int bearing, int distance) {
 
-    /** 同一玩家两次口令的最小间隔（毫秒），防连点刷屏 */
-    private static final long SERVER_COOLDOWN_MS = 400L;
+    // 同一玩家两次口令的最小间隔（毫秒），防连点刷屏
+    // private static final long SERVER_COOLDOWN_MS = 400L;
 
-    /** 上次收到快捷口令的时间（按玩家） */
-    private static final Map<UUID, Long> LAST_SENT_AT = new ConcurrentHashMap<>();
+    // 上次收到快捷口令的时间（按玩家）
+    // private static final Map<UUID, Long> LAST_SENT_AT = new ConcurrentHashMap<>();
 
     /**
      * 编码。
@@ -64,13 +64,14 @@ public record QuickVoiceRequestPacket(int groupId, int optionId, int bearing, in
     }
 
     /**
-     * 服务端处理：校验 → 拼语音 → 广播。
+     * 兼容旧客户端，收到索敌口令后直接忽略。
      *
      * @param contextSupplier 网络上下文
      */
     public void handle(Supplier<NetworkEvent.Context> contextSupplier) {
         NetworkEvent.Context context = contextSupplier.get();
         context.setPacketHandled(true);
+        /* 旧的索敌口令与广播，保留供迁移。
         ServerPlayer sender = context.getSender();
         if (sender == null) {
             return;
@@ -103,5 +104,6 @@ public record QuickVoiceRequestPacket(int groupId, int optionId, int bearing, in
         Component message = Component.translatable("message.dragonrise_reforge.voice.alert",
                 sender.getDisplayName(), Component.translatable(option.nameKey()), safeBearing, rangeText);
         VoiceBroadcaster.broadcast(sender, segments, option.id(), message);
+        */
     }
 }

@@ -3,12 +3,12 @@ package com.redabysslucia.dragonrise_reforge.client.commander;
 import net.minecraft.client.Minecraft;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraftforge.api.distmarker.Dist;
+// import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+// import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
-import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
+// import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
 import com.redabysslucia.dragonrise_reforge.network.QuickVoiceBroadcastPacket;
 
 import java.util.ArrayList;
@@ -29,7 +29,8 @@ import java.util.List;
  * 而不是跟上一句同时响。攻击口令是分三拍触发的（Gunner. → 弹种+目标 → 命中/未命中），
  * 玩家手快的时候第二拍和第三拍本来就容易撞上，这条规则保证它们永远一句接一句。</p>
  */
-@Mod.EventBusSubscriber(modid = Dragonrise_reforge.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
+// 快捷语音停用，保留播放队列供迁移。
+// @Mod.EventBusSubscriber(modid = Dragonrise_reforge.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class CommanderVoiceAnnouncer {
 
     /** 音量（略大于 1，隔着车体也听得清） */
