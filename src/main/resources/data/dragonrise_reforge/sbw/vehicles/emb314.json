@@ -64,8 +64,7 @@
       },
       "Weapons": [
         "MachineGun",
-        "Rocket",
-        "Missile"
+        "Rocket"
       ]
     },
     {
@@ -75,13 +74,22 @@
       "BanHand": true,
       "CanRotateHead": true,
       "CameraPos": {
-        "Position": "dummy_dr_seat1_eye",
-        "HasFirstPersonFreeCamera": false
+        "Position": "dummy_dr_seat1_belly",
+        "Direction": "Passenger",
+        "ZoomPosition": "dummy_dr_seat1_belly",
+        "ZoomDirection": "Passenger",
+        "HasFirstPersonFreeCamera": false,
+        "ThirdPersonPosition": "dummy_dr_seat1_belly",
+        "ThirdPersonDirection": "Passenger",
+        "HasThirdPersonFreeCamera": false
       },
       "DismountInfo": {
         "Position": "dummy_dr_seat1_exit",
         "CanEject": false
-      }
+      },
+      "Weapons": [
+        "Missile"
+      ]
     }
   ],
   "OBB": [
@@ -239,6 +247,7 @@
   "HudType": "@Aircraft",
   "Weapons": {
     "MachineGun": {
+      "HasMuzzleFlash": true,
       "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/gun_12_7mm.png",
       "DefaultFireMode": "Auto",
       "AvailableFireModes": "Auto",
@@ -276,6 +285,7 @@
       }
     },
     "Rocket": {
+      "HasMuzzleFlash": true,
       "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/small_rocket.png",
       "DefaultFireMode": "Auto",
       "AvailableFireModes": "Semi",
@@ -310,9 +320,20 @@
         ],
         "Positions": [
           "dummy_dr_Rocket_muzzle0",
-          "dummy_dr_Rocket_muzzle1"
-        ],
-        "BoundUpWithAmmoAmount": true
+          "dummy_dr_Rocket_muzzle1",
+          "dummy_dr_Rocket_muzzle2",
+          "dummy_dr_Rocket_muzzle3",
+          "dummy_dr_Rocket_muzzle4",
+          "dummy_dr_Rocket_muzzle5",
+          "dummy_dr_Rocket_muzzle6",
+          "dummy_dr_Rocket_muzzle7",
+          "dummy_dr_Rocket_muzzle8",
+          "dummy_dr_Rocket_muzzle9",
+          "dummy_dr_Rocket_muzzle10",
+          "dummy_dr_Rocket_muzzle11",
+          "dummy_dr_Rocket_muzzle12",
+          "dummy_dr_Rocket_muzzle13"
+        ]
       }
     },
     "Missile": {
@@ -349,12 +370,8 @@
         }
       ],
       "ShootPos": {
-        "ShootPositionForHud": "dummy_dr_seat0_eye",
-        "ShootDirectionForHud": "dummy_dr_Missile_hud_axis",
-        "Directions": [
-          "dummy_dr_Missile_axis0",
-          "dummy_dr_Missile_axis1"
-        ],
+        "ShootPositionForHud": "dummy_dr_seat1_belly",
+        "ShootDirectionForHud": "ClientCamera",
         "Positions": [
           "dummy_dr_Missile_muzzle0",
           "dummy_dr_Missile_muzzle1"
@@ -371,7 +388,7 @@
         "Locked": "superbwarfare:missile_locked",
         "VehicleReload": "minecraft:intentionally_empty"
       },
-      "Crosshair": "@AirCraftMissile",
+      "Crosshair": "@AirCraftNacelle",
       "CrosshairColor": "0x66FF00",
       "SoundRadius": 8
     }
