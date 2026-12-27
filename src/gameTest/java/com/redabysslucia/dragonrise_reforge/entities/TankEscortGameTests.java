@@ -106,6 +106,9 @@ public final class TankEscortGameTests {
         var tank = patrol(test, "leopard_1", 11);
         controlled(tank);
         var soldier = test.spawn(ModEntities.PEACEKEEPERS.get(Uniform.FRANCE).get(), 6, 2, 5);
+        // The hull can still intercept a dispersed round once the centre line opens.
+        // Replay the same burst so random friendly-fire vetoes don't measure aim time.
+        InfantryFireGameTests.seedSpread(soldier, 1225L);
         var enemy = test.spawn(ModEntities.TERRORIST.get(), 11, 2, 20);
         enemy.setNoAi(true);
         enemy.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
@@ -147,8 +150,14 @@ public final class TankEscortGameTests {
         });
     }
 
-    @GameTest(template = "dr_sbw_floor", batch = "escort_impact")
+    @GameTest(template = "dr_sbw_floor", batch = "escort_impact", timeoutTicks = 300)
     public static void impactDiscipline(GameTestHelper test) {
+        // The patrol command needs a ticking chunk even for this one-tick check.
+        var from = test.absolutePos(new BlockPos(11, 3, 6));
+        AirRaidGameTests.onLoadedRange(test, from, from.south(11), () -> {}, () -> () -> checkImpact(test));
+    }
+
+    private static void checkImpact(GameTestHelper test) {
         var tank = patrol(test, "t72b3", 12);
         var driver = controlled(tank);
         var ally = test.spawn(ModEntities.PEACEKEEPERS.get(Uniform.ITALY).get(), 11, 3, 6);

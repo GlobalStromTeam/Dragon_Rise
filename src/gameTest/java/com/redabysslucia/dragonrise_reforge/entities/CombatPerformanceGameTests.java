@@ -10,7 +10,6 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.gametest.GameTestHolder;
@@ -35,25 +34,34 @@ public final class CombatPerformanceGameTests {
         });
     }
 
-    @GameTest(template = "dr_sbw_floor", batch = "combat_sight")
+    @GameTest(template = "dr_sbw_floor", batch = "combat_sight", timeoutTicks = 300)
     public static void recheckBeforeFiring(GameTestHelper test) {
+        var from = test.absolutePos(new BlockPos(6, 2, 10));
+        AirRaidGameTests.onLoadedRange(test, from, from.east(10), () -> {}, () -> sightTrial(test));
+    }
+
+    private static Runnable sightTrial(GameTestHelper test) {
         var soldier = test.spawn(ModEntities.PEACEKEEPERS.get(Uniform.CHINA).get(), 6, 2, 10);
         var enemy = test.spawn(ModEntities.TERRORIST.get(), 16, 2, 10);
         soldier.setNoAi(true);
         enemy.setNoAi(true);
         var senses = soldier.combat().senses;
         senses.tick();
-        test.assertTrue(soldier.getTarget() == enemy, "Missing contact");
-        test.runAfterDelay(1, () -> {
-            test.setBlock(11, 2, 10, Blocks.OBSIDIAN);
-            test.setBlock(11, 3, 10, Blocks.OBSIDIAN);
-            senses.tick();
-            test.assertTrue(!senses.infantrySight(enemy, soldier.getEyePosition(), CombatSenses.aimPoint(enemy), true),
-                    "Stale sight permitted a shot through a new wall");
-            soldier.discard();
-            enemy.discard();
-            test.succeed();
-        });
+        boolean acquired = soldier.getTarget() == enemy;
+        return () -> {
+            try {
+                test.assertTrue(acquired, "Missing contact");
+                test.setBlock(11, 2, 10, Blocks.OBSIDIAN);
+                test.setBlock(11, 3, 10, Blocks.OBSIDIAN);
+                senses.tick();
+                test.assertTrue(!senses.infantrySight(enemy, soldier.getEyePosition(), CombatSenses.aimPoint(enemy), true),
+                        "Stale sight permitted a shot through a new wall");
+                test.succeed();
+            } finally {
+                soldier.discard();
+                enemy.discard();
+            }
+        };
     }
 
     private static CannonShellEntity shell(GameTestHelper test, Entity owner, Vec3 start, Vec3 motion) {
@@ -79,18 +87,27 @@ public final class CombatPerformanceGameTests {
             near.tick();
             test.assertTrue(!near.isRemoved() && near.position().distanceToSqr(start.add(0, 0, 3)) < .001,
                     "NPC shell did not travel normally in loaded terrain");
-            double cutoff = LoadedFlight.limit(level, start, far.getDeltaMovement());
+            double cutoff = LoadedFlight.projectileLimit(level, start, far.getDeltaMovement());
             test.assertTrue(cutoff > 0 && cutoff < 1, "No unloaded border in test");
             int boundary = (int)Math.round(start.x + 2048 * cutoff);
+            // A requested but still pending FULL chunk has hasChunk=true and getChunkNow=null.
+            // Neither request a new chunk nor synchronously promote a pending one.
+            int chunkX = boundary >> 4;
+            int chunkZ = BlockPos.containing(start).getZ() >> 4;
+            boolean requested = level.hasChunk(chunkX, chunkZ);
+            var loaded = level.getChunkSource().getChunkNow(chunkX, chunkZ);
             far.tick();
             test.assertTrue(far.isRemoved() && far.getX() < boundary && far.getX() > boundary - .1
-                    && !level.hasChunk(boundary >> 4, ((int)Math.floor(start.z)) >> 4), "Shell crossed the border");
+                    && level.hasChunk(chunkX, chunkZ) == requested
+                    && level.getChunkSource().getChunkNow(chunkX, chunkZ) == loaded,
+                    "Shell crossed or loaded the border at " + boundary + " ending at " + far.position());
             test.assertTrue(Arrays.equals(before, data.save(new CompoundTag()).getLongArray("LoadedChunks")),
                     "NPC requested a chunk ticket");
             player.tick();
-            long here = new ChunkPos(BlockPos.containing(player.position())).toLong();
-            test.assertTrue(!player.isRemoved() && Arrays.stream(data.save(new CompoundTag())
-                    .getLongArray("LoadedChunks")).anyMatch(key -> key == here), "Player lost shell tickets");
+            test.assertTrue(!player.isRemoved() && player.position().distanceToSqr(start.add(0, 0, 3)) < .001,
+                    "Player shell did not travel normally in loaded terrain");
+            test.assertTrue(Arrays.equals(before, data.save(new CompoundTag()).getLongArray("LoadedChunks")),
+                    "Player requested a shell ticket");
             test.succeed();
         } finally {
             near.discard();

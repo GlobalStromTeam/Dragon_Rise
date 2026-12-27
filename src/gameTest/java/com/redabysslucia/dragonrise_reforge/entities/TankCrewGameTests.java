@@ -27,9 +27,13 @@ public final class TankCrewGameTests {
         var pos = test.absolutePos(spawn);
         var source = level.getServer().createCommandSourceStack().withLevel(level).withPosition(pos.getCenter());
         level.getServer().getCommands().performPrefixedCommand(source, "function dragonrise_reforge:spawn/" + id + "_patrol");
-        var tanks = level.getEntitiesOfClass(PatrolTankEntity.class, new AABB(pos).inflate(4),
+        // Vehicle physics can move the hull a few blocks before the command
+        // callback queries the entity list. Keep the lookup local to this test
+        // while allowing that first asynchronous integration step.
+        var tanks = level.getEntitiesOfClass(PatrolTankEntity.class, new AABB(pos).inflate(12),
                 v -> id.equals(ForgeRegistries.ENTITY_TYPES.getKey(v.getType()).getPath()));
-        test.assertTrue(tanks.size() == 1, "Expected one " + id);
+        test.assertTrue(tanks.size() == 1, "Expected one " + id + " at " + pos + ", found " + tanks.size()
+                + ", ticking=" + level.isPositionEntityTicking(pos));
         return tanks.get(0);
     }
 

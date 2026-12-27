@@ -236,6 +236,10 @@ public final class PeacekeeperGameTests {
             test.assertTrue(soldier.getTarget() == enemy && enemy.getTarget() == soldier, "Did not acquire each other");
             test.assertTrue(blue.ammo.get() < blueStart && red.ammo.get() < redStart, "No reciprocal gunfire");
             test.assertTrue(soldier.getHealth() < 200 && enemy.getHealth() < 200, "Shots did not connect");
+            // A surviving pair can keep exchanging fire and call reinforcements
+            // from the neighbouring pursuit test, even across its platform.
+            soldier.discard();
+            enemy.discard();
         });
     }
 }

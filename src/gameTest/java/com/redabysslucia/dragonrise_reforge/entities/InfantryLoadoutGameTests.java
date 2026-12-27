@@ -62,13 +62,16 @@ public final class InfantryLoadoutGameTests {
         });
     }
 
-    private static MobGunData equip(TerroristEntity npc, String key) {
+    static MobGunData equip(TerroristEntity npc, String key) {
         var data = MobGunData.from(npc);
-        for (int i = 0; i < 5000 && !data.getSelection().key.equals(key); i++) {
-            var entry = data.roll();
-            if (entry.key.equals(key)) data.equipNew(entry);
+        if (key.equals(data.getSelection().key)) return data;
+        for (int i = 0; i < data.data.guns.size(); i++) {
+            var spawn = data.data.guns.get(i).value;
+            if (!key.equals(spawn.key)) continue;
+            data.equipNew(new MobGunData.Selection(i, key, spawn));
+            return data;
         }
-        return data;
+        throw new AssertionError("Missing loadout " + key);
     }
 
     @GameTest(template = "dr_sbw_floor", batch = "rifle_saved")
@@ -145,27 +148,32 @@ public final class InfantryLoadoutGameTests {
         });
     }
 
-    @GameTest(template = "dr_sbw_floor", batch = "pool_rifle", timeoutTicks = 660)
+    @GameTest(template = "dr_sbw_floor", batch = "pool_rifle", timeoutTicks = 930)
     public static void rifle(GameTestHelper t) { exercise(t, "rifleman", GunType.RIFLE, 30); }
 
-    @GameTest(template = "dr_sbw_floor", batch = "pool_semi", timeoutTicks = 660)
+    @GameTest(template = "dr_sbw_floor", batch = "pool_semi", timeoutTicks = 930)
     public static void marksman(GameTestHelper t) { exercise(t, "marksman", GunType.RIFLE, 10); }
 
-    @GameTest(template = "dr_sbw_floor", batch = "pool_support", timeoutTicks = 660)
+    @GameTest(template = "dr_sbw_floor", batch = "pool_support", timeoutTicks = 930)
     public static void support(GameTestHelper t) { exercise(t, "support", GunType.MACHINE_GUN, 40); }
 
-    @GameTest(template = "dr_sbw_floor", batch = "pool_bolt", timeoutTicks = 660)
+    @GameTest(template = "dr_sbw_floor", batch = "pool_bolt", timeoutTicks = 930)
     public static void bolt(GameTestHelper t) { exercise(t, "bolt_rifle", GunType.SNIPER, 5); }
 
-    @GameTest(template = "dr_sbw_floor", batch = "pool_single", timeoutTicks = 660)
+    @GameTest(template = "dr_sbw_floor", batch = "pool_single", timeoutTicks = 930)
     public static void single(GameTestHelper t) { exercise(t, "hunter", GunType.SNIPER, 1); }
 
     private static void exercise(GameTestHelper test, String key, GunType type, int mag) {
-        var player = AirRaidGameTests.player(test);
-        var origin = test.absolutePos(new BlockPos(11, 7, 4));
-        for (int x = -5; x <= 5; x++) for (int z = -3; z <= 15; z++)
-            test.getLevel().setBlock(origin.offset(x, -1, z), Blocks.STONE.defaultBlockState(), 2);
-        var pos = Vec3.atBottomCenterOf(origin.south(12));
+        var field = new AirRaidGameTests.TestField(test, new BlockPos(11, 7, 4));
+        field.fill(-5, -1, -3, 5, -1, 15, Blocks.STONE);
+        AirRaidGameTests.onLoadedRange(test, field.origin, field.origin.south(12), field::close,
+                () -> trial(field, key, type, mag));
+    }
+
+    private static Runnable trial(AirRaidGameTests.TestField field, String key, GunType type, int mag) {
+        var test = field.test;
+        var player = field.player;
+        var pos = Vec3.atBottomCenterOf(field.origin.south(12));
         player.setPos(pos);
         var npc = test.spawn(ModEntities.TERRORIST.get(), 11, 7, 4);
         npc.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0);
@@ -175,8 +183,8 @@ public final class InfantryLoadoutGameTests {
         int loaded = gun.ammo.get(), reserve = gun.countBackupAmmo(npc);
         int bolt = gun.get(GunProp.BOLT_ACTION_TIME);
         var shots = new ArrayList<Integer>();
-        var trial = new Object() { int hits, maxBolt; boolean reload, empty; };
-        test.onEachTick(() -> {
+        var trial = new Object() { int ticks, hits, maxBolt; boolean reload, empty; };
+        return () -> {
             if (player.getHealth() < 1000) trial.hits++;
             player.setHealth(1000);
             player.setPos(pos);
@@ -188,13 +196,15 @@ public final class InfantryLoadoutGameTests {
             // Count total spent, including a shot on the same tick that the reload ended.
             int spent = loaded + reserve - left - gun.ammo.get();
             if (spent > shots.size()) shots.add(npc.tickCount);
-            if (npc.tickCount < 620 && (spent <= loaded || trial.hits < 2)) return;
+            // Bound by server ticks too. A stalled mob must not leave a second
+            // simulated player behind for the next pursuit test to target.
+            if (++trial.ticks < 620 && npc.tickCount < 620 && (spent <= loaded || trial.hits < 2)) return;
             System.out.println("LOADOUT " + data.getSelection().spawn.id + " type=" + gun.get(GunProp.GUN_TYPE)
                     + " mode=" + mode + " rpm=" + gun.get(GunProp.RPM) + " bolt=" + bolt + "/" + trial.maxBolt
                     + " mag=" + loaded + " reserve=" + reserve + "->" + left + " hits=" + trial.hits
                     + " empty=" + trial.empty + " reload=" + trial.reload + " shots=" + shots);
             npc.discard();
-            AirRaidGameTests.remove(player);
+            field.close();
             test.assertTrue(data.getSelection().key.equals(key) && loaded == mag && gun.get(GunProp.GUN_TYPE) == type,
                     "Unexpected loadout " + key);
             var expected = key.equals("support") || key.equals("rifleman") ? FireMode.AUTO : FireMode.SEMI;
@@ -211,6 +221,6 @@ public final class InfantryLoadoutGameTests {
                 if (mode == FireMode.AUTO && bolt == 0) test.assertTrue(gap == interval, "Burst gap " + key);
             }
             test.succeed();
-        });
+        };
     }
 }

@@ -148,15 +148,25 @@ public final class TankTrafficGameTests {
         });
     }
 
-    @GameTest(template = "dr_sbw_floor", batch = "tank_gun_lane", timeoutTicks = 275)
+    @GameTest(template = "dr_sbw_floor", batch = "tank_gun_lane", timeoutTicks = 545)
     public static void clearGunLane(GameTestHelper test) {
         var range = new Range(test, 28);
-        var shooter = patrol(test, "amx56", new BlockPos(11, 219, 2));
-        var front = patrol(test, "t72b3", new BlockPos(11, 219, 15));
+        var rearPos = new BlockPos(11, 219, 2);
+        var frontPos = new BlockPos(11, 219, 15);
+        // The patrol function queries its summoned hull immediately. Forced terrain
+        // can exist before the corresponding entity sections accept that query.
+        AirRaidGameTests.onLoadedRange(test, test.absolutePos(rearPos), test.absolutePos(frontPos),
+                range::close, () -> gunLaneTrial(range, rearPos, frontPos));
+    }
+
+    private static Runnable gunLaneTrial(Range range, BlockPos rearPos, BlockPos frontPos) {
+        var test = range.test;
+        var shooter = patrol(test, "amx56", rearPos);
+        var front = patrol(test, "t72b3", frontPos);
         ((PathfinderMob)shooter.getNthEntity(0)).setNoAi(true);
         class Trial { int ticks; boolean blocked; }
         var trial = new Trial();
-        test.onEachTick(() -> {
+        return () -> {
             if (++trial.ticks < 32) return;
             Vec3 from = shooter.getShootPos("Cannon", 1);
             Vec3 point = from.add(0, 0, 55);
@@ -179,6 +189,6 @@ public final class TankTrafficGameTests {
                 remove(front);
                 range.close();
             }
-        });
+        };
     }
 }

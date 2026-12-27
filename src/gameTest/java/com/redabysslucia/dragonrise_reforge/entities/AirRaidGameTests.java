@@ -19,6 +19,10 @@ import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
@@ -27,7 +31,10 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
+import java.util.function.Supplier;
 
 @GameTestHolder(Dragonrise_reforge.MODID)
 @PrefixGameTestTemplate(false)
@@ -196,6 +203,64 @@ public final class AirRaidGameTests {
         p.serverLevel().removePlayerImmediately(p, Entity.RemovalReason.DISCARDED);
     }
 
+    // These arenas extend beyond the template. Restore their blocks before another
+    // batch measures surface height or checks sight across the same chunks.
+    static class TestField {
+        final GameTestHelper test;
+        final ServerPlayer player;
+        final BlockPos origin;
+        private final Map<BlockPos, BlockState> before = new HashMap<>();
+
+        TestField(GameTestHelper test, BlockPos start) {
+            this.test = test;
+            origin = test.absolutePos(start);
+            player = AirRaidGameTests.player(test);
+            player.setGameMode(GameType.SURVIVAL);
+        }
+
+        void set(BlockPos pos, BlockState state) {
+            before.computeIfAbsent(pos.immutable(), test.getLevel()::getBlockState);
+            test.getLevel().setBlock(pos, state, 2);
+        }
+
+        void fill(int x, int y, int z, int endX, int endY, int endZ, Block block) {
+            for (var pos : BlockPos.betweenClosed(origin.offset(x, y, z), origin.offset(endX, endY, endZ)))
+                set(pos, block.defaultBlockState());
+        }
+
+        void close() {
+            remove(player);
+            before.forEach((pos, state) -> test.getLevel().setBlock(pos, state, 2));
+        }
+    }
+
+    // A region ticket alone doesn't mean the player and projectiles are indexed yet.
+    // Start the encounter clock only once all entity sections along the shot are live.
+    static void onLoadedRange(GameTestHelper test, BlockPos from, BlockPos to, Runnable cleanup,
+                              Supplier<Runnable> encounter) {
+        var first = new ChunkPos(from);
+        var last = new ChunkPos(to);
+        var level = test.getLevel();
+        test.onEachTick(new Runnable() {
+            int waiting;
+            Runnable tick;
+
+            @Override public void run() {
+                if (tick != null) {
+                    tick.run();
+                    return;
+                }
+                if (ChunkPos.rangeClosed(first, last).allMatch(pos -> level.areEntitiesLoaded(pos.toLong())
+                        && level.isPositionEntityTicking(pos.getMiddleBlockPosition(from.getY())))) {
+                    tick = encounter.get();
+                } else if (++waiting == 270) {
+                    cleanup.run();
+                    test.fail("Firing range entity sections did not load: " + first + " to " + last);
+                }
+            }
+        });
+    }
+
     @GameTest(template = "dr_sbw_floor", batch = "ai_heli", timeoutTicks = 760)
     public static void hind(GameTestHelper test) { attack(test, "mi24v", false); }
 
@@ -265,7 +330,12 @@ public final class AirRaidGameTests {
     }
 
     private static void attack(GameTestHelper test, String model, boolean jet) {
-        var p = player(test);
+        // The adjacent stair trial extends a stone floor to within four blocks of
+        // this player. Match its elevation so the approach ray cannot hit its underside.
+        var field = new TestField(test, new BlockPos(11, 8, 11));
+        field.fill(-7, -1, -7, 7, -1, 7, Blocks.STONE);
+        var p = field.player;
+        p.setPos(Vec3.atBottomCenterOf(field.origin));
         var state = new Object() { VehicleEntity plane; int tick; Vec3 start; };
         test.onEachTick(() -> {
             int t = state.tick++;
@@ -274,7 +344,7 @@ public final class AirRaidGameTests {
                 state.plane = AirRaid.spawn(test.getLevel(), model, p);
                 if (state.plane == null) {
                     if (t > 135) {
-                        remove(p);
+                        field.close();
                         test.fail("Cannot spawn " + model);
                     }
                     return;
@@ -291,7 +361,7 @@ public final class AirRaidGameTests {
                 var driver = test.getLevel().getEntity(owner);
                 owner = null;
                 AirRaid.dismiss(plane);
-                remove(p);
+                field.close();
                 test.assertTrue(success, model + " did not hit (rocket=" + rocket + ", bomb=" + bomb
                         + ", tick=" + t + ", path=" + state.start + " -> " + plane.position() + ")");
                 test.assertTrue(plane.distanceToSqr(state.start) > 1 && plane.isRemoved()

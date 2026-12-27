@@ -32,14 +32,22 @@ public final class TankDriveGameTests {
         enemy.setPos(pos);
     }
 
-    @GameTest(template = "dr_sbw_floor", batch = "tank_rear", timeoutTicks = 245)
+    @GameTest(template = "dr_sbw_floor", batch = "tank_rear", timeoutTicks = 515)
     public static void rearHit(GameTestHelper test) {
+        // Do not issue the spawn command before the crew can be found and
+        // removed from the entity index. The turn deadline starts after load.
+        var from = test.absolutePos(new BlockPos(11, 3, 4));
+        AirRaidGameTests.onLoadedRange(test, from, from.offset(8, 0, 10),
+                () -> {}, () -> rearHitTrial(test));
+    }
+
+    private static Runnable rearHitTrial(GameTestHelper test) {
         var tank = patrol(test, "t72b3", 14);
         var driver = (PeacekeeperEntity)tank.getNthEntity(0);
         var gunner = (PeacekeeperEntity)tank.getNthEntity(1);
         class Trial { int ticks; TerroristEntity enemy; double initial; }
         var trial = new Trial();
-        test.onEachTick(() -> {
+        return () -> {
             if (++trial.ticks < 25) return;
             if (trial.ticks == 25) {
                 var enemy = trial.enemy = test.spawn(ModEntities.TERRORIST.get(), 19, 2, 4);
@@ -63,7 +71,7 @@ public final class TankDriveGameTests {
                 trial.enemy.discard();
                 remove(tank);
             }
-        });
+        };
     }
 
     @GameTest(template = "dr_sbw_floor", batch = "tank_alert")

@@ -1,6 +1,7 @@
 package com.redabysslucia.dragonrise_reforge.entities;
 
 import com.atsuishio.superbwarfare.api.event.ProjectileHitEvent;
+import com.atsuishio.superbwarfare.data.gun.FireMode;
 import com.atsuishio.superbwarfare.data.mob_guns.MobGunData;
 import com.atsuishio.superbwarfare.data.mob_guns.MobGunState;
 import com.atsuishio.superbwarfare.entity.ai.goal.GunShootGoal;
@@ -428,7 +429,7 @@ public final class TerroristGameTests {
         var level = test.getLevel();
         var type = ModEntities.TERRORIST.get();
         var mob = test.spawn(type, 6, 2, 10);
-        var data = MobGunData.from(mob);
+        var data = InfantryFireGameTests.rifle(mob);
         if (data == null || data.gunData() == null || data.gunData().ammo.get() <= 0
                 || !"superbwarfare:ak_47".equals(String.valueOf(ForgeRegistries.ITEMS.getKey(mob.getMainHandItem().getItem()))))
             test.fail("Rifleman spawned without a loaded AK-47");
@@ -457,13 +458,51 @@ public final class TerroristGameTests {
 
     @GameTest(template = "dr_sbw_floor", batch = "player_cover_fire", setupTicks = 10, timeoutTicks = 200)
     public static void peekAtPlayer(GameTestHelper test) {
-        for (int x = 3; x <= 19; x++) for (int z = 2; z <= 20; z++) test.setBlock(x, 1, z, Blocks.STONE);
+        peek(test, false, CoverChange.NONE);
+    }
+
+    @GameTest(template = "dr_sbw_floor", batch = "player_cover_close", setupTicks = 10, timeoutTicks = 200)
+    public static void closeDuringPeek(GameTestHelper test) {
+        peek(test, true, CoverChange.NONE);
+    }
+
+    @GameTest(template = "dr_sbw_floor", batch = "player_cover_gone", setupTicks = 10, timeoutTicks = 200)
+    public static void destroyedCover(GameTestHelper test) {
+        peek(test, true, CoverChange.ON_SHOT);
+    }
+
+    @GameTest(template = "dr_sbw_floor", batch = "player_cover_after_return", setupTicks = 10, timeoutTicks = 200)
+    public static void coverLostAfterReturn(GameTestHelper test) {
+        peek(test, true, CoverChange.AFTER_RETURN);
+    }
+
+    @GameTest(template = "dr_sbw_floor", batch = "player_cover_before_peek", setupTicks = 10, timeoutTicks = 200)
+    public static void coverLostBeforePeek(GameTestHelper test) {
+        peek(test, true, CoverChange.BEFORE_PEEK);
+    }
+
+    @GameTest(template = "dr_sbw_floor", batch = "player_cover_approach", setupTicks = 10, timeoutTicks = 200)
+    public static void coverLostOnApproach(GameTestHelper test) {
+        peek(test, true, CoverChange.APPROACH);
+    }
+
+    private enum CoverChange { NONE, APPROACH, BEFORE_PEEK, ON_SHOT, AFTER_RETURN }
+
+    private static void peek(GameTestHelper test, boolean auto, CoverChange change) {
+        for (int x = 3; x <= 19; x++) for (int z = 2; z <= 29; z++) test.setBlock(x, 1, z, Blocks.STONE);
         for (int y = 2; y <= 4; y++) test.setBlock(11, y, 12, Blocks.OBSIDIAN);
-        var soldier = test.spawn(ModEntities.TERRORIST.get(), 8, 2, 9);
-        var player = targetPlayer(test, Vec3.atBottomCenterOf(test.absolutePos(new BlockPos(11, 2, 19))));
-        var gun = MobGunData.from(soldier).gunData();
+        boolean approach = change == CoverChange.APPROACH;
+        var soldier = test.spawn(ModEntities.TERRORIST.get(), approach ? 6 : 8, 2, 9);
+        if (auto) soldier.addTag("dr_def_unit");
+        var player = targetPlayer(test, Vec3.atBottomCenterOf(test.absolutePos(new BlockPos(11, 2, auto ? 28 : 19))));
+        var gun = InfantryFireGameTests.rifle(soldier).gunData();
+        if (!auto) gun.selectedFireMode.set(0);
+        test.assertTrue(gun.selectedFireModeInfo().mode == (auto ? FireMode.AUTO : FireMode.SEMI), "Wrong fire mode");
         var movement = soldier.combat().movement;
-        class Trial { int ticks, rounds, open, shot; boolean sheltered; }
+        class Trial {
+            int ticks, rounds, open, shot, cycles, released, burst, removed, resumed;
+            boolean sheltered, irregular, restarted;
+        }
         var trial = new Trial();
         trial.rounds = gun.ammo.get();
         test.onEachTick(() -> {
@@ -472,25 +511,76 @@ public final class TerroristGameTests {
             boolean visible = CombatSenses.clear(soldier, from, point);
             boolean fired = gun.ammo.get() < trial.rounds;
             trial.rounds = gun.ammo.get();
-            trial.sheltered |= soldier.getTarget() == player && movement.usingCover() && !visible;
-            if (trial.sheltered && movement.peeking() && visible && !FireLanes.blocked(soldier, from, point, 0)) {
+            if (approach && trial.removed == 0 && soldier.getTarget() == player && visible
+                    && movement.takingCover() && !movement.usingCover() && !soldier.getNavigation().isDone()) {
+                // The reserved tile is still over two blocks away when the player closes in.
+                player.setPos(player.position().add(0, 0, -6));
+                test.assertTrue(soldier.distanceTo(player) <= 16, "Player did not enter close range");
+                trial.removed = trial.ticks;
+            }
+            if (!approach && !trial.sheltered && soldier.getTarget() == player && movement.usingCover() && !visible) {
+                trial.sheltered = true;
+                // Cross 16 blocks while the rifleman is behind his own cover.
+                if (auto) player.setPos(player.position().add(0, 0, -6));
+                if (change == CoverChange.BEFORE_PEEK) trial.removed = trial.ticks;
+            }
+            if (trial.removed == 0 && trial.sheltered && movement.peeking() && visible
+                    && !FireLanes.blocked(soldier, from, point, 0)) {
                 if (trial.open == 0) trial.open = trial.ticks;
-                if (fired && trial.shot == 0) trial.shot = trial.ticks;
+                if (fired && trial.shot == 0) {
+                    trial.shot = trial.ticks;
+                    if (change == CoverChange.ON_SHOT) trial.removed = trial.ticks;
+                }
             }
             boolean back = trial.shot > 0 && !visible && !movement.peeking() && movement.usingCover();
-            if (!back && trial.ticks < 175) return;
-            try {
-                String timing = "Player peek: sheltered=" + trial.sheltered + " open=" + trial.open
-                        + " shot=" + trial.shot + " back=" + (back ? trial.ticks : 0);
-                System.out.println(timing);
-                test.assertTrue(back && trial.open > 0 && trial.shot - trial.open <= 3
-                        && trial.ticks - trial.shot <= 28, timing + " pos=" + soldier.position()
-                        + " slot=" + movement.cover() + " target=" + soldier.getTarget());
-                test.succeed();
-            } finally {
+            if (change == CoverChange.AFTER_RETURN && trial.removed == 0 && back
+                    && soldier.blockPosition().equals(movement.cover())) trial.removed = trial.ticks;
+            if (trial.removed > 0) {
+                // Remove the pillar on approach, between peeks or during the burst.
+                int elapsed = trial.ticks - trial.removed;
+                if (elapsed == 0) for (int y = 2; y <= 4; y++) test.setBlock(11, y, 12, Blocks.AIR);
+                if (!movement.takingCover() && trial.released == 0 && (!approach || soldier.getNavigation().isDone()))
+                    trial.released = elapsed;
+                if (approach && trial.released > 0 && !soldier.getNavigation().isDone()) trial.restarted = true;
+                // An approach shot observed before removing the pillar is not a resumption.
+                if (fired && (elapsed > 0 || change == CoverChange.ON_SHOT)) {
+                    if (trial.resumed == 0) trial.resumed = trial.ticks;
+                    trial.burst++;
+                }
+                if (trial.resumed > 0) trial.irregular |= fired != ((trial.ticks - trial.resumed) % 4 == 0);
+                if (elapsed < 28 && (trial.resumed == 0 || trial.ticks - trial.resumed < 20)) return;
+                String result = "Player cover gone: when=" + change + " shot=" + trial.shot
+                        + " removed=" + trial.removed + " resumed=" + trial.resumed + " releasedAfter=" + trial.released
+                        + " burst=" + trial.burst + " irregular=" + trial.irregular + " slot=" + movement.cover()
+                        + " restarted=" + trial.restarted;
+                System.out.println(result);
+                boolean sustained = trial.released > 0 && trial.released <= 8 && !trial.irregular && !trial.restarted
+                        && trial.resumed - trial.removed <= (change == CoverChange.ON_SHOT ? 0 : 8)
+                        && trial.burst == 6 && !movement.takingCover() && soldier.getNavigation().isDone();
                 test.getLevel().removePlayerImmediately(player, Entity.RemovalReason.DISCARDED);
                 soldier.discard();
+                test.assertTrue(sustained, result);
+                test.succeed();
+                return;
             }
+            if ((!back || change != CoverChange.NONE) && trial.ticks < 175) return;
+            String timing = "Player peek: mode=" + gun.selectedFireModeInfo().mode + " cycle=" + (++trial.cycles)
+                    + " sheltered=" + trial.sheltered + " open=" + trial.open
+                    + " shot=" + trial.shot + " back=" + (back ? trial.ticks : 0);
+            System.out.println(timing);
+            boolean ok = change == CoverChange.NONE && back && soldier.distanceTo(player) <= 16 && trial.open > 0
+                    && trial.shot - trial.open <= 3 && trial.ticks - trial.shot <= 28;
+            if (auto && ok && trial.cycles == 1) {
+                // The next peek starts inside 16 blocks, with mission pursuit still enabled.
+                trial.open = trial.shot = 0;
+                return;
+            }
+            String detail = timing + " pos=" + soldier.position() + " slot=" + movement.cover()
+                    + " target=" + soldier.getTarget();
+            test.getLevel().removePlayerImmediately(player, Entity.RemovalReason.DISCARDED);
+            soldier.discard();
+            test.assertTrue(ok, detail);
+            test.succeed();
         });
     }
 

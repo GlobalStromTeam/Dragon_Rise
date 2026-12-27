@@ -91,6 +91,73 @@ public final class CombatTacticsGameTests {
         test.succeed();
     }
 
+    @GameTest(template = "dr_sbw_floor", batch = "combat_long_wall")
+    public static void longWall(GameTestHelper test) {
+        for (int x = 1; x <= 20; x++) {
+            for (int z = 2; z <= 20; z++) test.setBlock(x, 1, z, Blocks.STONE);
+            for (int y = 2; y <= 4; y++) test.setBlock(x, y, 12, Blocks.OBSIDIAN);
+        }
+        var npc = soldier(test, 11, 10);
+        npc.setNoAi(true);
+        var threat = Vec3.atCenterOf(test.absolutePos(new BlockPos(11, 3, 19)));
+        test.runAfterDelay(5, () -> {
+            var movement = npc.combat().movement;
+            movement.tick(threat, false, true, false, true);
+            test.assertTrue(movement.cover() == null, "Reserved a firing position without an exposed edge");
+            npc.discard();
+            var fleeing = soldier(test, 11, 10);
+            fleeing.combat().movement.tick(threat, true, true, false, false);
+            test.assertTrue(fleeing.combat().movement.cover() != null, "Rejected a valid emergency shelter");
+            fleeing.discard();
+            test.succeed();
+        });
+    }
+
+    @GameTest(template = "dr_sbw_floor", batch = "combat_occupied_edge")
+    public static void occupiedEdge(GameTestHelper test) {
+        // Only the rightmost tile of this narrow ledge sees around the wall.
+        for (int x = 8; x <= 14; x++) test.setBlock(x, 7, 11, Blocks.STONE);
+        for (int x = 6; x <= 13; x++) for (int y = 8; y <= 10; y++)
+            test.setBlock(x, y, 12, Blocks.OBSIDIAN);
+        var type = ModEntities.PEACEKEEPERS.get(Uniform.CHINA).get();
+        var npc = test.spawn(type, 12, 8, 11);
+        var ally = test.spawn(type, 14, 8, 11);
+        npc.setNoAi(true);
+        ally.setNoAi(true);
+        var threat = Vec3.atCenterOf(test.absolutePos(new BlockPos(12, 9, 19)));
+        test.runAfterDelay(5, () -> {
+            try {
+                test.assertTrue(CombatSenses.clear(ally, ally.getEyePosition(), threat)
+                        && !CombatSenses.clear(npc, npc.getEyePosition(), threat), "Wrong firing edge geometry");
+                var movement = npc.combat().movement;
+                movement.tick(threat, false, true, false, true);
+                test.assertTrue(movement.cover() == null, "Planned to peek through an occupied edge");
+                var edge = ally.position();
+                ally.setPos(edge.add(20, 0, 0));
+                var unoccupied = new SquadMovement(npc);
+                unoccupied.tick(threat, false, true, false, true);
+                test.assertTrue(unoccupied.usingCover(), "Ignored an available firing edge");
+                // The edge was free when reserved. A teammate now steps into it,
+                // but two more tiles on that side can be reached without crossing the wall.
+                for (int x = 15; x <= 16; x++) test.setBlock(x, 7, 11, Blocks.STONE);
+                ally.setPos(edge);
+                // With AI disabled the fixture never updates the grounded flag required by navigation.
+                npc.setOnGround(true);
+                npc.tickCount += 17;
+                unoccupied.tick(threat, false, true, false, true);
+                var path = npc.getNavigation().getPath();
+                var outer = test.absolutePos(new BlockPos(16, 8, 11));
+                test.assertTrue(unoccupied.peeking() && path != null && path.canReach()
+                        && path.getTarget().equals(outer), "Failed to find the free tile beyond the occupied edge");
+                System.out.println("RAID EDGE occupiedAfterReservation=true step=4");
+                test.succeed();
+            } finally {
+                if (!ally.isRemoved()) ally.discard();
+                npc.discard();
+            }
+        });
+    }
+
     @GameTest(template = "dr_sbw_floor", batch = "combat_queue")
     public static void queueBehindPillar(GameTestHelper test) {
         for (int x = 3; x <= 19; x++) for (int z = 2; z <= 18; z++) test.setBlock(x, 1, z, Blocks.STONE);
@@ -101,7 +168,7 @@ public final class CombatTacticsGameTests {
         test.runAfterDelay(5, () -> {
             for (var member : team) {
                 var movement = member.combat().movement;
-                movement.tick(threat, false, true, false);
+                movement.tick(threat, false, true, false, true);
                 BlockPos slot = movement.cover();
                 var check = test.absolutePos(new BlockPos(11, 2, 11));
                 test.assertTrue(slot != null && places.add(slot), "Squad failed to reserve a separate place " + places
