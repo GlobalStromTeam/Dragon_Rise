@@ -13,6 +13,8 @@ import static com.redabysslucia.dragonrise_reforge.powertrain.DrivingState.Mode.
 
 public final class PowertrainTest {
     public static void main(String[] args) throws java.io.IOException {
+        transmissionTypes();
+        gradeResponse();
         distinctSlotsAndLimits();
         sbwNativeGearbox();
         manualInputBits();
@@ -27,6 +29,66 @@ public final class PowertrainTest {
         networkRoundTrip();
         PowertrainProfilesTest.run();
         System.out.println("Gearbox regression passed (powertrain, display, protocol 2, vehicle data)");
+    }
+
+    private static void gradeResponse() {
+        var control = new GradeControl();
+        var climb = new GroundTransmissionInput(1, 0, false, true, 7, 0.42, 1, 1.0 / 60);
+        for (int i = 0; i < 5; i++) control.sample(climb);
+        assert control.fadeStart(0.48) == 0.48 && control.recovery(0.20) == 0.20;
+        assert control.selectionGrade(0.42) < 0.11;
+        for (int i = 0; i < 90; i++) control.sample(climb);
+        assert control.recovery(0.20) < 0.03 && control.loss(0.28) >= 0.45;
+        assert control.resistance(0.42, 10000, 252) > 1900;
+        assert control.selectionGrade(0.42) > 0.40 && control.selectionGrade(-0.42) < -0.40;
+        assert control.selectionGrade(0) == 0;
+        assert control.allowAutomaticShift(3, 2, 11);
+        for (int i = 0; i < 24; i++) control.sample(climb);
+        assert !control.allowAutomaticShift(2, 3, 8);
+        assert control.allowAutomaticShift(2, 3, 6.9);
+        assert control.allowAutomaticShift(-2, -1, 8);
+        assert control.allowAutomaticShift(3, 2, 11);
+        for (int i = 0; i < 60; i++) control.sample(climb);
+        assert !control.allowAutomaticShift(2, 3, 8);
+        var flat = new GroundTransmissionInput(1, 0, false, true, 7, 0, 1, 1.0 / 60);
+        for (int i = 0; i < 60; i++) control.sample(flat);
+        assert control.allowAutomaticShift(2, 3, 8);
+        assert control.resistance(0.03, 10000, 18) == 18;
+        var coast = new GroundTransmissionInput(0, 0, false, true, 7, -0.35, 1, 1.0 / 60);
+        for (int i = 0; i < 90; i++) control.sample(coast);
+        double first = control.coastBrake(coast, 1, 10000, 0.85, 500);
+        double second = control.coastBrake(coast, 2, 10000, 0.85, 500);
+        double third = control.coastBrake(coast, 3, 10000, 0.85, 500);
+        assert 2300 >= first && first > second && second > third && third > 500;
+        for (int gear : new int[]{-1, 0, 4, 6}) {
+            assert control.coastBrake(coast, gear, 10000, 1, 500) == 500;
+        }
+        for (var skip : new GroundTransmissionInput[]{
+                new GroundTransmissionInput(0, 0, false, true, 0.1, -0.35, 1, 0.05),
+                new GroundTransmissionInput(0, 0, true, true, 7, -0.35, 1, 0.05),
+                new GroundTransmissionInput(1, 0, false, true, 7, -0.35, 1, 0.05),
+                new GroundTransmissionInput(0, 0, false, true, 7, -0.35, 0, 0.05),
+                new GroundTransmissionInput(0, 0, false, false, 7, -0.35, 1, 0.05)}) {
+            assert control.coastBrake(skip, 1, 10000, 1, 500) == 500;
+        }
+        var coastFlat = new GroundTransmissionInput(0, 0, false, true, 7, 0, 1, 0.05);
+        control.sample(coastFlat);
+        assert control.coastBrake(coastFlat, 1, 10000, 1, 500) == 500;
+        for (int i = 0; i < 30; i++) control.sample(coastFlat, -0.4);
+        assert control.coastBrake(coastFlat, 2, 10000, 1, 500) > 1400;
+        control.sample(coastFlat, 0);
+        assert control.coastBrake(coastFlat, 2, 10000, 1, 500) == 500;
+    }
+
+    private static void transmissionTypes() {
+        assert Type.parse(null) == Type.MT;
+        assert Type.parse("unknown") == Type.MT;
+        assert Type.parse("MT") == Type.MT;
+        assert Type.parse("at") == Type.AT;
+        for (var driving : DrivingState.Mode.values()) {
+            assert Type.MT.shiftMode(driving) == driving;
+            assert Type.AT.shiftMode(driving) == AUTO;
+        }
     }
 
     private static void networkRoundTrip() {
@@ -49,6 +111,13 @@ public final class PowertrainTest {
             buf.resetReaderIndex();
             assert update.equals(DrivingSyncMessage.decode(buf));
             assert !buf.isReadable();
+            for (int load = 0; load <= DrivingState.MAX_LOAD; ++load) {
+                var telemetry = new DrivingSyncMessage(42, update.uuid(),
+                        new DrivingState(13, HARDCORE, 3, false, load, load % 2 == 0));
+                DrivingSyncMessage.encode(telemetry, buf);
+                assert telemetry.equals(DrivingSyncMessage.decode(buf));
+                assert !buf.isReadable();
+            }
         } finally {
             buf.release();
         }

@@ -174,10 +174,10 @@ public class DragonriseServerConfigScreen extends Screen {
     private String[] gearHint() {
         return switch (gearPolicy()) {
             case FORCE_ON -> new String[]{
-                    "高级：所有人手动换挡（Shift 升 / Ctrl 降），不磨损发动机。",
+                    "高级驾驶时，MT 手动换挡，AT 自动换挡，发动机无磨损。",
                     "覆盖玩家设置，客户端驾驶模式开关置灰。"};
             case FORCE_HARDCORE -> new String[]{
-                    "进阶：所有人手动换挡 + 发动机磨损。",
+                    "进阶驾驶时，MT 手动换挡并有发动机磨损，AT 自动换挡。",
                     "覆盖玩家设置，客户端驾驶模式开关置灰。"};
             case FORCE_OFF -> new String[]{
                     "关闭：所有人用原版自动换挡，禁止手动挡。",

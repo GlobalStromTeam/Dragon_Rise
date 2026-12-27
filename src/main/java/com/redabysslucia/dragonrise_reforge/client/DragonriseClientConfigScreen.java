@@ -182,11 +182,11 @@ public class DragonriseClientConfigScreen extends Screen {
         } else if (modeButton != null && modeButton.isMouseOver(mouseX, mouseY)) {
             switch (clientMode()) {
                 case 2 -> drawHint(gui,
-                        "进阶：手动换挡（Shift 升 / Ctrl 降），换挡更严、会拖挡熄火。",
-                        "带载熄火扣 50% 耐久，持续高转或超转也会损伤发动机。");
+                        "进阶驾驶时，MT 用 Shift 升挡、Ctrl 降挡，AT 自动换挡。",
+                        "MT 带载熄火扣 50% 耐久，持续高转或超转也会损伤发动机。");
                 case 1 -> drawHint(gui,
-                        "高级：手动换挡（Shift 升 / Ctrl 降），不磨损发动机。",
-                        "开启后会覆盖原版 Ctrl 加力与 sbw_addition 的慢速模式。");
+                        "高级驾驶时，MT 用 Shift 升挡、Ctrl 降挡，AT 自动换挡。",
+                        "发动机无磨损。MT 会覆盖 Ctrl 加力和慢速模式。");
                 default -> drawHint(gui,
                         "简单：按车速自动换挡，上坡时自动降挡。",
                         "Ctrl 加力、Shift 慢速模式照常可用。");

@@ -18,13 +18,22 @@ public record DrivingSyncMessage(int entityId, UUID uuid, DrivingState state) {
         buf.writeEnum(msg.state.mode());
         buf.writeVarInt(msg.state.slot());
         buf.writeBoolean(msg.state.stalled());
+        // 旧协议 2 快照到此结束。可选尾字节为 5 位负载和 1 位换挡状态。
+        if (msg.state.loadStep() >= 0) {
+            buf.writeByte(msg.state.loadStep() | (msg.state.shifting() ? 0x20 : 0));
+        }
     }
 
     public static DrivingSyncMessage decode(FriendlyByteBuf buf) {
         int id = buf.readVarInt();
         UUID uuid = buf.readUUID();
-        var state = new DrivingState(buf.readVarInt(), buf.readEnum(DrivingState.Mode.class),
-                buf.readVarInt(), buf.readBoolean());
+        int driver = buf.readVarInt();
+        var mode = buf.readEnum(DrivingState.Mode.class);
+        int slot = buf.readVarInt();
+        boolean stalled = buf.readBoolean();
+        int sample = buf.isReadable() ? buf.readUnsignedByte() : -1;
+        var state = new DrivingState(driver, mode, slot, stalled,
+                sample < 0 ? -1 : sample & DrivingState.MAX_LOAD, sample >= 0 && (sample & 0x20) != 0);
         return new DrivingSyncMessage(id, uuid, state);
     }
 

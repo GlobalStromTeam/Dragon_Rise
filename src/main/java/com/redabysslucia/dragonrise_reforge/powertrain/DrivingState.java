@@ -6,7 +6,17 @@ import com.google.common.collect.MapMaker;
 import java.util.Map;
 
 /** 已确认的驾驶状态。服务端写入计算结果，客户端仅接收同步快照。 */
-public record DrivingState(int driverId, Mode mode, int slot, boolean stalled) {
+public record DrivingState(int driverId, Mode mode, int slot, boolean stalled, int loadStep, boolean shifting) {
+    public static final int MAX_LOAD = 31;
+
+    public DrivingState(int driverId, Mode mode, int slot, boolean stalled) {
+        this(driverId, mode, slot, stalled, -1, false);
+    }
+
+    public float engineLoad() {
+        return (float) loadStep / MAX_LOAD;
+    }
+
     // 协议 2 按枚举序号编码。
     public enum Mode { AUTO, MANUAL, HARDCORE }
 

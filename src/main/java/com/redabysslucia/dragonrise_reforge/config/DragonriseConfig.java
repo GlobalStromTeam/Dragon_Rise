@@ -61,14 +61,14 @@ public final class DragonriseConfig {
         private Client(ForgeConfigSpec.Builder builder) {
             builder.comment(
                     "客户端配置",
-                    "高级模式：前进需要手动操作档位，Shift 升档、Ctrl 降档；",
-                    "开启后会覆盖 SBW 原版的 Ctrl 加力与 sbw_addition 的 Shift 慢速模式。"
+                    "高级和进阶驾驶时，MT 用 Shift 升挡、Ctrl 降挡，AT 仍自动换挡。",
+                    "仅 MT 会覆盖 SBW 原版的 Ctrl 加力与 sbw_addition 的 Shift 慢速模式。"
             ).push("driving");
             this.advancedDriving = builder
-                    .comment("启用载具操作高级模式（手动换挡）")
+                    .comment("启用载具操作高级模式（MT 手动换挡）")
                     .define("advancedDriving", false);
             this.hardcoreDriving = builder
-                    .comment("启用进阶模式（需要先开启高级模式）：熄火线更高、拖挡更狠，",
+                    .comment("启用进阶模式（需要先开启高级模式），MT 熄火线更高，",
                             "熄火与非最大挡位长时间高转都会磨损发动机部位")
                     .define("hardcoreDriving", false);
             this.highSpeedSteerLimit = builder

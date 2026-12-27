@@ -3,9 +3,28 @@ package com.redabysslucia.dragonrise_reforge.powertrain;
 import com.atsuishio.superbwarfare.api.physics.VehiclePhysicsApi;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.redabysslucia.dragonrise_reforge.powertrain.DrivingState.Mode;
+import kotlinx.serialization.json.JsonPrimitive;
 
 /** 一次驾驶会话的变速箱。倒挡沿负数方向递增，前进挡从 0 开始。 */
 public final class Transmission {
+    /** 车辆硬件和驾驶辅助分开。旧数据包未指定变速箱时沿用原有驾驶策略。 */
+    public enum Type {
+        MT, AT;
+
+        static Type parse(String value) {
+            return "AT".equalsIgnoreCase(value) ? AT : MT;
+        }
+
+        public Mode shiftMode(Mode drivingMode) {
+            return this == AT ? Mode.AUTO : drivingMode;
+        }
+    }
+
+    public static Type typeOf(VehicleEntity vehicle) {
+        var value = vehicle.computed().getEngineInfo().get("TransmissionType");
+        return Type.parse(value instanceof JsonPrimitive text ? text.getContent() : null);
+    }
+
     public static final int NONE = Integer.MIN_VALUE;
     public static final int NEUTRAL = -1;
     public static final int REVERSE = -2; // R1 = -2, R2 = -3 ...

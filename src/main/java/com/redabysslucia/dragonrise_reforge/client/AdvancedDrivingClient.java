@@ -59,7 +59,7 @@ public final class AdvancedDrivingClient {
         Mode wanted = AdvancedDriving.clientPreference();
         var state = DrivingState.get(vehicle);
         boolean ready = state != null && state.driverId() == mc.player.getId()
-                && state.mode() == AdvancedDriving.effective(wanted);
+                && state.mode() == Transmission.typeOf(vehicle).shiftMode(AdvancedDriving.effective(wanted));
         if (driving != vehicle || wanted != preference || (!ready && --retry <= 0)) {
             driving = vehicle;
             preference = wanted;

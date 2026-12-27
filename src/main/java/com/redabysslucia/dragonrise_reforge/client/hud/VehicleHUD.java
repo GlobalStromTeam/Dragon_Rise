@@ -3,6 +3,7 @@ package com.redabysslucia.dragonrise_reforge.client.hud;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.redabysslucia.dragonrise_reforge.client.driving.VehicleRpm;
 import com.redabysslucia.dragonrise_reforge.powertrain.AdvancedDriving;
+import com.redabysslucia.dragonrise_reforge.powertrain.Transmission;
 import com.sighs.apricityui.init.Document;
 import com.sighs.apricityui.init.Element;
 import net.minecraft.client.Minecraft;
@@ -35,16 +36,24 @@ public final class VehicleHUD {
             row.setAttribute("id", RPM_ROW);
             row.setClassName("panel strip");
             row.setInlineStyleProperty("font-size", "12px");
-            row.setInnerHTML("<span></span><span></span>");
-            row.getLastElementChild().setInlineStyleProperty("color", cssColor(GEAR_COLOR));
+            row.setInnerHTML("<span></span><div class=\"group\"><span></span><span></span></div>");
+            // 预留倒挡 R1 / R2 的宽度，换挡时 MT / AT 保持在同一位置。
+            Element selector = row.getLastElementChild();
+            selector.setInlineStyleProperty("width", "36px");
+            selector.setInlineStyleProperty("justify-content", "space-between");
+            selector.setInlineStyleProperty("color", cssColor(GEAR_COLOR));
             driving.parentElement.insertBefore(row, driving);
         }
         VehicleRpm rpm = VehicleRpm.of(vehicle);
-        float shown = rpm.rpmLerp(Minecraft.getInstance().getFrameTime());
+        float shown = rpm.rpm();
         Element value = row.getFirstElementChild();
-        Element gear = row.getLastElementChild();
+        Element selector = row.getLastElementChild();
+        Element type = selector.getFirstElementChild();
+        Element gear = selector.getLastElementChild();
         String text = Math.round(shown) + " RPM";
         if (!text.equals(value.getTextContent())) value.setTextContent(text);
+        String label = Transmission.typeOf(vehicle).name();
+        if (!label.equals(type.getTextContent())) type.setTextContent(label);
         if (!rpm.gearName().equals(gear.getTextContent())) gear.setTextContent(rpm.gearName());
         String color = cssColor(RpmWarning.color(rpm.slot(), shown, rpm.shiftRpm()));
         if (!color.equals(value.getInlineStylePropertyValue("color"))) value.setInlineStyleProperty("color", color);
@@ -60,7 +69,7 @@ public final class VehicleHUD {
         Font font = Minecraft.getInstance().font;
         if (font == null) return;
         VehicleRpm rpm = VehicleRpm.of(vehicle);
-        float shown = rpm.rpmLerp(partialTick);
+        float shown = rpm.rpm();
         String rpmText = Math.round(shown) + " RPM";
         int color = RpmWarning.color(rpm.slot(), shown, rpm.shiftRpm());
         gui.drawString(font, Component.literal(rpmText), x, y, color, false);

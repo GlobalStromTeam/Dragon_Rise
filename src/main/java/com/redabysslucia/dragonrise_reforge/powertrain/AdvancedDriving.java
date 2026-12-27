@@ -85,7 +85,9 @@ public final class AdvancedDriving {
 
     public static boolean ground(VehicleEntity vehicle) {
         EngineType type = vehicle.computed().getEngineType();
-        return type == EngineType.TRACK || type == EngineType.WHEEL;
+        // Strv 103 使用 WheelChair 底盘。仅让显式配置变速箱的特殊底盘参与驾驶面板。
+        return type == EngineType.TRACK || type == EngineType.WHEEL
+                || (type == EngineType.WHEELCHAIR && vehicle.computed().getEngineInfo().containsKey("TransmissionType"));
     }
 
     public static boolean isDriver(VehicleEntity vehicle, Entity player) {

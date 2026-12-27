@@ -6,6 +6,8 @@ import com.atsuishio.superbwarfare.physics.ground.GroundTransmissionInput;
 import com.atsuishio.superbwarfare.physics.ground.GroundTransmissionOutput;
 import com.atsuishio.superbwarfare.physics.ground.ResolvedGroundTransmissionSpec;
 import com.google.common.collect.MapMaker;
+import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
+import net.minecraft.world.entity.EntityType;
 
 import java.util.Map;
 
@@ -23,10 +25,15 @@ public final class GroundDrive {
     private record Body(ResolvedGroundTransmissionSpec spec, PowertrainSpec defaults, Channel channel) {}
 
     public static final class Channel {
+        private final boolean tuneGrades;
         private volatile DrivingState command;
         private volatile GroundTransmissionOutput output;
         private volatile boolean powered;
+        private volatile double motionSlope;
 
+        private Channel(boolean tuneGrades) { this.tuneGrades = tuneGrades; }
+        public boolean tuneGrades() { return tuneGrades; }
+        public double motionSlope() { return motionSlope; }
         public DrivingState command() { return command; }
 
         public void publish(GroundTransmissionOutput output, boolean powered) {
@@ -38,7 +45,8 @@ public final class GroundDrive {
     /** 在 SBW 将规格交给物理线程之前调用。重新装配的车身获得全新的通道。 */
     public static void bind(VehicleEntity vehicle, ResolvedGroundTransmissionSpec spec) {
         if (spec == null || !AdvancedDriving.ground(vehicle)) return;
-        Channel channel = new Channel();
+        Channel channel = new Channel(spec.getDriveKind() != GroundDriveKind.ELECTRIC_DIRECT
+                && Dragonrise_reforge.MODID.equals(EntityType.getKey(vehicle.getType()).getNamespace()));
         channel.command = DrivingState.get(vehicle);
         var defaults = VehiclePowertrain.defaultSpec(vehicle);
         var fallback = new PowertrainSpec((float) spec.getIdleRpm(), (float) spec.getRedlineRpm(),
@@ -66,6 +74,15 @@ public final class GroundDrive {
         return CHANNELS.get(spec);
     }
 
+    /** 轮胎法线和车体前轴在匀坡上接近垂直，松油时的接触坡度可能为零。补充世界系实际下降角。 */
+    static void sampleMotion(VehicleEntity vehicle) {
+        Body body = BODIES.get(vehicle);
+        if (body == null || !body.channel.tuneGrades) return;
+        var velocity = vehicle.getDeltaMovement();
+        double speed = velocity.horizontalDistance();
+        body.channel.motionSlope = speed > 0.02 && velocity.y < 0 ? velocity.y / velocity.length() : 0;
+    }
+
     static void command(VehicleEntity vehicle, DrivingState state) {
         Body body = BODIES.get(vehicle);
         if (body != null) body.channel.command = state;
@@ -84,6 +101,12 @@ public final class GroundDrive {
     static GroundTransmissionOutput output(VehicleEntity vehicle) {
         Body body = BODIES.get(vehicle);
         return body == null ? null : body.channel.output;
+    }
+
+    /** 本地有动力解算时，读取同一子步的负载、转速和挡位。远端插值车可能没有通道。 */
+    public static GroundTransmissionOutput runningOutput(VehicleEntity vehicle) {
+        Body body = BODIES.get(vehicle);
+        return body != null && body.channel.powered ? body.channel.output : null;
     }
 
     static boolean powered(VehicleEntity vehicle) {

@@ -350,6 +350,11 @@ public final class VehicleDataTest {
     }
 
     private static boolean checkGround(DefaultVehicleData data, JsonObject source) throws Exception {
+        var transmission = data.getEngineInfo().get("TransmissionType");
+        if (!(transmission instanceof kotlinx.serialization.json.JsonPrimitive value)
+                || !Set.of("MT", "AT").contains(value.getContent())) {
+            throw new IllegalStateException("EngineInfo.TransmissionType must be MT or AT");
+        }
         for (var entry : source.getAsJsonArray("OBB")) {
             var box = entry.getAsJsonObject();
             if (box.has("Part") && "Turret".equals(box.get("Part").getAsString())

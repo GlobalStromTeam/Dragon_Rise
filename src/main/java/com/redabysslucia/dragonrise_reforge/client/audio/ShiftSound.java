@@ -1,7 +1,7 @@
 package com.redabysslucia.dragonrise_reforge.client.audio;
 
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
-import com.redabysslucia.dragonrise_reforge.powertrain.VehiclePowertrain;
+import com.redabysslucia.dragonrise_reforge.client.driving.VehicleRpm;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -18,7 +18,7 @@ final class ShiftSound {
     private ShiftSound() {}
 
     static void tick(VehicleEntity vehicle) {
-        int slot = VehiclePowertrain.gearKey(vehicle);
+        int slot = VehicleRpm.of(vehicle).slot();
         Integer previous = LAST_GEAR.put(vehicle, slot);
         if (previous == null || previous == slot) return;
         var event = ForgeRegistries.SOUND_EVENTS.getValue(SHIFT);

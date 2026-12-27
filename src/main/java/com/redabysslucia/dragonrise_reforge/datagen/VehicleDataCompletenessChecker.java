@@ -133,7 +133,7 @@ public class VehicleDataCompletenessChecker implements DataProvider {
                 ```
                 "Type": "Tank", "HudType": "@Land", "EngineType": "Track",
                 "MaxHealth": 500, "MaxEnergy": 10000000, "VehicleContainerType": "Medium",
-                "EngineInfo": { "Buoyancy": 0, "EnergyCostRate": 128, "WheelRotSpeed": 1.25, "WheelDifferential": 0.75,
+                "EngineInfo": { "TransmissionType": "MT", "Buoyancy": 0, "EnergyCostRate": 128, "WheelRotSpeed": 1.25, "WheelDifferential": 0.75,
                   "TrackRotSpeed": 1.9, "TrackDifferential": 0.6, "MaxForwardSpeedRate": 0.78, "MaxBackwardSpeedRate": 0.5,
                   "Increment": 0.02, "Decrement": 0.01, "SteeringSpeed": 0.1, "EngineSoundVolume": 0.6 },
                 "Weapons": 键为 Cannon（主炮）、MachineGun（同轴机枪）、PassengerMachineGun
@@ -144,7 +144,7 @@ public class VehicleDataCompletenessChecker implements DataProvider {
                 ```
                 "Type": "APC", "HudType": "@Land", "EngineType": "Wheel",
                 "MaxHealth": 300, "MaxEnergy": 5000000, "VehicleContainerType": "Medium",
-                "EngineInfo": { "Buoyancy": 0.052, "EnergyCostRate": 64, "WheelRotSpeed": 1.75, "WheelDifferential": 0.3,
+                "EngineInfo": { "TransmissionType": "MT", "Buoyancy": 0.052, "EnergyCostRate": 64, "WheelRotSpeed": 1.75, "WheelDifferential": 0.3,
                   "MaxForwardSpeedRate": 0.95, "MaxBackwardSpeedRate": 0.6, "Increment": 0.027, "Decrement": 0.017,
                   "SteeringSpeed": 0.065 },
                 "Weapons": 键为 Cannon（25mm机炮）、MachineGun（同轴机枪）、Missile

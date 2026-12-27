@@ -29,13 +29,16 @@ public final class DrivingServer {
         final Engine engine = new Engine();
         final DriverMileage mileage = new DriverMileage();
         Mode preference = Mode.AUTO;
+        long nextLoadSync;
 
         Session(int driver) {
             this.driver = driver;
         }
 
-        void select(VehicleEntity vehicle, int step) {
-            transmission.select(vehicle, AdvancedDriving.effective(preference), step);
+        Mode select(VehicleEntity vehicle, int step) {
+            Mode driving = AdvancedDriving.effective(preference);
+            transmission.select(vehicle, Transmission.typeOf(vehicle).shiftMode(driving), step);
+            return driving;
         }
     }
 
@@ -76,14 +79,16 @@ public final class DrivingServer {
 
     /** 只有世界 tick 推进发动机和磨损，额外收包不能缩短计时。 */
     static void tick(VehicleEntity vehicle) {
+        GroundDrive.sampleMotion(vehicle);
         if (!(vehicle.getActiveDriver() instanceof ServerPlayer player) || !AdvancedDriving.isDriver(vehicle, player)) {
             release(vehicle);
             return;
         }
         Session s = session(vehicle, player);
-        s.select(vehicle, 0);
+        Mode driving = s.select(vehicle, 0);
         s.engine.tickVehicle(vehicle, s.transmission.mode(), s.transmission.slot());
-        s.mileage.tick(player, s.transmission.mode(), vehicle.position(), vehicle.level().getGameTime());
+        // AT 只改变换挡方式，驾驶成就仍按服务端认可的驾驶模式累计。
+        s.mileage.tick(player, driving, vehicle.position(), vehicle.level().getGameTime());
         publish(vehicle, s);
     }
 
@@ -92,9 +97,22 @@ public final class DrivingServer {
         int slot = s.transmission.slot();
         Mode mode = s.transmission.mode();
         boolean stalled = s.engine.stalled();
+        var tx = GroundDrive.runningOutput(vehicle);
+        int load = stalled ? 0 : tx == null ? -1
+                : (int) Math.round(Math.max(0, Math.min(1, tx.getEngineLoad())) * DrivingState.MAX_LOAD);
+        boolean shifting = !stalled && tx != null && tx.getShifting();
+        long now = vehicle.level().getGameTime();
+        // 状态边沿立即同步。仅负载变化时至多每 4 tick 发一次，忽略相邻量化级的抖动。
         if (old != null && old.driverId() == s.driver && old.mode() == mode && old.slot() == slot
-                && old.stalled() == stalled) return false;
-        setState(vehicle, new DrivingState(s.driver, mode, slot, stalled));
+                && old.stalled() == stalled && old.shifting() == shifting) {
+            if (old.loadStep() == load) return false;
+            if (old.loadStep() >= 0 && load >= 0) {
+                if (now < s.nextLoadSync) return false;
+                if (load > 0 && Math.abs(old.loadStep() - load) < 2) return false;
+            }
+        }
+        s.nextLoadSync = now + 4;
+        setState(vehicle, new DrivingState(s.driver, mode, slot, stalled, load, shifting));
         return true;
     }
 

@@ -14,7 +14,7 @@ import net.minecraft.util.Mth;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 
-/** 按载具配置解析引擎音，依据转速和转向负载调整音高、音量。 */
+/** 以物理转速定基音，负载控制力度，拖挡时降低音高并加入脉动。 */
 public class EngineLoopSound extends AbstractTickableSoundInstance {
 
     private static final float DEFAULT_VOLUME = 0.6f;
@@ -48,9 +48,14 @@ public class EngineLoopSound extends AbstractTickableSoundInstance {
 
     static float volume(VehicleEntity vehicle, VehicleRpm rpm) {
         if (rpm.isStalled()) return 0f;
-        float throttle = Mth.clamp(Math.abs(rpm.power()), 0f, 1f);
-        return Math.min(1f, staticVolume(vehicle) * (0.85f + 0.15f * throttle)
-                * (1f + STEER_VOLUME_GAIN * rpm.steer()));
+        float intensity = 0.70f + 0.37f * rpm.load() + 0.07f * Math.abs(rpm.power());
+        return Math.min(1f, staticVolume(vehicle) * intensity * (1f + STEER_VOLUME_GAIN * rpm.steer()));
+    }
+
+    static float pitch(VehicleRpm rpm, float pulse) {
+        float base = pitch(rpm.spec(), rpm.rpm());
+        float depth = 0.025f * rpm.load() + rpm.lug() * (0.13f + 0.035f * pulse);
+        return Mth.clamp(base * (1f - depth), 0.5f, 2f);
     }
 
     /** 载具 JSON 里 {@code EngineInfo.EngineSoundVolume} 的静态值（不随油门缩放）；缺失时用默认值。 */
@@ -103,8 +108,9 @@ public class EngineLoopSound extends AbstractTickableSoundInstance {
             this.volumeNow = MIN_VOLUME;
         }
 
-        this.volume = this.volumeNow;
-        this.pitch = pitch(rpm.spec(), rpm.rpmLerp(0f));
+        float pulse = rpm.lug() > 0.01f ? Mth.sin(vehicle.tickCount * 1.77f) : 0f;
+        this.volume = Math.min(1f, volumeNow * (1f + 0.17f * rpm.lug() * pulse));
+        this.pitch = pitch(rpm, pulse);
         this.pitchNow = this.pitch;
 
         this.x = this.vehicle.getX();
