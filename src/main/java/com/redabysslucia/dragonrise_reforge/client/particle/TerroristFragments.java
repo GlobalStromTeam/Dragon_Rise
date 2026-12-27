@@ -5,7 +5,9 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
 import com.redabysslucia.dragonrise_reforge.client.particle.FragmentMotion.Injury;
-import com.redabysslucia.dragonrise_reforge.entities.CombatantState;
+import com.redabysslucia.dragonrise_reforge.entities.ArmedNpc;
+import com.redabysslucia.dragonrise_reforge.entities.CivilianEntity;
+import com.redabysslucia.dragonrise_reforge.entities.TerroristEntity.DeathEffect;
 import com.redabysslucia.dragonrise_reforge.entities.PeacekeeperEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -17,6 +19,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
@@ -45,24 +48,28 @@ public final class TerroristFragments {
         final BloodStains stains = new BloodStains();
         int age;
 
-        Burst(CombatantState state, List<FragmentMotion> pieces) {
-            skin = state.skin;
-            style = state.mob instanceof PeacekeeperEntity soldier
-                    ? (soldier.uniform.helmet ? PeacekeeperMesh.Style.BLUE_HELMET : PeacekeeperMesh.Style.BARE)
-                    : PeacekeeperMesh.Style.CLASSIC;
+        Burst(PathfinderMob mob, List<FragmentMotion> pieces) {
+            if (mob instanceof CivilianEntity civilian) {
+                skin = civilian.skin();
+                style = civilian.female() ? PeacekeeperMesh.Style.SLIM : PeacekeeperMesh.Style.CLASSIC;
+            } else {
+                skin = ((ArmedNpc) mob).combat().skin;
+                style = mob instanceof PeacekeeperEntity soldier
+                        ? (soldier.uniform.helmet ? PeacekeeperMesh.Style.BLUE_HELMET : PeacekeeperMesh.Style.BARE)
+                        : PeacekeeperMesh.Style.CLASSIC;
+            }
             this.pieces = pieces;
         }
     }
 
-    public static void spawn(CombatantState state, Vector3f impulse) {
-        var mob = state.mob;
+    public static void spawn(PathfinderMob mob, DeathEffect effect, Vector3f impulse) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mob.level() != mc.level || mc.player == null || mc.player.distanceToSqr(mob) > 80 * 80)
             return;
         if (mc.level != world) clear();
         world = mc.level;
         long seed = mob.getUUID().getLeastSignificantBits() ^ mob.getUUID().getMostSignificantBits();
-        Injury injury = switch (state.deathEffect()) {
+        Injury injury = switch (effect) {
             case CRITICAL -> Injury.single(seed, true);
             case SINGLE -> Injury.single(seed, false);
             case HEADSHOT -> Injury.HEADSHOT;
@@ -83,14 +90,15 @@ public final class TerroristFragments {
         int bone = count * 2 / 7;
         var parts = FragmentMotion.burst(mob.position(), mob.yBodyRot, impulse, seed, count - bone, bone, injury);
         if (ACTIVE.size() >= MAX_BURSTS) ACTIVE.removeFirst();
-        ACTIVE.addLast(new Burst(state, parts));
+        ACTIVE.addLast(new Burst(mob, parts));
         if (!mob.isSilent() && injury != Injury.INTACT) {
             double y = injury.isolated() ? parts.get(1).position.y : mob.getY() + (injury == Injury.HEADSHOT ? 1.75 : 1);
             float volume = injury.isolated() ? 0.55f : 0.95f;
+            SoundSource channel = mob instanceof CivilianEntity ? SoundSource.NEUTRAL : SoundSource.HOSTILE;
             world.playLocalSound(mob.getX(), y, mob.getZ(), SoundEvents.BONE_BLOCK_BREAK,
-                    SoundSource.HOSTILE, volume, 0.78f + (seed & 7) * 0.035f, false);
+                    channel, volume, 0.78f + (seed & 7) * 0.035f, false);
             world.playLocalSound(mob.getX(), y, mob.getZ(), SoundEvents.SLIME_BLOCK_BREAK,
-                    SoundSource.HOSTILE, volume * 0.72f, 0.82f, false);
+                    channel, volume * 0.72f, 0.82f, false);
         }
     }
 
@@ -202,7 +210,7 @@ public final class TerroristFragments {
             }
             for (var face : tissue ? section.tissue() : section.skin()) {
                 int color = tissue && !p.part.chip() ? face.color() : p.color;
-                int size = tissue || burst.style == PeacekeeperMesh.Style.CLASSIC ? 64 : 32;
+                int size = tissue ? 64 : burst.style.textureSize;
                 drawFace(pose.last(), vertices, face, light, OverlayTexture.NO_OVERLAY, color, alpha, size);
             }
             if (joint) pose.popPose();

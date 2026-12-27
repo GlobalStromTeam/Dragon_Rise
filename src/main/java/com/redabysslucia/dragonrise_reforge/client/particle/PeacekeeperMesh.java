@@ -10,7 +10,13 @@ import java.util.List;
 
 /** 32x32 atlas shared by the animated player rig and all cut surfaces. UVs are in native pixels. */
 public final class PeacekeeperMesh {
-    public enum Style { CLASSIC, BLUE_HELMET, BARE }
+    public enum Style {
+        CLASSIC(64), BLUE_HELMET(32), BARE(32), SLIM(64);
+
+        public final int textureSize;
+
+        Style(int textureSize) { this.textureSize = textureSize; }
+    }
     private final List<Face> faces = new ArrayList<>();
     private final float x, y, z;
 

@@ -26,6 +26,25 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> PTSD_UNLOCK = REGISTRY.register("ptsd_unlock", () ->
         SoundEvent.createVariableRangeEvent(new ResourceLocation(Dragonrise_reforge.MODID, "ptsd_unlock")));
 
+    public record CivilianVoice(RegistryObject<SoundEvent> help, RegistryObject<SoundEvent> hurt,
+                                RegistryObject<SoundEvent> scream, RegistryObject<SoundEvent> startle) {
+        private CivilianVoice(String id) {
+            this(cue(id, "help"), cue(id, "hurt"), cue(id, "scream"), cue(id, "startle"));
+        }
+
+        private static RegistryObject<SoundEvent> cue(String voice, String action) {
+            String key = "civilian." + voice + "." + action;
+            return REGISTRY.register(key, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(Dragonrise_reforge.MODID, key)));
+        }
+    }
+
+    private static final CivilianVoice[] MALE = { new CivilianVoice("male_1"), new CivilianVoice("male_2") };
+    private static final CivilianVoice[] FEMALE = { new CivilianVoice("female_1"), new CivilianVoice("female_2") };
+
+    public static CivilianVoice civilian(boolean female, int variant) {
+        return (female ? FEMALE : MALE)[variant - 1];
+    }
+
     public static final RegistryObject<SoundEvent> TERRORIST_IDLE = REGISTRY.register("terrorist_idle", () -> 
         SoundEvent.createVariableRangeEvent(new ResourceLocation(Dragonrise_reforge.MODID, "terrorist_idle")));
     

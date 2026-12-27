@@ -40,6 +40,7 @@ public final class FractureMesh {
     private static final Map<Key, List<Section>> CACHE = new ConcurrentHashMap<>();
     private final List<Face> skin = new ArrayList<>(), tissue = new ArrayList<>();
     private final float ox, oy;
+    private final boolean slimArm;
 
     public static List<Section> of(FragmentMotion piece) {
         return of(piece, PeacekeeperMesh.Style.CLASSIC);
@@ -58,17 +59,22 @@ public final class FractureMesh {
         });
     }
 
-    private FractureMesh(float ox, float oy) {
+    private FractureMesh(float ox, float oy, boolean slimArm) {
         this.ox = ox;
         this.oy = oy;
+        this.slimArm = slimArm;
     }
 
     private static Section section(Part p, Slice s, Injury injury, PeacekeeperMesh.Style style) {
         boolean attached = injury != Injury.SHATTER;
         int center = injury == Injury.HEADSHOT ? 12 : 16;
-        float origin = (float) (center - p.y);
-        var mesh = new FractureMesh(attached ? (float) p.x : 0, attached ? origin + (s.h() - p.height) * 0.5f : 0);
-        if (style != PeacekeeperMesh.Style.CLASSIC && !p.chip()) {
+        boolean arm = p == Part.LEFT_ARM || p == Part.RIGHT_ARM;
+        boolean slimArm = arm && style == PeacekeeperMesh.Style.SLIM;
+        // The narrow player rig places shoulders half a pixel lower and closer to the torso.
+        float origin = (float) (center - p.y) + (slimArm ? 0.5f : 0);
+        float x = slimArm ? Math.copySign(5.5f, (float) p.x) : (float) p.x;
+        var mesh = new FractureMesh(attached ? x : 0, attached ? origin + (s.h() - p.height) * 0.5f : 0, slimArm);
+        if (style.textureSize == 32 && !p.chip()) {
             mesh.skin.addAll(PeacekeeperMesh.build(p, s, mesh.ox, mesh.oy, style));
         } else switch (p) {
             case HEAD -> mesh.layers(p, s, 0, 0, 32, 0);
@@ -90,7 +96,6 @@ public final class FractureMesh {
             if (!attached) mesh.stump(0, -s.h() / 2f, -1, p.ordinal());
             if (s.y() + s.h() < p.height) mesh.stump(0, s.h() / 2f, 1, p.ordinal() + 1);
         }
-        boolean arm = p == Part.LEFT_ARM || p == Part.RIGHT_ARM;
         var pivot = new Vector3f(mesh.ox, attached ? origin - (arm ? 4 : 6) : 0, 0);
         return new Section(p, List.copyOf(mesh.skin), List.copyOf(mesh.tissue), pivot);
     }
@@ -168,6 +173,8 @@ public final class FractureMesh {
         // Expand only at original edges. The two sides of a cut must meet at the same plane.
         int x = s.x(), y = s.y(), z = s.z(), w = s.w(), h = s.h(), d = s.d();
         int W = p.width, H = p.height, D = p.depth;
+        // Arm cuts always span the whole cross-section. Both layers use three-pixel UV strips.
+        if (slimArm) W = w = 3;
         float l = -w / 2f - (x == 0 ? inflate : 0), r = w / 2f + (x + w == W ? inflate : 0);
         float t = -h / 2f - (y == 0 ? inflate : 0), b = h / 2f + (y + h == H ? inflate : 0);
         float f = -d / 2f - (z == 0 ? inflate : 0), a = d / 2f + (z + d == D ? inflate : 0);
@@ -215,6 +222,11 @@ public final class FractureMesh {
 
     private void face(float x, float y, float z, float ux, float uy, float uz, float vx, float vy, float vz,
                       int nx, int ny, int nz, int u, int v, int w, int h, int color) {
+        if (slimArm && color != 0) {
+            x *= 0.75f;
+            ux *= 0.75f;
+            vx *= 0.75f;
+        }
         (color == 0 ? skin : tissue).add(new Face(new Vector3f(x + ox, y + oy, z),
                 new Vector3f(ux, uy, uz), new Vector3f(vx, vy, vz), new Vector3f(nx, ny, nz), u, v, w, h, color));
     }

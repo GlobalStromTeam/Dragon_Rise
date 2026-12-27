@@ -373,6 +373,8 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.F35B.get(), F35BRenderer::new);
                 event.registerEntityRenderer(ModEntities.TJGC.get(), TJGCRenderer::new);
                 for (var type : ModEntities.TERRORISTS) event.registerEntityRenderer(type.get(), TerroristRenderer::new);
+                event.registerEntityRenderer(ModEntities.CIVILIAN_MALE.get(), context -> new CivilianRenderer(context, false));
+                event.registerEntityRenderer(ModEntities.CIVILIAN_FEMALE.get(), context -> new CivilianRenderer(context, true));
                 for (var type : ModEntities.PEACEKEEPERS.values()) event.registerEntityRenderer(type.get(), TerroristRenderer::new);
                 event.registerEntityRenderer(ModEntities.NUKERBOMB.get(), NukerBombRenderer::new);
                 event.registerEntityRenderer(ModEntities.MISSILE_SHELL.get(), MissileShellRenderer::new);

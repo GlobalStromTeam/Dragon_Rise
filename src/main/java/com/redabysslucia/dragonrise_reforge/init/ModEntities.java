@@ -238,6 +238,7 @@ import com.redabysslucia.dragonrise_reforge.entities.special.SignalFlareEntity;
 import com.redabysslucia.dragonrise_reforge.entities.special.StarShellEntity;
 import com.redabysslucia.dragonrise_reforge.entities.Ah1fEntity;
 import com.redabysslucia.dragonrise_reforge.entities.TerroristEntity;
+import com.redabysslucia.dragonrise_reforge.entities.CivilianEntity;
 import com.redabysslucia.dragonrise_reforge.entities.PeacekeeperEntity;
 import com.redabysslucia.dragonrise_reforge.entities.AmmoSupplyStationEntity;
 import com.redabysslucia.dragonrise_reforge.entities.utils.TestShipEntity;
@@ -1403,6 +1404,15 @@ public class ModEntities {
     public static final List<RegistryObject<EntityType<TerroristEntity>>> TERRORISTS =
             List.of(TERRORIST, TERRORIST_SNIPER, TERRORIST_ANTI_TANK, TERRORIST_ANTI_AIR, TERRORIST_DRIVER, TERRORIST_PILOT);
 
+    public static final RegistryObject<EntityType<CivilianEntity>> CIVILIAN_MALE = civilian("civilian_male", false);
+    public static final RegistryObject<EntityType<CivilianEntity>> CIVILIAN_FEMALE = civilian("civilian_female", true);
+
+    private static RegistryObject<EntityType<CivilianEntity>> civilian(String id, boolean female) {
+        return register(id, EntityType.Builder.<CivilianEntity>of(
+                (type, level) -> new CivilianEntity(type, level, female), MobCategory.CREATURE)
+                .setTrackingRange(10).setUpdateInterval(3).sized(0.6F, 1.8F));
+    }
+
     public static final Map<PeacekeeperEntity.Uniform, RegistryObject<EntityType<PeacekeeperEntity>>> PEACEKEEPERS =
             new EnumMap<>(PeacekeeperEntity.Uniform.class);
     static {
@@ -2082,6 +2092,8 @@ public class ModEntities {
     @SubscribeEvent
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         for (var type : TERRORISTS) event.put(type.get(), TerroristEntity.createAttributes().build());
+        event.put(CIVILIAN_MALE.get(), CivilianEntity.createAttributes().build());
+        event.put(CIVILIAN_FEMALE.get(), CivilianEntity.createAttributes().build());
         for (var type : PEACEKEEPERS.values()) event.put(type.get(), PeacekeeperEntity.createAttributes().build());
     }
 

@@ -117,6 +117,10 @@ public class ModItems {
         () -> new ForgeSpawnEggItem(ModEntities.TERRORIST_DRIVER, 0x292b30, 0xe9a94e, new Item.Properties()));
     public static final RegistryObject<Item> TERRORIST_PILOT_SPAWN_EGG = REGISTRY.register("terrorist_pilot_spawn_egg",
         () -> new ForgeSpawnEggItem(ModEntities.TERRORIST_PILOT, 0x293644, 0x8ed7ee, new Item.Properties()));
+    public static final RegistryObject<Item> CIVILIAN_MALE_SPAWN_EGG = REGISTRY.register("civilian_male_spawn_egg",
+        () -> new ForgeSpawnEggItem(ModEntities.CIVILIAN_MALE, 0x386075, 0xF0B566, new Item.Properties()));
+    public static final RegistryObject<Item> CIVILIAN_FEMALE_SPAWN_EGG = REGISTRY.register("civilian_female_spawn_egg",
+        () -> new ForgeSpawnEggItem(ModEntities.CIVILIAN_FEMALE, 0x9E5746, 0xFFDEA2, new Item.Properties()));
     public static final RegistryObject<Item> PEACEKEEPER_SPAWN_EGG = REGISTRY.register("peacekeeper_spawn_egg", PeacekeeperSpawnEgg::new);
     // Keep existing stacks and commands valid. Only the biome-aware egg is listed in the tab.
     public static final Map<PeacekeeperEntity.Uniform, RegistryObject<Item>> PEACEKEEPER_EGGS =

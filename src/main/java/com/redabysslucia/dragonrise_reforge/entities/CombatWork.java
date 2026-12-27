@@ -66,7 +66,7 @@ public final class CombatWork {
         if (found == null) {
             var cell = new AABB(x*64, y*64, z*64, x*64+64, y*64+64, z*64+64);
             found = origin.level().getEntitiesOfClass(LivingEntity.class, cell.inflate(radius + 6),
-                    target -> target instanceof ArmedNpc || target instanceof Player
+                    target -> target instanceof ArmedNpc || target instanceof Player || target instanceof CivilianEntity
                             || expanded && (target instanceof Enemy || target.getTeam() != null)
                             || raid && (target instanceof Villager || target instanceof IronGolem));
             if (found.size() >= 12) contacts.put(key, found);
