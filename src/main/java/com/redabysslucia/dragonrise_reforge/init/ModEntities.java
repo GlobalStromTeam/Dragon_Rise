@@ -1,5 +1,6 @@
 package com.redabysslucia.dragonrise_reforge.init;
 
+import com.redabysslucia.dragonrise_reforge.entities.PumaEntity;
 import com.redabysslucia.dragonrise_reforge.entities.Vn20Entity;
 
 
@@ -1458,14 +1459,6 @@ public class ModEntities {
                     .sized(4.0f, 3.6f)
     );
 
-    public static final RegistryObject<EntityType<M113Entity>> M163 = register("m163",
-            EntityType.Builder.of(M113Entity::new, MobCategory.MISC)
-                    .setTrackingRange(512)
-                    .setUpdateInterval(2)
-                    .fireImmune()
-                    .sized(4.0f, 3.75f)
-    );
-
     public static final RegistryObject<EntityType<Leopard2a4Entity>> LEOPARD2A4 = register("leopard2a4",
             EntityType.Builder.of(Leopard2a4Entity::new, MobCategory.MISC)
                     .setTrackingRange(512)
@@ -1489,6 +1482,10 @@ public class ModEntities {
     public static final RegistryObject<EntityType<VehicleEntity>> KARAK_640_MILAN_F1 = register("karak_640_milan_f1",
             EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
                     .setTrackingRange(128).setUpdateInterval(2).sized(1.9f, 1.7f));
+    public static final RegistryObject<EntityType<PumaEntity>> PUMA = register("puma",
+            EntityType.Builder.of(PumaEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.1f, 3.8f));
+
     public static final RegistryObject<EntityType<Marder1a1Entity>> MARDER_1A1_MILAN_F1 = register("marder_1a1_milan_f1",
             EntityType.Builder.of(Marder1a1Entity::new, MobCategory.MISC)
                     .setTrackingRange(128).setUpdateInterval(2).sized(3.5f, 2.5f));

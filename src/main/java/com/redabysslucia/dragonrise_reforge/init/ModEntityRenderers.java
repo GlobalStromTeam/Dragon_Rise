@@ -1,5 +1,6 @@
 package com.redabysslucia.dragonrise_reforge.init;
 
+import com.redabysslucia.dragonrise_reforge.client.renderer.entity.PumaRenderer;
 import com.redabysslucia.dragonrise_reforge.client.renderer.entity.Vn20Renderer;
 
 
@@ -379,7 +380,6 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.M113.get(), M113Renderer::new);
                 event.registerEntityRenderer(ModEntities.M106.get(),
                         context -> new AnimatedTrackedVehicleRenderer<>(context, "m106"));
-                event.registerEntityRenderer(ModEntities.M163.get(), M163Renderer::new);
                 event.registerEntityRenderer(ModEntities.LEOPARD2A4.get(), Leopard2a4Renderer::new);
                 event.registerEntityRenderer(ModEntities.FLARAKPZ1.get(), Flarakpz1Renderer::new);
                 event.registerEntityRenderer(ModEntities.M270.get(), M270Renderer::new);
@@ -461,6 +461,7 @@ public class ModEntityRenderers {
         event.registerEntityRenderer(ModEntities.KARAK_640_COMMANDER.get(), Karak_640ChassisRenderer::new);
         event.registerEntityRenderer(ModEntities.KARAK_640_MILAN_F1.get(), Karak_640ChassisRenderer::new);
         event.registerEntityRenderer(ModEntities.MILAN_F1.get(), GeoVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.PUMA.get(), PumaRenderer::new);
         event.registerEntityRenderer(ModEntities.MARDER_1A1_MILAN_F1.get(), Marder1a1Renderer::new);
         event.registerEntityRenderer(ModEntities.MARDER_1A2_MILAN_F1.get(),
                 context -> new AnimatedTrackedVehicleRenderer<>(context, "marder_1a2_milan_f1"));

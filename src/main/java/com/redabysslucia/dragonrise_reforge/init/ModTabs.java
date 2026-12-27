@@ -141,7 +141,6 @@ public class ModTabs {
                         output.accept(ContainerBlockItem.createInstance(ModEntities.M3A3.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.M113.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.M106.get()));
-                        output.accept(ContainerBlockItem.createInstance(ModEntities.M163.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.M1126.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.M1128.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.M1296.get()));
@@ -188,6 +187,7 @@ public class ModTabs {
                         //德国/荷兰 装甲车辆（克拉卡-640 车族与黄鼠狼米兰型）
                         output.accept(ContainerBlockItem.createInstance(ModEntities.LUCHS_A1.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.TPZ1_FUCHS.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.PUMA.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.MARDER_1A1_MILAN_F1.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.MARDER_1A2_MILAN_F1.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.KARAK_640_MILAN_F1.get()));

@@ -14,6 +14,7 @@ public class VehicleModelBonePatternMixin {
     @Inject(method = "<clinit>", at = @At("TAIL"))
     private static void dragonrise$preserveVehicleBones(CallbackInfo ci) {
         VehicleModelReloadListener.registerPreservedBonePattern(EngineSmokeBones.BONE_PATTERN_REGEX);
+        VehicleModelReloadListener.registerPreservedBonePattern("^antenna_1_[1-4]$");
         VehicleModelReloadListener.registerPreservedBonePattern(VehicleTrackAnimation.GUIDE_BONE_PATTERN);
     }
 }
