@@ -19,17 +19,25 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.PathNavigationRegion;
+import net.minecraft.world.level.pathfinder.PathFinder;
+import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.NotNull;
 
@@ -75,6 +83,34 @@ public class TerroristEntity extends Monster implements ArmedNpc {
     public CombatantState combat() { return combat; }
 
     @Override
+    protected @NotNull PathNavigation createNavigation(@NotNull Level level) {
+        return new GroundPathNavigation(this, level) {
+            @Override
+            protected @NotNull PathFinder createPathFinder(int maxNodes) {
+                nodeEvaluator = new WalkNodeEvaluator() {
+                    @Override
+                    public void prepare(@NotNull PathNavigationRegion region, @NotNull Mob mob) {
+                        super.prepare(region, mob);
+                        // Vanilla floors height + 1. A 2.0-block soldier fits under a standard
+                        // lintel, but that formula asks for three blocks of clearance.
+                        if (canOpenDoors()) entityHeight = (int) Math.ceil(mob.getBbHeight());
+                    }
+                };
+                nodeEvaluator.setCanPassDoors(true);
+                return new PathFinder(nodeEvaluator, maxNodes);
+            }
+
+            @Override
+            public void stop() {
+                super.stop();
+                // Removing several cover blocks queues a second path update. Vanilla
+                // stop() clears the path but leaves that update pointing at the old tile.
+                hasDelayedRecomputation = false;
+            }
+        };
+    }
+
+    @Override
     public boolean hurt(@NotNull DamageSource source, float amount) {
         return combat.hurt(source, amount, super::hurt);
     }
@@ -110,7 +146,11 @@ public class TerroristEntity extends Monster implements ArmedNpc {
         disperse = role == Role.ANTI_AIR || role == Role.PILOT ? null : new DisperseGoal(this);
         shelter = role == Role.DRIVER ? new TankShelter() : null;
         if (!level.isClientSide) {
-            if (disperse != null) goalSelector.addGoal(-2, disperse);
+            if (disperse != null) {
+                goalSelector.addGoal(-2, disperse);
+                ((GroundPathNavigation) getNavigation()).setCanOpenDoors(true);
+                goalSelector.addGoal(1, new OpenDoorGoal(this, true));
+            }
             targetSelector.addGoal(0, combat.senses);
             goalSelector.addGoal(1, combat.escort);
             goalSelector.addGoal(2, new RaidAdvanceGoal(this));
@@ -128,6 +168,13 @@ public class TerroristEntity extends Monster implements ArmedNpc {
     public boolean canAttack(@NotNull LivingEntity target) {
         if (disperse != null && AirThreat.airborne(target)) return false;
         if (!BattleOrders.opponent(this, target, !(target instanceof TerroristEntity)) || !super.canAttack(target)) return false;
+        // Only a crewed stationary ZU-23 can engage ground contacts. A dismounted
+        // anti-air soldier retains the original handheld launcher restrictions.
+        if (getVehicle() instanceof ZU23Entity gun && gun.operatedBy(this)
+                && !target.isPassenger() && !target.isFallFlying()) {
+            return target instanceof Player || target instanceof ArmedNpc
+                    || target instanceof CivilianEntity || VillageRaids.attacksResident(this, target);
+        }
         return !role.launcher() || (target instanceof PeacekeeperEntity && !target.isPassenger())
                 || LauncherAttackGoal.targetFor(this, target) != null;
     }

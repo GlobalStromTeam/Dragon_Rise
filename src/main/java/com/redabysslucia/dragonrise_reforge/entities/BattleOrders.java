@@ -98,6 +98,7 @@ public final class BattleOrders {
             mob.getPersistentData().put(KEY, data);
         }
         mob.getNavigation().stop();
+        if (mob instanceof TerroristEntity npc) npc.pursuit = null;
         ((ArmedNpc)mob).combat().senses.resetOrder();
         return true;
     }
@@ -123,11 +124,18 @@ public final class BattleOrders {
     }
 
     private static RaidPursuit pursuit(PathfinderMob mob) {
+        if (!tagged(mob, "dr_def_unit") && !tagged(mob, "dr_danger_raid")) return null;
+        return playerOrder(mob);
+    }
+
+    // Autonomous pursuit does not count as a scripted movement order.
+    static RaidPursuit playerOrder(PathfinderMob mob) {
         if (!(mob instanceof TerroristEntity npc) || npc.disperse == null || holding(mob)
-                || tagged(mob, "dr_passive") || !(tagged(mob, "dr_def_unit") || tagged(mob, "dr_danger_raid")))
+                || tagged(mob, "dr_passive"))
             return null;
         var data = order(mob);
-        if (data != null && !"attack".equals(data.getString("Mode"))) return null;
+        if (data != null && (!"attack".equals(data.getString("Mode"))
+                || target(mob) instanceof LivingEntity enemy && !(enemy instanceof Player))) return null;
         if (npc.pursuit == null) npc.pursuit = new RaidPursuit(npc);
         return npc.pursuit;
     }
@@ -147,6 +155,9 @@ public final class BattleOrders {
         }
         var target = target(mob);
         if (target == null) return root.position();
+        if ("attack".equals(data.getString("Mode")) && root instanceof PatrolTankEntity tank
+                && TankSmoke.applies(mob, tank) && TankSmoke.obscured(mob, tank, CombatSenses.aimPoint(target.getRootVehicle())))
+            return null;
         if ("attack".equals(data.getString("Mode")) && mob.getTarget() == target) return null;
         var pos = target.getRootVehicle().position();
         return root.distanceToSqr(pos) > 16 ? pos : root.position();
@@ -154,6 +165,8 @@ public final class BattleOrders {
 
     static void move(PathfinderMob mob) {
         if (mob.isPassenger()) return;
+        // InfantryCombatGoal already owns the route when tracking a player on foot.
+        if (mob instanceof TerroristEntity npc && npc.combat().senses.pursued() != null) return;
         var raid = pursuit(mob);
         if (raid != null) {
             raid.walk();

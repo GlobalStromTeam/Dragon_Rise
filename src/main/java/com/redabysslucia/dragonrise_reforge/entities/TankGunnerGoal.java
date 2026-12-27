@@ -12,7 +12,9 @@ import java.util.EnumSet;
 final class TankGunnerGoal extends Goal {
     static final String WEAPON = "PassengerMachineGun";
     private final PathfinderMob operator;
+    private final PatrolFireControl.PlayerTrack track = new PatrolFireControl.PlayerTrack();
     private final TurretSearch search = new TurretSearch(true);
+    private final TankAirContact air = new TankAirContact(true);
     private int nextShot;
     private VehicleEntity mount;
 
@@ -36,6 +38,7 @@ final class TankGunnerGoal extends Goal {
 
     @Override public void stop() {
         if (mount != null && mount.getNthEntity(1) == operator) mount.setAiTurretTarget("station", null);
+        air.reset();
         mount = null;
         search.reset();
     }
@@ -47,26 +50,31 @@ final class TankGunnerGoal extends Goal {
         if (gun == null) return;
         if (gun.shouldStartReloading(tank)) gun.startReload();
         var enemy = operator.getTarget();
-        if (enemy == null || !enemy.isAlive() || !operator.canAttack(enemy)) {
+        var helicopter = air.acquire(operator, tank);
+        if (helicopter == null && (enemy == null || !enemy.isAlive() || !operator.canAttack(enemy))) {
             if (tank.aiTurretTarget("station") != null) tank.setAiTurretTarget("station", null);
             search.idle(tank, operator);
             return;
         }
-        var root = enemy.getRootVehicle();
+        var root = helicopter == null ? enemy.getRootVehicle() : helicopter;
         Vec3 point = CombatSenses.aimPoint(root);
         Vec3 muzzle = tank.getShootPos(WEAPON, 1f);
-        boolean locked = ((ArmedNpc)operator).combat().senses.locked(tank, enemy);
-        if ((!locked && !CombatSenses.stationView(tank, point)) || !CombatSenses.clear(tank, muzzle, point)
+        boolean locked = helicopter == null && ((ArmedNpc)operator).combat().senses.locked(tank, enemy);
+        if ((!locked && !CombatSenses.stationView(tank, point)) || TankSmoke.blocks(operator, tank, muzzle, point)
+                || !CombatSenses.clear(tank, muzzle, point)
                 || !PatrolFireControl.inRange(tank, root.position(), false)) {
-            operator.setTarget(null);
+            if (tank.aiTurretTarget("station") != null) tank.setAiTurretTarget("station", null);
+            if (helicopter == null) operator.setTarget(null);
             return;
         }
         search.reset();
-        operator.lookAt(enemy, 30, 30);
-        if (!enemy.getStringUUID().equals(tank.aiTurretTarget("station")))
-            tank.setAiTurretTarget("station", enemy.getStringUUID());
-        Vec3 aim = RangeTool.calculateFiringSolution(muzzle, point, Vec3.ZERO, tank.getProjectileVelocity(WEAPON),
-                tank.getProjectileGravity(WEAPON)).normalize();
+        var visible = helicopter == null ? enemy : helicopter;
+        operator.lookAt(visible, 30, 30);
+        if (!visible.getStringUUID().equals(tank.aiTurretTarget("station")))
+            tank.setAiTurretTarget("station", visible.getStringUUID());
+        Vec3 velocity = helicopter == null ? track.velocity(root, operator.tickCount) : helicopter.getDeltaMovement();
+        Vec3 aim = RangeTool.calculateFiringSolution(muzzle, point, velocity,
+                tank.getProjectileVelocity(WEAPON), tank.getProjectileGravity(WEAPON)).normalize();
         tank.turretAutoAimFromVector(aim, "station");
         // Report enemy armor to the main gun, but don't waste the station belt on a tank.
         if (CombatSenses.tank(root) || !PatrolFireControl.inRange(tank, root.position(), true)

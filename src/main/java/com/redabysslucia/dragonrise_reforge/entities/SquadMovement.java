@@ -16,11 +16,13 @@ import java.util.List;
 
 /** Reservations live on the soldiers, so unloading or killing one frees its place immediately. */
 final class SquadMovement {
+    private static final int[] SIDE_STEPS = {2, -2, 3, -3, 1, -1};
+    private static final int[] OUTER_STEPS = {4, -4, 5, -5};
     private record Slot(BlockPos pos, boolean hidden, double score) {}
     private final PathfinderMob mob;
     private BlockPos cover, destination;
     private Vec3 threat;
-    private Path planned;
+    private Path planned, sidePath;
     private int earliestCover, nextDetour;
     private boolean deferred;
     private boolean hiding, high;
@@ -30,13 +32,23 @@ final class SquadMovement {
 
     BlockPos cover() { return cover; }
 
-    boolean peeking() {
-        return cover != null && high && !hiding && mob.tickCount < returnAt;
-    }
+    // A high-cover manoeuvre includes the approach and the walk back from the exposed edge.
+    boolean takingCover() { return cover != null && high && !hiding; }
+
+    boolean peeking() { return takingCover() && mob.tickCount < returnAt; }
 
     boolean usingCover() {
-        return cover != null && high && !hiding
+        return takingCover()
                 && (peeking() || mob.distanceToSqr(Vec3.atBottomCenterOf(cover)) <= 4);
+    }
+
+    // The shooter's eyes can clear the edge while the reserved tile is still safe.
+    // Only abandon that tile if it too has lost its obstruction. Finish a live peek
+    // on its existing timer so another round cannot start or delay a return.
+    boolean releaseExposedCover(Vec3 enemy) {
+        if (!takingCover() || peeking() || concealed(Vec3.atBottomCenterOf(cover), enemy)) return false;
+        reset();
+        return true;
     }
 
     // Schedule once per exposure. Later rounds in the burst must not postpone the retreat.
@@ -52,7 +64,7 @@ final class SquadMovement {
 
     void reset() {
         cover = destination = null;
-        planned = null;
+        planned = sidePath = null;
         threat = null;
         nextPlan = nextMove = nextDodge = peekAt = returnAt = 0;
         mob.getNavigation().stop();
@@ -61,6 +73,18 @@ final class SquadMovement {
     private List<? extends PathfinderMob> comrades() {
         return mob.level().getEntitiesOfClass(PathfinderMob.class, mob.getBoundingBox().inflate(14, 5, 14),
                 e -> e instanceof ArmedNpc && e != mob && e.isAlive() && BattleOrders.allies(mob, e));
+    }
+
+    private boolean steppingAside() {
+        return sidePath != null && sidePath == mob.getNavigation().getPath() && !sidePath.isDone()
+                && (mob.tickCount < nextMove || peeking());
+    }
+
+    // A peek, a spacing step and a dodge can all clear the same obstruction.
+    // At a corner both soldiers would otherwise pick the same open side.
+    private boolean alreadyYielding(PathfinderMob ally) {
+        return ((ArmedNpc) ally).combat().movement.steppingAside()
+                && (FireLanes.crosses(mob, ally.position()) || FireLanes.crosses(ally, mob.position()));
     }
 
     void reinforce(Vec3 rally) {
@@ -85,7 +109,7 @@ final class SquadMovement {
         }
     }
 
-    void tick(Vec3 enemy, boolean flee, boolean closeRange, boolean obstructed) {
+    void tick(Vec3 enemy, boolean flee, boolean closeRange, boolean obstructed, boolean canPeek) {
         int now = mob.tickCount;
         planned = null;
         if (threat == null || hiding != flee || threat.distanceToSqr(enemy) > 64) {
@@ -123,14 +147,38 @@ final class SquadMovement {
         if (!flee && now >= nextDodge && (obstructed || now % 6 == mob.getId() % 6)) {
             var friends = comrades();
             if (obstructed || friends.stream().anyMatch(a -> FireLanes.crosses(a, mob.position()))) {
-                nextDodge = now + 18;
-                if (sidestep(dir, friends, false, enemy)) {
-                    nextMove = now + 14;
-                    return;
+                if (friends.stream().anyMatch(this::alreadyYielding)) {
+                    nextDodge = now + 5;
+                    // Do not postpone a scheduled return to cover.
+                    if (!takingCover()) nextMove = Math.max(nextMove, nextDodge);
+                } else {
+                    nextDodge = now + 18;
+                    // Prefer the open side, but still yield if no firing step exists.
+                    if ((canPeek && sidestep(dir, friends, true, enemy))
+                            || sidestep(dir, friends, false, enemy)) {
+                        nextMove = now + 14;
+                        return;
+                    }
                 }
             }
         }
         if (now < nextMove) return;
+
+        // Try the reserved corner before replanning across the entire wall.
+        // A teammate can occupy the original edge while we walk into cover.
+        // The extra steps are for that case only, never for choosing a new slot.
+        if (takingCover() && now >= peekAt && canPeek && !peeking()
+                && (returnAt == 0 || cover.equals(mob.blockPosition()))
+                && mob.distanceToSqr(Vec3.atBottomCenterOf(cover)) <= 1) {
+            var friends = comrades();
+            if (sidestep(dir, friends, true, enemy)
+                    || !friends.isEmpty() && sidestep(dir, friends, true, enemy, OUTER_STEPS)) {
+                // Keep a slow weapon's window open until the first successful shot.
+                scheduleReturn(now + 54);
+                return;
+            }
+            peekAt = now + 8;
+        }
 
         if (now >= nextPlan && now >= earliestCover && CombatWork.of(mob.level()).coverPlan()) {
             var friends = comrades();
@@ -145,6 +193,17 @@ final class SquadMovement {
                 earliestCover = nextPlan = now + 1 + Math.floorMod(mob.getId(), 3);
                 return;
             }
+            boolean crowded = !flee && friends.stream().anyMatch(a -> a.distanceToSqr(mob) < 9
+                    && !((ArmedNpc) a).combat().movement.steppingAside());
+            // If a teammate has claimed the nearby corner, don't spend the
+            // contact's entire lifetime crossing the wall to the opposite end.
+            if (crowded && canPeek && !takingCover() && (slot == null || slot.hidden
+                    && mob.distanceToSqr(Vec3.atBottomCenterOf(slot.pos)) > 16)
+                    && sidestep(dir, friends, true, enemy)) {
+                cover = null;
+                nextMove = now + 14;
+                return;
+            }
             if (slot != null) {
                 if (!slot.pos.equals(cover)) {
                     peekAt = now + 9 + Math.floorMod(mob.getId(), 8);
@@ -154,8 +213,7 @@ final class SquadMovement {
                 high = slot.hidden;
             } else {
                 cover = null;
-                if (!flee && friends.stream().anyMatch(a -> a.distanceToSqr(mob) < 9)
-                        && sidestep(dir, friends, false, enemy)) {
+                if (crowded && sidestep(dir, friends, false, enemy)) {
                     nextMove = now + 22;
                     return;
                 }
@@ -172,10 +230,26 @@ final class SquadMovement {
         }
 
         if (!flee && high && now < returnAt) {
+            // Navigation can finish half a block short, still behind the corner.
+            // Finish only the last fraction of the reserved step while sight is blocked.
+            if (destination != null && mob.getNavigation().isDone() && mob.onGround()
+                    && destination.equals(mob.blockPosition()) && now % 3 == 0) {
+                Vec3 center = Vec3.atBottomCenterOf(destination);
+                if (mob.distanceToSqr(center) > .01 && concealed(mob.position(), enemy)
+                        && freeStep(destination, comrades(), true, enemy)) {
+                    mob.getMoveControl().setWantedPosition(center.x, center.y, center.z, .65);
+                }
+            }
             planned = null;
             return;
         }
-        if (mob.distanceToSqr(Vec3.atBottomCenterOf(cover)) > 1.0) {
+        // One block is close enough on approach, but on the way back that tolerance
+        // can leave the soldier standing in the open tile next to a one-block pillar.
+        boolean returning = takingCover() && returnAt > 0 && !cover.equals(mob.blockPosition());
+        // Recheck the reserved tile when the burst ends. A destroyed wall or
+        // a flanking target can leave the old return path completely exposed.
+        if (returning && releaseExposedCover(enemy)) return;
+        if (returning || mob.distanceToSqr(Vec3.atBottomCenterOf(cover)) > 1.0) {
             deferred = false;
             if (!walk(cover, flee ? 1.25 : 1.1)) {
                 if (deferred) {
@@ -186,12 +260,6 @@ final class SquadMovement {
                 nextPlan = now + 8;
             }
             nextMove = now + 10;
-        } else if (!flee && high && now >= peekAt) {
-            // Only a free, exposed edge of this cover is a valid firing position.
-            if (sidestep(dir, comrades(), true, enemy)) {
-                // Keep the full window for a slow weapon, bolt or reload until a shot succeeds.
-                scheduleReturn(now + 54);
-            } else peekAt = now + 8;
         } else {
             mob.getNavigation().stop();
             destination = null;
@@ -214,6 +282,11 @@ final class SquadMovement {
                 && walk(BlockPos.containing(away), 1.32);
     }
 
+    private boolean concealed(Vec3 feet, Vec3 enemy) {
+        Vec3 eye = feet.add(0, mob.getEyeHeight(), 0);
+        return !CombatSenses.clear(mob, eye, eye.lerp(enemy, Math.min(1, 6 / eye.distanceTo(enemy))));
+    }
+
     private Slot choose(Vec3 enemy, List<? extends PathfinderMob> friends) {
         BlockPos origin = mob.blockPosition();
         if (enemy.y >= origin.getY() + .72 && CombatWork.of(mob.level()).openGround(mob.level(), origin))
@@ -233,8 +306,7 @@ final class SquadMovement {
             var hit = mob.level().clip(new ClipContext(low, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mob));
             if (hit.getType() != HitResult.Type.BLOCK) continue;
             double depth = low.distanceTo(hit.getLocation());
-            Vec3 eye = feet.add(0, mob.getEyeHeight(), 0);
-            boolean hidden = !CombatSenses.clear(mob, eye, eye.lerp(enemy, Math.min(1, 6 / eye.distanceTo(enemy))));
+            boolean hidden = concealed(feet, enemy);
             if (hiding && !hidden) continue;
             double score = 1.7 * depth + .42 * feet.distanceTo(mob.position()) + (hidden && !hiding ? 2 : 0);
             if (pos.equals(cover)) score -= 2;
@@ -257,6 +329,9 @@ final class SquadMovement {
         candidates.sort(Comparator.comparingDouble(Slot::score));
         for (int i = 0; i < Math.min(5, candidates.size()); i++) {
             Slot slot = candidates.get(i);
+            // A long wall can hide the soldier but leave every possible peek blocked.
+            // Reserve these central positions for evasion, not for a firing manoeuvre.
+            if (slot.hidden && !hiding && !hasFiringEdge(slot.pos, enemy, friends)) continue;
             if (mob.distanceToSqr(Vec3.atBottomCenterOf(slot.pos)) <= 1) return slot;
             Path path = pathTo(slot.pos);
             if (deferred) break;
@@ -268,18 +343,42 @@ final class SquadMovement {
         return null;
     }
 
+    private boolean hasFiringEdge(BlockPos slot, Vec3 enemy, List<? extends PathfinderMob> friends) {
+        var center = Vec3.atBottomCenterOf(slot);
+        var dir = enemy.subtract(center).multiply(1, 0, 1).normalize();
+        for (int step : SIDE_STEPS) {
+            var pos = floor(BlockPos.containing(center.add(-dir.z * step, 0, dir.x * step)));
+            if (pos != null && freeStep(pos, friends, true, enemy)) return true;
+        }
+        return false;
+    }
+
+    // Do not reserve a bay if the only exposed step is already occupied or
+    // would put this soldier in another rifleman's line of fire.
+    private boolean freeStep(BlockPos pos, List<? extends PathfinderMob> friends, boolean peek, Vec3 enemy) {
+        Vec3 feet = Vec3.atBottomCenterOf(pos);
+        Vec3 eye = feet.add(0, mob.getEyeHeight(), 0);
+        if (peek && !CombatSenses.clear(mob, eye, enemy)) return false;
+        for (var ally : friends) {
+            var plan = ((ArmedNpc) ally).combat().movement;
+            if (ally.distanceToSqr(feet) < 2.25 || pos.equals(plan.cover) || pos.equals(plan.destination)
+                    || FireLanes.crosses(ally, feet)) return false;
+        }
+        return !peek || !FireLanes.blocked(mob, eye, enemy, 0);
+    }
+
     private boolean sidestep(Vec3 dir, List<? extends PathfinderMob> friends, boolean peek, Vec3 enemy) {
+        return sidestep(dir, friends, peek, enemy, SIDE_STEPS);
+    }
+
+    private boolean sidestep(Vec3 dir, List<? extends PathfinderMob> friends, boolean peek, Vec3 enemy, int[] steps) {
         int sign = (mob.getId() & 1) == 0 ? 1 : -1;
-        for (int step : new int[]{2, -2, 3, -3, 1, -1}) {
+        for (int step : steps) {
             var pos = floor(BlockPos.containing(mob.position().add(-dir.z*step*sign, 0, dir.x*step*sign)));
-            if (pos == null) continue;
-            Vec3 feet = Vec3.atBottomCenterOf(pos);
-            if (friends.stream().anyMatch(a -> a.distanceToSqr(feet) < 2.25 || FireLanes.crosses(a, feet)
-                    || pos.equals(((ArmedNpc)a).combat().movement.cover)
-                    || pos.equals(((ArmedNpc)a).combat().movement.destination))) continue;
-            var eye = feet.add(0, mob.getEyeHeight(), 0);
-            if (peek && (!CombatSenses.clear(mob, eye, enemy) || FireLanes.blocked(mob, eye, enemy, 0))) continue;
-            if (walk(pos, 1.15)) return true;
+            if (pos != null && freeStep(pos, friends, peek, enemy) && walk(pos, 1.15)) {
+                sidePath = mob.getNavigation().getPath();
+                return true;
+            }
         }
         return false;
     }

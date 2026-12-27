@@ -180,6 +180,10 @@ final class TankEscort extends Goal {
 
     private int phase() { return Math.floorMod(mob.tickCount + slot * 17, 100); }
 
+    boolean withdrawing() {
+        return mob.tickCount < peekEnds && attached();
+    }
+
     boolean peeking() {
         return vehicle != null && phase() >= 43 && (mob.tickCount < withdrawAt || mob.tickCount >= peekEnds);
     }

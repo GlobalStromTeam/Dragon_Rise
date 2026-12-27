@@ -5,6 +5,7 @@ import com.atsuishio.superbwarfare.data.vehicle.subdata.VehicleType;
 import com.atsuishio.superbwarfare.entity.vehicle.Ac130hEntity;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.redabysslucia.dragonrise_reforge.raid.VillageRaids;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
@@ -29,6 +30,9 @@ final class CombatSenses extends Goal {
     private final PathfinderMob mob;
     private int nextScan, seenAt, dangerUntil;
     private LivingEntity contact;
+    // SBW treats a vanilla target as a weapon contact. Navigation has its own
+    // target, independent of the lifetime of the last visible contact.
+    private ServerPlayer pursued;
     private Vec3 lastSeen, danger;
     private Entity mount;
     private PatrolTankEntity alertedTank;
@@ -100,11 +104,13 @@ final class CombatSenses extends Goal {
                 ClipContext.Fluid.NONE, observer)).getType() == HitResult.Type.MISS;
     }
 
-    private boolean hostile(LivingEntity other) {
+    boolean hostile(LivingEntity other) {
         // Do not turn an aircraft hit into a ground reinforcement rally at the impact site.
         if (mob instanceof TerroristEntity npc && npc.disperse != null && AirThreat.airborne(other)) return false;
+        if (other instanceof ServerPlayer player && player.hasDisconnected()) return false;
         boolean opponent = mob instanceof PeacekeeperEntity ? other instanceof TerroristEntity
-                : other instanceof PeacekeeperEntity || (other instanceof Player p && !p.isCreative())
+                : other instanceof PeacekeeperEntity || other instanceof CivilianEntity
+                || (other instanceof Player p && !p.isCreative())
                 || VillageRaids.attacksResident(mob, other);
         return BattleOrders.opponent(mob, other, opponent) && other.isAlive() && !other.isSpectator() && other.level() == mob.level()
                 && other.getRootVehicle() != mob.getRootVehicle() && !mob.isAlliedTo(other);
@@ -128,6 +134,7 @@ final class CombatSenses extends Goal {
         nextCall = mob.tickCount + 20;
         Entity caller = mob.getRootVehicle();
         Vec3 rally = caller.position(), bearing = aimPoint(enemy.getRootVehicle());
+        if (caller instanceof PatrolTankEntity car && TankSmoke.obscured(mob, car, bearing)) return;
         boolean armor = tank(enemy.getRootVehicle());
         List<CombatSenses> drivers = new ArrayList<>();
         for (var ally : mob.level().getEntitiesOfClass(PathfinderMob.class, caller.getBoundingBox().inflate(SIGHT),
@@ -199,6 +206,7 @@ final class CombatSenses extends Goal {
 
     private void respond(LivingEntity enemy, Vec3 rally, Vec3 bearing, boolean armor, boolean mounted) {
         if (!hostile(enemy) || attacker != null) return;
+        if (mounted && mob.getVehicle() instanceof PatrolTankEntity car && TankSmoke.obscured(mob, car, bearing)) return;
         if (!mounted) {
             if (armor && !canFightTank(null)) return;
             if (mob instanceof TerroristEntity npc && npc.role.launcher()) {
@@ -222,8 +230,11 @@ final class CombatSenses extends Goal {
     boolean seesArmor() { return contact != null && recent(contact) && tank(contact.getRootVehicle()); }
 
     void alert(PatrolTankEntity car, LivingEntity enemy) {
+        // A civilian must never acquire the tank's exclusive attacker lock.
+        if (mob instanceof TerroristEntity && enemy instanceof CivilianEntity) return;
         if (!hostile(enemy) || !mob.canAttack(enemy) || !PatrolFireControl.inRange(car, enemy.getRootVehicle().position(), false))
             return;
+        if (TankSmoke.obscured(mob, car, aimPoint(enemy.getRootVehicle()))) return;
         alertedTank = car;
         support = null;
         attacker = enemy;
@@ -235,6 +246,7 @@ final class CombatSenses extends Goal {
 
     void resetOrder() {
         clearAlert();
+        pursued = null;
         contact = null;
         lastSeen = null;
         nextScan = dangerUntil = 0;
@@ -266,7 +278,13 @@ final class CombatSenses extends Goal {
         }
         Vec3 point = aimPoint(attacker.getRootVehicle());
         String weapon = PatrolTankEntity.gunner(mob, car) ? TankGunnerGoal.WEAPON : "MachineGun";
-        boolean clear = clear(car, car.getShootPos(weapon, 1f), point);
+        Vec3 from = car.getShootPos(weapon, 1f);
+        if (TankSmoke.blocks(mob, car, from, point)) {
+            clearAlert();
+            nextScan = 0;
+            return false;
+        }
+        boolean clear = clear(car, from, point);
         contact = clear ? attacker : null;
         lastSeen = clear ? point : null;
         if (clear) {
@@ -289,7 +307,9 @@ final class CombatSenses extends Goal {
     private boolean visible(VehicleEntity car, Vec3 point) {
         if (car == null) return clear(mob, mob.getEyePosition(), point);
         String weapon = PatrolTankEntity.gunner(mob, car) ? TankGunnerGoal.WEAPON : "MachineGun";
-        return facing(car, point) && clear(car, car.getShootPos(weapon, 1f), point);
+        if (!facing(car, point)) return false;
+        Vec3 from = car.getShootPos(weapon, 1f);
+        return !TankSmoke.blocks(mob, car, from, point) && clear(car, from, point);
     }
 
     private boolean checkSight(VehicleEntity car, LivingEntity enemy, Vec3 point) {
@@ -300,6 +320,7 @@ final class CombatSenses extends Goal {
         return visible(car, point);
     }
 
+    ServerPlayer pursued() { return pursued; }
     Vec3 danger() { return mob.tickCount < dangerUntil ? danger : null; }
     Vec3 lastSeen() { return lastSeen; }
     boolean recent(LivingEntity enemy) { return contact == enemy && mob.tickCount - seenAt <= 1; }
@@ -325,10 +346,11 @@ final class CombatSenses extends Goal {
 
     @Override
     public void tick() {
-        // SBW automatically pulls the trigger for any Mob with a vanilla target. These drivers
-        // use private contacts so only the pilot's validated shot can leave an aircraft.
+        // SBW pulls the trigger for a Mob with a vanilla target. These seats instead
+        // authorize shots through their dedicated vehicle controllers.
         if (mob.getVehicle() instanceof VehicleEntity hull && (mob instanceof TerroristEntity npc
-                && (PilotGoal.controls(npc, hull) || GroundDriverGoal.controls(npc, hull))
+                && (PilotGoal.controls(npc, hull) || GroundDriverGoal.controls(npc, hull)
+                || hull instanceof ZU23Entity gun && gun.operatedBy(npc))
                 || hull instanceof Ac130hEntity ac && AirSupport.crew(ac, mob))) {
             resetOrder();
             return;
@@ -358,6 +380,11 @@ final class CombatSenses extends Goal {
                 }
             }
         }
+        var order = !mob.isPassenger() && gunInfantry() ? BattleOrders.playerOrder(mob) : null;
+        var player = order == null ? null : order.choose();
+        if (player != null && (player.isPassenger() || !mob.canAttack(player))) player = null;
+        if (pursued != player) nextScan = now;
+        pursued = player;
         if (updateAlert(car)) return;
         // A tank already engaging the reported vehicle can finish its manoeuvre while sight lasts.
         if (support != null && (now >= support.until && !(wing != 0 && contact != null && recent(contact)
@@ -373,7 +400,8 @@ final class CombatSenses extends Goal {
         if (current != null) {
             Entity root = current.getRootVehicle();
             Vec3 point = aimPoint(root);
-            if (!hostile(current) || !mob.canAttack(current) || origin.distanceToSqr(root) > radius * radius
+            if (pursued != null && current != pursued || !hostile(current) || !mob.canAttack(current)
+                    || origin.distanceToSqr(root) > radius * radius
                     || (car != null && !facing(car, point))) {
                 current = null;
             } else if (car == null && now < nextScan && recentTrack(current, point)) {
@@ -392,16 +420,22 @@ final class CombatSenses extends Goal {
             }
         }
 
+        if (current == null && mob instanceof TerroristEntity && mob.getTarget() instanceof Player) nextScan = now;
         if (now >= nextScan) {
             int base = BattleOrders.tagged(mob, "dr_aggressive") ? 4 : gunInfantry() ? 6 : 10;
             int stagger = gunInfantry() ? Math.floorMod(mob.getId(), 3) : Math.floorMod(mob.getId(), 5);
             nextScan = now + base + stagger;
             boolean counterArmor = canFightTank(car);
             double closestTank = Double.MAX_VALUE;
-            double best = current == null || seenAt != now ? Double.MAX_VALUE : rank(current, origin) * 0.75;
+            boolean retained = current != null && seenAt == now;
+            int bestTier = retained ? targetTier(current) : Integer.MAX_VALUE;
+            double best = retained ? rank(current, origin) * 0.75 : Double.MAX_VALUE;
             var candidates = CombatWork.of(mob.level()).nearby(origin, radius, VillageRaids.isRaider(mob),
                     BattleOrders.extraTargets(mob));
-            if (BattleOrders.target(mob) instanceof LivingEntity preferred && BattleOrders.designated(mob, preferred)
+            // A newly joined player can already be in the server player list before the
+            // spatial index catches up. Still scan the area for visible armour threats.
+            Entity priority = pursued != null ? pursued : BattleOrders.target(mob);
+            if (priority instanceof LivingEntity preferred && (preferred == pursued || BattleOrders.designated(mob, preferred))
                     && !candidates.contains(preferred)) {
                 candidates = new ArrayList<>(candidates);
                 candidates.add(preferred);
@@ -419,11 +453,15 @@ final class CombatSenses extends Goal {
                     }
                     continue;
                 }
+                if (pursued != null && other != pursued) continue;
+                int tier = targetTier(other);
+                if (tier > bestTier) continue;
                 double score = rank(other, origin);
-                if (score >= best || !mob.canAttack(other)) continue;
+                if ((tier == bestTier && score >= best) || !mob.canAttack(other)) continue;
                 Vec3 point = aimPoint(root);
                 if (!visible(car, point)) continue;
                 current = other;
+                bestTier = tier;
                 best = score;
                 lastSeen = point;
                 seenAt = now;
@@ -441,6 +479,12 @@ final class CombatSenses extends Goal {
         if (current == null) lastSeen = null;
         contact = current;
         if (mob.getTarget() != current) mob.setTarget(current);
+    }
+
+    // Keep the old ordering between combat contacts. Neither distance, a support
+    // call nor the current-target discount can put a civilian ahead of a player.
+    private int targetTier(LivingEntity other) {
+        return mob instanceof TerroristEntity && other instanceof CivilianEntity ? 1 : 0;
     }
 
     private double rank(LivingEntity other, Entity origin) {

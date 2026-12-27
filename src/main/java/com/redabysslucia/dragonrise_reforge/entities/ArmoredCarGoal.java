@@ -23,6 +23,7 @@ final class ArmoredCarGoal extends Goal {
     private short escape;
     private short ram;
     private int ramUntil;
+    private int checkLoadAt;
 
     ArmoredCarGoal(PathfinderMob driver) {
         this.driver = driver;
@@ -53,6 +54,8 @@ final class ArmoredCarGoal extends Goal {
         if (driver.getVehicle() instanceof PatrolTankEntity tank) {
             tank.assignCrew(driver);
             navigator.start(tank);
+            // Let mission scripts initialise their own supplies on the first server tick.
+            checkLoadAt = driver.tickCount + 1;
         }
         search.reset();
     }
@@ -76,6 +79,10 @@ final class ArmoredCarGoal extends Goal {
     @Override
     public void tick() {
         if (!(driver.getVehicle() instanceof VehicleEntity car) || !isDriving(driver, car)) return;
+        if (checkLoadAt != 0 && driver.tickCount >= checkLoadAt && car instanceof PatrolTankEntity tank) {
+            checkLoadAt = 0;
+            tank.prepareMissionLoad();
+        }
         driver.getNavigation().stop();
         LivingEntity visible = weapons.tick(car);
         if (visible == null && !weapons.hasContact()) search.idle(car, driver);
@@ -116,7 +123,8 @@ final class ArmoredCarGoal extends Goal {
                 Vec3 rally = senses.rally();
                 if (senses.attackPoint() == null && tank.getNthEntity(1) instanceof ArmedNpc gunner
                         && PatrolTankEntity.gunner(gunner.combat().mob, tank)
-                        && gunner.combat().senses.lastSeen() != null) {
+                        && gunner.combat().senses.lastSeen() != null
+                        && !TankSmoke.obscured(driver, tank, gunner.combat().senses.lastSeen())) {
                     report = gunner.combat().senses.lastSeen();
                     armor = gunner.combat().senses.seesArmor();
                     rally = null;

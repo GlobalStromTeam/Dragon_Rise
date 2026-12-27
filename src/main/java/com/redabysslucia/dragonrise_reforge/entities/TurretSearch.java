@@ -24,7 +24,7 @@ final class TurretSearch {
         String turret = station ? "station" : "main";
         String weapon = station ? "PassengerMachineGun" : "MachineGun";
         Vec3 attack = ((ArmedNpc)observer).combat().senses.bearing();
-        if (attack != null) {
+        if (attack != null && !TankSmoke.obscured(observer, tank, attack)) {
             tank.turretAutoAimFromVector(attack.subtract(tank.getShootPos(weapon, 1f)).normalize(), turret);
             reset();
             return;
@@ -37,7 +37,7 @@ final class TurretSearch {
             var senses = teammate.combat().senses;
             Vec3 report = senses.lastSeen();
             if (report != null && senses.recent(target) && target.isAlive() && observer.canAttack(target)
-                    && PatrolFireControl.inRange(tank, report, false)) {
+                    && PatrolFireControl.inRange(tank, report, false) && !TankSmoke.obscured(observer, tank, report)) {
                 tank.turretAutoAimFromVector(report.subtract(tank.getShootPos(weapon, 1f)).normalize(), turret);
                 reset();
                 return;

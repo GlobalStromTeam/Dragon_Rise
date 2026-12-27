@@ -4,6 +4,7 @@ import com.atsuishio.superbwarfare.data.gun.AmmoConsumer;
 import com.atsuishio.superbwarfare.data.gun.GunProp;
 import com.atsuishio.superbwarfare.data.vehicle.subdata.VehicleType;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
+import com.atsuishio.superbwarfare.physics.VehiclePhysics;
 import com.atsuishio.superbwarfare.tools.RangeTool;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
@@ -22,7 +23,11 @@ import java.util.Objects;
 final class PatrolFireControl {
     private static final int CANNON = 0, COAX = 1, AP = 0, HE = 1;
     private static final int SUPPRESSION_TICKS = 64, MEMORY_TICKS = 210;
+    // The physics-controlled main barrel trails a steady traverse by about two ticks.
+    private static final int MAIN_TRAVERSE_TICKS = 2;
     private final PathfinderMob driver;
+    private final PlayerTrack playerTrack = new PlayerTrack();
+    private final TankAirContact air = new TankAirContact(false);
     private LivingEntity contact;
     private Vec3 lastSeen;
     private BlockPos cover;
@@ -33,13 +38,39 @@ final class PatrolFireControl {
         this.driver = driver;
     }
 
-    boolean hasContact() { return contact != null; }
+    // Server players move via position packets and can have zero deltaMovement while running.
+    // Each sight samples independently. Never extrapolate across a wall, teleport or target swap.
+    static final class PlayerTrack {
+        private int id, tick;
+        private Vec3 previous;
+
+        Vec3 velocity(Entity visible, int now) {
+            if (!(visible instanceof Player player)) return Vec3.ZERO;
+            Vec3 current = player.position();
+            Vec3 motion = Vec3.ZERO;
+            if (previous != null && tick == now - 1 && id == player.getId()) {
+                Vec3 step = current.subtract(previous);
+                if (step.lengthSqr() <= .6 * .6) motion = new Vec3(step.x, 0, step.z);
+            }
+            previous = current;
+            tick = now;
+            id = player.getId();
+            return motion;
+        }
+    }
+
+    boolean hasContact() { return lastSeen != null || air.active(); }
 
     Vec3 firingPoint(VehicleEntity car) {
-        return contact != null && lastSeen != null && inRange(car, lastSeen, true) ? lastSeen : null;
+        return lastSeen != null && inRange(car, lastSeen, true) ? lastSeen : null;
     }
 
     void forget() {
+        air.reset();
+        forgetGround();
+    }
+
+    private void forgetGround() {
         contact = null;
         lastSeen = null;
         cover = null;
@@ -74,9 +105,17 @@ final class PatrolFireControl {
             return null;
         }
 
-        if (valid(target, car) && canAim(car, target, CombatSenses.aimPoint(target.getRootVehicle()))) {
-            Entity root = target.getRootVehicle();
-            Vec3 point = CombatSenses.aimPoint(root);
+        var helicopter = air.acquire(driver, car);
+        if (helicopter != null) {
+            forgetGround();
+            track(car, helicopter.getStringUUID());
+            engage(car, COAX, CombatSenses.aimPoint(helicopter), helicopter, now % 24 < 15);
+            return null;
+        }
+
+        Entity root = valid(target, car) ? target.getRootVehicle() : null;
+        Vec3 point = root == null ? null : CombatSenses.aimPoint(root);
+        if (point != null && canAim(car, target, point) && !TankSmoke.obscured(driver, car, point)) {
             BlockHitResult obstacle = trace(car, point);
             if (obstacle.getType() == HitResult.Type.MISS) {
                 if (target != contact || now - seenAt > 1) burstStart = now;
@@ -105,12 +144,26 @@ final class PatrolFireControl {
 
         track(car, null);
         var senses = ((ArmedNpc)driver).combat().senses;
-        if (senses.attackPoint() != null && !senses.locked(car, contact)) forget();
+        if (senses.attackPoint() != null && !senses.locked(car, contact)) forgetGround();
         int age = now - seenAt;
+        // Smoke is not hard cover. Drop the entity and keep only the last observed coordinate.
+        // Suppression uses the original burst clock, no lead, no UUID and no live target position.
+        if (lastSeen != null && contact != null && TankSmoke.applies(driver, car)
+                && (TankSmoke.obscured(driver, car, lastSeen)
+                    || TankSmoke.obscured(driver, car, CombatSenses.aimPoint(contact.getRootVehicle())))) {
+            contact = null;
+            cover = null;
+        }
+        if (lastSeen != null && contact == null) {
+            if (age <= SUPPRESSION_TICKS && inRange(car, lastSeen, true) && canAim(car, null, lastSeen))
+                engage(car, COAX, lastSeen, null, age % 22 < 12);
+            else forgetGround();
+            return null;
+        }
         if (!valid(contact, car) || age > MEMORY_TICKS || firedAtCover
                 || !canAim(car, contact, lastSeen) || !inRange(car, lastSeen, true)
                 || !canAim(car, contact, contact.getRootVehicle().position())) {
-            forget();
+            forgetGround();
             car.setWeaponIndex(0, COAX);
             return null;
         }
@@ -132,7 +185,7 @@ final class PatrolFireControl {
         } else if (useHE) {
             engage(car, CANNON, lastSeen, null, false);
         } else {
-            forget();
+            forgetGround();
             car.setWeaponIndex(0, COAX);
         }
         return null;
@@ -171,8 +224,12 @@ final class PatrolFireControl {
 
         Vec3 muzzle = car.getShootPos(weapon, 1f);
         Vec3 direction = point.subtract(muzzle).normalize();
-        if (visible == null || visible instanceof LivingEntity) {
-            Vec3 aim = RangeTool.calculateFiringSolution(muzzle, point, Vec3.ZERO,
+        if (visible == null || visible instanceof LivingEntity || air.active()) {
+            Vec3 velocity = air.active() ? visible.getDeltaMovement()
+                    : car instanceof PatrolTankEntity ? playerTrack.velocity(visible, driver.tickCount) : Vec3.ZERO;
+            Vec3 intercept = velocity.lengthSqr() > 0 && VehiclePhysics.INSTANCE.hasBody(car)
+                    ? point.add(velocity.scale(MAIN_TRAVERSE_TICKS)) : point;
+            Vec3 aim = RangeTool.calculateFiringSolution(muzzle, intercept, velocity,
                     car.getProjectileVelocity(weapon), car.getProjectileGravity(weapon)).normalize();
             car.turretAutoAimFromVector(aim, "main");
             direction = aim;

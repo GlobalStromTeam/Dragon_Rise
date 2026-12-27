@@ -37,6 +37,10 @@ public final class AirThreat {
         if (!event.getLevel().isClientSide()) AIRCRAFT.remove(event.getLevel());
     }
 
+    static Iterable<VehicleEntity> loaded(Level level) {
+        return AIRCRAFT.getOrDefault(level, Set.of());
+    }
+
     static boolean airborne(LivingEntity target) {
         return target.getRootVehicle() instanceof VehicleEntity v && v.isAerialVehicle() && !v.onGround() && !v.isWreck();
     }

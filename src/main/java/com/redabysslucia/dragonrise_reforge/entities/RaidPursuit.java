@@ -14,9 +14,10 @@ import java.util.UUID;
 final class RaidPursuit {
     private final TerroristEntity mob;
     private UUID player;
+    private Path pursuitPath;
     private BlockPos defense, waypoint;
     private int selectAt, planAt, progressAt, attempts, detourUntil, pathNode = -1;
-    private int markerSearchAt;
+    private int markerSearchAt, lastWalk = -1;
     private Vec3 detour;
     private double best;
 
@@ -25,9 +26,11 @@ final class RaidPursuit {
     private boolean valid(ServerPlayer p) {
         return p != null && p.level() == mob.level() && p.isAlive() && !p.isRemoved() && !p.hasDisconnected()
                 && !p.isSpectator() && !p.isCreative() && !(p instanceof FakePlayer)
-                && !AirThreat.airborne(p) && BattleOrders.opponent(mob, p, true)
+                && !mob.isAlliedTo(p) && !AirThreat.airborne(p) && BattleOrders.opponent(mob, p, true)
                 && p.getRootVehicle() != mob.getRootVehicle()
-                && p.distanceToSqr(mob.getRootVehicle()) <= CombatSenses.SIGHT * CombatSenses.SIGHT;
+                && p.distanceToSqr(mob.getRootVehicle()) <= CombatSenses.SIGHT * CombatSenses.SIGHT
+                && !(mob.getVehicle() instanceof PatrolTankEntity tank && TankSmoke.applies(mob, tank)
+                    && TankSmoke.obscured(mob, tank, CombatSenses.aimPoint(p.getRootVehicle())));
     }
 
     // A defense point can have a second fight close by. Prefer its own players over unrelated passers-by.
@@ -48,7 +51,7 @@ final class RaidPursuit {
         }
     }
 
-    private ServerPlayer choose() {
+    ServerPlayer choose() {
         var level = (ServerLevel) mob.level();
         var current = player != null && level.getEntity(player) instanceof ServerPlayer p ? p : null;
         if (mob.tickCount < selectAt && (player == null || valid(current))) return current;
@@ -60,7 +63,10 @@ final class RaidPursuit {
             if (!valid(candidate)) continue;
             double distance = candidate.distanceToSqr(mob.getRootVehicle());
             if (candidate == current) distance *= .75;
-            if (BattleOrders.designated(mob, candidate)) distance *= .25;
+            if (BattleOrders.designated(mob, candidate)) {
+                selected = candidate;
+                break;
+            }
             if (defense != null && !defense.closerToCenterThan(candidate.position(), 25)) distance += 16000;
             if (distance < score) {
                 selected = candidate;
@@ -69,12 +75,19 @@ final class RaidPursuit {
         }
         if (current != selected || player != null && selected == null) {
             player = selected == null ? null : selected.getUUID();
-            planAt = detourUntil = attempts = 0;
-            best = Double.POSITIVE_INFINITY;
-            pathNode = -1;
-            if (!mob.isPassenger()) mob.getNavigation().stop();
+            if (pursuitPath != null && !mob.isPassenger() && mob.getNavigation().getPath() == pursuitPath)
+                mob.getNavigation().stop();
+            resetRoute();
         }
         return selected;
+    }
+
+    private void resetRoute() {
+        planAt = detourUntil = attempts = 0;
+        best = Double.POSITIVE_INFINITY;
+        pathNode = -1;
+        waypoint = null;
+        pursuitPath = null;
     }
 
     Vec3 destination() {
@@ -88,6 +101,11 @@ final class RaidPursuit {
         }
         var p = choose();
         if (p == null) return root.position();
+        return approach(p);
+    }
+
+    private Vec3 approach(ServerPlayer p) {
+        var root = mob.getRootVehicle();
         var goal = p.getRootVehicle().position();
         int now = mob.tickCount;
         if (now < detourUntil && root.position().subtract(detour).horizontalDistanceSqr() > 4) return detour;
@@ -121,9 +139,20 @@ final class RaidPursuit {
     }
 
     void walk() {
+        // Crossing the two-block boundary on approach or return is still part
+        // of the cover order. Do not replace it with a path through the corner.
+        if (mob.getTarget() != null && mob.combat().movement.takingCover()) return;
+        walk(null);
+    }
+
+    void walk(ServerPlayer tracked) {
         int now = mob.tickCount;
+        // Time spent under a different movement order (dispersal, cover, riding)
+        // is not time stuck on this route. Replan from the soldier's new position.
+        if (now > lastWalk + 1) resetRoute();
+        lastWalk = now;
         if (now < planAt) return;
-        var goal = destination();
+        var goal = tracked == null ? destination() : approach(tracked);
         if (goal == null) return;
         if (goal.equals(mob.position())) {
             mob.getNavigation().stop();
@@ -131,7 +160,7 @@ final class RaidPursuit {
             return;
         }
         var delta = goal.subtract(mob.position());
-        if (delta.lengthSqr() < 9 && Math.abs(delta.y) < 1.5
+        if (tracked == null && delta.lengthSqr() < 9 && Math.abs(delta.y) < 1.5
                 && CombatSenses.clear(mob, mob.getEyePosition(), goal.add(0, 1, 0))) {
             mob.getNavigation().stop();
             planAt = now + 8;
@@ -149,15 +178,22 @@ final class RaidPursuit {
         if (!work.path()) return;
         planAt = now + 12 + Math.floorMod(mob.getId(), 6);
         var origin = mob.blockPosition();
-        int routeReach = loadedRange(origin);
+        // A short straight-line distance can conceal a long walk around walls and up stairs.
+        // PathNavigationRegion reads getChunkNow. Validate the actual route instead of
+        // requiring the entire square around a nearby player to be loaded.
+        boolean local = delta.lengthSqr() < 24 * 24;
+        int routeReach = local ? CombatSenses.SIGHT : loadedRange(origin);
         if (routeReach == 0) return;
         // A complete route to the target's actual floor comes first. The old straight-line
         // sample often landed on the ground beneath an upper room and then accepted a partial
         // path to that spot, leaving the pursuer circling the outside wall.
         var targetFloor = mob.combat().movement.floor(BlockPos.containing(goal));
-        if (targetFloor != null
-                && follow(nav.createPath(targetFloor, 0, routeReach), targetFloor, true)) return;
-        if (!work.path()) return;
+        if (targetFloor != null && mob.level().getWorldBorder().isWithinBounds(targetFloor)) {
+            var path = nav.createPath(targetFloor, 0, routeReach);
+            if (follow(path, targetFloor, true)) return;
+        }
+        if (local) routeReach = loadedRange(origin);
+        if (routeReach == 0) return;
         // Bound the vanilla path region, and request a real floor even when a wall occupies the midpoint.
         int reach = Math.min(routeReach, 26);
         double leg = Math.min(delta.length(), reach - 5);
@@ -180,16 +216,29 @@ final class RaidPursuit {
             }
             if (floor == null || !mob.level().getWorldBorder().isWithinBounds(floor)) continue;
             if (floor.equals(targetFloor)) continue;
+            if (!work.path()) return;
             route = nav.createPath(floor, 0, reach);
             if (follow(route, floor, false)) return;
-            // Budget all additional searches, including failed detours.
-            if (!work.path()) return;
         }
     }
 
+    private boolean loaded(Path path) {
+        var chunks = mob.level().getChunkSource();
+        for (int i = 0; i < path.getNodeCount(); i++) {
+            var node = path.getNode(i);
+            if (chunks.getChunkNow(node.x >> 4, node.z >> 4) == null) return false;
+        }
+        return true;
+    }
+
     private boolean follow(Path route, BlockPos floor, boolean requireReach) {
-        if (route == null || route.getNodeCount() <= 1 || requireReach && !route.canReach()) return false;
-        if (!mob.getNavigation().moveTo(route, 1.12)) return false;
+        if (route == null || route.getNodeCount() <= 1 || requireReach && !route.canReach() || !loaded(route))
+            return false;
+        // Sprint on long indoor detours. Keep normal approach speed for nearby corners.
+        boolean longClimb = requireReach && route.getNodeCount() > 40 && Math.abs(floor.getY() - mob.getY()) > 1;
+        double speed = longClimb ? 1.32 : 1.12;
+        if (!mob.getNavigation().moveTo(route, speed)) return false;
+        pursuitPath = mob.getNavigation().getPath();
         waypoint = floor;
         pathNode = route.getNextNodeIndex();
         return true;

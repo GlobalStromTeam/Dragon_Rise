@@ -9,6 +9,8 @@ import com.atsuishio.superbwarfare.data.mob_guns.MobGunData;
 import com.atsuishio.superbwarfare.tools.ProjectileSpreadTool;
 import com.atsuishio.superbwarfare.tools.RangeTool;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,7 +25,10 @@ import java.util.EnumSet;
 class InfantryCombatGoal extends Goal {
     private static final int CLOSE_RANGE = 16;
     private static final int AIM_MEMORY = 4;
+    // A two-block sidestep takes several ticks before the eye clears the corner.
+    private static final int PEEK_LEAD = 7;
     final PathfinderMob mob;
+    RandomSource spreadRandom;
     private final CombatantState state;
     private Entity lock;
     private int aimTicks, nextShot, nextMelee;
@@ -33,13 +38,14 @@ class InfantryCombatGoal extends Goal {
 
     InfantryCombatGoal(PathfinderMob mob) {
         this.mob = mob;
+        this.spreadRandom = mob.getRandom();
         this.state = ((ArmedNpc) mob).combat();
         setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
     }
 
     @Override public boolean requiresUpdateEveryTick() { return true; }
     @Override public boolean canUse() {
-        return !mob.isPassenger() && (mob.getTarget() != null || state.senses.danger() != null
+        return !mob.isPassenger() && (mob.getTarget() != null || state.senses.pursued() != null || state.senses.danger() != null
                 || state.senses.rally() != null);
     }
 
@@ -56,6 +62,12 @@ class InfantryCombatGoal extends Goal {
         state.movement.reset();
         resetAim();
         lock = null;
+    }
+
+    private void pursue(ServerPlayer player) {
+        if (state.movement.cover() != null) state.movement.reset();
+        ((TerroristEntity) mob).pursuit.walk(player);
+        mob.getLookControl().setLookAt(player, 35, 35);
     }
 
     private void resetAim() {
@@ -90,10 +102,16 @@ class InfantryCombatGoal extends Goal {
         var danger = state.senses.danger();
         if (danger != null) {
             resetAim();
-            if (!state.escort.follow(danger, true, true)) state.movement.tick(danger, true, true, false);
+            if (!state.escort.follow(danger, true, true)) state.movement.tick(danger, true, true, false, false);
             return;
         }
         LivingEntity enemy = mob.getTarget();
+        var player = state.senses.pursued();
+        if (player != null && enemy == null) {
+            resetAim();
+            pursue(player);
+            return;
+        }
         if (enemy == null && state.senses.rally() != null) {
             resetAim();
             state.movement.reinforce(state.senses.rally());
@@ -137,38 +155,58 @@ class InfantryCombatGoal extends Goal {
         boolean quick = coverReady && (state.movement.peeking() || state.escort.peeking());
         boolean ready = (quick || aimTicks + 1 >= aim) && mob.tickCount >= nextShot;
         boolean visible = state.senses.infantrySight(enemy, from, point, ready);
+        // Finish the last half-step even when the player comes into view at the landing.
+        boolean climbing = player == enemy && Math.abs(player.getY() - mob.getY()) > .4;
+        if (player == enemy && !visible && (climbing || !state.movement.takingCover())) {
+            resetAim();
+            pursue(player);
+            return;
+        }
         Vec3 seen = visible ? point : state.senses.lastSeen();
         if (seen == null) {
             resetAim();
             return;
         }
         boolean near = mob.distanceToSqr(target) <= Math.min(loadout.getShootDistance(), CombatSenses.FIRE * CombatSenses.FIRE);
-        boolean checkLane = automatic || ready || (mob.tickCount + mob.getId()) % 5 == 0;
+        // Once blocked, wait for a confirmed clear lane. A skipped check must
+        // neither renew the memory window nor count towards reacquisition.
+        boolean checkLane = automatic || ready || lostSight > 0 || (mob.tickCount + mob.getId()) % 5 == 0;
         boolean blocked = near && visible && checkLane && FireLanes.blocked(mob, from, point, blastRadius());
-        boolean differentLevel = Math.abs(target.getY() - mob.getY()) > 1.15;
-        // Keep an open lane for this magazine. Emergency evasion above still takes priority.
-        // A blocked lane or an empty magazine immediately lets the cover goals move again.
+        boolean differentLevel = climbing || Math.abs(target.getY() - mob.getY()) > 1.15;
+        // Recheck the reserved tile even on approach. Waiting until we are within
+        // two blocks makes us walk into the open after the pillar is destroyed.
+        if (visible && state.movement.releaseExposedCover(point))
+            coverReady = false;
+        // A newly clear ray can be the first frame of a peek. Stopping navigation here
+        // would cancel both the step out and the scheduled return after the first shot.
         boolean sustain = automatic && near && visible && !blocked
-                && !state.escort.screened(seen) && !differentLevel;
+                && !differentLevel && !state.movement.takingCover() && !coverReady
+                && !state.escort.withdrawing() && !state.escort.screened(seen);
         boolean following = !sustain && !differentLevel && state.escort.follow(seen, false, near);
         boolean separated = mob instanceof TerroristEntity npc && npc.disperse != null && npc.disperse.holding();
-        if (sustain) mob.getNavigation().stop();
-        else if (!following && !separated) state.movement.tick(seen, false, near, blocked);
+        if (climbing) pursue(player);
+        else if (sustain) mob.getNavigation().stop();
+        else if (!following && !separated) {
+            // Start stepping out just before the gun is ready. Firing itself still
+            // requires the full SBW cooldown, bolt and reload checks below.
+            boolean canPeek = mob.tickCount + PEEK_LEAD >= nextShot && gun.reload.time() <= PEEK_LEAD
+                    && gun.bolt.actionTimer.get() <= PEEK_LEAD;
+            state.movement.tick(seen, false, near, blocked, canPeek);
+        }
         boolean screened = following && checkLane && state.escort.screened(seen);
         // Only a real obstruction at our own cover prepares a shot. An ally or a distant
         // wall crossing the sight line in the open should not accelerate target acquisition.
         if (!near || !following && !state.movement.usingCover()) coverReady = false;
         else if (blastRadius() == 0 && (following ? screened : !visible)) coverReady = true;
         mob.getLookControl().setLookAt(seen.x, seen.y, seen.z, 35, 35);
-        if (!near || blocked || screened) {
+        if (!near || screened || (blocked && blastRadius() > 0)) {
             lostSight = 0;
             aimTicks = 0;
             return;
         }
-        if (!visible) {
-            // Short-term memory: keep the aim warm across a brief occlusion so a flickering
-            // line of sight doesn't restart the full aim time. A shot still needs a fresh ray,
-            // so walls and friendly fire lanes keep blocking exactly as before.
+        if (!visible || blocked) {
+            // A passing ally pauses aim just like a brief loss of sight. Neither
+            // grants a prepared shot or allows the trigger while obstructed.
             if (++lostSight > AIM_MEMORY) aimTicks = 0;
             return;
         }
@@ -197,7 +235,7 @@ class InfantryCombatGoal extends Goal {
         if (speed > 0) axis = RangeTool.calculateFiringSolution(from, point, Vec3.ZERO, speed,
                 gun.get(GunProp.GRAVITY)).normalize();
         // Sample once, then test the actual dispersed ray, not just the intended centre line.
-        Vec3 shot = ProjectileSpreadTool.generateDirections(mob.getRandom(), axis, loadout.getSpread(), 1,
+        Vec3 shot = ProjectileSpreadTool.generateDirections(spreadRandom, axis, loadout.getSpread(), 1,
                 gun.get(GunProp.SPREAD_PATTERN)).get(0);
         if (FireLanes.blocked(mob, from, from.add(shot.scale(from.distanceTo(point) + 2)), 0)) return false;
         gun.shoot(new ShootParameters(mob, mob, (ServerLevel)mob.level(), from, shot, gun, 0,
