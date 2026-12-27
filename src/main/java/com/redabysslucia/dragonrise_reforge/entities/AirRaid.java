@@ -82,7 +82,9 @@ public final class AirRaid {
     private static boolean tickingCorridor(ServerLevel level, Vec3 start, Vec3 end) {
         int steps = Mth.ceil(start.distanceTo(end) / 4);
         for (int i = 0; i <= steps; i++) {
-            if (!level.isPositionEntityTicking(BlockPos.containing(start.lerp(end, (double)i / steps)))) return false;
+            var pos = BlockPos.containing(start.lerp(end, (double)i / steps));
+            if (!level.isPositionEntityTicking(pos)
+                    || !level.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(pos))) return false;
         }
         return true;
     }
