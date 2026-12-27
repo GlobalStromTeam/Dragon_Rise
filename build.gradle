@@ -119,6 +119,14 @@ repositories {
     flatDir { dirs 'libs' }
     // 本地 maven 仓库：存放需要 ForgeGradle remap 的第三方生产版 mod jar（如 sbw_addition）
     maven { url = uri("${projectDir}/local_repo") }
+    maven {
+        url = 'https://maven.latvian.dev/releases'
+        content { includeGroup 'dev.latvian.mods' }
+    }
+    maven {
+        url = 'https://maven.architectury.dev/'
+        content { includeGroup 'dev.architectury' }
+    }
     maven { url 'https://maven.aliyun.com/repository/public/' }
 
     maven {
@@ -167,8 +175,22 @@ dependencies {
     runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:5.14.1+1.20.1")
     compileOnly fg.deobf("top.theillusivec4.curios:curios-forge:5.14.1+1.20.1:api")
 
+    // Xaero's World Map 1.47.0 (Forge 1.20.1)，仅供开发环境运行。
+    runtimeOnly fg.deobf('curse.maven:xaeros-world-map-317780:9067273')
     if (file('libs/xaerominimap-forge-1.20.1-26.6.0.jar').isFile()) {
         runtimeOnly fg.deobf('local.xaero:xaerominimap-forge-1.20.1:26.6.0')
+    }
+
+    // 本地脚本联调，脚本放在 run/kubejs。用 -PdrKubeJS=false 可验证无 KubeJS 的环境。
+    // KubeJS 的脚本线程会阻止数据生成进程退出。Forge 在配置时就会生成运行类路径。
+    def dataRun = gradle.startParameter.taskNames.any { it.tokenize(':').last() == 'runData' }
+    if (providers.gradleProperty('drKubeJS').map { it.toBoolean() }.getOrElse(!dataRun)) {
+        // KubeJS 已内嵌 MixinExtras，跳过其 POM 中旧版的传递依赖。
+        runtimeOnly fg.deobf('dev.latvian.mods:kubejs-forge:2001.6.5-build.26@jar')
+        runtimeOnly fg.deobf('dev.latvian.mods:rhino-forge:2001.2.3-build.10')
+        runtimeOnly fg.deobf('dev.architectury:architectury-forge:9.2.14')
+        // ProbeJS 6.0.1 为本地编辑器生成 KubeJS 类型声明。
+        runtimeOnly fg.deobf('curse.maven:probejs-585406:5227399')
     }
 
     implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20.1:4.4.6')
