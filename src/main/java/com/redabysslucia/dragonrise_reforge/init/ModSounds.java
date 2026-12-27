@@ -10,6 +10,19 @@ import net.minecraftforge.registries.RegistryObject;
 public class ModSounds {
     public static final DeferredRegister<SoundEvent> REGISTRY = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, Dragonrise_reforge.MODID);
 
+    static {
+        for (String name : new String[]{
+                "missile_delay_sbw_bmp_2_missile_fire_1p_fire1p",
+                "missile_delay_sbw_bmp_2_missile_fire_3p_fire3p",
+                "engine/bradley/exterior_start",
+                "engine/bradley/exterior_stop",
+                "engine/bradley/exterior_idle",
+                "engine/bradley/exterior_throttle"
+        }) {
+            REGISTRY.register(name, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(Dragonrise_reforge.MODID, name)));
+        }
+    }
+
     public static final RegistryObject<SoundEvent> PTSD_UNLOCK = REGISTRY.register("ptsd_unlock", () ->
         SoundEvent.createVariableRangeEvent(new ResourceLocation(Dragonrise_reforge.MODID, "ptsd_unlock")));
 
@@ -78,6 +91,8 @@ public class ModSounds {
         "fire_sound_57mm_far",
         "hand_reload3s",
         "hand_reload5s",
+        "milan_f1_fire_1p",
+        "milan_f1_fire_3p",
         "jet_engine",
         "jet_engine_start",
         "m1a2_engine",
