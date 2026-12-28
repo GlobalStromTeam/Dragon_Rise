@@ -176,6 +176,11 @@ tasks.named('processResources', ProcessResources).configure {
 
     inputs.properties replaceProperties
 
+    exclude 'META-INF/neoforge.mods.toml'
+    from(['LICENSE', 'THIRD_PARTY_NOTICES.md']) {
+        into 'META-INF'
+    }
+
     // Gradle 的 expand/filter 默认用平台编码（本机 GBK）读写，会把 mods.toml 里的中文注释
     // 从 UTF-8 转成乱码/截断字节（例："—" 变成 0xE2 0x80 0x3F），Forge 解析 mods.toml 时会报错。
     filteringCharset = 'UTF-8'
