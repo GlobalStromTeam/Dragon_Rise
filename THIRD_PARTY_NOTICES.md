@@ -24,10 +24,6 @@
 
 工具枪参照 Ilshat52 的 [Garry's Mod - Toolgun](https://sketchfab.com/3d-models/garrys-mod-toolgun-8aea503b0c714b82aa8c23c7f52dcbbb)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）重建，使用新的低多边形网格与 16×16 像素贴图。原始网格和贴图未随模组打包。署名见 `assets/dragonrise_reforge/credits/tool_gun.txt`。
 
-## 工具枪参考模型
-
-工具枪的轮廓、比例、部件位置和配色参考了 Ilshat52 的 [Garry's Mod - Toolgun](https://sketchfab.com/3d-models/garrys-mod-toolgun-8aea503b0c714b82aa8c23c7f52dcbbb)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。项目重新制作了网格、UV 和像素贴图，未打包原始网格及贴图。完整署名见模组内的 `assets/dragonrise_reforge/credits/tool_gun.txt`。
-
 ## 历史 MIT 声明
 
 下文原样保留此前随项目提供的 MIT 许可及署名。它适用于原先按该许可授权的内容，不为本版其他内容提供可选的 MIT 授权。
