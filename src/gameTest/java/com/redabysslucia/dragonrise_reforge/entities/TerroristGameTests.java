@@ -245,8 +245,9 @@ public final class TerroristGameTests {
             var weak = test.spawn(type.get(), x, 2, 6);
             weak.setHealth(1);
             weak.hurt(head, 5);
-            if (!weak.isDeadOrDying() || !weak.headShattered())
-                test.fail("Fatal headshot missed below max health: " + weak.role);
+            if (!weak.isDeadOrDying() || (weak.deathEffect() != DeathEffect.HEADSHOT_POOL
+                    && weak.deathEffect() != DeathEffect.HEADSHOT_REAR))
+                test.fail("Finishing headshot did not preserve the head: " + weak.role);
             var heavy = test.spawn(type.get(), x, 2, 10);
             heavy.hurt(high, 100);
             if (!heavy.isDeadOrDying() || !heavy.headShattered()) test.fail("Overkill replaced headshot: " + heavy.role);

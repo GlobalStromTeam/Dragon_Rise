@@ -43,7 +43,8 @@ public final class FragmentMotion {
         LEFT_HAND(Part.LEFT_ARM, 9), RIGHT_HAND(Part.RIGHT_ARM, 9),
         LEFT_FOOT(Part.LEFT_LEG, 9), RIGHT_FOOT(Part.RIGHT_LEG, 9),
         LEFT_FOREARM(Part.LEFT_ARM, 6), RIGHT_FOREARM(Part.RIGHT_ARM, 6),
-        LEFT_SHIN(Part.LEFT_LEG, 6), RIGHT_SHIN(Part.RIGHT_LEG, 6);
+        LEFT_SHIN(Part.LEFT_LEG, 6), RIGHT_SHIN(Part.RIGHT_LEG, 6),
+        HEADSHOT_POOL(null, 0), HEADSHOT_REAR(null, 0);
 
         private static final Injury[] SINGLE = {LEFT_HAND, RIGHT_HAND, LEFT_FOOT, RIGHT_FOOT,
                 LEFT_FOREARM, RIGHT_FOREARM, LEFT_SHIN, RIGHT_SHIN};
@@ -56,6 +57,7 @@ public final class FragmentMotion {
         }
 
         public boolean isolated() { return limb != null; }
+        public boolean wholeBody() { return this == INTACT || this == HEADSHOT_POOL || this == HEADSHOT_REAR; }
 
         public static Injury single(long seed, boolean critical) {
             // A weapon critical always severs a hand or foot at the wrist or ankle.
@@ -97,7 +99,7 @@ public final class FragmentMotion {
         if (injury != Injury.SHATTER) {
             pieces.add(new FragmentMotion(Part.CORPSE, Slice.whole(Part.CORPSE), origin, yaw, impulse, random, injury));
         }
-        if (injury == Injury.INTACT) return pieces;
+        if (injury.wholeBody()) return pieces;
         if (injury.isolated()) {
             Part limb = injury.limb;
             var end = new Slice(0, injury.cut, 0, limb.width, limb.height - injury.cut, limb.depth);
@@ -158,7 +160,7 @@ public final class FragmentMotion {
         double dx = slice.x + (slice.w - part.width) * 0.5;
         double dy = (part.height - slice.h) * 0.5 - slice.y;
         double dz = (part.depth - slice.d) * 0.5 - slice.z;
-        double headOffset = injury.isolated() || injury == Injury.INTACT ? 4 : 0;
+        double headOffset = injury.isolated() || injury.wholeBody() ? 4 : 0;
         position = previous = origin.add(new Vec3(part.x + dx, part.y + dy + headOffset, dz).scale(1.0 / 16).yRot(yaw));
         double extra = chip || part.organ() ? 0 : part == Part.HEAD ? 0.5 : 0.25;
         hx = (slice.w * 0.5 + extra) / 16;
@@ -168,6 +170,8 @@ public final class FragmentMotion {
         if (part == Part.CORPSE) {
             double forward = impulse.x * Math.sin(yaw) + impulse.z * Math.cos(yaw);
             fallSign = Math.abs(forward) < 0.018 ? (random.nextBoolean() ? 1 : -1) : Math.signum((float) forward);
+            // Keep the rear detail visible when there is room. The normal wall check can reverse the fall.
+            if (injury == Injury.HEADSHOT_REAR) fallSign = 1;
             angularSpeed = 0.024f + Math.min(0.054f, (float) Math.abs(forward) * 0.3f);
             velocity = Vec3.ZERO;
             spin = new Vector3f();
@@ -272,6 +276,10 @@ public final class FragmentMotion {
 
     public void leaveStain(Level level, BloodStains stains, int age) {
         if (stained || grounded == 0 || part == Part.BONE || injury == Injury.INTACT) return;
+        boolean pool = stains.limbPools && (injury.isolated() || part == Part.BODY
+                || part == Part.LEFT_ARM || part == Part.RIGHT_ARM || part == Part.LEFT_LEG || part == Part.RIGHT_LEG);
+        // A free fragment may slide and roll after its first bounce. Wait for the final resting rotation.
+        if (pool && part != Part.CORPSE && grounded < 11) return;
         stained = true;
         Vector3f offset = new Vector3f();
         if (injury.isolated()) {
@@ -280,11 +288,21 @@ public final class FragmentMotion {
             offset.set((float) injury.limb.x, (float) (16 - injury.limb.y - 6 + injury.cut), 0);
             limb.joint(1, fallSign).transform(offset.sub(limb.pivot()));
             rotation.transform(offset.add(limb.pivot()).mul(1, -1, -1).div(16));
+        } else if (pool) {
+            // Local +Y is the upper end. For an upper slice use the lower cut, for a lower slice the upper cut.
+            // A whole torso has multiple open joints, so keep its pool centred underneath it.
+            if (part != Part.BODY || slice.h < part.height) {
+                float end = slice.y == 0 && slice.h < part.height ? -1 : 1;
+                rotation.transformPositiveY(offset).mul(end * (slice.h - 1) / 32f);
+            }
         } else if (part == Part.CORPSE) {
             rotation.transformPositiveY(offset).mul(0.73f);
         }
-        stains.splash(level, new Vec3(position.x + offset.x, position.y - halfHeight, position.z + offset.z),
-                injury.isolated() ? Part.BODY : part, age);
+        Vec3 contact = new Vec3(position.x + offset.x, position.y - halfHeight, position.z + offset.z);
+        if (pool) stains.limbPool(level, contact, position, age, part, slice.h);
+        else if (injury == Injury.HEADSHOT_POOL || injury == Injury.HEADSHOT_REAR)
+            stains.pool(level, contact, age, injury == Injury.HEADSHOT_POOL);
+        else stains.splash(level, contact, injury.isolated() ? Part.BODY : part, age);
     }
 
     private double extent(float a, float b, float c) {

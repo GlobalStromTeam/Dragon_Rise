@@ -1,6 +1,8 @@
 package com.redabysslucia.dragonrise_reforge.entities;
 
+import com.atsuishio.superbwarfare.entity.projectile.ProjectileEntity;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
+import com.atsuishio.superbwarfare.init.ModDamageTypes;
 import com.atsuishio.superbwarfare.tools.DamageTypeTool;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
 import com.redabysslucia.dragonrise_reforge.entities.TerroristEntity.DeathEffect;
@@ -34,6 +36,10 @@ public final class NpcDeathState {
     private long criticalTick;
     private DamageSource criticalStrike;
     private DamageSource overkill;
+    private DamageSource fullHealthHeadshot;
+    private int pendingBullet = -1;
+    private long pendingTick;
+    private boolean pendingFull;
 
     NpcDeathState(PathfinderMob mob, EntityDataAccessor<CompoundTag> deathData) {
         this.mob = mob;
@@ -78,20 +84,45 @@ public final class NpcDeathState {
     @FunctionalInterface
     interface DamageHandler { boolean apply(DamageSource source, float amount); }
 
+    // SBW ProjectileEntity.performDamage calls hurt twice, first penetration, then normal.
+    // Only that exact ordered pair may share the victim's pre-hit health. Never group by shooter.
+    private boolean beganAtFullHealth(DamageSource source) {
+        int previousBullet = pendingBullet;
+        pendingBullet = -1;
+        if (!(mob instanceof TerroristEntity) || mob.level().isClientSide || !mob.isAlive()
+                || !DamageTypeTool.isHeadshotDamage(source)) return false;
+        boolean full = mob.getHealth() == mob.getMaxHealth();
+        if (source.getDirectEntity() instanceof ProjectileEntity bullet) {
+            long now = mob.level().getGameTime();
+            if (source.is(ModDamageTypes.GUN_FIRE_HEADSHOT_ABSOLUTE)) {
+                pendingBullet = bullet.getId();
+                pendingTick = now;
+                pendingFull = full;
+            } else if (source.is(ModDamageTypes.GUN_FIRE_HEADSHOT)
+                    && previousBullet == bullet.getId() && pendingTick == now) {
+                return pendingFull;
+            }
+        }
+        return full;
+    }
+
     boolean hurt(DamageSource source, float amount, DamageHandler vanilla) {
         DamageSource previous = overkill;
         DamageSource previousStrike = criticalStrike;
+        DamageSource previousHeadshot = fullHealthHeadshot;
         boolean melee = source.getDirectEntity() instanceof Player player && player == source.getEntity()
                 && (source.is(DamageTypes.PLAYER_ATTACK) || DamageTypeTool.isMeleeDamage(source));
         criticalStrike = melee && source.getDirectEntity().getId() == criticalAttacker
                 && mob.level().getGameTime() == criticalTick ? source : null;
         if (melee) criticalAttacker = -1;
         overkill = null;
+        fullHealthHeadshot = beganAtFullHealth(source) ? source : null;
         try {
             return vanilla.apply(source, amount);
         } finally {
             overkill = previous;
             criticalStrike = previousStrike;
+            fullHealthHeadshot = previousHeadshot;
         }
     }
 
@@ -100,7 +131,10 @@ public final class NpcDeathState {
         DeathEffect effect;
         if (enclosed) effect = DeathEffect.HIDDEN;
         else if (criticalStrike == source) effect = DeathEffect.CRITICAL;
-        else if (DamageTypeTool.isHeadshotDamage(source)) effect = DeathEffect.HEADSHOT;
+        else if (DamageTypeTool.isHeadshotDamage(source)) {
+            if (!(mob instanceof TerroristEntity) || fullHealthHeadshot == source) effect = DeathEffect.HEADSHOT;
+            else effect = mob.getRandom().nextBoolean() ? DeathEffect.HEADSHOT_POOL : DeathEffect.HEADSHOT_REAR;
+        }
         else if (overkill == source) effect = DeathEffect.SHATTER;
         else effect = mob.getRandom().nextInt(4) == 0 ? DeathEffect.SINGLE : DeathEffect.FALL;
         Vec3 origin = source.getSourcePosition();
@@ -114,11 +148,11 @@ public final class NpcDeathState {
         data.putFloat("Z", (float) kick.z);
         mob.getEntityData().set(deathData, data);
         if (mob.level() instanceof ServerLevel serverLevel) {
-            if (effect == DeathEffect.HEADSHOT || effect == DeathEffect.SHATTER)
-                ShatterAdvancement.trigger(serverLevel, mob.position());
-            // A single witness event per actual break, never one per individual fragment.
-            if (effect == DeathEffect.SINGLE || effect == DeathEffect.CRITICAL
-                    || effect == DeathEffect.HEADSHOT || effect == DeathEffect.SHATTER)
+            // The visual variant must not change advancement credit or bystander reactions.
+            boolean witnessed = effect == DeathEffect.HEADSHOT || effect == DeathEffect.SHATTER
+                    || effect == DeathEffect.HEADSHOT_POOL || effect == DeathEffect.HEADSHOT_REAR;
+            if (witnessed) ShatterAdvancement.trigger(serverLevel, mob.position());
+            if (effect == DeathEffect.SINGLE || effect == DeathEffect.CRITICAL || witnessed)
                 CivilianReactions.witness(mob);
         }
     }

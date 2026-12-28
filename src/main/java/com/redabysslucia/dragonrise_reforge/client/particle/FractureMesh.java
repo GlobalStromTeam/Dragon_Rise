@@ -89,9 +89,12 @@ public final class FractureMesh {
             mesh.torso(s, attached, injury == Injury.HEADSHOT);
         } else if (p.organ()) {
             mesh.organs(p);
-        } else if (p == Part.HEAD && !attached) {
-            if (s.w() == 8) mesh.stump(0, 4, 1, 3);
-            else mesh.skull(s);
+        } else if (p == Part.HEAD) {
+            if (injury == Injury.HEADSHOT_REAR && style == PeacekeeperMesh.Style.CLASSIC) mesh.rearWound();
+            else if (!attached) {
+                if (s.w() == 8) mesh.stump(0, 4, 1, 3);
+                else mesh.skull(s);
+            }
         } else if (!p.chip()) {
             if (!attached) mesh.stump(0, -s.h() / 2f, -1, p.ordinal());
             if (s.y() + s.h() < p.height) mesh.stump(0, s.h() / 2f, 1, p.ordinal() + 1);
@@ -184,6 +187,45 @@ public final class FractureMesh {
         if (x+w == W) face(r,t,f, 0,0,a-f, 0,b-t,0, 1,0,0, u+D+W+z,v+D+y,d,h,0);
         if (y == 0) face(l,t,a, r-l,0,0, 0,0,f-a, 0,-1,0, u+D+x,v+D-z-d,w,d,0);
         if (y+h == H) face(l,b,a, r-l,0,0, 0,0,f-a, 0,1,0, u+D+W+x,v+D-z-d,w,d,0);
+    }
+
+    // Recess only interior pixels of both rear UV layers. Keep the original atlas and outer contour.
+    private void rearWound() {
+        skin.removeIf(f -> f.normal.z == 1);
+        String[] mask = {"........", "........", "...hr...", "..rdd...",
+                         "..cdrr..", ".rr.....", "........", "........"};
+        for (int y = 0; y < 8; y++) {
+            String row = mask[y];
+            for (int x = 0; x < 8;) {
+                char cell = row.charAt(x);
+                if (cell == '.') {
+                    int start = x++;
+                    while (x < 8 && row.charAt(x) == '.') x++;
+                    for (int layer = 0; layer < 2; layer++) {
+                        float step = 1 + layer / 8f, rear = 4 + layer * .5f;
+                        face(rear - start*step, y*step - rear, rear, (start-x)*step,0,0, 0,step,0,
+                                0,0,1, 24 + layer*32 + start,8+y,x-start,1,0);
+                    }
+                } else {
+                    // Keep the original skin pixels as the lining behind the irregular inset.
+                    for (int layer = 0; layer < 2; layer++) {
+                        float step = 1 + layer / 8f, rear = 4 + layer * .5f;
+                        face(rear - x*step, y*step - rear, 2.9f + layer*.04f, -step,0,0, 0,step,0,
+                                0,0,1, 24 + layer*32 + x,8+y,1,1,0);
+                    }
+                    // Dark inset and a stepped rim close the opening without protruding through the outer layer.
+                    float depth = cell == 'd' ? 3.05f : cell == 'c' ? 3.5f : 4.06f;
+                    int shade = switch (cell) {
+                        case 'd' -> 0x490e19;
+                        case 'c' -> 0x801823;
+                        case 'h' -> 0xb43a38;
+                        default -> 0x91212b;
+                    };
+                    box(3.5f-x, y-3.5f, (depth+3)/2, 1,1,depth-3,shade);
+                    x++;
+                }
+            }
+        }
     }
 
     // A torn rim, two asymmetric strips of muscle, a recessed marrow line and a chipped bone tip.

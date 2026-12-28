@@ -45,10 +45,11 @@ public final class TerroristFragments {
         final ResourceLocation skin;
         final PeacekeeperMesh.Style style;
         final List<FragmentMotion> pieces;
-        final BloodStains stains = new BloodStains();
+        final BloodStains stains;
         int age;
 
-        Burst(PathfinderMob mob, List<FragmentMotion> pieces) {
+        Burst(PathfinderMob mob, List<FragmentMotion> pieces, Injury injury) {
+            stains = BloodStains.forDeath(mob, injury);
             if (mob instanceof CivilianEntity civilian) {
                 skin = civilian.skin();
                 style = civilian.female() ? PeacekeeperMesh.Style.SLIM : PeacekeeperMesh.Style.CLASSIC;
@@ -73,6 +74,8 @@ public final class TerroristFragments {
             case CRITICAL -> Injury.single(seed, true);
             case SINGLE -> Injury.single(seed, false);
             case HEADSHOT -> Injury.HEADSHOT;
+            case HEADSHOT_POOL -> Injury.HEADSHOT_POOL;
+            case HEADSHOT_REAR -> Injury.HEADSHOT_REAR;
             case SHATTER -> Injury.SHATTER;
             case FALL -> Injury.INTACT;
             default -> null;
@@ -83,15 +86,15 @@ public final class TerroristFragments {
             case DECREASED -> 21;
             case MINIMAL -> 0;
         };
-        if (injury == Injury.INTACT) count = 0;
+        if (injury.wholeBody()) count = 0;
         if (injury.isolated()) count /= 3;
         count = Math.min(count, MAX_CHIPS_PER_TICK - chipsThisTick);
         chipsThisTick += count;
         int bone = count * 2 / 7;
         var parts = FragmentMotion.burst(mob.position(), mob.yBodyRot, impulse, seed, count - bone, bone, injury);
         if (ACTIVE.size() >= MAX_BURSTS) ACTIVE.removeFirst();
-        ACTIVE.addLast(new Burst(mob, parts));
-        if (!mob.isSilent() && injury != Injury.INTACT) {
+        ACTIVE.addLast(new Burst(mob, parts, injury));
+        if (!mob.isSilent() && !injury.wholeBody()) {
             double y = injury.isolated() ? parts.get(1).position.y : mob.getY() + (injury == Injury.HEADSHOT ? 1.75 : 1);
             float volume = injury.isolated() ? 0.55f : 0.95f;
             SoundSource channel = mob instanceof CivilianEntity ? SoundSource.NEUTRAL : SoundSource.HOSTILE;

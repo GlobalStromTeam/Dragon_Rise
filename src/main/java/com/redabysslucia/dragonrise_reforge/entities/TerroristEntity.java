@@ -42,7 +42,8 @@ import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.NotNull;
 
 public class TerroristEntity extends Monster implements ArmedNpc {
-    public enum DeathEffect { NONE, HIDDEN, FALL, SINGLE, CRITICAL, HEADSHOT, SHATTER }
+    // Kind is sent as an ordinal. Preserve the IDs already on the wire.
+    public enum DeathEffect { NONE, HIDDEN, FALL, SINGLE, CRITICAL, HEADSHOT, SHATTER, HEADSHOT_POOL, HEADSHOT_REAR }
     private static final EntityDataAccessor<CompoundTag> DEATH_DATA =
             SynchedEntityData.defineId(TerroristEntity.class, EntityDataSerializers.COMPOUND_TAG);
     private final CombatantState combat;
