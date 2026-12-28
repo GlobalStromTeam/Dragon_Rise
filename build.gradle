@@ -149,6 +149,11 @@ tasks.named('processResources', ProcessResources).configure {
 
     inputs.properties replaceProperties
 
+    exclude 'META-INF/mods.toml'
+    from(['LICENSE', 'THIRD_PARTY_NOTICES.md']) {
+        into 'META-INF'
+    }
+
     filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
         expand replaceProperties + [project: project]
     }
