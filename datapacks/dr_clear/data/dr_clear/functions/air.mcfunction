@@ -1,0 +1,1 @@
+give @s minecraft:ghast_spawn_egg{drc_egg:1b,display:{Name:'{"text":"区域清剿 · 防空阵地","color":"gold","italic":false}'},EntityTag:{id:"minecraft:armor_stand",Tags:["drc_site","drc_air"],Small:0b,ShowArms:1b,Invisible:0b,Marker:0b,NoGravity:1b,Invulnerable:1b,DisabledSlots:4144959,NoBasePlate:1b,ArmorItems:[{},{},{},{id:"minecraft:golden_helmet",Count:1b}]}} 1
