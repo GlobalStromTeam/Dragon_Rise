@@ -54,11 +54,11 @@ public final class VehicleCountryTabs {
     // 六个按钮在 136 像素高的创造栏内排成一列，底图的每帧仍为 32 × 26。
     public static final int TAB_H = 22;
     private static final int FRAME_H = 26;
-    /** 图标显示框：16x10，横向居中、纵向居中；贴的是原图像素，不做预缩放 */
-    public static final int ICON_X = 8;
-    public static final int ICON_Y = 6;
+    /** 国别图标使用 16 × 10 的居中显示框。 */
     public static final int ICON_W = 16;
     public static final int ICON_H = 10;
+    public static final int ICON_X = (TAB_W - ICON_W) / 2;
+    public static final int ICON_Y = (TAB_H - ICON_H) / 2;
     /** 第一枚侧栏顶端相对面板顶部的下移量，避开顶部的原版 tab 条 */
     public static final int TOP_INSET = 4;
     /** 侧栏整体右移，让 tab 压住面板左边缘 4px（和原版上挂 tab 压面板一个道理） */
@@ -67,7 +67,9 @@ public final class VehicleCountryTabs {
     private static final ResourceLocation FRAME =
             new ResourceLocation("dragonrise_reforge", "textures/gui/tab/side_tabs.png");
 
-    private static final Country ALL = new Country("all", 16, 10);
+    // 复用创造栏 tab_icon 的方形底图，保留星徽两侧的字母和上下透明留白。
+    private static final Country ALL = new Country("all",
+            new ResourceLocation(Dragonrise_reforge.MODID, "textures/item/tab_icon.png"), 64, 64, Set.of());
     private static final VehicleCountryTabs MODERN = new VehicleCountryTabs(List.of(
             ALL,
             new Country("cn", 128, 80, "cn", "kp", "red"),
@@ -81,11 +83,11 @@ public final class VehicleCountryTabs {
     ));
     private static final VehicleCountryTabs WW2 = new VehicleCountryTabs(List.of(
             ALL,
-            new Country("ussr", 16, 16, "ussr"),
-            new Country("de", 16, 16, "dr", "gm", "de"),
-            new Country("us", 128, 80, "us"),
-            new Country("uk", 16, 16, "uk"),
-            new Country("jp", 16, 16, "jp")
+            new Country("ussr", 128, 80, "ussr"),
+            new Country("de", 128, 80, "dr", "gm", "de"),
+            new Country("us", tabIcon("ww2_us"), 128, 80, Set.of("us")),
+            new Country("uk", 128, 80, "uk"),
+            new Country("jp", 128, 80, "jp")
     ));
 
     private final List<Country> countries;
@@ -95,13 +97,13 @@ public final class VehicleCountryTabs {
         this.countries = countries;
     }
 
-    private record Country(String code, int srcW, int srcH, Set<String> nations) {
-        Country(String code, int srcW, int srcH, String... nations) {
-            this(code, srcW, srcH, Set.of(nations));
-        }
+    private static ResourceLocation tabIcon(String name) {
+        return new ResourceLocation(Dragonrise_reforge.MODID, "textures/gui/tab/tab_" + name + ".png");
+    }
 
-        ResourceLocation icon() {
-            return new ResourceLocation("dragonrise_reforge", "textures/gui/tab/tab_" + code + ".png");
+    private record Country(String code, ResourceLocation icon, int srcW, int srcH, Set<String> nations) {
+        Country(String code, int srcW, int srcH, String... nations) {
+            this(code, tabIcon(code), srcW, srcH, Set.of(nations));
         }
     }
 
@@ -235,8 +237,9 @@ public final class VehicleCountryTabs {
         Country c = countries.get(index);
         gg.blit(FRAME, x, y, TAB_W, TAB_H, 0.0F, selected ? FRAME_H : 0.0F,
                 TAB_W, FRAME_H, TAB_W, FRAME_H * 2);
-        // 原图整张铺进 16x10 的显示框：uWidth/vHeight 直接用图片自身尺寸
-        gg.blit(c.icon(), x + ICON_X, y + ICON_Y, ICON_W, ICON_H,
+        boolean logo = c == ALL;
+        gg.blit(c.icon(), x + (logo ? (TAB_W - TAB_H) / 2 : ICON_X), y + (logo ? 0 : ICON_Y),
+                logo ? TAB_H : ICON_W, logo ? TAB_H : ICON_H,
                 0.0F, 0.0F, c.srcW(), c.srcH(), c.srcW(), c.srcH());
     }
 
