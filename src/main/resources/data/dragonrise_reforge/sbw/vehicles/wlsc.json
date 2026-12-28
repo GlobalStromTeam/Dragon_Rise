@@ -13,7 +13,9 @@
                                      1.2232525,
                                      1.3980525,
                                      -0.947651875
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 0.016693261
                 },
                 {
                     "Size":  [
@@ -25,7 +27,9 @@
                                      -1.2857525,
                                      1.3980525,
                                      -0.947651875
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 0.016693261
                 },
                 {
                     "Size":  [
@@ -37,18 +41,24 @@
                                      -0.05684,
                                      1.3980525,
                                      -2.879481875
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 0.015841012
                 },
-                {"Size": [1.21875, 1.0625, 0.8616159], "Position": [0, 1.5625, 1.8883841]},
-                {"Size": [0.53125, 0.25, 3.0491159], "Position": [0, 0.75, 0.5133841]},
-                {"Part": "Body", "Position": [0, 1.2670833, 3.153125], "Size": [1.0625, 0.2745833, 0.409375]},
-                {"Part": "Body", "Position": [0, 0.9626085, 3.5953826], "Size": [1.0625, 0.40625, 0.223716], "CustomRotate": [-24.77514, 0, 0]},
-                {"Part": "Body", "Position": [0, 1.56875, 3.034375], "Size": [1.1875, 0.40625, 1.015625], "CustomRotate": [53.1301, 0, 0]},
-                {"Part": "Body", "Position": [0, 0.84375, 3.6734375], "Size": [1.0625, 0.15625, 0.2671875]},
-                {"Part": "WheelLeft", "Position": [1.125, 0.4605525, -1.1294819], "Size": [0.18125, 0.4668, 0.46875]},
-                {"Part": "WheelRight", "Position": [-1.125, 0.4605525, -1.1294819], "Size": [0.18125, 0.4668, 0.46875]},
-                {"Part": "WheelLeft", "Position": [1.125, 0.4605525, 3.2455181], "Size": [0.18125, 0.4668, 0.46875]},
-                {"Part": "WheelRight", "Position": [-1.125, 0.4605525, 3.2455181], "Size": [0.18125, 0.4668, 0.46875]}
+                {"Size": [1.21875, 1.0625, 0.8616159], "Position": [0, 1.5625, 1.8883841], "MassBody": "Hull", "Mass": 0.38260492},
+                {"Size": [0.53125, 0.25, 3.0491159], "Position": [0, 0.75, 0.5133841], "MassBody": "Hull", "Mass": 0.138869273},
+                {"Part": "Body", "Position": [0, 1.2670833, 3.153125], "Size": [1.0625, 0.2745833, 0.409375], "MassBody": "Hull", "Mass": 0.040956011},
+                {"Part": "Body", "Position": [0, 0.9626085, 3.5953826], "Size": [1.0625, 0.40625, 0.223716], "CustomRotate": [-24.77514, 0, 0], "MassBody": "Hull", "Mass": 0.033114076},
+                {"Part": "Body", "Position": [0, 1.56875, 3.034375], "Size": [1.1875, 0.40625, 1.015625], "CustomRotate": [53.1301, 0, 0], "MassBody": "Hull", "Mass": 0.168017165},
+                {"Part": "Body", "Position": [0, 0.84375, 3.6734375], "Size": [1.0625, 0.15625, 0.2671875], "MassBody": "Hull", "Mass": 0.015211021},
+                {"Part": "WheelLeft", "Position": [1.125, 0.4605525, -1.1294819], "Size": [0.18125, 0.4668, 0.46875], "Mass": 0},
+                {"Part": "WheelRight", "Position": [-1.125, 0.4605525, -1.1294819], "Size": [0.18125, 0.4668, 0.46875], "Mass": 0},
+                {"Part": "WheelLeft", "Position": [1.125, 0.4605525, 3.2455181], "Size": [0.18125, 0.4668, 0.46875], "Mass": 0},
+                {"Part": "WheelRight", "Position": [-1.125, 0.4605525, 3.2455181], "Size": [0.18125, 0.4668, 0.46875], "Mass": 0},
+                {"MassBody": "Wheel:0", "Mass": 0.018},
+                {"MassBody": "Wheel:1", "Mass": 0.018},
+                {"MassBody": "Wheel:2", "Mass": 0.018},
+                {"MassBody": "Wheel:3", "Mass": 0.018}
             ],
   "Seats":  [
     {
@@ -138,9 +148,10 @@
                        "Increment":  0.015,
                        "Decrement":  0.02,
                        "SteeringSpeed":  0.12,
-                       "EngineSoundVolume":  0.6
+                       "EngineSoundVolume":  0.6,
+                       "MaxForwardSpeed": 19.6,
+                       "MaxReverseSpeed": 14.0
                    },
-  "Mass":  0.9,
   "DamageModifiers":  [
                             "minecraft:arrow * 0.2",
                             "minecraft:trident * 0.4",
@@ -184,14 +195,6 @@
     {"Side": "Right", "Index": 1, "Name": "wheelR1", "Position": [-1.161276, 0.457603, -1.103377], "Radius": 0.457603, "Width": 0.139211}
   ],
   "Physics": {
-    "Transmission": {
-      "DriveKind": "Wheeled",
-      "IdleRpm": 800,
-      "RedlineRpm": 7000,
-      "ForwardGears": [5.0, 2.5, 1.666667, 1.25, 1.0],
-      "ReverseGears": [1.4],
-      "MaxForwardSpeedMps": 19.6,
-      "MaxReverseSpeedMps": 14.0
-    }
+    "CenterOfMassOffset": [0.0015, -0.90831079, -0.767218]
   }
 }

@@ -15,9 +15,4 @@ public class M4A2105Entity extends SyncCameraVehicle {
     public M4A2105Entity(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
-
-    @Override
-    public int getTrackAnimationLength() {
-        return 80;
-    }
 }

@@ -13,7 +13,9 @@
                                      0,
                                      1.625,
                                      4.59375
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 1.623175681
                 },
                 {
                     "Size":  [
@@ -25,7 +27,9 @@
                                      0,
                                      1.75,
                                      0.21875
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 5.894132265
                 },
                 {
                     "Size":  [
@@ -37,7 +41,9 @@
                                      0,
                                      3.375,
                                      -6.625
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 1.290946741
                 },
                 {
                     "Size":  [
@@ -49,7 +55,9 @@
                                      4.125,
                                      1.46875,
                                      -4.25
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 0.45972296
                 },
                 {
                     "Size":  [
@@ -61,7 +69,9 @@
                                      -4.125,
                                      1.46875,
                                      -4.25
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 0.45972296
                 },
                 {
                     "Size":  [
@@ -73,7 +83,9 @@
                                      3.21875,
                                      1.59375,
                                      -3
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 0.577910846
                 },
                 {
                     "Size":  [
@@ -85,7 +97,9 @@
                                      -3.21875,
                                      1.59375,
                                      -3
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 0.577910846
                 },
                 {
                     "Size":  [
@@ -97,7 +111,9 @@
                                      0,
                                      1.65625,
                                      -1.46875
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 3.036311945
                 },
                 {
                     "Size":  [
@@ -109,7 +125,9 @@
                                      1.5625,
                                      2.03125,
                                      -7.4375
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 0.539755702
                 },
                 {
                     "Size":  [
@@ -121,7 +139,9 @@
                                      -1.5625,
                                      2.03125,
                                      -7.4375
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 0.539755702
                 },
                 {
                     "Part":  "MainEngine",
@@ -134,7 +154,9 @@
                                      0.375,
                                      1.78125,
                                      -5.03125
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 2.050327176
                 },
                 {
                     "Part":  "SubEngine",
@@ -147,8 +169,13 @@
                                      -0.375,
                                      1.78125,
                                      -5.03125
-                                 ]
-                }
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 2.050327176
+                },
+                {"MassBody": "Wheel:0", "Mass": 0.3},
+                {"MassBody": "Wheel:1", "Mass": 0.3},
+                {"MassBody": "Wheel:2", "Mass": 0.3}
             ],
   "Seats":  [
     {
@@ -189,6 +216,9 @@
       "AvailableFireModes": "Auto",
       "AmmoType": "superbwarfare:small_shell_ap",
       "Projectile": "superbwarfare:small_cannon_shell",
+      "ShootShake": [7, 3, 30],
+      "RecoilForce": 0.01,
+      "RecoilFactor": 0,
       "DefaultZoom": 2,
       "RPM": 800,
       "Velocity": 32,
@@ -399,7 +429,6 @@
       "CrosshairZooming": "@Empty"
     }
   },
-  "Mass":  20,
   "AllowFreeCam":  true,
   "HasDecoy":  true,
   "SmokeDecoy": false,
@@ -465,8 +494,7 @@
     {"Side": "Left", "Index": 0, "Position": [2.026562, 0.335912, -1.985937], "Radius": 0.370879, "Width": 0.128942}
   ],
   "Physics": {
-    "Air": {
-      "ReferenceComFoot": [0.0, 1.18695498, -0.59375]
-    }
+    "Air": {},
+    "CenterOfMassOffset": [0, -0.64696146, 1.51628634]
   }
 }

@@ -78,9 +78,4 @@ public class M1A2SEPV2Entity extends VehicleEntity implements AddonArmorVehicle 
     public void setAddonArmor(boolean installed) {
         this.entityData.set(ADDON_ARMOR_INSTALLED, installed);
     }
-
-    @Override
-    public int getTrackAnimationLength() {
-        return 80;
-    }
 }

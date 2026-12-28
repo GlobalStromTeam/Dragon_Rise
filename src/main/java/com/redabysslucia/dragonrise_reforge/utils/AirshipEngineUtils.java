@@ -10,17 +10,17 @@ import static com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity.*;
 public final class AirshipEngineUtils {
     public static void airshipEngine(VehicleEntity vehicle, AirshipInfo engineInfo) {
         // 获取引擎参数
-        double buoyancy = engineInfo.getBuoyancy();
+        double buoyancy = engineInfo.buoyancy;
         float liftSpeedRate = engineInfo.liftSpeedRate;
         float sinkSpeedRate = engineInfo.sinkSpeedRate;
         float steeringSpeed = engineInfo.steeringSpeed;
         float maxForwardSpeed = engineInfo.maxForwardSpeedRate;
         float maxBackwardSpeed = engineInfo.maxBackwardSpeedRate;
-        float powerAdd = engineInfo.getIncrement();
-        float powerReduce = engineInfo.getDecrement();
+        float powerAdd = engineInfo.increment;
+        float powerReduce = engineInfo.decrement;
         float dragHorizontal = engineInfo.dragHorizontal;
         float dragVertical = engineInfo.dragVertical;
-        int energyCost = (int) (engineInfo.getEnergyCostRate() * Mth.abs(vehicle.getEntityData().get(POWER)));
+        int energyCost = (int) (engineInfo.energyCostRate * Mth.abs(vehicle.getEntityData().get(POWER)));
 
         // 能量不足时重置所有输入并衰减动力
         if (vehicle.getEnergy() < energyCost || (vehicle.getMaxEnergy() > 0 && vehicle.getEnergy() <= 0)) {

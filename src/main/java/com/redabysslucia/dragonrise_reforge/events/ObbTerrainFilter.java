@@ -1,134 +1,134 @@
 package com.redabysslucia.dragonrise_reforge.events;
 
 import cn.solarmoon.spark_core.event.NeedsCollisionEvent;
-import cn.solarmoon.spark_core.physics.PhysicsBodies;
-import cn.solarmoon.spark_core.physics.PhysicsHost;
 import cn.solarmoon.spark_core.physics.body.CollisionGroups;
-import com.atsuishio.superbwarfare.api.event.VehiclePhysicsEvent;
-import com.atsuishio.superbwarfare.data.vehicle.VehicleData;
-import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
-import com.atsuishio.superbwarfare.physics.VehiclePhysicsSpec;
-import com.atsuishio.superbwarfare.physics.tracked.CompiledTrackSide;
-import com.atsuishio.superbwarfare.physics.tracked.CompiledWheel;
+import cn.solarmoon.spark_core.physics.level.PhysicsLevel;
+import cn.solarmoon.spark_core.physics.terrain.climb.LocalHeightField;
+import com.atsuishio.superbwarfare.physics.NativeHullBox;
+import com.atsuishio.superbwarfare.physics.NativeHullPlan;
+import com.atsuishio.superbwarfare.physics.NativeRootSample;
+import com.atsuishio.superbwarfare.physics.TrackedDriveModule;
+import com.atsuishio.superbwarfare.physics.terrain.VehicleTerrainKt;
 import com.atsuishio.superbwarfare.physics.tracked.TrackWheelRole;
-import com.atsuishio.superbwarfare.physics.tracked.TrackedVehicleSpec;
+import com.google.common.collect.MapMaker;
 import com.jme3.bullet.collision.PhysicsCollisionObject;
+import com.jme3.bullet.objects.PhysicsRigidBody;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import org.joml.Vector3d;
+import org.joml.Vector3f;
 
-import java.util.Locale;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Set;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * 让本模组地面载具（Track / Wheel / WheelChair）由 OBB 编译出来的碰撞体不再与地形碰撞。
- *
- * <p>SBW 的物理载具把 OBB 编译为 Bullet 复合碰撞体，挂在 {@code collisionGroup = CHASSIS} 的
- * 刚体 / 多体碰撞体上（sbw_chassis、炮塔/炮管、炮架 link 碰撞盒等）；轮子和履带链节使用
- * {@code WHEEL} / {@code TRACK_LINK} / 支撑组，不受这里影响，继续提供地面支撑与驱动。
- *
- * <p>Spark Core 在 Bullet 分相过滤回调里（{@code WorldContactEvents.needsCollision}）先做
- * 组掩码与 owner 过滤，再在 Forge 总线派发 {@link NeedsCollisionEvent}；把本车 OBB 碰撞体
- * 与地形组（方块地形 {@code TERRAIN=1}、履带/轮式私有三角网格 {@code TERRAIN_MESH=1<<7}）
- * 之间的 shouldCollide 清掉即可。
- *
- * <p>说明：履带/轮式的 {@code TERRAIN_MESH} 组是 SBW 内部常量
- * （{@code TrackedTerrainCollision.TERRAIN_MESH}，Kotlin internal 会改 JVM 名），这里按位值
- * {@code 1 << 7} 复用。
- */
+/** DR 地面载具的车体、炮塔和导轮跳过硬地形碰撞，由悬挂支撑，侵入过深时软回推。 */
 @Mod.EventBusSubscriber(modid = Dragonrise_reforge.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class ObbTerrainFilter {
+    // Spark 2 将车体和车轮都归到 PHYSICS_BODY。按刚体实例登记，重装时新旧两代互不影响。
+    private static final Set<PhysicsCollisionObject> FILTERED =
+            Collections.newSetFromMap(new MapMaker().weakKeys().makeMap());
 
-    /** Spark 方块地形组（CollisionGroups.TERRAIN，与 DRIVABLE 同值 1）。 */
-    private static final int TERRAIN_GROUP = CollisionGroups.TERRAIN;
-    /** SBW 履带/轮式私有地形三角网格组（TrackedTerrainCollision.TERRAIN_MESH）。 */
-    private static final int TERRAIN_MESH_GROUP = 1 << 7;
+    private static final double PUSH_START = 0.5;
+    private static final double PENETRATION_LIMIT = 1.0;
+    private static final double SURFACE_SEARCH_UP = 3.0;
+    private static final double MAX_PUSH_DV = 0.3;
+    private static final int PUSH_COOLDOWN_STEPS = 3;
 
-    /** 已启用“OBB 不撞地形”的载具实例 UUID（由 buildSpec 注入标记）。 */
-    private static final Set<UUID> MARKED = ConcurrentHashMap.newKeySet();
+    private final PhysicsLevel physics;
+    private final PhysicsRigidBody hull;
+    private final List<Vector3f> probes = new ArrayList<>();
+    private final Vector3f offset = new Vector3f();
+    private final LocalHeightField terrain;
+    private int cellX, cellZ, refreshIn, cooldown;
+    private double baseY;
 
-    /**
-     * 本模组履带载具的 IdlerGuide（导轮）碰撞体名。
-     * 与 AnimatedBeltRuntime 的命名一致：{@code sbw_anim_<vehicleId>_<left|right>_wheel_<index>}。
-     * 导轮不参与 Bullet 地形碰撞，改由 VehicleBodyPenetrationMixin 的 0.75 格软侵入 + 回推处理。
-     */
-    private static final Set<String> IDLER_COLLIDERS = ConcurrentHashMap.newKeySet();
-
-    private ObbTerrainFilter() {
-    }
-
-    /**
-     * 由 {@code VehicleEnginePhysicsMixin} 在 {@code VehiclePhysics.buildSpec} 返回时于游戏线程调用。
-     * 只标记本模组注册名空间下的地面载具（{@code groundVehicle}/{@code trackedVehicle}），
-     * 固定炮台、舰船、空中载具不在此列。
-     */
-    public static void markIfApplicable(VehicleEntity vehicle, VehiclePhysicsSpec spec) {
-        if (vehicle == null || spec == null) return;
-        String id = VehicleData.getRegistryId(vehicle.getType());
-        if (id == null || !id.startsWith(Dragonrise_reforge.MODID + ":")) return;
-        if (!spec.getGroundVehicle() && !spec.getTrackedVehicle()) return;
-        MARKED.add(vehicle.getUUID());
-        TrackedVehicleSpec tracked = spec.getTrackedSpec();
-        if (tracked != null) {
-            String vehicleId = tracked.getVehicleId();
-            for (CompiledTrackSide side : tracked.getSides().values()) {
-                String sideName = side.getSide().name().toLowerCase(Locale.ROOT);
-                for (CompiledWheel wheel : side.getWheels()) {
-                    if (wheel.getRole() == TrackWheelRole.IDLER_GUIDE) {
-                        IDLER_COLLIDERS.add("sbw_anim_" + vehicleId + "_" + sideName + "_wheel_" + wheel.getIndex());
-                    }
-                }
+    /** 车体盒和无悬挂的导轮都在实体根坐标系下固定。只在装配时计算一次探针。 */
+    public ObbTerrainFilter(PhysicsLevel physics, PhysicsRigidBody hull, NativeHullPlan plan,
+                            TrackedDriveModule tracked, List<PhysicsRigidBody> wheels) {
+        this.physics = physics;
+        this.hull = hull;
+        for (NativeHullBox box : plan.getBoxes()) {
+            Vector3d half = box.getHalfExtents();
+            probes.add(box.getCenter().get(new Vector3f()));
+            for (int i = 0; i < 8; i++) {
+                Vector3d p = new Vector3d((i & 1) == 0 ? -half.x : half.x,
+                        (i & 2) == 0 ? -half.y : half.y, (i & 4) == 0 ? -half.z : half.z);
+                box.getRotation().transform(p).add(box.getCenter());
+                probes.add(p.get(new Vector3f()));
             }
         }
+        ignoreTerrain(hull);
+        if (tracked != null) {
+            // TrackedDriveModule.constructOnServerThread 按 allWheels 顺序构建原生刚体。
+            var plans = tracked.getPlan().getAllWheels();
+            for (int i = 0; i < plans.size(); i++) {
+                var wheel = plans.get(i);
+                if (wheel.getRole() != TrackWheelRole.IDLER_GUIDE) continue;
+                ignoreTerrain(wheels.get(i));
+                probes.add(wheel.getHubLocal().get(new Vector3f()).sub(0f, wheel.getVisualRadiusM(), 0f));
+            }
+        }
+        double reach = probes.stream().mapToDouble(Vector3f::length).max().orElse(0);
+        terrain = new LocalHeightField(Math.min(32, (int) Math.ceil(reach) + 2));
     }
 
-    /** 供 VehicleBodyPenetrationMixin 判断是否为本模组地面载具的物理规格。 */
-    public static boolean isOwnedGroundSpec(VehiclePhysicsSpec spec) {
-        if (spec == null) return false;
-        String name = spec.getDiagnosticName();
-        if (name == null || !name.contains(Dragonrise_reforge.MODID)) return false;
-        return spec.getGroundVehicle() || spec.getTrackedVehicle();
+    public static void ignoreTerrain(PhysicsRigidBody body) {
+        body.removeCollideWithGroup(CollisionGroups.TERRAIN);
+        FILTERED.add(body);
     }
 
+    /** Spark 的自定义重叠测试也要排除这些配对，保留车车碰撞与移动平台支撑。 */
     @SubscribeEvent
     public static void onNeedsCollision(NeedsCollisionEvent event) {
         if (!event.getShouldCollide()) return;
-        PhysicsCollisionObject a = event.getBodyA();
-        PhysicsCollisionObject b = event.getBodyB();
-        if ((isOurObb(a) && isTerrain(b)) || (isOurObb(b) && isTerrain(a))
-                || (isOurIdlerWheel(a) && isTerrain(b)) || (isOurIdlerWheel(b) && isTerrain(a))) {
+        var a = event.getPcoA();
+        var b = event.getPcoB();
+        if ((a.getCollisionGroup() == CollisionGroups.TERRAIN && FILTERED.contains(b))
+                || (b.getCollisionGroup() == CollisionGroups.TERRAIN && FILTERED.contains(a))) {
             event.setShouldCollide(false);
         }
     }
 
-    /** 本模组已标记地面载具的 IdlerGuide（导轮）碰撞体；它同样不直接撞地形。 */
-    private static boolean isOurIdlerWheel(PhysicsCollisionObject body) {
-        if (body == null || body.getCollisionGroup() != CollisionGroups.WHEEL) return false;
-        String name = PhysicsBodies.getName(body);
-        if (name == null || !IDLER_COLLIDERS.contains(name)) return false;
-        PhysicsHost owner = PhysicsBodies.getOwner(body);
-        return owner instanceof VehicleEntity vehicle && MARKED.contains(vehicle.getUUID());
-    }
+    /** 仅在物理线程使用 Spark 的地形快照，与 SBW 的爬坡接触使用相同的平滑高度场。 */
+    public void afterSolve(NativeRootSample pose, float massKg) {
+        if (cooldown > 0 && --cooldown > 0) return;
+        if (!pose.getActive()) return;
+        Vec3 origin = pose.getPosition();
+        int x = (int) Math.floor(origin.x);
+        int z = (int) Math.floor(origin.z);
+        if (--refreshIn <= 0 || x != cellX || z != cellZ || Math.abs(origin.y - baseY) >= 0.75) {
+            cellX = x;
+            cellZ = z;
+            baseY = origin.y;
+            // 与 SBW 轮组共用载具采样规则，避免可穿透的方块触发车体回推。
+            terrain.rebuild(VehicleTerrainKt.vehicleTerrainSamples(physics), x, z, (float) baseY);
+            refreshIn = 20;
+        }
+        double depth = 0.0;
+        for (var probe : probes) {
+            pose.getRotation().transform(probe, offset);
+            double top = terrain.getHeight(origin.x + offset.x, origin.z + offset.z);
+            double d = top - (origin.y + offset.y);
+            if (d > depth && d <= SURFACE_SEARCH_UP) depth = d;
+            if (depth >= PENETRATION_LIMIT) break;
+        }
+        if (depth <= PUSH_START) return;
 
-    /** 物理体移除时清理标记，避免 UUID 集合无限增长。 */
-    @SubscribeEvent
-    public static void onRemoveBody(VehiclePhysicsEvent.RemoveBody event) {
-        MARKED.remove(event.getEntity().getUUID());
-    }
-
-    /** 是否为本模组已标记地面载具的 OBB 派生碰撞体（SBW 把 OBB 碰撞体统一放在 CHASSIS 组）。 */
-    private static boolean isOurObb(PhysicsCollisionObject body) {
-        if (body == null || body.getCollisionGroup() != CollisionGroups.CHASSIS) return false;
-        PhysicsHost owner = PhysicsBodies.getOwner(body);
-        return owner instanceof VehicleEntity vehicle && MARKED.contains(vehicle.getUUID());
-    }
-
-    /** 是否为世界地形碰撞体（Spark 方块地形盒或 SBW 履带/轮式私有地形三角网格）。 */
-    private static boolean isTerrain(PhysicsCollisionObject body) {
-        if (body == null) return false;
-        int group = body.getCollisionGroup();
-        return group == TERRAIN_GROUP || group == TERRAIN_MESH_GROUP;
+        // 0.5 格开始二次增力，1 格达到上限。运动时逆速度方向，静止时沿车体后方。
+        double t = Math.min(1.0, (depth - PUSH_START) / (PENETRATION_LIMIT - PUSH_START));
+        float impulse = (float) (massKg * MAX_PUSH_DV * t * t);
+        Vec3 v = pose.getLinearVelocity();
+        if (v.lengthSqr() > 0.15 * 0.15) {
+            offset.set((float) v.x, (float) v.y, (float) v.z).normalize().negate();
+        } else {
+            pose.getRotation().transform(offset.set(0f, 0f, -1f));
+        }
+        hull.applyCentralImpulse(new com.jme3.math.Vector3f(
+                offset.x * impulse, offset.y * impulse, offset.z * impulse));
+        cooldown = PUSH_COOLDOWN_STEPS;
     }
 }

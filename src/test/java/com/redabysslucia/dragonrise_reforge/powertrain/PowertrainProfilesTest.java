@@ -1,10 +1,12 @@
 package com.redabysslucia.dragonrise_reforge.powertrain;
 
+import com.atsuishio.superbwarfare.physics.ground.GroundDriveConfig;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.redabysslucia.dragonrise_reforge.network.message.PowertrainSyncMessage;
 import io.netty.buffer.Unpooled;
+import kotlinx.serialization.json.Json;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 
@@ -31,7 +33,9 @@ public final class PowertrainProfilesTest {
                 assert !vehicle.has("EngineAudio") && !vehicle.has("engine_audio") : file;
                 var info = vehicle.get("EngineInfo");
                 if (info != null && info.isJsonObject() && info.getAsJsonObject().has("EngineAudio")) data.put(key, json);
-                if (vehicle.has("EngineType") && java.util.Set.of("Wheel", "Track").contains(vehicle.get("EngineType").getAsString())) {
+                String type = vehicle.has("EngineType") ? vehicle.get("EngineType").getAsString() : "";
+                if (type.equals("Wheel") || type.equals("Track")
+                        || (type.equals("WheelChair") && info != null && info.getAsJsonObject().has("TransmissionType"))) {
                     ground.put(key, vehicle);
                 }
             }
@@ -57,18 +61,39 @@ public final class PowertrainProfilesTest {
         assert profiles.size() == data.size();
         assert !ground.isEmpty();
         ground.forEach((key, vehicle) -> {
-            var defaults = vehicle.get("EngineType").getAsString().equals("Track") ? PowertrainSpec.TRACK : PowertrainSpec.WHEEL;
+            boolean tracked = vehicle.get("EngineType").getAsString().equals("Track");
+            var defaults = tracked ? PowertrainSpec.TRACK : PowertrainSpec.WHEEL;
             var spec = profiles.containsKey(key) ? profiles.get(key).spec() : defaults;
-            var physical = vehicle.getAsJsonObject("Physics").getAsJsonObject("Transmission");
-            assert physical.getAsJsonArray("ForwardGears").size() == spec.forwardGears() : key;
-            assert physical.getAsJsonArray("ReverseGears").size() == spec.reverseGears() : key;
-            assert physical.get("IdleRpm").getAsFloat() == spec.idleRpm() : key;
-            assert physical.get("RedlineRpm").getAsFloat() == spec.maxRpm() : key;
-            double forward = physical.get("MaxForwardSpeedMps").getAsDouble();
-            double reverse = physical.get("MaxReverseSpeedMps").getAsDouble();
+            assert !vehicle.has("Physics") || !vehicle.getAsJsonObject("Physics").has("Transmission") : key;
+            var info = vehicle.getAsJsonObject("EngineInfo");
+            assert info != null && info.has("MaxForwardSpeed") && info.has("MaxReverseSpeed") : key;
+            // 直接走 SBW 的解析器，防止改名或漏填后静默采用默认车速。
+            var engine = (kotlinx.serialization.json.JsonObject) Json.Default.parseToJsonElement(info.toString());
+            var drive = GroundDriveConfig.Companion.resolve(engine, 1000, 9.81, tracked, null, null);
+            double forward = drive.getMaxForwardSpeedMps();
+            double reverse = drive.getMaxReverseSpeedMps();
+            assert forward == info.get("MaxForwardSpeed").getAsDouble() : key;
+            assert reverse == info.get("MaxReverseSpeed").getAsDouble() : key;
             assert Double.isFinite(forward) && forward > 0 && reverse > 0 && reverse <= forward : key;
+            assert spec.idleRpm() > 0 && spec.maxRpm() > spec.idleRpm() : key;
+            var audio = info.getAsJsonObject("EngineAudio");
+            if (audio != null) {
+                if (audio.has("idle_rpm")) assert audio.get("idle_rpm").getAsFloat() == spec.idleRpm() : key;
+                if (audio.has("max_rpm")) assert audio.get("max_rpm").getAsFloat() == spec.maxRpm() : key;
+                if (audio.has("forward_gears")) assert audio.get("forward_gears").getAsInt() == spec.forwardGears() : key;
+                if (audio.has("reverse_gears")) assert audio.get("reverse_gears").getAsInt() == spec.reverseGears() : key;
+                if (audio.has("ratios")) {
+                    var ratios = PowertrainSpecLoader.ratios(key);
+                    assert ratios != null && ratios.length == spec.forwardGears() : key;
+                }
+            }
+            checkTable(key, false, spec.forwardGears(), forward, spec.maxRpm());
+            if (spec.reverseGears() > 0) checkTable(key, true, spec.reverseGears(), reverse, spec.maxRpm());
         });
         assert profiles.get(id("ztz99a")).spec().forwardGears() == 7;
+        var direct = profiles.get(id("strv103")).spec();
+        assert direct.forwardGears() == 1 && direct.reverseGears() == 1;
+        assert direct.idleRpm() == 120f && direct.maxRpm() == 3600f;
         assert profiles.get(id("santana")).forward()[0].topSpeed() == 8f;
         assert profiles.get(id("vab")).spec().reverseGears() == 3;
         assert profiles.get(id("reverse_test")).spec().reverseGears() == 2;
@@ -109,11 +134,30 @@ public final class PowertrainProfilesTest {
                 assert profile.spec().equals(PowertrainSpecLoader.find(id));
                 assert Arrays.equals(profile.forward(), PowertrainSpecLoader.gearTable(id, false));
                 assert Arrays.equals(profile.reverse(), PowertrainSpecLoader.gearTable(id, true));
+                assert Arrays.equals(profile.ratios(), PowertrainSpecLoader.ratios(id));
             });
             assert !buf.isReadable();
         } finally {
             buf.release();
         }
+    }
+
+    private static void checkTable(ResourceLocation key, boolean reverse, int count, double speedMps, float maxRpm) {
+        double topKmh = speedMps * 3.6;
+        var table = VehicleGearTable.build(key, reverse, count, topKmh, maxRpm);
+        assert table.length == count : key;
+        var ratios = reverse ? null : PowertrainSpecLoader.ratios(key);
+        float previous = 0f;
+        for (int i = 0; i < count; i++) {
+            var gear = table[i];
+            assert gear.topSpeed() > previous && gear.shiftRpm() > 0 && gear.shiftRpm() <= maxRpm : key;
+            assert Float.isFinite(gear.torque()) && gear.torque() > 0 : key;
+            if (ratios != null && PowertrainSpecLoader.gearTable(key, false) == null) {
+                assert Math.abs(gear.topSpeed() - topKmh * ratios[count - 1] / ratios[i]) < 0.01 : key;
+            }
+            previous = gear.topSpeed();
+        }
+        assert Math.abs(previous - topKmh) < 0.01 : key;
     }
 
     private static ResourceLocation id(String path) {

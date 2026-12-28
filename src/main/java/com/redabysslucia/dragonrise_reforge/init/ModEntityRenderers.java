@@ -295,7 +295,7 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.MK19.get(), MK19Renderer::new);
                 event.registerEntityRenderer(ModEntities.ZU23.get(), ZU23Renderer::new);
                 event.registerEntityRenderer(ModEntities.BMPT72.get(), BMPT72Renderer::new);
-                event.registerEntityRenderer(ModEntities.T80B.get(), T80BRenderer::new);
+                event.registerEntityRenderer(ModEntities.T80U.get(), T80URenderer::new);
                 event.registerEntityRenderer(ModEntities.EC665.get(), EC665Renderer::new);
                 event.registerEntityRenderer(ModEntities.AH64.get(), AH64Renderer::new);
                 event.registerEntityRenderer(ModEntities.UH60.get(), UH60Renderer::new);
@@ -305,7 +305,6 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.TOYOTASEIKI.get(), TOYOTASEIKIRenderer::new);
                 event.registerEntityRenderer(ModEntities.CYBORG_TANK.get(), CyborgTankRenderer::new);
                 event.registerEntityRenderer(ModEntities.PROJECT640.get(), Project640Renderer::new);
-                event.registerEntityRenderer(ModEntities.TEST.get(), TESTRenderer::new);
                 event.registerEntityRenderer(ModEntities.SPACEBAG.get(), SpacebagRenderer::new);
                 event.registerEntityRenderer(ModEntities.CAMEL.get(), CamelRenderer::new);
                 event.registerEntityRenderer(ModEntities.qjz89.get(), qjz89Renderer::new);

@@ -4,7 +4,6 @@
   "EngineType": "Wheel",
   "MaxHealth": 300,
   "MaxEnergy": 8777143,
-  "Mass": 16.2,
   "EngineSound": "dragonrise_reforge:wheel_loop1",
   "HornSound": "superbwarfare:truck_horn",
   "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/gm_land.png",
@@ -12,7 +11,7 @@
   "VehicleContainerType": "Huge",
   "EngineInfo": {
     "TransmissionType": "AT",
-    "Buoyancy": 0.043333333,
+    "Buoyancy": 2.1,
     "EnergyCostRate": 16,
     "WheelRotSpeed": 0.909533333,
     "WheelDifferential": -0.3,
@@ -27,7 +26,11 @@
       "max_rpm": 2500,
       "forward_gears": 6,
       "reverse_gears": 1
-    }
+    },
+    "MaxForwardSpeed": 45,
+    "MaxReverseSpeed": 4.8,
+    "WadingDepth": -1,
+    "MaxWaterSpeed": 2.777777778
   },
   "PassengerRenderScale": 0.732,
   "Seats": [
@@ -233,39 +236,51 @@
     "ExplosionRadius": 8
   },
   "OBB": [
-    {"Position": [0, 1.84375, -0.470122], "Size": [1.796244, 1.03125, 3.532622]},
-    {"Part": "Body", "Position": [0, 1.5557343, 3.2949825], "Size": [1.1875, 0.40625, 0.6643841], "CustomRotate": [-41.18593, 0, 0]},
-    {"Part": "Body", "Position": [0, 2.0877379, 3.2752379], "Size": [1.5, 0.40625, 0.7071068], "CustomRotate": [45.0, 0, 0]},
+    {"Position": [0, 1.84375, -0.470122], "Size": [1.796244, 1.03125, 3.532622], "MassBody": "Hull", "Mass": 13.368876016},
+    {"Part": "Body", "Position": [0, 1.5557343, 3.2949825], "Size": [1.1875, 0.40625, 0.6643841], "CustomRotate": [-41.18593, 0, 0], "MassBody": "Hull", "Mass": 0.654809026},
+    {"Part": "Body", "Position": [0, 2.0877379, 3.2752379], "Size": [1.5, 0.40625, 0.7071068], "CustomRotate": [45.0, 0, 0], "MassBody": "Hull", "Mass": 0.880314958},
     {
       "Position": [1.542,0.732972,2.031744],
       "Size": [0.2415,0.732972,0.696324],
-      "Part": "WheelLeft"
+      "Part": "WheelLeft",
+      "Mass": 0
     },
     {
       "Position": [1.542,0.732972,-0.092244],
       "Size": [0.2415,0.732972,0.696324],
-      "Part": "WheelLeft"
+      "Part": "WheelLeft",
+      "Mass": 0
     },
     {
       "Position": [1.542,0.732972,-2.595],
       "Size": [0.2415,0.732972,0.696324],
-      "Part": "WheelLeft"
+      "Part": "WheelLeft",
+      "Mass": 0
     },
     {
       "Position": [-1.542,0.732972,2.031744],
       "Size": [0.2415,0.732972,0.696324],
-      "Part": "WheelRight"
+      "Part": "WheelRight",
+      "Mass": 0
     },
     {
       "Position": [-1.542,0.732972,-0.092244],
       "Size": [0.2415,0.732972,0.696324],
-      "Part": "WheelRight"
+      "Part": "WheelRight",
+      "Mass": 0
     },
     {
       "Position": [-1.542,0.732972,-2.595],
       "Size": [0.2415,0.732972,0.696324],
-      "Part": "WheelRight"
-    }
+      "Part": "WheelRight",
+      "Mass": 0
+    },
+    {"MassBody": "Wheel:0", "Mass": 0.216},
+    {"MassBody": "Wheel:1", "Mass": 0.216},
+    {"MassBody": "Wheel:2", "Mass": 0.216},
+    {"MassBody": "Wheel:3", "Mass": 0.216},
+    {"MassBody": "Wheel:4", "Mass": 0.216},
+    {"MassBody": "Wheel:5", "Mass": 0.216}
   ],
   "Wheels": [
     {"Side": "Left", "Index": 0, "Name": "wheelL0Turn", "Position": [1.542, 0.732975, 2.03175], "Radius": 0.732975, "Width": 0.2415},
@@ -276,14 +291,6 @@
     {"Side": "Right", "Index": 2, "Name": "wheelR2", "Position": [-1.542, 0.732975, -2.595], "Radius": 0.732975, "Width": 0.2415}
   ],
   "Physics": {
-    "Transmission": {
-      "DriveKind": "Wheeled",
-      "IdleRpm": 700,
-      "RedlineRpm": 2500,
-      "ForwardGears": [6.0, 3.0, 2.0, 1.5, 1.2, 1.0],
-      "ReverseGears": [9.375],
-      "MaxForwardSpeedMps": 45,
-      "MaxReverseSpeedMps": 4.8
-    }
+    "CenterOfMassOffset": [0, -1.11253231, -0.13502056]
   }
 }

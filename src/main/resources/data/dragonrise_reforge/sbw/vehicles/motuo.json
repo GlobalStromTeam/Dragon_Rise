@@ -3,10 +3,14 @@
   "MaxHealth":  100,
   "MaxEnergy":  5000000,
   "OBB":  [
-      {"Part": "Body", "Position": [0, 0.6875, -0.34375], "Size": [0.21875, 0.34375, 0.78125]},
-      {"Part": "Body", "Position": [-0.775, 0.55, -0.5], "Size": [0.41875, 0.325, 0.6875]},
-      {"Part": "Body", "Position": [0, 0.7202992, 0.6382187], "Size": [0.21875, 0.15, 0.4074502], "CustomRotate": [-32.47119, 0, 0]},
-      {"Part": "Body", "Position": [-0.775, 0.5341216, 0.4244865], "Size": [0.41875, 0.1875, 0.3414125], "CustomRotate": [-23.74949, 0, 0]}
+      {"Part": "Body", "Position": [0, 0.6875, -0.34375], "Size": [0.21875, 0.34375, 0.78125], "MassBody": "Hull", "Mass": 0.252703313},
+      {"Part": "Body", "Position": [-0.775, 0.55, -0.5], "Size": [0.41875, 0.325, 0.6875], "MassBody": "Hull", "Mass": 0.402476956},
+      {"Part": "Body", "Position": [0, 0.7202992, 0.6382187], "Size": [0.21875, 0.15, 0.4074502], "CustomRotate": [-32.47119, 0, 0], "MassBody": "Hull", "Mass": 0.057510083},
+      {"Part": "Body", "Position": [-0.775, 0.5341216, 0.4244865], "Size": [0.41875, 0.1875, 0.3414125], "CustomRotate": [-23.74949, 0, 0], "MassBody": "Hull", "Mass": 0.115309648},
+      {"MassBody": "Wheel:0", "Mass": 0.018},
+      {"MassBody": "Wheel:1", "Mass": 0.018},
+      {"MassBody": "Wheel:2", "Mass": 0.018},
+      {"MassBody": "Wheel:3", "Mass": 0.018}
     ],
   "Seats":  [
     {
@@ -51,9 +55,10 @@
                        "Increment":  0.015,
                        "Decrement":  0.02,
                        "SteeringSpeed":  0.12,
-                       "EngineSoundVolume":  0.6
+                       "EngineSoundVolume":  0.6,
+                       "MaxForwardSpeed": 19.6,
+                       "MaxReverseSpeed": 14.0
                    },
-  "Mass":  0.9,
   "DamageModifiers":  [
                             "minecraft:arrow * 0.2",
                             "minecraft:trident * 0.4",
@@ -97,14 +102,6 @@
     {"Side": "Right", "Index": 1, "Name": "wheelL", "Position": [-1.308854, 0.375, -0.9375], "Radius": 0.3125, "Width": 0.1875}
   ],
   "Physics": {
-    "Transmission": {
-      "DriveKind": "Wheeled",
-      "IdleRpm": 800,
-      "RedlineRpm": 7000,
-      "ForwardGears": [5.0, 2.5, 1.666667, 1.25, 1.0],
-      "ReverseGears": [1.4],
-      "MaxForwardSpeedMps": 19.6,
-      "MaxReverseSpeedMps": 14.0
-    }
+    "CenterOfMassOffset": [-0.12978374, -0.22658176, 0.24450947]
   }
 }

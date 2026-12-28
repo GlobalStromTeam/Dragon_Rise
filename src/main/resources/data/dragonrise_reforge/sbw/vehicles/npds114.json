@@ -37,6 +37,7 @@
       "DefaultFireMode": "Semi",
       "AvailableFireModes": "Semi",
       "Projectile": "superbwarfare:cannon_shell",
+      "RecoilFactor": 0,
       "DefaultZoom": 3,
       "Magazine": 1,
       "EmptyReloadTime": 40,
@@ -45,11 +46,11 @@
       "Damage": 500,
       "ExplosionDamage": 80,
       "ExplosionRadius": 4,
-      "RecoilForce": 0,
+      "RecoilForce": 0.01,
       "ShootShake": [
-        0.5,
-        0.5,
-        0.5
+        8,
+        10,
+        60
       ],
       "Spread": 0.02,
       "Crosshair": "@VehicleDynamicCross",
@@ -86,7 +87,6 @@
       }
     }
   },
-  "Mass":  30,
   "DamageModifiers":  [
                             "minecraft:lava - -8",
                             "minecraft:lava * 6.66",
@@ -127,7 +127,9 @@
   "Type":  "Defense",
   "HudType":  "@Artillery",
   "OBB": [
-    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.2071,2.2945],"Position": [-0.0022,0.1471,2.2445]}
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.2071,2.2945],"Position": [-0.0022,0.1471,2.2445], "MassBody": "Barrel:main", "Mass": 2.7},
+    {"MassBody": "Turret:main", "Mass": 6.3},
+    {"MassBody": "Hull", "Mass": 21}
   ],
   "Turrets": [
     {

@@ -9,10 +9,4 @@ public class T3485Entity extends DragonriseVehicleBase {
     public T3485Entity(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
-
-
-    @Override
-    public int getTrackAnimationLength() {
-        return 80;
-    }
 }

@@ -6,11 +6,10 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 
 @SuppressWarnings("removal")
-public class TESTEntity extends VehicleEntity {
-    public TESTEntity(EntityType<?> pEntityType, Level pLevel) {
-        super(pEntityType, pLevel);
-    }
+public class T80UEntity extends VehicleEntity {
 
-
+        public T80UEntity(EntityType<?> pEntityType, Level pLevel) {
+                super(pEntityType, pLevel);
+        }
 
 }

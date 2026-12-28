@@ -1,39 +1,60 @@
 package com.redabysslucia.dragonrise_reforge;
 
 import com.atsuishio.superbwarfare.api.physics.VehiclePhysicsModel;
+import com.atsuishio.superbwarfare.api.physics.VehiclePhysicsRegistry;
 import com.atsuishio.superbwarfare.client.model.entity.VehicleModelInstance;
+import com.atsuishio.superbwarfare.data.DataLoader;
+import com.atsuishio.superbwarfare.data.vehicle.DefaultVehicleData;
+import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType;
+import com.atsuishio.superbwarfare.data.vehicle.subdata.OBBInfo;
+import com.atsuishio.superbwarfare.entity.vehicle.model.VehicleSkeleton;
+import com.atsuishio.superbwarfare.physics.AirPhysicsPolicy;
+import com.atsuishio.superbwarfare.physics.GroundVehicleLayouts;
+import com.atsuishio.superbwarfare.physics.NativeAirPlan;
+import com.atsuishio.superbwarfare.physics.NativeHullBox;
+import com.atsuishio.superbwarfare.physics.NativeHullPlan;
+import com.atsuishio.superbwarfare.physics.NativeTrackedBeltVisualPlan;
+import com.atsuishio.superbwarfare.physics.NativeTrackedPlan;
+import com.atsuishio.superbwarfare.physics.NativeTrackedWheelPlan;
+import com.atsuishio.superbwarfare.physics.NativeWheeledPlan;
+import com.atsuishio.superbwarfare.physics.TrackedPhysicsPolicy;
+import com.atsuishio.superbwarfare.physics.TrackedSideBoneInputs;
+import com.atsuishio.superbwarfare.physics.VehicleMassKt;
+import com.atsuishio.superbwarfare.physics.WheeledPhysicsPolicy;
+import com.atsuishio.superbwarfare.physics.tracked.TrackSideDefinition;
+import com.atsuishio.superbwarfare.physics.tracked.TrackedDefinitionValidator;
+import com.atsuishio.superbwarfare.physics.tracked.render.TrackedBeltPath;
 import com.atsuishio.superbwarfare.resource.model.VehicleModelReloadListener;
+import com.atsuishio.superbwarfare.resource.vehicle.DefaultVehicleResource;
+import com.atsuishio.superbwarfare.tools.OBB;
 import com.github.mcmodderanchor.simplebedrockmodel.v1.common.resource.GsonUtil;
 import com.github.mcmodderanchor.simplebedrockmodel.v1.common.resource.pojo.BedrockModelPOJO;
 import com.github.mcmodderanchor.simplebedrockmodel.v2.common.model.baked.BakedBedrockModel;
 import com.github.mcmodderanchor.simplebedrockmodel.v2.common.model.baked.BakerOptions;
-import com.redabysslucia.dragonrise_reforge.client.animation.VehicleTrackAnimation;
-import com.redabysslucia.dragonrise_reforge.client.model.entity.VehicleSurfaceSeparationTest;
-import com.atsuishio.superbwarfare.data.DataLoader;
-import com.atsuishio.superbwarfare.data.vehicle.DefaultVehicleData;
-import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType;
-import com.atsuishio.superbwarfare.entity.vehicle.model.VehicleSkeleton;
-import com.atsuishio.superbwarfare.resource.vehicle.DefaultVehicleResource;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonPrimitive;
-import kotlinx.serialization.json.JsonKt;
+import com.redabysslucia.dragonrise_reforge.client.animation.VehicleTrackAnimation;
+import com.redabysslucia.dragonrise_reforge.client.model.entity.VehicleSurfaceSeparationTest;
+import com.redabysslucia.dragonrise_reforge.powertrain.TrackGrounding;
+import kotlin.Pair;
 import kotlin.Unit;
-import com.atsuishio.superbwarfare.physics.GroundVehicleLayouts;
-import com.atsuishio.superbwarfare.physics.VehicleMassPlan;
-import com.atsuishio.superbwarfare.physics.air.AirVehicleSpecResolver;
-import com.atsuishio.superbwarfare.physics.tracked.TrackedVehicleCompiler;
-import com.atsuishio.superbwarfare.physics.tracked.TrackedVehicleDefinitions;
+import kotlinx.serialization.json.JsonKt;
 import net.minecraft.SharedConstants;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Quaterniond;
+import org.joml.Vector3d;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 /**
@@ -104,19 +125,22 @@ public final class VehicleDataTest {
                     var manifest = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
                     manifest.remove("ID");
                     json.decodeFromString(DefaultVehicleResource.Companion.serializer(), manifest.toString());
-                    checkBindings(data, source, manifest);
+                    var skeleton = checkBindings(data, source, manifest);
                     phase = "physics";
+                    var model = VehiclePhysicsRegistry.resolveModel(id, data);
+                    var masses = checkMass(data, skeleton, model);
                     switch (data.getEngineType()) {
                         case FIXED -> {
                             if (!decoded.isEmpty() && !Double.valueOf(0).equals(data.getPhysics().getRecoilFactor()))
                                 throw new IllegalStateException("A fixed weapon can impart recoil to its base");
                         }
                         case TRACK, WHEEL, WHEELCHAIR -> {
-                            if (checkGround(data, source)) tracked++;
+                            if (checkGround(data, source, skeleton, model, masses)) tracked++;
                             ground++;
                         }
-                        case AIRCRAFT, HELICOPTER, AIRSHIP -> {
-                            checkAir(data);
+                        case SHIP -> checkDriveSpeeds(source);
+                        case AIRCRAFT, HELICOPTER, AIRSHIP, DRONE, FPV_DRONE, TOM6 -> {
+                            checkAir(data, skeleton, model, masses);
                             air++;
                         }
                         default -> { }
@@ -144,7 +168,7 @@ public final class VehicleDataTest {
             throw new IllegalStateException("Invalid seat overlay " + texture);
         String raw = texture.getAsString().trim();
         // An empty string explicitly disables the overlay (for example, the FAV).
-        if (Set.of("", "none", "off", "false", "null", "-").contains(raw.toLowerCase(java.util.Locale.ROOT))) return;
+        if (Set.of("", "none", "off", "false", "null", "-").contains(raw.toLowerCase(Locale.ROOT))) return;
         var id = net.minecraft.resources.ResourceLocation.tryParse(raw);
         if (id == null || !Files.isRegularFile(RESOURCES.resolve("assets")
                 .resolve(id.getNamespace()).resolve(id.getPath())))
@@ -157,8 +181,11 @@ public final class VehicleDataTest {
         return JsonParser.parseString(Files.readString(file)).getAsJsonObject();
     }
 
-    private static void checkBindings(DefaultVehicleData data, JsonObject source, JsonObject manifest) throws Exception {
+    private static VehicleSkeleton checkBindings(DefaultVehicleData data, JsonObject source, JsonObject manifest) throws Exception {
         var model = manifest.getAsJsonArray("Models").get(0).getAsJsonObject();
+        var track = data.getPhysics().getTracked();
+        if (track != null && !track.getModel().equals(model.get("Model").getAsString()))
+            throw new IllegalStateException("Tracked physics references a different model");
         var geometry = asset(model.get("Model"));
         var skeleton = new VehicleSkeleton(geometry,
                 manifest.has("Animation") ? asset(manifest.get("Animation")) : null);
@@ -199,6 +226,7 @@ public final class VehicleDataTest {
                 checkArmorModel(data, source, skin, skinSkeleton);
             }
         }
+        return skeleton;
     }
 
     private static void checkCommander(DefaultVehicleData data, JsonObject geometry, VehicleSkeleton skeleton, String name) {
@@ -431,12 +459,145 @@ public final class VehicleDataTest {
         }
     }
 
-    private static boolean checkGround(DefaultVehicleData data, JsonObject source) throws Exception {
+    private record MassInputs(List<NativeHullBox> hull, List<Pair<Vector3d, Float>> mounts, List<Float> wheels) {}
+
+    // SBW's bind cubes already use vehicle axes, but skeleton pivots use Bedrock axes.
+    private static Vector3d pivot(VehicleSkeleton skeleton, String name) {
+        var p = skeleton.bindPivot(name);
+        if (p == null || !p.isFinite()) throw new IllegalStateException("Missing pivot " + name);
+        return p.mul(-1, 1, -1);
+    }
+
+    private static Vec3 wheelPosition(VehicleSkeleton skeleton, String name) {
+        var p = pivot(skeleton, name);
+        return new Vec3(p.x, p.y, p.z);
+    }
+
+    private static List<NativeHullBox> bindBoxes(OBBInfo entry, VehicleSkeleton skeleton, Vector3d origin) {
+        var boxes = new ArrayList<NativeHullBox>();
+        if (entry.getBone() != null) {
+            var cubes = skeleton.bindCubes(entry.getBone());
+            if (cubes != null) for (var cube : cubes) {
+                var h = cube.getHalfExtents();
+                if (Math.min(h.x, Math.min(h.y, h.z)) > 1e-3)
+                    boxes.add(new NativeHullBox(cube.getCenter(), h, cube.getRotation(), 0, false));
+            }
+        } else {
+            var h = entry.getSize();
+            var p = entry.getPosition();
+            var r = entry.getCustomRotate();
+            if (Math.min(h.x, Math.min(h.y, h.z)) > 1e-3)
+                boxes.add(new NativeHullBox(new Vector3d(p.x, p.y, p.z).add(origin), new Vector3d(h.x, h.y, h.z),
+                        new Quaterniond().rotateYXZ(Math.toRadians(r.y), Math.toRadians(r.x), Math.toRadians(r.z)), 0, false));
+        }
+        if (boxes.isEmpty() && entry.getMass() > 0)
+            throw new IllegalStateException("Positive mass without usable OBB geometry " + entry.getBone());
+        return VehicleMassKt.withMassKg(boxes, entry.getMass() * 1000, false);
+    }
+
+    // Check the individual rigid bodies before asking SBW to assemble the chassis or airframe.
+    // A geometry-free MassBody assigns mass to a joint's existing collider exactly once.
+    private static MassInputs checkMass(DefaultVehicleData data, VehicleSkeleton skeleton, VehiclePhysicsModel model) {
+        var pivots = new HashMap<String, Vector3d>();
+        pivots.put("Hull", new Vector3d());
+        if (model != null && model.isEnabled() && !model.isAir()) {
+            var turrets = data.getTurrets();
+            if (model.isStaticTurret()) {
+                if (turrets.isEmpty()) throw new IllegalStateException("Static mount has no main turret");
+                turrets = List.of(turrets.stream().filter(t -> "main".equals(t.getId())).findFirst().orElse(turrets.get(0)));
+            }
+            for (var turret : turrets) {
+                var id = turret.getId();
+                if (model == VehiclePhysicsModel.TRACK_RUN && id.toLowerCase(Locale.ROOT).startsWith("move_port")) continue;
+                // Even a nearly fixed mount such as the Strv 103 needs positive servo speeds and distinct stops.
+                var speed = turret.getTurnSpeed();
+                if (!Float.isFinite(speed.x) || !Float.isFinite(speed.y) || speed.x <= 0 || speed.y <= 0)
+                    throw new IllegalStateException("Invalid TurnSpeed for " + id);
+                var yaw = turret.getTurretYawRange();
+                var pitch = turret.getBarrelPitchRange();
+                if (yaw.x == yaw.y || pitch.x == pitch.y)
+                    throw new IllegalStateException("Zero travel in physical turret " + id);
+                pivots.put("Turret:" + id, pivot(skeleton, turret.getYawBone()));
+                pivots.put("Barrel:" + id, pivot(skeleton, turret.getPitchBone()));
+            }
+        }
+        var groups = new HashMap<String, List<NativeHullBox>>();
+        var references = new HashMap<String, Float>();
+        int indexedWheels = 0;
+        for (int i = 0; i < data.getObb().size(); i++) {
+            var entry = data.getObb().get(i);
+            if (!Double.isFinite(entry.getMass()) || entry.getMass() < 0)
+                throw new IllegalStateException("OBB[" + i + "] needs a finite non-negative Mass in tonnes");
+            var key = entry.getMassBody();
+            if (key != null && key.startsWith("Wheel:")) {
+                indexedWheels++;
+                continue;
+            }
+            if (model != null && model.isGround() &&
+                    (entry.getPart() == OBB.Part.WHEEL_LEFT || entry.getPart() == OBB.Part.WHEEL_RIGHT)) continue;
+            if (key == null) key = "Hull";
+            if (!pivots.containsKey(key)) throw new IllegalStateException("Unknown MassBody " + key);
+            if (entry.isBodyReference()) {
+                if (references.put(key, (float) (entry.getMass() * 1000)) != null)
+                    throw new IllegalStateException("Duplicate mass reference " + key);
+            } else {
+                groups.computeIfAbsent(key, ignored -> new ArrayList<>()).addAll(bindBoxes(entry, skeleton, pivots.get(key)));
+            }
+        }
+        var mounts = new ArrayList<Pair<Vector3d, Float>>();
+        float totalKg = 0;
+        for (var body : pivots.entrySet()) {
+            String key = body.getKey();
+            var boxes = groups.getOrDefault(key, List.of());
+            var reference = references.get(key);
+            Vector3d center;
+            float kg;
+            if (reference != null) {
+                if (!(reference > 0) || boxes.stream().anyMatch(box -> box.getMassKg() > 0))
+                    throw new IllegalStateException("Invalid or double-counted mass reference " + key);
+                kg = reference;
+                center = body.getValue();
+            } else {
+                var plan = NativeHullPlan.Companion.fromBindBoxes(boxes, new Vector3d());
+                if (plan == null) throw new IllegalStateException("No valid positive mass for " + key);
+                kg = plan.getMassKg();
+                center = plan.getMassCenter();
+            }
+            totalKg += kg;
+            if (!key.equals("Hull")) mounts.add(new Pair<>(center, kg));
+        }
+        var track = data.getPhysics().getTracked();
+        var wheels = track == null ? VehicleMassKt.wheelMassesKg(data.getObb())
+                : VehicleMassKt.trackMassesKg(data.getObb(), track);
+        if (indexedWheels != 0 && indexedWheels != wheels.size())
+            throw new IllegalStateException("Wheel mass references must be unique and start at Wheel:0");
+        for (float kg : wheels) {
+            if (!Float.isFinite(kg) || kg <= 0) throw new IllegalStateException("Invalid wheel mass " + kg);
+            totalKg += kg;
+        }
+        if (!VehicleMassKt.massMatches(data.getMass() * 1000, totalKg))
+            throw new IllegalStateException("OBB total differs from assembled mass " + totalKg + " kg");
+        return new MassInputs(groups.getOrDefault("Hull", List.of()), mounts, wheels);
+    }
+
+    // Both ground and ship drives silently fall back to default speeds for legacy rate fields.
+    private static void checkDriveSpeeds(JsonObject source) {
+        for (String key : List.of("MaxForwardSpeed", "MaxReverseSpeed")) {
+            var speed = source.getAsJsonObject("EngineInfo").get(key);
+            if (speed == null || !speed.isJsonPrimitive() || !speed.getAsJsonPrimitive().isNumber()
+                    || !Double.isFinite(speed.getAsDouble()) || speed.getAsDouble() <= 0)
+                throw new IllegalStateException("Expected positive EngineInfo." + key + " in m/s");
+        }
+    }
+
+    private static boolean checkGround(DefaultVehicleData data, JsonObject source, VehicleSkeleton skeleton,
+                                       VehiclePhysicsModel model, MassInputs masses) throws Exception {
         var transmission = data.getEngineInfo().get("TransmissionType");
         if (!(transmission instanceof kotlinx.serialization.json.JsonPrimitive value)
                 || !Set.of("MT", "AT").contains(value.getContent())) {
             throw new IllegalStateException("EngineInfo.TransmissionType must be MT or AT");
         }
+        checkDriveSpeeds(source);
         for (var entry : source.getAsJsonArray("OBB")) {
             var box = entry.getAsJsonObject();
             if (box.has("Part") && "Turret".equals(box.get("Part").getAsString())
@@ -444,33 +605,38 @@ public final class VehicleDataTest {
                     && !box.get("Rotation").equals(box.get("Transform")))
                 throw new IllegalStateException("Main turret armor must rotate about its yaw pivot");
         }
-        // Spark rejects zero travel when binding the ground vehicle's main turret joint.
-        // A fixed mount (Strv 103) still needs distinct stops, even at zero yaw speed.
-        for (var turret : data.getTurrets()) {
-            if (!"main".equalsIgnoreCase(turret.getId())) continue;
-            var yaw = turret.getTurretYawRange();
-            var pitch = turret.getBarrelPitchRange();
-            if (yaw.x == yaw.y || pitch.x == pitch.y)
-                throw new IllegalStateException("Zero travel in main turret " +
-                        (yaw.x == yaw.y ? "TurretYawRange" : "BarrelPitchRange"));
-        }
         var physics = data.getPhysics();
         var track = physics.getTracked();
         if (data.getEngineType() == EngineType.TRACK && track == null
                 && physics.getModel() != VehiclePhysicsModel.WHEEL_JOINT) {
             throw new IllegalStateException("Missing track definition or suspension override");
         }
-        Vec3 reference = track == null ? Vec3.ZERO : track.getChassisOrigin();
-        var layout = GroundVehicleLayouts.INSTANCE.resolve(data, reference);
+        var layout = GroundVehicleLayouts.INSTANCE.resolve(data, Vec3.ZERO, null, model, skeleton::bindCubes,
+                name -> wheelPosition(skeleton, name));
         if (!layout.getValid()) throw new IllegalStateException(layout.getReason());
-        if (track == null) return false;
+        if (track == null) {
+            var profile = WheeledPhysicsPolicy.INSTANCE.profileFor(data.getId(), data.getMass(), model, physics);
+            var stations = layout.getLayout().getStations();
+            if (profile == null || masses.wheels().size() != stations.size())
+                throw new IllegalStateException("Unresolved wheel profile or missing wheel masses");
+            var wheels = stations.stream().map(w -> masses.wheels().get(w.getSourceIndex())).toList();
+            var plan = NativeWheeledPlan.Companion.build(profile, masses.hull(), stations,
+                    VehicleMassKt.hullOffset(physics), wheels, physics, data.getEngineInfo(), null, null, masses.mounts(),
+                    List.of(), ignored -> "Hull");
+            if (plan == null) throw new IllegalStateException("Wheeled assembly failed");
+            // Fixed track path, in model pixels: the lower run is at 0.37106 with a 2 px shoe.
+            if (data.getId().equals("dragonrise_reforge:cyborg_tank")) {
+                for (var wheel : plan.getWheels()) {
+                    if (Math.abs(wheel.getHubLocal().y - wheel.getRadiusM() - (0.37106 - 1) / 16) > 0.001)
+                        throw new IllegalStateException("Contact radius misses fixed track on " + wheel.getName());
+                }
+            }
+            return false;
+        }
 
-        var terrain = source.getAsJsonObject("Physics").getAsJsonObject("Tracked").getAsJsonObject("Terrain");
-        if (terrain == null || !terrain.has("BulletRamps") || !terrain.has("WindowRadius")
-                || !terrain.has("VerticalAbove") || !terrain.has("VerticalBelow"))
-            throw new IllegalStateException("Missing tracked terrain settings");
-        // SBW uses the top-level stations for suspension and the track stations for belt rendering.
-        var stations = new java.util.HashMap<String, Double>();
+        TrackedDefinitionValidator.INSTANCE.validate(track);
+        // The top-level layout and native track assemblies must agree on each wheel.
+        var stations = new HashMap<String, Double>();
         for (var wheel : data.getWheels()) {
             if (stations.put(wheel.getName(), wheel.getRadius()) != null)
                 throw new IllegalStateException("Duplicate wheel " + wheel.getName());
@@ -484,43 +650,76 @@ public final class VehicleDataTest {
         }
         if (!stations.isEmpty()) throw new IllegalStateException("Unbound wheels " + stations.keySet());
 
-        Path model = RESOURCES.resolve(TrackedVehicleDefinitions.INSTANCE.modelPath(track));
-        var result = TrackedVehicleCompiler.INSTANCE.compile(data.getId(), track, Files.readString(model));
-        if (result.getSpec() == null) throw new IllegalStateException(result.getFindings().toString());
-        var compiled = result.getSpec().getTerrain();
-        if (!compiled.getRampsEnabled() || !compiled.getSpeedGraded()
-                || compiled.getMaxClimbM() != 2.0 || compiled.getStepM() != 3.0
-                || compiled.getWindowRadiusBlocks() != 14 || compiled.getVerticalAboveBlocks() != 8
-                || compiled.getVerticalBelowBlocks() != 10)
-            throw new IllegalStateException("Unexpected tracked terrain policy " + compiled);
-        var renders = result.getSpec().getRenders();
-        if (renders.size() != 2 || renders.values().stream().anyMatch(r ->
-                r.getVisibleCount() <= 0 || !(r.getRestPitchM() > 0)))
-            throw new IllegalStateException("Unresolved left or right belt");
-        // Check chassis mass closure without entity-specific turret articulation.
-        var plan = VehicleMassPlan.Companion.tracked(data.getMass() * 1000f, result.getSpec(), physics,
-                false, null, null);
-        if (!plan.getValid()) throw new IllegalStateException(plan.getProblems().toString());
+        var profile = TrackedPhysicsPolicy.INSTANCE.profileFor(data.getId(), data.getMass(), model, physics);
+        if (profile == null || profile.getStepHeightM() != 2.0f)
+            throw new IllegalStateException("Expected 2 m tracked obstacle clearance");
+        var plan = NativeTrackedPlan.Companion.build(profile, track, masses.hull(),
+                sideInputs(track.getLeft(), skeleton), sideInputs(track.getRight(), skeleton),
+                masses.wheels(), physics, data.getEngineInfo(), masses.mounts());
+        if (plan == null) throw new IllegalStateException("Tracked assembly failed");
+        var aligned = TrackGrounding.align(plan, name -> wheelPosition(skeleton, name),
+                skeleton::bindRotation, skeleton::bindCubes);
+        var geometry = asset(new JsonPrimitive(track.getModel()));
+        var baked = BakedBedrockModel.bake(GsonUtil.CLIENT_GSON.fromJson(geometry, BedrockModelPOJO.class),
+                BakerOptions.defaults().withPreservedBoneRegexes(VehicleModelReloadListener.INSTANCE.preservedBones(track)));
+        checkBelt(baked, aligned.getLeftWheels(), aligned.getLeftVisual());
+        checkBelt(baked, aligned.getRightWheels(), aligned.getRightVisual());
         return true;
     }
 
-    private static void checkAir(DefaultVehicleData data) {
-        var model = switch (data.getEngineType()) {
-            case AIRCRAFT -> VehiclePhysicsModel.FIXED_WING_MULTIBODY;
-            case HELICOPTER -> VehiclePhysicsModel.HELICOPTER_MULTIBODY;
-            case AIRSHIP -> VehiclePhysicsModel.AIRSHIP_MULTIBODY;
-            default -> throw new IllegalArgumentException("Unexpected airborne engine");
-        };
-        float mass = data.getMass() * 1000f;
-        // The landing gear resolver accepts a fallback hull in the absence of a live entity.
-        var spec = AirVehicleSpecResolver.INSTANCE.resolve(data.getId(), data, data.getPhysics(),
-                mass, List.of(), 1, model);
-        if (spec == null || (data.getEngineType() != EngineType.AIRSHIP && spec.getSkidFeet().isEmpty()
-                && (spec.getGearStations().isEmpty() || spec.getGearStations().size() != data.getWheels().size()))) {
+    // Check the actual baked vertices with SBW's flat lower-run pose, independently of the server's bind cubes.
+    private static void checkBelt(BakedBedrockModel baked, List<NativeTrackedWheelPlan> wheels,
+                                  NativeTrackedBeltVisualPlan belt) {
+        String name = belt.getTemplateBone();
+        int index = baked.getIndex(name);
+        if (index < 0 || belt.getVisibleCount() <= 0 || !(belt.getRestPitchM() > 0) || !(belt.getBeltLengthM() > 0))
+            throw new IllegalStateException("Unresolved belt " + name);
+        var pivot = baked.bones()[index];
+        var pose = TrackedBeltPath.INSTANCE.linkPose(new TrackedBeltPath.Sample(0, 0, 0, -1),
+                belt.getSeatAlong(), belt.getSeatNormal(), belt.getSeatAngle());
+        double bottom = Double.POSITIVE_INFINITY;
+        for (var chunk : baked.cubeChunks()) {
+            if (chunk.attachBoneIndex() != index) continue;
+            var vertices = chunk.quads().positions();
+            for (int i = 0; i < vertices.length; i += 3) {
+                double y = (vertices[i + 1] - pivot.pivotY()) * Math.cos(pose.getRotationX())
+                         - (vertices[i + 2] - pivot.pivotZ()) * Math.sin(pose.getRotationX());
+                bottom = Math.min(bottom, pose.getY() + y);
+            }
+        }
+        var roads = wheels.stream().filter(NativeTrackedWheelPlan::isSprung)
+                .sorted(java.util.Comparator.comparingDouble(w -> -w.getHubLocal().z)).toList();
+        if (roads.isEmpty() || roads.size() != belt.getAnchorOffsetY().size())
+            throw new IllegalStateException("Missing track support on " + name);
+        for (int i = 0; i < roads.size(); i++) {
+            var wheel = roads.get(i);
+            double gap = wheel.getContactRadiusM() + belt.getAnchorOffsetY().get(i) + bottom;
+            if (!Double.isFinite(gap) || Math.abs(gap) > 0.001)
+                throw new IllegalStateException("Track ground clearance " + name + " at " + wheel.getBone() + ": " + gap);
+        }
+    }
+
+    private static TrackedSideBoneInputs sideInputs(TrackSideDefinition side, VehicleSkeleton skeleton) {
+        var wheels = side.getWheels().stream().map(w -> pivot(skeleton, w.getBone())).toList();
+        String name = side.getLinkTemplateBone();
+        var cubes = skeleton.bindCubes(name);
+        if (cubes == null || cubes.isEmpty()) throw new IllegalStateException("No track template " + name);
+        var cube = cubes.get(0);
+        return new TrackedSideBoneInputs(wheels, pivot(skeleton, name), new Vector3d(cube.getHalfExtents()).mul(2),
+                cube.getCenter().y, List.of(), List.of());
+    }
+
+    private static void checkAir(DefaultVehicleData data, VehicleSkeleton skeleton,
+                                 VehiclePhysicsModel model, MassInputs masses) {
+        var profile = AirPhysicsPolicy.INSTANCE.profileFor(data.getId(), data.getMass(), model, data.getPhysics());
+        if (profile == null) throw new IllegalStateException("Missing airborne profile");
+        var plan = NativeAirPlan.Companion.build(profile, data, masses.hull(), 0.5, 0.8,
+                name -> wheelPosition(skeleton, name));
+        if (plan == null) throw new IllegalStateException("Airframe or gear mass assembly failed");
+        var spec = plan.getAirSpec();
+        if (data.getEngineType() != EngineType.AIRSHIP && spec.getSkidFeet().isEmpty()
+                && (spec.getGearStations().isEmpty() || spec.getGearStations().size() != data.getWheels().size())) {
             throw new IllegalStateException("Unresolved landing gear");
         }
-        var plan = VehicleMassPlan.Companion.air(mass, false, spec.getGearStations().size(),
-                spec.getGearMassFraction(), null, null, false, 0f);
-        if (!plan.getValid()) throw new IllegalStateException(plan.getProblems().toString());
     }
 }

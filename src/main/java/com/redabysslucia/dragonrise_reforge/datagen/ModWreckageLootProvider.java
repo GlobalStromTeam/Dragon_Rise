@@ -24,7 +24,7 @@ public class ModWreckageLootProvider extends SbwWreckageLootProvider {
         add(ModEntities.ZTZ99BH.get(), createTankLoot(8, 1));
         add(ModEntities.M1A2SEPV2.get(), createTankLoot(6, 1));
         add(ModEntities.T80.get(), createTankLoot(5, 1));
-        add(ModEntities.T80B.get(), createTankLoot(5, 1));
+        add(ModEntities.T80U.get(), createTankLoot(5, 1));
         add(ModEntities.AMX56.get(), createTankLoot(6, 1));
         add(ModEntities.T90MH.get(), createTankLoot(6, 1));
         add(ModEntities.L1A2.get(), createTankLoot(6, 1));
@@ -181,7 +181,6 @@ public class ModWreckageLootProvider extends SbwWreckageLootProvider {
         add(ModEntities.TJGC.get(), createSpecialLoot(6));
 
         // 特殊装备
-        add(ModEntities.TEST.get(), createDefaultLoot());
         add(ModEntities.SPACEBAG.get(), createDefaultLoot());
         add(ModEntities.CAMEL.get(), createDefaultLoot());
         add(ModEntities.NPDS114.get(), createDefaultLoot());

@@ -3,7 +3,7 @@
   "MaxHealth": 300,
   "MaxEnergy": 10000000,
   "OBB": [
-    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,0.3957],"Position": [0.0,0.0,0.3457]},
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,0.3957],"Position": [0.0,0.0,0.3457], "MassBody": "Hull", "Mass": 0.004097679},
     {
       "Size": [
         0.59375,
@@ -14,7 +14,9 @@
         0,
         1.40625,
         1.90625
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.239437972
     },
     {
       "Size": [
@@ -26,7 +28,9 @@
         0,
         1.75,
         0.46875
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.707896785
     },
     {
       "Size": [
@@ -38,7 +42,9 @@
         0,
         2.125,
         -1.71875
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 2.082614864
     },
     {
       "Size": [
@@ -50,7 +56,9 @@
         0,
         1.625,
         -2.40625
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.54988411
     },
     {
       "Size": [
@@ -62,7 +70,9 @@
         0,
         1.71875,
         -6.5625
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 2.595621547
     },
     {
       "Size": [
@@ -74,7 +84,9 @@
         0,
         3.09375,
         -10.03125
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.278102309
     },
     {
       "Part": "MainEngine",
@@ -87,7 +99,9 @@
         0.625,
         2.6875,
         -3.4375
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.686672367
     },
     {
       "Part": "SubEngine",
@@ -100,8 +114,13 @@
         -0.625,
         2.6875,
         -3.4375
-      ]
-    }
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.686672367
+    },
+    {"MassBody": "Wheel:0", "Mass": 0.123},
+    {"MassBody": "Wheel:1", "Mass": 0.123},
+    {"MassBody": "Wheel:2", "Mass": 0.123}
   ],
   "Seats": [
     {
@@ -179,6 +198,7 @@
       "DefaultFireMode": "Auto",
       "AvailableFireModes": "Auto",
       "Projectile": "superbwarfare:small_cannon_shell",
+      "ShootShake": [7, 3, 30],
       "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/cannon_23mm.png",
       "DefaultZoom": 3,
       "RPM": 400,
@@ -432,7 +452,6 @@
     "EngineSoundVolume": 2
   },
   "EngineSound": "superbwarfare:mi_28_engine",
-  "Mass": 8.2,
   "AllowFreeCam": true,
   "HasDecoy": true,
   "SmokeDecoy": false,
@@ -482,7 +501,8 @@
     {"Side": "Left", "Index": 1, "Position": [0, 0.47, -11.1], "Radius": 0.47, "Width": 0.141}
   ],
   "Physics": {
-    "Air": {}
+    "Air": {},
+    "CenterOfMassOffset": [0, -0.58130058, 1.7956331]
   },
   "Turrets": [
     {

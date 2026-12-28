@@ -77,7 +77,7 @@ public class EngineLoopSound extends AbstractTickableSoundInstance {
             return ForgeRegistries.SOUND_EVENTS.getValue(
                     new ResourceLocation("dragonrise_reforge", "tank_engine_high"));
         }
-        SoundEvent fromData = vehicle.getEngineSound();
+        SoundEvent fromData = vehicle.computed().getEngineSound();
         if (fromData != null) {
             return fromData;
         }

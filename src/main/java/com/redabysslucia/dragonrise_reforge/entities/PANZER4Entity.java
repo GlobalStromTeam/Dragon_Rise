@@ -11,10 +11,4 @@ public class PANZER4Entity extends SyncCameraVehicle {
     public PANZER4Entity(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
-
-
-    @Override
-    public int getTrackAnimationLength() {
-        return 80;
-    }
 }

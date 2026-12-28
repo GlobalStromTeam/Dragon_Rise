@@ -6,29 +6,44 @@
                 {
                     "Part":  "MainEngine",
                     "Size":  [0.6333596, 0.7389195, 1.6537723],
-                    "Position":  [0.0, 2.0056387, 0.8092928]
+                    "Position":  [0.0, 2.0056387, 0.8092928],
+                    "MassBody": "Hull",
+                    "Mass": 7.318206223
                 },
                 {
                     "Part":  "Turret",
                     "Size":  [5.4891165, 0.0703733, 0.9148527],
-                    "Position":  [0.0, 1.6889589, 0.3518664]
+                    "Position":  [0.0, 1.6889589, 0.3518664],
+                    "MassBody": "Hull",
+                    "Mass": 3.341511684
                 },
                 {
                     "Size":  [5.4891165, 0.0703733, 0.9148527],
-                    "Position":  [0.0, 3.3779178, 0.985226]
+                    "Position":  [0.0, 3.3779178, 0.985226],
+                    "MassBody": "Hull",
+                    "Mass": 3.341511684
                 },
                 {
                     "Size":  [0.4222397, 0.6333596, 1.2667192],
-                    "Position":  [0.0, 2.0408254, -2.1111986]
+                    "Position":  [0.0, 2.0408254, -2.1111986],
+                    "MassBody": "Hull",
+                    "Mass": 3.20310533
                 },
                 {
                     "Size":  [1.4426524, 0.1407466, 0.6333596],
-                    "Position":  [0.0, 2.3223185, -4.0112774]
+                    "Position":  [0.0, 2.3223185, -4.0112774],
+                    "MassBody": "Hull",
+                    "Mass": 1.215993959
                 },
                 {
                     "Size":  [0.1055599, 0.7741062, 0.8796661],
-                    "Position":  [0.0, 2.3926918, -4.2575839]
-                }
+                    "Position":  [0.0, 2.3926918, -4.2575839],
+                    "MassBody": "Hull",
+                    "Mass": 0.67967112
+                },
+                {"MassBody": "Wheel:0", "Mass": 0.3},
+                {"MassBody": "Wheel:1", "Mass": 0.3},
+                {"MassBody": "Wheel:2", "Mass": 0.3}
             ],
   "Seats":  [
     {
@@ -67,6 +82,7 @@
       "DefaultFireMode": "Auto",
       "AvailableFireModes": "Auto",
       "Projectile": "superbwarfare:small_cannon_shell",
+      "ShootShake": [7, 3, 30],
       "DefaultZoom": 3,
       "RPM": 600,
       "Magazine": 540,
@@ -248,7 +264,6 @@
       }
     }
   },
-  "Mass":  20,
   "AllowFreeCam":  true,
   "HasDecoy":  true,
   "SmokeDecoy": false,
@@ -312,8 +327,7 @@
     {"Side": "Left", "Index": 1, "Position": [1.4074658, 0.253344, 1.1259726], "Radius": 0.253344, "Width": 0.076003}
   ],
   "Physics": {
-    "Air": {
-      "ReferenceComFoot": [0.0, 1.36956987, -0.4574264]
-    }
+    "Air": {},
+    "CenterOfMassOffset": [0, -0.86057949, -0.24049677]
   }
 }

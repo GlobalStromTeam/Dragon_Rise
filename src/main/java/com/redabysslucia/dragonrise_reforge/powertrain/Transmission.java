@@ -1,6 +1,6 @@
 package com.redabysslucia.dragonrise_reforge.powertrain;
 
-import com.atsuishio.superbwarfare.api.physics.VehiclePhysicsApi;
+import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.redabysslucia.dragonrise_reforge.powertrain.DrivingState.Mode;
 import kotlinx.serialization.json.JsonPrimitive;
@@ -38,6 +38,7 @@ public final class Transmission {
 
     int slot() { return slot; }
     Mode mode() { return mode; }
+    boolean shifting(long now) { return now - lastShift < SHIFT_TICKS; }
 
     void select(VehicleEntity vehicle, Mode effective, int step) {
         long now = vehicle.level().getGameTime();
@@ -61,7 +62,7 @@ public final class Transmission {
         }
     }
 
-    /** SBW 的 R1/N/1 为 -1/0/1，本附属网络协议沿用 -2/-1/0。 */
+    /** 挡位序号 R1/N/1 为 -1/0/1，本附属网络协议沿用 -2/-1/0。 */
     public static int fromSbw(int gear) {
         return gear - 1;
     }
@@ -89,7 +90,7 @@ public final class Transmission {
     /** 方向变化、停车和表长变化优先。升挡后要跌破上一个边界的 80% 才降挡。 */
     public static int automatic(int previous, int target, float kmh, float lowerBoundary,
                                 long sinceShift, boolean climbing) {
-        if (previous == NONE || reverse(previous) != reverse(target) || kmh < 1.5f) return target;
+        if (previous == NONE || previous == NEUTRAL || reverse(previous) != reverse(target) || kmh < 1.5f) return target;
         if (sinceShift < HOLD_TICKS) return previous;
         if (!climbing && index(target) < index(previous) && kmh >= lowerBoundary * DOWNSHIFT_RATIO) {
             return previous;
@@ -98,22 +99,22 @@ public final class Transmission {
     }
 
     static int automaticSlot(VehicleEntity vehicle, int previous, long sinceShift) {
-        // 以 Spark 已解算的实际挡位为准。只在车身尚未完成装配时按表估算。
-        if (vehicle.level().isClientSide && VehiclePhysicsApi.hasBody(vehicle)) {
-            var render = VehiclePhysicsApi.getRenderState(vehicle);
-            if (render.getEngineRpm() > 0f) return fromSbw(render.getGear());
-        }
-        var output = GroundDrive.output(vehicle);
-        if (output != null && GroundDrive.powered(vehicle)) return fromSbw(output.getGear());
+        // SBW 只输出连续的轮端动力。服务器依据实际行驶方向、车速与滤波坡度选挡。
         double signed = VehiclePowertrain.signedMps(vehicle) * 3.6;
         float kmh = (float) Math.abs(signed);
+        if (kmh < 1.5f && VehiclePowertrain.throttle(vehicle) == 0) {
+            boolean pivot = vehicle.computed().getEngineType() == EngineType.TRACK
+                    && !VehiclePowertrain.braking(vehicle) && (vehicle.leftInputDown() != vehicle.rightInputDown());
+            return pivot ? 0 : NEUTRAL;
+        }
         boolean reverse = (kmh >= 1.5f ? signed < 0 : VehiclePowertrain.throttle(vehicle) < -0.01f)
                 && VehiclePowertrain.specFor(vehicle).reverseGears() > 0;
         var table = VehicleGearTable.of(vehicle, reverse);
         int gear = 0;
         while (gear < table.length - 1 && kmh > table[gear].topSpeed()) gear++;
-        int drop = reverse ? 0 : climbDownShift(VehiclePowertrain.slope(vehicle));
+        int drop = reverse ? 0 : climbDownShift(GroundDrive.selectionSlope(vehicle));
         int target = reverse ? REVERSE - gear : Math.max(0, gear - drop);
+        if (previous >= 0 && target > previous && GroundDrive.holdUpshift(vehicle)) return previous;
         int before = index(previous);
         float boundary = VehicleGearTable.at(table, before - 1).topSpeed();
         return automatic(previous, target, kmh, boundary, sinceShift, drop > 0);

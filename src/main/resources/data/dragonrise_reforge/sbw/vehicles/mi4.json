@@ -73,7 +73,6 @@
   "EngineSound": "superbwarfare:mi_28_engine",
   "Type": "Helicopter",
   "HudType": "@Helicopter",
-  "Mass": 7.3,
   "PassengerRenderScale": 0.716,
   "AllowFreeCam": true,
   "HasDecoy": false,
@@ -356,13 +355,8 @@
     }
   ],
   "Physics": {
-    "Air": {
-      "ReferenceComFoot": [
-        0,
-        2.19,
-        0.27
-      ]
-    }
+    "Air": {},
+    "CenterOfMassOffset": [0.01481926, -0.00261596, 1.23940869]
   },
   "OBB": [
     {
@@ -376,7 +370,9 @@
         0.474,
         0.269
       ],
-      "Part": "MainEngine"
+      "Part": "MainEngine",
+      "MassBody": "Hull",
+      "Mass": 0.103489147
     },
     {
       "Position": [
@@ -389,7 +385,9 @@
         0.816,
         0.447
       ],
-      "Part": "MainEngine"
+      "Part": "MainEngine",
+      "MassBody": "Hull",
+      "Mass": 0.466731454
     },
     {
       "Position": [
@@ -401,7 +399,9 @@
         0.956,
         0.947,
         0.543
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.793238714
     },
     {
       "Position": [
@@ -413,7 +413,9 @@
         0.746,
         0.523,
         0.791
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.497981491
     },
     {
       "Position": [
@@ -425,7 +427,9 @@
         0.715,
         0.499,
         0.844
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.485898138
     },
     {
       "Position": [
@@ -437,7 +441,9 @@
         0.361,
         0.369,
         1.024
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.220104907
     },
     {
       "Position": [
@@ -449,7 +455,9 @@
         1.009,
         0.916,
         1.204
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 1.795598891
     },
     {
       "Position": [
@@ -461,7 +469,9 @@
         0.855,
         0.953,
         0.68
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.894054779
     },
     {
       "Position": [
@@ -473,7 +483,9 @@
         0.917,
         1.102,
         0.518
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.844650203
     },
     {
       "Position": [
@@ -485,7 +497,9 @@
         0.563,
         0.739,
         0.464
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.311506429
     },
     {
       "Position": [
@@ -497,7 +511,9 @@
         0.442,
         0.467,
         1.43
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.476289918
     },
     {
       "Position": [
@@ -509,7 +525,9 @@
         0.333,
         0.342,
         1.141
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.209677671
     },
     {
       "Position": [
@@ -521,7 +539,9 @@
         0.247,
         0.268,
         1.15
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.122836035
     },
     {
       "Position": [
@@ -538,7 +558,9 @@
         -36,
         0,
         0
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.077942223
     }
   ]
 }

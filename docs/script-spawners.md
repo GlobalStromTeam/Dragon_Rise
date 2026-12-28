@@ -2,7 +2,7 @@
 
 想在玩家进入指定区域时自动派兵，可使用[实体传感器与伏击触发](entity-sensor.md)。传感器版包含本页的所有功能，安装传感器版即可。
 
-适用 Minecraft Java 1.20.1、Forge 47.4.0、[SBW 0.8.10 快照 03cec170](sbw-0810.md)。客户端和服务端换用同一份 `-sbw0810-spawners-forge.jar`，移走旧版 Dragon Rise，保留其他依赖。本版包含 [P0 命令与计分板](command-blocks.md)。单人地图开启作弊，专服使用命令方块需启用 `enable-command-block=true`。不需要额外脚本模组。
+适用 Minecraft Java 1.20.1、Forge 47.4.0、[SBW 0.8.10 快照 32456d7c](sbw-0810.md)。客户端和服务端换用同一份 `-sbw0810-forge.jar`，移走旧版 Dragon Rise，保留其他依赖。本版包含 [P0 命令与计分板](command-blocks.md)。单人地图开启作弊，专服使用命令方块需启用 `enable-command-block=true`。不需要额外脚本模组。
 
 ## 先接一个按钮
 

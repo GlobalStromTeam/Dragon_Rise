@@ -9,10 +9,4 @@ public class TigerEntity extends DragonriseVehicleBase {
     public TigerEntity(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
-
-
-    @Override
-    public int getTrackAnimationLength() {
-        return 80;
-    }
 }

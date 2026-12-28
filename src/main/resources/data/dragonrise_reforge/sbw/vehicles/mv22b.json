@@ -4,7 +4,6 @@
   "EngineType": "Aircraft",
   "MaxHealth": 400,
   "MaxEnergy": 10000000,
-  "Mass": 16.5,
   "PassengerRenderScale": 0.78,
   "MouseSensitivity": 0.25,
   "AllowFreeCam": true,
@@ -267,7 +266,9 @@
         0.0,
         2.0,
         0.5625
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 7.069711772
     },
     {
       "Size": [
@@ -279,7 +280,9 @@
         0.0,
         1.875,
         5.0
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 1.586553499
     },
     {
       "Size": [
@@ -291,7 +294,9 @@
         0.0,
         1.375,
         6.6875
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.323186824
     },
     {
       "Size": [
@@ -303,7 +308,9 @@
         0.0,
         2.125,
         -3.75
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 1.092591819
     },
     {
       "Size": [
@@ -315,7 +322,9 @@
         0.0,
         2.5,
         -5.375
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.440709305
     },
     {
       "Size": [
@@ -327,7 +336,9 @@
         0.0,
         2.8125,
         -7.1875
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.182098637
     },
     {
       "Size": [
@@ -339,7 +350,9 @@
         0.0,
         3.0,
         -8.5
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.308496514
     },
     {
       "Size": [
@@ -351,7 +364,9 @@
         1.6875,
         1.1875,
         -0.625
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.966806038
     },
     {
       "Size": [
@@ -363,7 +378,9 @@
         2.6875,
         3.75,
         -8.75
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.198931284
     },
     {
       "Size": [
@@ -375,7 +392,9 @@
         3.8125,
         3.5,
         0.4375
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.694117156
     },
     {
       "Size": [
@@ -388,7 +407,9 @@
         3.625,
         0.5
       ],
-      "Part": "MainEngine"
+      "Part": "MainEngine",
+      "MassBody": "Hull",
+      "Mass": 0.517221337
     },
     {
       "Size": [
@@ -400,7 +421,9 @@
         -1.6875,
         1.1875,
         -0.625
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.966806038
     },
     {
       "Size": [
@@ -412,7 +435,9 @@
         -2.6875,
         3.75,
         -8.75
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.198931284
     },
     {
       "Size": [
@@ -424,7 +449,9 @@
         -3.8125,
         3.5,
         0.4375
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.694117156
     },
     {
       "Size": [
@@ -437,8 +464,13 @@
         3.625,
         0.5
       ],
-      "Part": "MainEngine"
-    }
+      "Part": "MainEngine",
+      "MassBody": "Hull",
+      "Mass": 0.517221337
+    },
+    {"MassBody": "Wheel:0", "Mass": 0.2475},
+    {"MassBody": "Wheel:1", "Mass": 0.2475},
+    {"MassBody": "Wheel:2", "Mass": 0.2475}
   ],
   "EngineInfo": {
     "HasGear": true,
@@ -496,12 +528,7 @@
     }
   ],
   "Physics": {
-    "Air": {
-      "ReferenceComFoot": [
-        0,
-        2.25,
-        0.5
-      ]
-    }
+    "Air": {},
+    "CenterOfMassOffset": [0, 0.04047502, 0.49311598]
   }
 }

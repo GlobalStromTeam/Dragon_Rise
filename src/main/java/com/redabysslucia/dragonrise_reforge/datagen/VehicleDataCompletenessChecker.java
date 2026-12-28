@@ -47,10 +47,22 @@ public class VehicleDataCompletenessChecker implements DataProvider {
         return List.copyOf(fields);
     }
 
-    /** 核心字段：只关注 EngineInfo（性能）与 Weapons（武器），其他字段不参与"缺失判定" */
-    private static final List<String> CORE_FIELDS = List.of(
-            "EngineInfo", "Weapons"
-    );
+    private static final List<String> CORE_FIELDS = List.of("EngineInfo", "Weapons", "OBB[].Mass");
+
+    // 模型只提供几何。没有质量分配的新骨架仍需填写，不能把零质量载具报告为已完成。
+    private static boolean hasMassDistribution(JsonObject vehicle) {
+        JsonElement boxes = vehicle.get("OBB");
+        if (boxes == null || !boxes.isJsonArray()) return false;
+        double total = 0;
+        for (JsonElement box : boxes.getAsJsonArray()) {
+            if (!box.isJsonObject()) return false;
+            JsonElement mass = box.getAsJsonObject().get("Mass");
+            if (mass == null || !mass.isJsonPrimitive() || !mass.getAsJsonPrimitive().isNumber()
+                    || mass.getAsDouble() < 0) return false;
+            total += mass.getAsDouble();
+        }
+        return Double.isFinite(total) && total > 0;
+    }
 
     private final PackOutput output;
     private final ExistingFileHelper existingFileHelper;
@@ -133,9 +145,9 @@ public class VehicleDataCompletenessChecker implements DataProvider {
                 ```
                 "Type": "Tank", "HudType": "@Land", "EngineType": "Track",
                 "MaxHealth": 500, "MaxEnergy": 10000000, "VehicleContainerType": "Medium",
-                "EngineInfo": { "TransmissionType": "MT", "Buoyancy": 0, "EnergyCostRate": 128, "WheelRotSpeed": 1.25, "WheelDifferential": 0.75,
-                  "TrackRotSpeed": 1.9, "TrackDifferential": 0.6, "MaxForwardSpeedRate": 0.78, "MaxBackwardSpeedRate": 0.5,
-                  "Increment": 0.02, "Decrement": 0.01, "SteeringSpeed": 0.1, "EngineSoundVolume": 0.6 },
+                "EngineInfo": { "MaxForwardSpeed": 15, "MaxReverseSpeed": 8, "Acceleration": 7.2,
+                  "BrakePower": 11.4, "SteeringResponse": 0.26, "PivotSpeed": 2.5, "Buoyancy": 0.25,
+                  "WadingDepth": 1.5, "EnergyCostRate": 128, "EngineSoundVolume": 0.6 },
                 "Weapons": 键为 Cannon（主炮）、MachineGun（同轴机枪）、PassengerMachineGun
                 ```""");
 
@@ -144,9 +156,9 @@ public class VehicleDataCompletenessChecker implements DataProvider {
                 ```
                 "Type": "APC", "HudType": "@Land", "EngineType": "Wheel",
                 "MaxHealth": 300, "MaxEnergy": 5000000, "VehicleContainerType": "Medium",
-                "EngineInfo": { "TransmissionType": "MT", "Buoyancy": 0.052, "EnergyCostRate": 64, "WheelRotSpeed": 1.75, "WheelDifferential": 0.3,
-                  "MaxForwardSpeedRate": 0.95, "MaxBackwardSpeedRate": 0.6, "Increment": 0.027, "Decrement": 0.017,
-                  "SteeringSpeed": 0.065 },
+                "EngineInfo": { "MaxForwardSpeed": 18, "MaxReverseSpeed": 10.5, "Acceleration": 4.1,
+                  "BrakePower": 12, "SteeringResponse": 0.19, "Traction": 1.5, "Buoyancy": 2.1,
+                  "WadingDepth": -1, "MaxWaterSpeed": 7.79, "EnergyCostRate": 64, "EngineSoundVolume": 0.6 },
                 "Weapons": 键为 Cannon（25mm机炮）、MachineGun（同轴机枪）、Missile
                 ```""");
 
@@ -175,9 +187,9 @@ public class VehicleDataCompletenessChecker implements DataProvider {
                 ```
                 "Type": "Boat", "EngineType": "Ship",
                 "MaxHealth": 200, "MaxEnergy": 500000, "VehicleContainerType": "Medium",
-                "EngineInfo": { "Buoyancy": 0.09, "EnergyCostRate": 48, "MaxForwardSpeedRate": 1.5,
-                  "MaxBackwardSpeedRate": 1.0, "Increment": 0.035, "Decrement": 0.022, "SteeringSpeed": 0.15,
-                  "BodyRollRate": 0.8 },
+                "EngineInfo": { "EnergyCostRate": 48, "MaxForwardSpeed": 21.75, "MaxReverseSpeed": 9,
+                  "AccelerationMps2": 9, "SteeringSpeed": 0.05, "PlaningLift": 0.32,
+                  "PlaningPitchDeg": 7, "TurnBankDeg": 9 },
                 "Weapons": 键为 MachineGun
                 ```""");
 
@@ -249,13 +261,8 @@ public class VehicleDataCompletenessChecker implements DataProvider {
                                 missing.add(field);
                             }
                         }
-                        List<String> missingCore = new ArrayList<>();
-                        for (String field : CORE_FIELDS) {
-                            if (!json.has(field)) {
-                                missingCore.add(field);
-                            }
-                        }
-                        if (missingCore.isEmpty()) {
+                        if (!hasMassDistribution(json)) missing.add("OBB[].Mass");
+                        if (missing.stream().noneMatch(CORE_FIELDS::contains)) {
                             completeVehicles.add(id);
                         } else {
                             missingByVehicle.put(id, missing);
@@ -267,8 +274,8 @@ public class VehicleDataCompletenessChecker implements DataProvider {
                 report.append("# 载具数据完整性报告\n\n");
                 report.append("生成时间：").append(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))).append("\n\n");
                 report.append("前提：仅统计**模型含 Build 骨骼**的载具（防止误报/覆盖已完成载具）；本报告只读，不修改任何数据。\n\n");
-                report.append("字段清单：superbwarfare `DefaultVehicleData` 共 ").append(ALL_FIELDS.size()).append(" 个字段，其中核心必填 ")
-                        .append(CORE_FIELDS.size()).append(" 个（EngineInfo、Weapons）。\n\n");
+                report.append("SBW `DefaultVehicleData` 共 ").append(ALL_FIELDS.size()).append(" 个顶层字段。核心检查项包括 ")
+                        .append(String.join("、", CORE_FIELDS)).append("。\n\n");
 
                 report.append("## 一、缺少核心字段的载具（需要 AI/人工填充）\n\n");
                 if (missingByVehicle.isEmpty()) {
@@ -352,21 +359,21 @@ public class VehicleDataCompletenessChecker implements DataProvider {
         String typeCategory = detectTypeCategory(vehicleJson, modelJson);
         StringBuilder sb = new StringBuilder();
         sb.append("# AI 填充任务：载具 `").append(id).append("`\n\n");
-        sb.append("该载具模型含 Build 骨骼，属于可自动生成数据的车辆。**请重点补全 `EngineInfo`（载具性能）与 `Weapons`（武器）字段**，其他字段可忽略。");
-        sb.append("**已有字段保持原样，不得改动**。输出完整 JSON。\n\n");
+        sb.append("该载具模型含 Build 骨骼。请补全下列缺失的核心数据，保留已配置的内容。输出完整 JSON。\n\n");
         sb.append("## 载具类型\n\n");
         sb.append("`").append(typeCategory).append("`\n\n");
 
         sb.append("## 本次重点关注（缺失）\n\n");
         sb.append("```\n");
         for (String f : missingFields) {
-            if (f.equals("EngineInfo") || f.equals("Weapons")) {
+            if (CORE_FIELDS.contains(f)) {
                 sb.append(f).append("\n");
             }
         }
         sb.append("```\n\n");
 
         sb.append("模型和动画放在 assets/dragonrise_reforge/sbw/vehicles/ 的同名清单中。引擎音频用 EngineInfo.EngineAudio。座位、相机、下车点和武器发射位置均使用实际模型骨骼名。\n\n");
+        sb.append("每项 `OBB` 都要填写非负的 `Mass`，以吨为单位，合计等于整车质量且大于零。保留 `MassBody` 引用与轮序，整车根节点不再填写 `Mass`。\n\n");
         sb.append(buildTypeGuide(typeCategory)).append("\n\n");
 
         String officialRef = OFFICIAL_REFS.get(typeCategory);
@@ -410,7 +417,7 @@ public class VehicleDataCompletenessChecker implements DataProvider {
         sb.append("## 填写要求（重点：EngineInfo 性能 + 武器字段）\n\n");
         sb.append("### 1. EngineInfo（载具性能）\n\n");
         sb.append("按上面「类型专属填写指南」中该类型的 `EngineInfo` 键清单填写，给出**合理的性能参数**（速度、转向、能量消耗等）。\n");
-        sb.append("参考（速度换算见下文）：`Increment`/`Decrement`（加速度）建议 `0.01`；`MaxForwardSpeedRate` 填 1 = 80 km/h、`MaxBackwardSpeedRate` 填 1 = 64 km/h。\n\n");
+        sb.append("地面载具和船舶的 `MaxForwardSpeed`、`MaxReverseSpeed` 均填正值，单位为米/秒（km/h ÷ 3.6）。\n\n");
         sb.append("### 2. Weapons（武器字段）\n\n");
         sb.append("- **注意**：`Weapons` 非必填——**如果该载具不应该有武器**（纯运输车/无武装车辆/模型没有 `CannonPos`/`MachineGunPos`/`MissilePos` 射击点骨骼），**省略 `Weapons` 字段**即可，不要硬填。\n");
         sb.append("- **武器键名（key）**：根据模型射击点骨骼命名（见上方模型信息），如 `CannonPos*` → `Cannon`、`MachineGunPos*` → `MachineGun`、`MissilePos*` → `Missile`；多个射击点可用 `Cannon1`/`Cannon2`。\n");
@@ -560,11 +567,11 @@ public class VehicleDataCompletenessChecker implements DataProvider {
                 g.append("- `MaxHealth`：**300-500**（坦克）\n");
                 g.append("- `HudType`：`@Land`\n");
                 g.append("- `EngineType`：`Track`（履带）；`EngineSound` 填音效 ID\n");
-                g.append("- `EngineInfo` 应包含：`Buoyancy`, `EnergyCostRate`, `WheelRotSpeed`, `WheelDifferential`, `TrackRotSpeed`, `TrackDifferential`, `MaxForwardSpeedRate`, `MaxBackwardSpeedRate`, `Increment`, `Decrement`, `SteeringSpeed`, `EngineSoundVolume`\n");
+                g.append("- 根据原地转向能力填写 `EngineInfo.PivotSpeed`。\n");
                 g.append("- 建议补：`TrackDistanceMultiply`（履带动画速度）\n");
 
                 g.append("- 在 `Turrets` 中按模型填写 `Id`、`YawBone`、`PitchBone`、`TurnSpeed` 和 `BarrelPitchRange`。座位用 `Turrets` 引用对应 Id。\n");
-                g.append("- 根据模型轮轴填写 `Wheels`，为动态履带补全 `Physics.Tracked` 和 `Physics.Transmission`。\n");
+                g.append("- 根据模型轮轴填写 `Wheels`，为动态履带补全 `Physics.Tracked`。\n");
                 g.append("- 武器典型：`Cannon`（主炮）+ `MachineGun`/`Coax`（同轴机枪）\n");
                 g.append("- 无需字段：`PitchSpeed`/`YawSpeed`/`RollSpeed`/`LiftSpeed`/`HasGear`（那是飞行器用的）\n");
             }
@@ -572,10 +579,10 @@ public class VehicleDataCompletenessChecker implements DataProvider {
                 g.append("- `MaxHealth`：**100-300**（汽车）\n");
                 g.append("- `HudType`：`@Land`\n");
                 g.append("- `EngineType`：`Wheel`（轮式）；`EngineSound` 填音效 ID\n");
-                g.append("- `EngineInfo` 应包含：`Buoyancy`, `EnergyCostRate`, `WheelRotSpeed`, `WheelDifferential`, `MaxForwardSpeedRate`, `MaxBackwardSpeedRate`, `Increment`, `Decrement`, `SteeringSpeed`, `EngineSoundVolume`\n");
+                g.append("- 根据轮胎抓地力填写 `EngineInfo.Traction`。\n");
 
                 g.append("- 在 `Turrets` 中按模型填写 `Id`、`YawBone`、`PitchBone`、`TurnSpeed` 和 `BarrelPitchRange`。座位用 `Turrets` 引用对应 Id。\n");
-                g.append("- 在 `Wheels` 填写轮心位置、半径和半宽，每侧至少两个支撑轮。挡位配置放在 `Physics.Transmission`。\n");
+                g.append("- 在 `Wheels` 填写轮心位置、半径和半宽，每侧至少两个支撑轮。\n");
                 g.append("- 武器典型：`Cannon`/`MachineGun`/`Missile`（按模型射击点骨骼）\n");
                 g.append("- 无需字段：飞行器的 `PitchSpeed`/`YawSpeed`/`RollSpeed`/`LiftSpeed`/`HasGear`\n");
             }
@@ -599,8 +606,8 @@ public class VehicleDataCompletenessChecker implements DataProvider {
             }
             case "SHIP" -> {
                 g.append("- `HudType`：`@Boat`（如无则 `@Land`）\n");
-                g.append("- `EngineType`：`Boat`；`EngineSound` 填引擎音效\n");
-                g.append("- `EngineInfo` 应包含浮力相关：`Buoyancy`, `EnergyCostRate`, `Increment`, `Decrement`, `SteeringSpeed`, `EngineSoundVolume` 等\n");
+                g.append("- `EngineType` 填 `Ship`，`EngineSound` 填引擎音效。\n");
+                g.append("- 在 `EngineInfo` 中用 `MaxForwardSpeed`、`MaxReverseSpeed` 设置航速，`AccelerationMps2` 设置加速度，`DesignDraftM` 可覆盖自动计算的吃水深度。\n");
                 g.append("- 建议补：`waterMask` 水面遮罩\n");
             }
             case "AIRSHIP" -> {
@@ -616,15 +623,13 @@ public class VehicleDataCompletenessChecker implements DataProvider {
             }
             default -> {
                 g.append("- 陆地载具默认：`HudType: @Land`，`EngineType` 按模型（`Track`/`Wheel`）\n");
-                g.append("- `EngineInfo` 参考：`EnergyCostRate`, `MaxForwardSpeedRate`, `MaxBackwardSpeedRate`, `Increment`, `Decrement`, `SteeringSpeed`, `EngineSoundVolume`（履带再加 `TrackRotSpeed`/`TrackDifferential`，轮式加 `WheelRotSpeed`/`WheelDifferential`）\n");
-
                 g.append("- 在 `Turrets` 中按模型填写 `Id`、`YawBone`、`PitchBone`、`TurnSpeed` 和 `BarrelPitchRange`。座位用 `Turrets` 引用对应 Id。\n");
             }
         }
         g.append("\n## 速度参考（所有载具统一）\n\n");
         g.append("- `MaxEnergy`：**默认 100000**（所有载具）\n");
-        g.append("- `Increment`/`Decrement`：前进/倒车**加速度**，**建议统一填 `0.01`**\n");
-        g.append("- 轮式和履带载具在 `Physics.Transmission` 中用 `MaxForwardSpeedMps` 和 `MaxReverseSpeedMps` 指定前进和倒车极速，单位为米每秒（km/h ÷ 3.6）。\n");
+        g.append("- 轮式和履带载具在 `EngineInfo` 中用 `MaxForwardSpeed` 和 `MaxReverseSpeed` 指定前进和倒车极速，单位为米每秒（km/h ÷ 3.6）。\n");
+        g.append("- 地面载具按实车设置 `Acceleration`、`BrakePower`、`SteeringResponse`、`Buoyancy`、`EnergyCostRate` 和 `EngineSoundVolume`。\n");
         g.append("\n## HudType 可选值（供选择）\n\n");
         g.append("- `@Land`：陆地载具（坦克/装甲车/汽车）\n");
         g.append("- `@Aircraft`：固定翼飞行器\n");

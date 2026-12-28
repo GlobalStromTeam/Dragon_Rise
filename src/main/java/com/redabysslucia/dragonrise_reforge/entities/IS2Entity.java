@@ -10,11 +10,4 @@ public class IS2Entity extends SyncCameraVehicle {
     public IS2Entity(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
-
-
-
-    @Override
-    public int getTrackAnimationLength() {
-        return 80;
-    }
 }

@@ -3,37 +3,52 @@
   "MaxHealth": 250,
   "MaxEnergy": 20000000,
   "OBB": [
-    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,0.55],"Position": [0.0,0.0,0.5]},
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,0.55],"Position": [0.0,0.0,0.5], "MassBody": "Barrel:main", "Mass": 0.27},
     {
       "Size": [0.3,1.543,7.013],
-      "Position": [-1.859,1.601,-0.948]
+      "Position": [-1.859,1.601,-0.948],
+      "MassBody": "Hull",
+      "Mass": 3.835729225
     },
     {
       "Size": [0.3,1.543,7.013],
-      "Position": [1.859,1.601,-0.948]
+      "Position": [1.859,1.601,-0.948],
+      "MassBody": "Hull",
+      "Mass": 3.835729225
     },
     {
       "Size": [2.144,0.543,7.513],
-      "Position": [-0.016,0.601,-2.261]
+      "Position": [-0.016,0.601,-2.261],
+      "MassBody": "Hull",
+      "Mass": 10.334629729
     },
     {
       "Size": [1.831,0.293,1.95],
-      "Position": [0.023,2.726,-6.011]
+      "Position": [0.023,2.726,-6.011],
+      "MassBody": "Hull",
+      "Mass": 1.236082614
     },
     {
       "Size": [0.8,1.075,0.856],
-      "Position": [-0.008,4.008,-6.667]
+      "Position": [-0.008,4.008,-6.667],
+      "MassBody": "Hull",
+      "Mass": 0.869819496
     },
     {
       "Size": [1.581,1.825,0.231],
       "Position": [-0.016,2.3,6.123],
-      "CustomRotate": [17.5,0.0,0.0]
+      "CustomRotate": [17.5,0.0,0.0],
+      "MassBody": "Hull",
+      "Mass": 0.787523714
     },
     {
       "Size": [2.147,1.167,2.77],
       "Position": [0.0,1.315,-7.029],
-      "Part": "MainEngine"
-    }
+      "Part": "MainEngine",
+      "MassBody": "Hull",
+      "Mass": 8.200485997
+    },
+    {"MassBody": "Turret:main", "Mass": 0.63}
   ],
   "Seats": [
     {
@@ -292,18 +307,15 @@
   },
   "EngineType": "Ship",
   "EngineInfo": {
-    "Buoyancy": 0.09,
     "EnergyCostRate": 48,
-    "MaxForwardSpeedRate": 1.2,
-    "MaxBackwardSpeedRate": 0.7,
-    "Increment": 0.035,
-    "Decrement": 0.022,
+    "MaxForwardSpeed": 17.4,
+    "MaxReverseSpeed": 6.3,
     "SteeringSpeed": 0.15,
-    "BodyRollRate": 0.8,
+    "PlaningPitchDeg": 5.2,
+    "TurnBankDeg": 8,
     "EngineSoundVolume": 1.0
   },
   "HasDecoy": false,
-  "Mass": 30,
   "DamageModifiers": [
     "minecraft:arrow 0",
     "minecraft:trident 0",

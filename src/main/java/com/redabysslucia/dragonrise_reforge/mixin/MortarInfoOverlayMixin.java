@@ -12,7 +12,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
@@ -53,14 +52,5 @@ public abstract class MortarInfoOverlayMixin {
     @ModifyConstant(method = "preRender", constant = @Constant(stringValue = "Main"), require = 3)
     private String dragonrise$artilleryWeapon(String original) {
         return dragonrise$howitzer() != null ? "Cannon" : original;
-    }
-
-    // The HUD uses signed Minecraft pitch (up is negative). RangeTool expects elevation.
-    @ModifyArg(method = "preRender", index = 0, at = @At(value = "INVOKE",
-            target = "Lcom/atsuishio/superbwarfare/tools/RangeTool;getRange(DDD)D"))
-    private double dragonrise$rangeElevation(double pitch) {
-        // A depressed howitzer has no forward impact at muzzle height.
-        if (dragonrise$howitzer() != null) return Math.max(0.0, -pitch);
-        return M106Controls.gunnerVehicle() == null ? pitch : Math.abs(pitch);
     }
 }

@@ -8,7 +8,7 @@ public final class Steering {
     private Steering() {}
 
     /**
-     * 地面载具的转向指令（入口 -1~1）。在 SBW 的 {@code computeGroundSteer} 出口统一处理：
+     * 地面载具的转向指令（入口 -1~1）。游戏线程采样，物理线程按比例应用。
      * 熄火/手动空挡切断、轮式高速限舵，以及转速→转向速度倍率。
      */
     public static double demand(VehicleEntity vehicle, double input) {
@@ -20,7 +20,7 @@ public final class Steering {
         double value = input;
         if (type == EngineType.WHEEL && AdvancedDriving.isHighSpeedSteerLimit()) {
             // 上游已有随速度变化的转向响应。仅启用高速转向限制时再收紧轮式车的输入上限。
-            double speed = Math.min(1.0, vehicle.getDeltaMovement().horizontalDistance());
+            double speed = Math.min(1.0, VehiclePowertrain.velocityMps(vehicle).horizontalDistance() / 20.0);
             double limit = Math.min(1.0, 1.5 - 1.3 * speed);
             value = Math.max(-limit, Math.min(limit, value));
         }
@@ -33,12 +33,7 @@ public final class Steering {
         return value * factor;
     }
 
-    /**
-     * 转向倍率到达 1.0 所需的转速归一化位置（占 idle~redline 区间的比例）。
-     * SBW 0.8.10 的 GroundTransmission 原地全油门失速转速约为区间的 21.6%
-     * （peakTorqueRpm = idle + 0.48×span，stallFloorRpm = idle + 0.45×(peak-idle)），
-     * 旧版线性到红线的曲线在新物理下永远到不了 1，所以满速点前移到 0.20。
-     */
+    /** 转向倍率到达 1.0 所需的转速归一化位置（占 idle~redline 区间的比例）。 */
     private static final float FULL_SPEED_NORM = 0.20f;
 
     /** 当前转速对应的转向速度倍率，由同步状态算出，服务端与客户端一致。 */

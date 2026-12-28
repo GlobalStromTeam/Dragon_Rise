@@ -15,7 +15,8 @@
         0.2725,
         0.78,
         0.78
-      ]
+      ],
+      "Mass": 0
     },
     {
       "Bone": "obb_wheel_l1",
@@ -29,7 +30,8 @@
         0.2725,
         0.78,
         0.78
-      ]
+      ],
+      "Mass": 0
     },
     {
       "Bone": "obb_wheel_l2",
@@ -43,7 +45,8 @@
         0.2725,
         0.78,
         0.78
-      ]
+      ],
+      "Mass": 0
     },
     {
       "Bone": "obb_wheel_r0",
@@ -57,7 +60,8 @@
         0.2725,
         0.78,
         0.78
-      ]
+      ],
+      "Mass": 0
     },
     {
       "Bone": "obb_wheel_r1",
@@ -71,7 +75,8 @@
         0.2725,
         0.78,
         0.78
-      ]
+      ],
+      "Mass": 0
     },
     {
       "Bone": "obb_wheel_r2",
@@ -85,7 +90,8 @@
         0.2725,
         0.78,
         0.78
-      ]
+      ],
+      "Mass": 0
     },
     {
       "Bone": "obb_belly",
@@ -99,7 +105,9 @@
         1.075,
         0.63125,
         3.321875
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 5.909181754
     },
     {
       "Bone": "obb_nose",
@@ -118,7 +126,9 @@
         -49,
         0,
         0
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.573931962
     },
     {
       "Bone": "obb_glacis",
@@ -137,7 +147,9 @@
         60,
         0,
         0
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.410865547
     },
     {
       "Bone": "obb_crew",
@@ -151,7 +163,9 @@
         1.377188,
         0.425,
         0.44125
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.677019355
     },
     {
       "Bone": "obb_engine",
@@ -165,7 +179,9 @@
         0.884062,
         0.453125,
         0.966875
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 1.01532548
     },
     {
       "Bone": "obb_corridor",
@@ -179,7 +195,9 @@
         0.5375,
         0.440625,
         0.966875
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.600277604
     },
     {
       "Bone": "obb_cabin",
@@ -193,7 +211,9 @@
         1.376562,
         0.438125,
         2.128437
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 3.365029055
     },
     {
       "Bone": "obb_shoulder_l",
@@ -207,7 +227,9 @@
         0.168437,
         0.261875,
         3.525937
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.407699607
     },
     {
       "Bone": "obb_shoulder_r",
@@ -221,7 +243,9 @@
         0.168437,
         0.261875,
         3.525937
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.407699607
     },
     {
       "Bone": "obb_stern",
@@ -235,7 +259,9 @@
         1.100937,
         0.387188,
         0.256563
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.286690029
     },
     {
       "Bone": "obb_ring",
@@ -252,7 +278,9 @@
         0.87,
         0.206563,
         0.80125
-      ]
+      ],
+      "MassBody": "Turret:main",
+      "Mass": 0.173468348
     },
     {
       "Bone": "obb_pedestal",
@@ -269,7 +297,9 @@
         0.173437,
         0.105,
         0.332188
-      ]
+      ],
+      "MassBody": "Turret:main",
+      "Mass": 0.007287783
     },
     {
       "Bone": "obb_drum_fairing",
@@ -286,7 +316,9 @@
         0.1675,
         0.192188,
         0.268125
-      ]
+      ],
+      "MassBody": "Turret:main",
+      "Mass": 0.010398215
     },
     {
       "Bone": "obb_feed",
@@ -303,7 +335,9 @@
         0.622188,
         0.373437,
         0.373125
-      ]
+      ],
+      "MassBody": "Turret:main",
+      "Mass": 0.104441654
     },
     {
       "Bone": "obb_receiver",
@@ -320,7 +354,9 @@
         0.150625,
         0.162812,
         0.8275
-      ]
+      ],
+      "MassBody": "Barrel:main",
+      "Mass": 0.092994557
     },
     {
       "Bone": "obb_barrel",
@@ -337,7 +373,9 @@
         0.043437,
         0.043437,
         1.02875
-      ]
+      ],
+      "MassBody": "Barrel:main",
+      "Mass": 0.008894787
     },
     {
       "Bone": "obb_coax",
@@ -354,8 +392,16 @@
         0.078437,
         0.13,
         0.530625
-      ]
-    }
+      ],
+      "MassBody": "Barrel:main",
+      "Mass": 0.024794656
+    },
+    {"MassBody": "Wheel:0", "Mass": 0.204},
+    {"MassBody": "Wheel:1", "Mass": 0.204},
+    {"MassBody": "Wheel:2", "Mass": 0.204},
+    {"MassBody": "Wheel:3", "Mass": 0.204},
+    {"MassBody": "Wheel:4", "Mass": 0.204},
+    {"MassBody": "Wheel:5", "Mass": 0.204}
   ],
   "Seats": [
     {
@@ -738,6 +784,7 @@
       "CrosshairColor": "0x66FF00",
       "Name": "weapon.superbwarfare.25mm_cannon_ap",
       "Projectile": "superbwarfare:small_cannon_shell",
+      "ShootShake": [7, 3, 30],
       "SoundInfo": {
         "Fire1P": "dragonrise_reforge:cannon_25mm_fire_1p",
         "Fire3P": "dragonrise_reforge:cannon_25mm_fire_3p",
@@ -835,7 +882,7 @@
   "EngineType": "Wheel",
   "EngineInfo": {
     "TransmissionType": "MT",
-    "Buoyancy": 0.047,
+    "Buoyancy": 2.1,
     "EnergyCostRate": 16,
     "WheelRotSpeed": 0.801282,
     "WheelDifferential": -0.3,
@@ -862,10 +909,16 @@
     "EngineStartSound": "superbwarfare:bmp_2_engine_start",
     "EngineStopSound": "superbwarfare:bmp_2_engine_stop",
     "EngineIdleSound": "superbwarfare:bmp_2_engine_idle",
-    "EngineStartTicks": 17
+    "EngineStartTicks": 17,
+    "MaxForwardSpeed": 25,
+    "MaxReverseSpeed": 4.166667,
+    "Acceleration": 1.559608,
+    "BrakePower": 7.8,
+    "SteeringResponse": 0.21,
+    "WadingDepth": -1,
+    "MaxWaterSpeed": 2.361111111
   },
   "HasDecoy": false,
-  "Mass": 15.3,
   "DamageModifiers": [
     "All - 11",
     "minecraft:lava + 11",
@@ -1003,39 +1056,12 @@
     }
   ],
   "Physics": {
-    "Transmission": {
-      "DriveKind": "Wheeled",
-      "IdleRpm": 700,
-      "RedlineRpm": 2500,
-      "ForwardGears": [
-        5.95,
-        3.33,
-        1.91,
-        1.31,
-        0.91
-      ],
-      "ReverseGears": [
-        5.46
-      ],
-      "MaxForwardSpeedMps": 25,
-      "MaxReverseSpeedMps": 4.166667,
-      "EnginePowerKw": 238.62,
-      "PeakTorqueRpm": 1550,
-      "Efficiency": 0.89,
-      "TorqueConverterRatio": 1.75,
-      "RollingResistance": 0.014,
-      "DragAreaM2": 3.23,
-      "MaxBrakeDecelMps2": 7.8,
-      "SteeringResponseSeconds": 0.21
-    },
     "CenterOfMassOffset": [
-      0,
-      -0.47,
-      0.07
+      0.00152294,
+      -0.92976016,
+      -0.00712035
     ],
-    "BulletRamps": {
-      "MaxClimb": 3
-    }
+    "StepHeightM": 3
   },
   "Turrets": [
     {

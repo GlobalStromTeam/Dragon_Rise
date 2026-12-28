@@ -5,7 +5,6 @@
   "EngineType": "Wheel",
   "MaxHealth": 320,
   "MaxEnergy": 8000000,
-  "Mass": 20.0,
   "EngineSound": "dragonrise_reforge:wheel_loop1",
   "HornSound": "superbwarfare:truck_horn",
   "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/ru_land.png",
@@ -22,7 +21,9 @@
     "Increment": 0.012,
     "Decrement": 0.018,
     "SteeringSpeed": 0.09,
-    "EngineSoundVolume": 0.6
+    "EngineSoundVolume": 0.6,
+    "MaxForwardSpeed": 17.0,
+    "MaxReverseSpeed": 6.0
   },
   "Seats": [
     {
@@ -233,46 +234,60 @@
     "ExplosionRadius": 8
   },
   "OBB": [
-    {"Size": [1.629, 1.265625, 4.575], "Position": [0, 2.421875, 1.8]},
+    {"Size": [1.629, 1.265625, 4.575], "Position": [0, 2.421875, 1.8], "MassBody": "Hull", "Mass": 14.784678592},
     {
       "Size": [1.626,1.039,0.635],
       "Position": [0.0,2.828,4.502],
-      "Part": "MainEngine"
+      "Part": "MainEngine",
+      "MassBody": "Hull",
+      "Mass": 1.681529436
     },
-    {"Part": "Body", "Position": [0, 2.6074219, 6.684375], "Size": [1.3125, 1.0800781, 0.315625]},
-    {"Part": "Body", "Position": [0, 1.802441, 6.6675936], "Size": [1.3125, 0.40625, 0.5814936], "CustomRotate": [-30.69972, 0, 0]},
-    {"Part": "Body", "Position": [0, 3.0448561, 6.8071163], "Size": [1.4375, 0.40625, 0.5340002], "CustomRotate": [69.44395, 0, 0]},
-    {"Part": "Body", "Position": [0, 2.21875, 7.0796875], "Size": [1.3125, 0.46875, 0.2671875]},
+    {"Part": "Body", "Position": [0, 2.6074219, 6.684375], "Size": [1.3125, 1.0800781, 0.315625], "MassBody": "Hull", "Mass": 0.70132695},
+    {"Part": "Body", "Position": [0, 1.802441, 6.6675936], "Size": [1.3125, 0.40625, 0.5814936], "CustomRotate": [-30.69972, 0, 0], "MassBody": "Hull", "Mass": 0.485995542},
+    {"Part": "Body", "Position": [0, 3.0448561, 6.8071163], "Size": [1.4375, 0.40625, 0.5340002], "CustomRotate": [69.44395, 0, 0], "MassBody": "Hull", "Mass": 0.488806877},
+    {"Part": "Body", "Position": [0, 2.21875, 7.0796875], "Size": [1.3125, 0.46875, 0.2671875], "MassBody": "Hull", "Mass": 0.257662603},
     {
       "Size": [0.309,0.801,0.746],
       "Position": [1.339,0.805,5.455],
-      "Part": "WheelLeft"
+      "Part": "WheelLeft",
+      "Mass": 0
     },
     {
       "Size": [0.309,0.801,0.746],
       "Position": [-1.339,0.805,5.455],
-      "Part": "WheelRight"
+      "Part": "WheelRight",
+      "Mass": 0
     },
     {
       "Size": [0.309,0.801,0.746],
       "Position": [-1.339,0.805,2.892],
-      "Part": "WheelRight"
+      "Part": "WheelRight",
+      "Mass": 0
     },
     {
       "Size": [0.309,0.801,0.746],
       "Position": [1.339,0.805,2.892],
-      "Part": "WheelLeft"
+      "Part": "WheelLeft",
+      "Mass": 0
     },
     {
       "Size": [0.309,0.801,0.746],
       "Position": [1.339,0.805,-1.17],
-      "Part": "WheelLeft"
+      "Part": "WheelLeft",
+      "Mass": 0
     },
     {
       "Size": [0.309,0.801,0.746],
       "Position": [-1.339,0.805,-1.17],
-      "Part": "WheelRight"
-    }
+      "Part": "WheelRight",
+      "Mass": 0
+    },
+    {"MassBody": "Wheel:0", "Mass": 0.266666665},
+    {"MassBody": "Wheel:1", "Mass": 0.266666667},
+    {"MassBody": "Wheel:2", "Mass": 0.266666667},
+    {"MassBody": "Wheel:3", "Mass": 0.266666667},
+    {"MassBody": "Wheel:4", "Mass": 0.266666667},
+    {"MassBody": "Wheel:5", "Mass": 0.266666667}
   ],
   "Wheels": [
     {"Side": "Left", "Index": 0, "Name": "wheelL0Turn", "Position": [1.365886, 0.859261, 5.426312], "Radius": 0.859261, "Width": 0.253906},
@@ -283,15 +298,7 @@
     {"Side": "Right", "Index": 2, "Name": "wheelR2", "Position": [-1.312757, 0.859261, -1.179938], "Radius": 0.859261, "Width": 0.288281}
   ],
   "Physics": {
-    "Transmission": {
-      "DriveKind": "Wheeled",
-      "IdleRpm": 800,
-      "RedlineRpm": 7000,
-      "ForwardGears": [5.0, 2.5, 1.666667, 1.25, 1.0],
-      "ReverseGears": [2.833333],
-      "MaxForwardSpeedMps": 17.0,
-      "MaxReverseSpeedMps": 6.0
-    }
+    "CenterOfMassOffset": [-0.0043875, -1.6053869, -0.19218918]
   },
   "PartHealth": {
     "LeftWheel": 90.0,

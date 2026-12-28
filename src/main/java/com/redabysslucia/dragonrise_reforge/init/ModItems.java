@@ -147,6 +147,8 @@ public class ModItems {
             () -> new SignalFlareItem(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> SIGNAL_GUN = REGISTRY.register("signal_gun",
             () -> new SignalGunItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> TOOL_GUN = REGISTRY.register("tool_gun",
+            () -> new Item(new Item.Properties().stacksTo(1)));
     /** 便携电台只保留物品和立体模型。 */
     public static final RegistryObject<Item> RADIO = REGISTRY.register("radio",
             () -> new RadioItem(new Item.Properties().stacksTo(1)));

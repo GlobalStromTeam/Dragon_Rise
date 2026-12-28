@@ -1,6 +1,6 @@
 # 高级补给站
 
-将本目录作为数据包启用，服务端还需运行 dr_advanced.js、dr_supply.js 和 dr_primary.js。依赖项目模组、卓越前线 0.8.10 快照 03cec170、Cold War 0.51.0 和 KubeJS。脚本独立备份。
+将本目录作为数据包启用，服务端还需运行 dr_advanced.js、dr_supply.js 和 dr_primary.js。依赖项目模组、卓越前线 0.8.10 快照 32456d7c、Cold War 0.51.0 和 KubeJS。脚本独立备份。
 
 - 管理员执行 `/function dr_advanced:give`，右键空旷地面上表面。生成蛋部署要求权限等级至少为 2。高级站使用 `dr_advanced_shop` 标签，常驻且不计入电台冷却。
 - 可选执行 `/function dr_advanced:kit`，在站旁 5 格内放下 3×3 共振基座，在中心上方放置武器重塑台。建议同一地面。高级站右下角调用原生高级界面，玩家须在重塑台 8 格内。原生操作检查材料和枪械条件。详情返回选枪页，关闭选枪页回到世界。

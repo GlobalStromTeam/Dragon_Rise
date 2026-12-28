@@ -4,7 +4,6 @@
   "EngineType": "Aircraft",
   "MaxHealth": 230,
   "MaxEnergy": 10000000,
-  "Mass": 4.4,
   "PassengerRenderScale": 0.69,
   "MouseSensitivity": 0.25,
   "AllowFreeCam": true,
@@ -99,88 +98,133 @@
   "OBB": [
     {
       "Size": [0.30904,0.58144,1.11998],
-      "Position": [0,3.04106,-4.74052]
+      "Position": [0,3.04106,-4.74052],
+      "MassBody": "Hull",
+      "Mass": 0.096678718
     },
     {
       "Size": [0.49119,0.60346,1.23787],
-      "Position": [0,2.84348,-2.38267]
+      "Position": [0,2.84348,-2.38267],
+      "MassBody": "Hull",
+      "Mass": 0.176268236
     },
     {
       "Size": [0.57074,0.71622,1.70944],
-      "Position": [0,2.75029,0.56464]
+      "Position": [0,2.75029,0.56464],
+      "MassBody": "Hull",
+      "Mass": 0.335690949
     },
     {
       "Size": [0.68775,0.849,1.17893],
-      "Position": [0,2.883,3.45301]
+      "Position": [0,2.883,3.45301],
+      "MassBody": "Hull",
+      "Mass": 0.330694768
     },
     {
       "Size": [0.68775,0.6938,0.64841],
-      "Position": [0,2.77046,5.28034]
+      "Position": [0,2.77046,5.28034],
+      "MassBody": "Hull",
+      "Mass": 0.148633127
     },
     {
       "Size": [0.31079,0.31079,0.36413],
-      "Position": [0,2.76301,6.29588]
+      "Position": [0,2.76301,6.29588],
+      "MassBody": "Hull",
+      "Mass": 0.016896298
     },
     {
       "Size": [0.49666,0.42486,1.65844],
-      "Position": [0,3.71361,1.17469]
+      "Position": [0,3.71361,1.17469],
+      "MassBody": "Hull",
+      "Mass": 0.168114746
     },
     {
       "Size": [0.12912,1.25438,0.6996],
-      "Position": [0,3.87413,-5.9604]
+      "Position": [0,3.87413,-5.9604],
+      "MassBody": "Hull",
+      "Mass": 0.054434402
     },
     {
       "Size": [0.13725,1.25438,0.5724],
-      "Position": [0,3.87413,-4.6884]
+      "Position": [0,3.87413,-4.6884],
+      "MassBody": "Hull",
+      "Mass": 0.047341511
     },
     {
       "Size": [2.94075,0.10387,0.60113],
-      "Position": [0,3.53708,-5.28112]
+      "Position": [0,3.53708,-5.28112],
+      "MassBody": "Hull",
+      "Mass": 0.088209966
     },
     {
       "Size": [0.4305,0.38888,0.58931],
-      "Position": [0,1.92338,4.84144]
+      "Position": [0,1.92338,4.84144],
+      "MassBody": "Hull",
+      "Mass": 0.047395116
     },
     {
       "Size": [0.87035,0.51519,2.25844],
-      "Position": [1.24535,2.18583,1.04981]
+      "Position": [1.24535,2.18583,1.04981],
+      "MassBody": "Hull",
+      "Mass": 0.486486654
     },
     {
       "Size": [1.50333,0.43703,1.66916],
-      "Position": [3.61904,2.16056,1.59374]
+      "Position": [3.61904,2.16056,1.59374],
+      "MassBody": "Hull",
+      "Mass": 0.526822794
     },
     {
       "Size": [0.98904,0.303,1.14962],
-      "Position": [6.11141,2.57842,1.88525]
+      "Position": [6.11141,2.57842,1.88525],
+      "MassBody": "Hull",
+      "Mass": 0.165505264
     },
     {
       "Size": [0.59342,0.20274,0.74817],
-      "Position": [7.69386,2.81726,2.12931]
+      "Position": [7.69386,2.81726,2.12931],
+      "MassBody": "Hull",
+      "Mass": 0.043241717
     },
     {
       "Size": [0.267,0.94913,1.01662],
-      "Position": [1.776,0.94913,2.86462]
+      "Position": [1.776,0.94913,2.86462],
+      "MassBody": "Hull",
+      "Mass": 0.123764652
     },
     {
       "Size": [0.59342,0.20274,0.74817],
-      "Position": [-7.69386,2.81726,2.12931]
+      "Position": [-7.69386,2.81726,2.12931],
+      "MassBody": "Hull",
+      "Mass": 0.043241717
     },
     {
       "Size": [0.98904,0.303,1.14962],
-      "Position": [-6.11141,2.57842,1.88525]
+      "Position": [-6.11141,2.57842,1.88525],
+      "MassBody": "Hull",
+      "Mass": 0.165505264
     },
     {
       "Size": [1.50333,0.43703,1.66916],
-      "Position": [-3.61904,2.16056,1.59374]
+      "Position": [-3.61904,2.16056,1.59374],
+      "MassBody": "Hull",
+      "Mass": 0.526822795
     },
     {
       "Size": [0.87035,0.51519,2.25844],
-      "Position": [-1.24535,2.18583,1.04981]
+      "Position": [-1.24535,2.18583,1.04981],
+      "MassBody": "Hull",
+      "Mass": 0.486486654
     },
     {
       "Size": [0.267,0.94913,1.01662],
-      "Position": [-1.776,0.94913,2.86462]
-    }
+      "Position": [-1.776,0.94913,2.86462],
+      "MassBody": "Hull",
+      "Mass": 0.123764652
+    },
+    {"MassBody": "Wheel:0", "Mass": 0.066},
+    {"MassBody": "Wheel:1", "Mass": 0.066},
+    {"MassBody": "Wheel:2", "Mass": 0.066}
   ],
   "EngineInfo": {
     "HasGear": false,
@@ -194,7 +238,6 @@
     "SpeedRate": 0.62,
     "Resistance": 1.25,
     "GearRotateAngle": 85,
-    "HasStukaSound": true,
     "EngineStartSound": "dragonrise_reforge:plane_start1",
     "EngineSoundVolume": 0.8
   },
@@ -281,6 +324,8 @@
     {"Side": "Right", "Index": 0, "Position": [-1.776, 0.48248, 3.11897], "Radius": 0.48248, "Width": 0.144744}
   ],
   "Physics": {
-    "Air": {}
-  }
+    "Air": {},
+    "CenterOfMassOffset": [0, -1.42821162, -1.18443107]
+  },
+  "DiveSound": "superbwarfare:stuka"
 }

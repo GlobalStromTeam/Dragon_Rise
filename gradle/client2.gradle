@@ -1,0 +1,68 @@
+// 第二个联机测试客户端。继承 Forge 的 client 启动目标，保留原客户端自己的类快照。
+def game = file('runs/client2')
+def snapshot = layout.buildDirectory.dir('client2Classes')
+def syncClasses = tasks.register('syncClient2Classes', Sync) {
+    dependsOn 'classes'
+    from sourceSets.main.output.classesDirs
+    into snapshot
+}
+
+// 只镜像项目提供的内容。不能对整个游戏目录做 Sync，否则会删除第二端的存档和设置。
+def content = ['mods', 'kubejs/startup_scripts', 'kubejs/client_scripts',
+               'kubejs/server_scripts', 'kubejs/assets', 'kubejs/data']
+def mirrors = content.collect { path ->
+    def suffix = path.split('[/_]').collect { it.capitalize() }.join()
+    tasks.register("syncClient2${suffix}", Sync) {
+        from("run/${path}") {
+            if (path == 'mods') include '*.jar'
+            if (path.endsWith('_scripts')) include '**/*.js'
+            exclude '**/*.bak', '**/*.old', '**/*.tmp', '**/.git/**'
+        }
+        into new File(game, path)
+    }
+}
+
+def prepareFiles = tasks.register('prepareClient2Files') {
+    group = 'forgegradle runs'
+    description = '同步第二客户端的模组、脚本和资源，保留其独立存档和设置'
+    dependsOn mirrors
+    doLast {
+        project.copy {
+            from 'run'
+            into game
+            include 'resourcepacks/*.zip', 'shaderpacks/*.zip'
+        }
+        // 仅首次初始化允许列表中的配置，不复制 options、账号信息、地图或服务器历史。
+        project.copy {
+            from 'run'
+            into game
+            include 'kubejs/config/client.properties', 'kubejs/config/common.properties',
+                    'config/dragonrise_reforge-client.toml', 'config/dragonrise_reforge-common.toml',
+                    'config/superbwarfare-client.toml', 'config/superbwarfare-common.toml',
+                    'config/lumenfx/entity-surfaces.json', 'config/oculus.properties',
+                    'shaderpacks/*.zip.txt'
+            eachFile { if (new File(game, it.path).exists()) it.exclude() }
+        }
+    }
+}
+
+def runs = minecraft.runs
+runs.create('client2') {
+    parent runs.getByName('client')
+    client true
+    workingDirectory game
+    environment 'MOD_CLASSES', [sourceSets.main.output.resourcesDir, snapshot.get().asFile]
+            .collect { "${mod_id}%%${it.absolutePath}" }.join(File.pathSeparator)
+    def player = 'Dev2'
+    args '--username', player, '--uuid', UUID.nameUUIDFromBytes("OfflinePlayer:${player}".getBytes('UTF-8')).toString()
+}
+
+// ForgeGradle 的命令行和 IntelliJ 的 Before launch 都经过这里。
+tasks.matching { it.name == 'prepareRunClient2Compile' }.configureEach {
+    dependsOn syncClasses, prepareFiles
+}
+
+// 保留最初输入的拼写，IDE 和文档统一使用 runClient2。
+tasks.register('runcilent2') {
+    dependsOn 'runClient2'
+}

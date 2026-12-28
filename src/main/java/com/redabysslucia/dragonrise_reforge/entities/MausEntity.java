@@ -10,10 +10,4 @@ public class MausEntity extends SyncCameraVehicle {
     public MausEntity(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
-
-
-    @Override
-    public int getTrackAnimationLength() {
-        return 80;
-    }
 }

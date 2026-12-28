@@ -36,15 +36,6 @@ public class IkFightcatEntity extends VariableEngineVehicle {
     }
 
     /**
-     * 模型带起落架骨骼与 gear_up/gear_down 动画，但载具 JSON 未配置 HasGear：
-     * 代码层强制启用引擎的起落架收放逻辑（空中按空格收轮、着地自动放轮）。
-     */
-    @Override
-    protected boolean forceGearEnabled() {
-        return true;
-    }
-
-    /**
      * 动画文件命名与内容相反：gear_up 文件内容是放下、gear_down 文件内容是收起
      * （绑定姿态即放下，对比 J20VTOL 的 gear_up 转到 -90° 收起可知）。
      * 状态机据此对调播放。

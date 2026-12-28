@@ -40,6 +40,7 @@
       "DefaultFireMode": "Auto",
       "AvailableFireModes": "Auto",
       "Projectile": "superbwarfare:small_cannon_shell",
+      "ShootShake": [7, 3, 30],
       "ShellType": "AA",
       "DefaultZoom": 3,
       "RPM": 800,
@@ -80,7 +81,6 @@
       }
     }
   },
-  "Mass":  0.05,
   "DamageModifiers":  [
                             "minecraft:lava * 2.667",
                             "All * 1.75",
@@ -96,7 +96,9 @@
   "ContainerIcon":  "superbwarfare:textures/gui/vehicle/type/defense.png",
   "Type":  "Defense",
   "OBB": [
-    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.14,0.2046,1.7961],"Position": [0.08,0.1446,1.7461]}
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.14,0.2046,1.7961],"Position": [0.08,0.1446,1.7461], "MassBody": "Barrel:main", "Mass": 0.0045},
+    {"MassBody": "Turret:main", "Mass": 0.0105},
+    {"MassBody": "Hull", "Mass": 0.035}
   ],
   "Turrets": [
     {

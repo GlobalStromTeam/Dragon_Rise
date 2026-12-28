@@ -1,11 +1,7 @@
 package com.redabysslucia.dragonrise_reforge.client.debug;
 
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
-import com.atsuishio.superbwarfare.physics.RigidState;
-import com.atsuishio.superbwarfare.physics.VehicleBody;
 import com.atsuishio.superbwarfare.physics.VehiclePhysics;
-import com.atsuishio.superbwarfare.physics.VehiclePhysicsSpec;
-import com.atsuishio.superbwarfare.physics.VehicleSnapshot;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -21,17 +17,14 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import org.joml.Quaternionf;
-import org.joml.Vector3f;
 
 import java.util.OptionalDouble;
 
 /**
  * F3+B（原版碰撞箱调试）打开时，在每辆物理载具的重心处画一个穿模可见的线框球。
  *
- * <p>重心来自 SBW 物理：{@code VehiclePhysicsSpec.localCenter} 就是 Bullet 底座刚体原点相对
- * 实体原点的偏移（{@code ChassisOrigin/兜底 + Physics.CenterOfMassOffset}，空中/舰艇取各自
- * 的 bodyLocalCenter）；世界里重心 = 刚体位置 + 旋转 × (localCenter + pivot)。
+ * <p>与 SBW 的绿色标记一样显示底座刚体质心。服务端下发的偏移量已经旋转到世界轴，
+ * 客户端只需将插值后的偏移加到实体脚底坐标。
  *
  * <p>渲染用自建 RenderType（NO_DEPTH_TEST + COLOR_WRITE，不写深度），因此在载具模型后面也
  * 能完整看到；显示为三个正交圆环组成的线框球（半径 0.18 格，青色）。
@@ -95,29 +88,11 @@ public final class CenterOfMassDebugRenderer {
         bufferSource.endBatch(COM_LINES);
     }
 
-    /**
-     * 载具重心的世界坐标（客户端插值后的呈现状态）。
-     * 未接入 Spark/Bullet 物理（没有 VehicleBody / spec）时返回 null。
-     */
     private static Vec3 centerOfMass(Entity entity, float partialTick) {
-        VehicleBody body = VehiclePhysics.INSTANCE.getBodies$superbwarfare().get(entity);
-        if (body == null) return null;
-        VehiclePhysicsSpec spec = body.getSpec();
-        if (spec == null) return null;
-
-        RigidState rigid = null;
-        VehicleSnapshot snapshot = VehiclePhysics.INSTANCE.renderSnapshot$superbwarfare(entity, partialTick);
-        if (snapshot != null) rigid = snapshot.getRigid();
-        if (rigid == null) rigid = body.getState();
-        if (rigid == null || rigid.getPosition() == null || rigid.getRotation() == null) return null;
-
-        Vec3 origin = rigid.getPosition();
-        Quaternionf rotation = rigid.getRotation();
-        Vec3 localCenter = spec.getLocalCenter();
-        // 与 VehicleBody.center(origin, rotation) 一致：origin + (0, pivot, 0) + rotate(localCenter)
-        Vector3f offset = new Vector3f((float) localCenter.x, (float) localCenter.y, (float) localCenter.z);
-        rotation.transform(offset);
-        return origin.add(offset.x, offset.y + spec.getPivot(), offset.z);
+        var centers = VehiclePhysics.INSTANCE.renderState(entity, partialTick).getMassCenters();
+        if (centers == null || !centers.finite()) return null;
+        return VehiclePhysics.interpolatedWorldPosition(entity, partialTick)
+                .add(centers.getHullX(), centers.getHullY(), centers.getHullZ());
     }
 
     /** 画三个正交圆环（XY / XZ / YZ）组成的线框球。 */

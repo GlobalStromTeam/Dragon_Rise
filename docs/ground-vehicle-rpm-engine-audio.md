@@ -1,6 +1,6 @@
 # 地面载具「发动机转速 + 音效」落地方案
 
-> 本文保留各阶段的设计记录。SBW 0.8.10 将附属的音效与换挡扩展放在 `EngineInfo.EngineAudio`。根层的旧写法会被新版数据校验拒绝。当前驾驶模式、手动倒车、逐挡参数和发动机磨损规则请看[地面载具换挡](ground-vehicle-shifting.md)。
+> 本文保留各阶段的设计记录。当前 [SBW 快照](sbw-0810.md) 的转向和物理输入见第 11.11 和 11.20 节。附属的音效与换挡扩展放在 `EngineInfo.EngineAudio`。根层的旧写法会被新版数据校验拒绝。驾驶模式、手动倒车、逐挡参数和发动机磨损规则请看[地面载具换挡](ground-vehicle-shifting.md)。
 
 版本：2026-XX（针对 `Dragon_Rise_1201`，Forge 1.20.1 / SBW `superb-warfare-1218165:8689629` / superbwarfare-0.8.9.1-snapshot）
 
@@ -1209,30 +1209,18 @@ volume   = 基础音量 × (1 + 0.12 × steer)
 
 ### 11.11 转速 → 转向速度：低转打方向变慢
 
-履带车的转向靠转向机构/液压泵吃发动机功率，转速低时转得慢。0.8.10 的转向不再读
-`EngineInfo.SteeringSpeed`：轮式和履带都在 `VehiclePhysics.computeGroundSteer` 得到 -1~1 的转向指令，
-履带常规 tick 末尾还会用原始左右键重建一次 `TrackedDriveCommand`。
-
-`Steering.demand` 在这两个出口统一把转向指令乘以转速倍率：
+在 0.8.10 快照 `32456d7c` 中，轮式和履带车共用 `GroundDriveController`。
+当玩家驾驶时，服务端每个游戏 tick 通过 `Steering.demand` 计算转向倍率，
+把结果写入 `GroundDrive.Command`。物理线程在每个子步读取这份快照，
+用 `GroundDrive.filter` 缩放转向输入。下面的公式只计算转速带来的倍率。
 
 ```
-转向指令 = 原值 × steerSpeedFactor(rpm)
 转速归一化 = clamp((rpm − idle) / (max − idle), 0, 1)
 steerSpeedFactor = steer_speed_floor + (1 − steer_speed_floor) × min(1, 转速归一化 / 0.20)
 ```
 
-**满速点前移到转速区间的 20%**：SBW 0.8.10 的 `GroundTransmission` 原地全油门失速转速约为区间
-21.6%（`peakTorqueRpm = idle + 0.48×span`，`stallFloorRpm = idle + (peak−idle)×0.45`），
-旧版线性到红线的曲线在新动力总成下全油门原地也只有约 0.41，转向一直发沉。现在转速只要拉过区间
-20%（履带默认 1400 转、轮式默认 2040 转）就恢复原速；纯怠速仍按 `steer_speed_floor` 减速。
-
-挂点：
-
-- `VehicleEnginePhysicsMixin.dragonrise$limitSteer`：`computeGroundSteer` 返回后对 `WHEEL` 和 `TRACK` 调 `Steering.demand`。
-- `VehicleEnginePhysicsMixin.dragonrise$trackedDemand`：redirect `VehiclePhysics.control` 里 `TrackedDriveCommand` 的构造，履带指令同样过一遍 `Steering.demand`。
-- 熄火 / 手动空挡切断、轮式高速限舵也在 `Steering.demand` 里，顺序是：切断 → 高速限舵 → 乘转速倍率。
-
-履带 `steer_speed_floor = 0.25`（1000~3000 转）：
+转速超过怠速至红线区间的 20% 后，转速带来的限制解除。履带车采用默认的
+`steer_speed_floor = 0.25` 和 1000 至 3000 转时，基础倍率如下。
 
 | 转速 | 转向速度倍率 |
 |---:|---:|
@@ -1242,16 +1230,12 @@ steerSpeedFactor = steer_speed_floor + (1 − steer_speed_floor) × min(1, 转�
 
 轮式 `steer_speed_floor = 0.30`（800~7000 转）：800 → 0.30，1420 → 0.65，≥2040 → 1.00。
 
-**两端一致**：倍率由同步状态算出的确定性函数（`VehiclePowertrain.instantRpm`：自动挡取物理同步转速，
-手动挡按挡位表计算），不依赖客户端 ticker。参数由 `PowertrainSpecLoader` 在服务端与客户端各持一份，
-经 `PowertrainSyncMessage` 同步，数值一致。
+玩家实际能打出的方向还取决于车速、驾驶模式和发动机状态。
 
-**负反馈防护**：转向变慢会让「车体偏航差分」变小，如果直接拿它当转向强度，
-就会形成「转得慢 → 检测到的转向小 → 掉转少 → 转速回升 → 转得快」的抖振。
-所以检测时把倍率除掉（`steerNorm = 阈值 × 倍率`），还原"打方向的意图"。
-
-**开关**：JSON `"steer_speed_floor": 1` 关闭（倍率恒为 1），`0.25` 是最强档（怠速 4 倍慢）。
-换算：`floor = 0.5` → 怠速慢一倍，`floor = 0` 会被夹到 0.05。
+- 履带车按车身纵向速度的绝对值限舵。2.5 km/h 以内保持怠速倍率，至 12 km/h 平滑过渡到表中倍率。原地升转时仍可慢速转向。
+- 轮式车启用高速转向限制后，车速越高，允许的最大转向输入越小。
+- 熄火后切断转向输入。履带车手动挂 N 时也会切断转向输入。
+- 将 `EngineInfo.EngineAudio.steer_speed_floor` 设为 `1` 可关闭转速限舵。该值限制在 0.05 到 1 之间。
 
 
 ### 11.12 换挡顿挫：升挡 0.40 s / 降挡 0.30 s
@@ -1533,7 +1517,7 @@ HUD 显示 N 的这 0.6 s 里，音效这边也把转速拉回怠速（`VehicleR
 | 载具 | 依据 |
 |---|---|
 | `m1a1hc` / `m1a2sepv1` / `m1a2sepv2` | AGT1500 燃气轮机 |
-| `t80` / `t80b` | GTD-1000 / GTD-1250 |
+| `t80` / `t80u` | GTD-1000 / GTD-1250 |
 | `project640` | 计划装 GTD-1250 |
 
 `EngineInfo.EngineAudio` 里的其他字段都可以省略。`PowertrainSpecLoader` 会先用该车 `EngineType` 的默认参数
@@ -1676,4 +1660,21 @@ keys & ~256 & ~32
 
 **端侧隔离**：`AdvancedDriving` 是纯逻辑类（零 `net.minecraft.client.*`），会被服务端的
 `VehiclePowertrain` 调用；按键读取、掩码过滤都放在 `client/AdvancedDrivingClient`。
+
+### 11.20 当前快照的地面驾驶输入
+
+`32456d7c` 在服务端装配车身。创建轮式或履带底盘时，`VehicleEnginePhysicsMixin` 把原生
+`GroundDriveConfig` 与该车关联。SBW 根据载具各部件的质量和 `Physics.CenterOfMassOffset`
+计算底座质心，DR 的轮式车在数据里将目标质心设在轮组中心。
+
+玩家按键和 NPC 指令分别走两条路径。
+
+- 玩家换挡时，客户端发送偏好和升降方向，服务端核对驾驶席并确认挡位。`VehiclePhysics.serverInput`
+  会先通过 `AdvancedDrivingHooks.filterKeys` 转换手动挡按键，实体和行走模块再读取同一份结果。
+  手动挡时 Shift 和 Ctrl 负责换挡，W 按挂入的挡位驱动车辆，S 制动。
+- NPC 直接调用 `VehicleEntity.processInput`。`VehicleMovementMessageAdvancedMixin` 在实体更新按键后
+  向已装配的地面行走模块提交油门、转向和制动。NPC 仍需等待原生发动机启动并正常消耗能量。
+
+SBW 的驱动输出包含负载和归一化的发动机运转强度。DR 使用已确认的挡位、车速、油门和车型参数
+计算转速，供仪表、转向和发动机音效使用。配置和验收方法见[地面载具换挡](ground-vehicle-shifting.md)。
 

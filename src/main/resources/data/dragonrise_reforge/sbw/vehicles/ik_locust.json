@@ -4,7 +4,7 @@
   "MaxEnergy": 10000000,
   "Gravity": 0.06,
   "OBB": [
-    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.1252,0.3905],"Position": [-0.0004,-0.0652,0.3405]},
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.1252,0.3905],"Position": [-0.0004,-0.0652,0.3405], "MassBody": "Hull", "Mass": 0.004286107},
     {
       "Size": [
         1.505,
@@ -15,7 +15,9 @@
         0.0,
         1.32,
         -0.492
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.744789975
     },
     {
       "Size": [
@@ -32,7 +34,9 @@
         6.5,
         15.0,
         0.0
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.596755284
     },
     {
       "Size": [
@@ -49,7 +53,9 @@
         6.5,
         -15.0,
         0.0
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.596755284
     },
     {
       "Size": [
@@ -66,7 +72,9 @@
         6.5,
         0.0,
         0.0
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.596755284
     },
     {
       "Size": [
@@ -83,7 +91,9 @@
         -4.0,
         -15.0,
         0.0
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.596755284
     },
     {
       "Size": [
@@ -100,7 +110,9 @@
         -4.0,
         0.0,
         0.0
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.596755284
     },
     {
       "Size": [
@@ -117,7 +129,9 @@
         -4.0,
         15.0,
         0.0
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.596755284
     },
     {
       "Size": [
@@ -134,7 +148,9 @@
         0.0,
         -14.5,
         0.0
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.6361866
     },
     {
       "Size": [
@@ -151,7 +167,9 @@
         0.0,
         14.5,
         0.0
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.6361866
     },
     {
       "Size": [
@@ -168,7 +186,9 @@
         12.5,
         14.5,
         0.0
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.6361866
     },
     {
       "Size": [
@@ -185,7 +205,9 @@
         12.5,
         -14.5,
         0.0
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.6361866
     },
     {
       "Size": [
@@ -202,7 +224,9 @@
         25.0,
         0.0,
         0.0
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.033853154
     },
     {
       "Size": [
@@ -219,7 +243,9 @@
         7.5,
         0.0,
         0.0
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.033853154
     },
     {
       "Size": [
@@ -236,7 +262,9 @@
         7.5,
         0.0,
         0.0
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.024593539
     },
     {
       "Size": [
@@ -249,7 +277,9 @@
         1.202,
         -0.306
       ],
-      "Part": "MainEngine"
+      "Part": "MainEngine",
+      "MassBody": "Hull",
+      "Mass": 0.429807509
     },
     {
       "Size": [
@@ -262,7 +292,9 @@
         1.202,
         -0.306
       ],
-      "Part": "MainEngine"
+      "Part": "MainEngine",
+      "MassBody": "Hull",
+      "Mass": 0.429807509
     },
     {
       "Size": [
@@ -278,8 +310,13 @@
       "Part": "Turret",
       "Transform": "Turret:main",
       "Rotation": "Turret:main",
-      "Turret": "main"
-    }
+      "Turret": "main",
+      "MassBody": "Hull",
+      "Mass": 0.004730949
+    },
+    {"MassBody": "Wheel:0", "Mass": 0.123},
+    {"MassBody": "Wheel:1", "Mass": 0.123},
+    {"MassBody": "Wheel:2", "Mass": 0.123}
   ],
   "Seats": [
     {
@@ -357,6 +394,7 @@
       "DefaultFireMode": "Auto",
       "AvailableFireModes": "Auto",
       "Projectile": "superbwarfare:small_cannon_shell",
+      "ShootShake": [7, 3, 30],
       "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/cannon_23mm.png",
       "DefaultZoom": 3,
       "RPM": 400,
@@ -619,7 +657,6 @@
     "EngineSoundVolume": 2
   },
   "EngineSound": "dragonrise_reforge:jet_engine",
-  "Mass": 8.2,
   "AllowFreeCam": true,
   "HasDecoy": true,
   "SmokeDecoy": false,
@@ -670,9 +707,8 @@
     {"Side": "Left", "Index": 1, "Position": [1.231, 0.16, -1.484], "Radius": 0.16, "Width": 0.048}
   ],
   "Physics": {
-    "Air": {
-      "ReferenceComFoot": [0.0, 0.83814197, 0.04]
-    }
+    "Air": {},
+    "CenterOfMassOffset": [0.00199379, -0.55072504, 0.18559614]
   },
   "Turrets": [
     {

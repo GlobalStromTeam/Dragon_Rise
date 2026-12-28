@@ -7,11 +7,10 @@
   "SmokeDecoy": true,
   "DecoyMagazineSize": 8,
   "DecoyReloadTime": 400,
-  "Mass": 23,
   "EngineSound": "superbwarfare:lav_150_engine",
   "EngineInfo": {
     "TransmissionType": "MT",
-    "Buoyancy": 0.052,
+    "Buoyancy": 2.1,
     "EnergyCostRate": 64,
     "WheelRotSpeed": 1.3,
     "WheelDifferential": 0.3,
@@ -19,7 +18,11 @@
     "MaxBackwardSpeedRate": 0.6,
     "Increment": 0.012,
     "Decrement": 0.01,
-    "SteeringSpeed": 0.3
+    "SteeringSpeed": 0.3,
+    "MaxForwardSpeed": 33.6,
+    "MaxReverseSpeed": 12.0,
+    "WadingDepth": -1,
+    "MaxWaterSpeed": 9.5
   },
   "DamageModifiers": [
     "All - 100",
@@ -68,6 +71,7 @@
       "CrosshairColor": "0x66FF00",
       "Name": "weapon.dragonrise_reforge.EMgun",
       "Projectile": "superbwarfare:small_cannon_shell",
+      "ShootShake": [7, 3, 30],
       "SoundInfo": {
         "Fire1P": "dragonrise_reforge:m242_fire_1p",
         "Fire3P": "dragonrise_reforge:m242_fire_3p",
@@ -372,8 +376,8 @@
     }
   ],
   "OBB": [
-    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.286,0.09,0.8885],"Position": [0.226,-0.002,0.8385]},
-    {"Size": [1.223, 0.668375, 2.7935], "Position": [0.02, 1.324625, -0.7935]},
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.286,0.09,0.8885],"Position": [0.226,-0.002,0.8385], "MassBody": "Barrel:main", "Mass": 0.19044},
+    {"Size": [1.223, 0.668375, 2.7935], "Position": [0.02, 1.324625, -0.7935], "MassBody": "Hull", "Mass": 15.723088904},
     {
       "Size": [
         0.626,
@@ -385,11 +389,13 @@
         1.609,
         1.064
       ],
-      "Part": "MainEngine"
+      "Part": "MainEngine",
+      "MassBody": "Hull",
+      "Mass": 1.457774928
     },
-    {"Part": "Body", "Position": [0, 1.177662, 2.403125], "Size": [1.0625, 0.521412, 0.409375]},
-    {"Part": "Body", "Position": [0, 1.0648278, 3.1171525], "Size": [1.0625, 0.1670254, 0.4815096], "CustomRotate": [-34.15969, 0, 0]},
-    {"Part": "Body", "Position": [0, 1.5637581, 2.7534988], "Size": [1.25, 0.1473843, 0.8581056], "CustomRotate": [20.32314, 0, 0]},
+    {"Part": "Body", "Position": [0, 1.177662, 2.403125], "Size": [1.0625, 0.521412, 0.409375], "MassBody": "Hull", "Mass": 1.561614448},
+    {"Part": "Body", "Position": [0, 1.0648278, 3.1171525], "Size": [1.0625, 0.1670254, 0.4815096], "CustomRotate": [-34.15969, 0, 0], "MassBody": "Hull", "Mass": 0.588381419},
+    {"Part": "Body", "Position": [0, 1.5637581, 2.7534988], "Size": [1.25, 0.1473843, 0.8581056], "CustomRotate": [20.32314, 0, 0], "MassBody": "Hull", "Mass": 1.088540301},
     {
       "Size": [
         0.184,
@@ -401,7 +407,8 @@
         0.555,
         2.111
       ],
-      "Part": "WheelLeft"
+      "Part": "WheelLeft",
+      "Mass": 0
     },
     {
       "Size": [
@@ -414,7 +421,8 @@
         0.555,
         0.831
       ],
-      "Part": "WheelLeft"
+      "Part": "WheelLeft",
+      "Mass": 0
     },
     {
       "Size": [
@@ -427,7 +435,8 @@
         0.555,
         -0.819
       ],
-      "Part": "WheelLeft"
+      "Part": "WheelLeft",
+      "Mass": 0
     },
     {
       "Size": [
@@ -440,7 +449,8 @@
         0.555,
         -2.014
       ],
-      "Part": "WheelLeft"
+      "Part": "WheelLeft",
+      "Mass": 0
     },
     {
       "Size": [
@@ -453,7 +463,8 @@
         0.555,
         2.111
       ],
-      "Part": "WheelRight"
+      "Part": "WheelRight",
+      "Mass": 0
     },
     {
       "Size": [
@@ -466,7 +477,8 @@
         0.555,
         0.831
       ],
-      "Part": "WheelRight"
+      "Part": "WheelRight",
+      "Mass": 0
     },
     {
       "Size": [
@@ -479,7 +491,8 @@
         0.555,
         -0.819
       ],
-      "Part": "WheelRight"
+      "Part": "WheelRight",
+      "Mass": 0
     },
     {
       "Size": [
@@ -492,7 +505,8 @@
         0.555,
         -2.17
       ],
-      "Part": "WheelRight"
+      "Part": "WheelRight",
+      "Mass": 0
     },
     {
       "Size": [
@@ -508,7 +522,9 @@
       "Part": "Turret",
       "Transform": "Turret:main",
       "Rotation": "Turret:main",
-      "Turret": "main"
+      "Turret": "main",
+      "MassBody": "Turret:main",
+      "Mass": 0.101745518
     },
     {
       "Size": [
@@ -524,7 +540,9 @@
       "Part": "Turret",
       "Transform": "Turret:main",
       "Rotation": "Turret:main",
-      "Turret": "main"
+      "Turret": "main",
+      "MassBody": "Turret:main",
+      "Mass": 0.213606681
     },
     {
       "Size": [
@@ -540,8 +558,20 @@
       "Part": "Turret",
       "Transform": "Turret:main",
       "Rotation": "Turret:main",
-      "Turret": "main"
-    }
+      "Turret": "main",
+      "MassBody": "Turret:main",
+      "Mass": 0.129007801
+    },
+    {"MassBody": "Turret:station", "Mass": 0.07406},
+    {"MassBody": "Barrel:station", "Mass": 0.03174},
+    {"MassBody": "Wheel:0", "Mass": 0.23},
+    {"MassBody": "Wheel:1", "Mass": 0.23},
+    {"MassBody": "Wheel:2", "Mass": 0.23},
+    {"MassBody": "Wheel:3", "Mass": 0.23},
+    {"MassBody": "Wheel:4", "Mass": 0.23},
+    {"MassBody": "Wheel:5", "Mass": 0.23},
+    {"MassBody": "Wheel:6", "Mass": 0.23},
+    {"MassBody": "Wheel:7", "Mass": 0.23}
   ],
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/cav_icon.png",
   "ContainerIcon": "superbwarfare:textures/gui/vehicle/type/land.png",
@@ -557,15 +587,7 @@
     {"Side": "Right", "Index": 3, "Name": "wheelR4", "Position": [-1.107181, 0.555606, -2.175731], "Radius": 0.555606, "Width": 0.165894}
   ],
   "Physics": {
-    "Transmission": {
-      "DriveKind": "Wheeled",
-      "IdleRpm": 800,
-      "RedlineRpm": 7000,
-      "ForwardGears": [5.0, 2.5, 1.666667, 1.25, 1.0],
-      "ReverseGears": [2.8],
-      "MaxForwardSpeedMps": 33.6,
-      "MaxReverseSpeedMps": 12.0
-    }
+    "CenterOfMassOffset": [0.02743485, -0.78334368, 0.09539804]
   },
   "Turrets": [
     {

@@ -23,8 +23,8 @@ public abstract class VehicleEngineFixedWingMixin {
         dragonrise$thrustOnly = FlightDrive.thrustOnly(spec);
     }
 
-    // 第一次读取翼面积用于升力，之后的阻力和安定矩仍用真实面积。
-    @Redirect(method = "step", require = 1, at = @At(value = "INVOKE", ordinal = 0,
+    // 第一次读取用于跑道升力系数的分母，只改第二次计算实际升力的读取。
+    @Redirect(method = "step", require = 1, at = @At(value = "INVOKE", ordinal = 1,
             target = "Lcom/atsuishio/superbwarfare/physics/air/AirCraftAeroSpec;getWingAreaM2()D"))
     private double dragonrise$liftArea(AirCraftAeroSpec aero) {
         return dragonrise$thrustOnly ? 0 : aero.getWingAreaM2();

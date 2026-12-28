@@ -3,7 +3,7 @@
   "MaxHealth":  250,
   "MaxEnergy":  10000000,
   "OBB":  [
-    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,0.55],"Position": [0.0,0.0,0.5]},
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,0.55],"Position": [0.0,0.0,0.5], "MassBody": "Hull", "Mass": 0.004419263},
                 {
                     "Size":  [
                                  1.0,
@@ -14,7 +14,9 @@
                                      0.0,
                                      1.75,
                                      6.0
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 1.48796733
                 },
                 {
                     "Size":  [
@@ -26,7 +28,9 @@
                                      0.0,
                                      1.75,
                                      2.0
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 2.97593466
                 },
                 {
                     "Size":  [
@@ -38,7 +42,9 @@
                                      0.0,
                                      1.5,
                                      -2.0
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 9.299795815
                 },
                 {
                     "Size":  [
@@ -50,7 +56,9 @@
                                      0.0,
                                      1.5,
                                      -6.0
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 1.98395644
                 },
                 {
                     "Size":  [
@@ -62,7 +70,9 @@
                                      3.0,
                                      2.0,
                                      -6.0
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 1.673963246
                 },
                 {
                     "Size":  [
@@ -74,8 +84,13 @@
                                      -3.0,
                                      2.0,
                                      -6.0
-                                 ]
-                }
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 1.673963246
+                },
+    {"MassBody": "Wheel:0", "Mass": 0.3},
+    {"MassBody": "Wheel:1", "Mass": 0.3},
+    {"MassBody": "Wheel:2", "Mass": 0.3}
             ],
   "Seats":  [
     {
@@ -144,6 +159,9 @@
       "AvailableFireModes": "Auto",
       "AmmoType": "superbwarfare:small_shell_ap",
       "Projectile": "superbwarfare:small_cannon_shell",
+      "ShootShake": [7, 3, 30],
+      "RecoilForce": 0.01,
+      "RecoilFactor": 0,
       "DefaultZoom": 2,
       "RPM": 800,
       "Velocity": 23.8333,
@@ -395,7 +413,6 @@
       "CrosshairZooming": "@Empty"
     }
   },
-  "Mass":  20,
   "AllowFreeCam":  true,
   "HasDecoy":  true,
   "SmokeDecoy": false,
@@ -458,9 +475,8 @@
     {"Side": "Left", "Index": 0, "Position": [1.677493, 0.375926, -1.535783], "Radius": 0.387956, "Width": 0.091641}
   ],
   "Physics": {
-    "Air": {
-      "ReferenceComFoot": [0.0, 1.163614, 3.5]
-    }
+    "Air": {},
+    "CenterOfMassOffset": [0, -0.48210903, 5.36958148]
   },
   "Turrets": [
     {

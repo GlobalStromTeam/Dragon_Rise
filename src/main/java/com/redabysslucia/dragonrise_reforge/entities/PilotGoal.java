@@ -1,6 +1,8 @@
 package com.redabysslucia.dragonrise_reforge.entities;
 
+import com.atsuishio.superbwarfare.api.physics.VehiclePhysicsApi;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
+import com.atsuishio.superbwarfare.physics.VehiclePhysics;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -50,8 +52,18 @@ final class PilotGoal extends Goal {
     }
 
     static void release(VehicleEntity craft) {
-        craft.mouseInput(0, 0);
-        craft.processInput((short) 0);
+        input(craft, (short) 0, 0, 0);
+    }
+
+    // NPC 没有玩家移动包。同步实体按键，并将同一份输入交给原生飞控。
+    private static void input(VehicleEntity craft, short keys, double yaw, double pitch) {
+        craft.processInput(keys);
+        craft.mouseInput(yaw, pitch);
+        if (!(craft.level() instanceof ServerLevel level)) return;
+        var body = VehiclePhysics.INSTANCE.readyBody$superbwarfare(craft);
+        if (body == null || body.getAirModule() == null) return;
+        body.getAirModule().setPilotInput(body, keys, null);
+        body.getAirModule().setMouseStick(body, level, yaw, pitch);
     }
 
     @Override public void stop() {
@@ -103,7 +115,8 @@ final class PilotGoal extends Goal {
         observe(level);
         if (lost > 160 && AirRaid.dismiss(craft)) return;
         int now = pilot.tickCount;
-        Vec3 motion = craft.getDeltaMovement();
+        Vec3 velocity = VehiclePhysicsApi.getVelocityMps(craft);
+        Vec3 motion = velocity == null ? craft.getDeltaMovement() : velocity.scale(1.0 / 20.0);
         Vec3 forward = Vec3.directionFromRotation(0, craft.getYRot());
         if (now >= checkAt) {
             if (craft.distanceToSqr(checkpoint) < 4 && (jet || craft.onGround() || craft.horizontalCollision))
@@ -201,12 +214,12 @@ final class PilotGoal extends Goal {
             bank = 0;
         } else if (visible && now >= nextShot && now >= breakUntil && Math.abs(yaw) < 16
                 && !(contact.getRootVehicle() instanceof VehicleEntity v && v.isAerialVehicle())) {
-            bomb(aim);
+            bomb(aim, motion);
         }
         steer(keys, yaw, pitch, bank);
     }
 
-    private void bomb(Vec3 aim) {
+    private void bomb(Vec3 aim, Vec3 motion) {
         var gun = craft.getGunData("Pylon4");
         if (gun == null || gun.selectedAmmoType.get() != 2) return;
         craft.setWeaponIndex(0, 4);
@@ -214,12 +227,12 @@ final class PilotGoal extends Goal {
         Vec3 d = aim.subtract(muzzle);
         double gravity = craft.getProjectileGravity("Pylon4");
         if (gravity <= 0 || d.y >= -16) return;
-        var speed = craft.getDeltaMovement().normalize().scale(craft.getProjectileVelocity("Pylon4"));
+        var speed = motion.normalize().scale(craft.getProjectileVelocity("Pylon4"));
         double time = (speed.y + Math.sqrt(speed.y * speed.y - 2 * gravity * d.y)) / gravity;
         if (speed.horizontalDistance() < .5 || d.dot(flat(speed)) <= 0
                 || flat(speed.scale(time).subtract(d)).lengthSqr() > 7 * 7) return;
         if (fire("Pylon4", muzzle, aim, 12)) {
-            departure = flat(craft.getDeltaMovement()).normalize();
+            departure = flat(motion).normalize();
             breakUntil = pilot.tickCount + 38;
             nextShot = pilot.tickCount + 90;
         }
@@ -238,8 +251,8 @@ final class PilotGoal extends Goal {
         double roll = craft.getAttitudeRoll(1);
         if (roll < bank - 4) keys |= 2;
         if (roll > bank + 4) keys |= 1;
-        craft.processInput((short) keys);
         double error = pitch - craft.getAttitudePitch(1);
-        craft.mouseInput(Mth.clamp(yaw / 14, -1.5, 1.5), Mth.clamp(error / (jet ? 16 : 9), -1.5, 1.5));
+        input(craft, (short) keys, Mth.clamp(yaw / 14, -1.5, 1.5),
+                Mth.clamp(error / (jet ? 16 : 9), -1.5, 1.5));
     }
 }

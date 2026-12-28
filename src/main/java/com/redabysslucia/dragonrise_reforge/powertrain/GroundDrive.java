@@ -1,10 +1,10 @@
 package com.redabysslucia.dragonrise_reforge.powertrain;
 
+import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
-import com.atsuishio.superbwarfare.physics.ground.GroundDriveKind;
-import com.atsuishio.superbwarfare.physics.ground.GroundTransmissionInput;
-import com.atsuishio.superbwarfare.physics.ground.GroundTransmissionOutput;
-import com.atsuishio.superbwarfare.physics.ground.ResolvedGroundTransmissionSpec;
+import com.atsuishio.superbwarfare.physics.ground.GroundDriveConfig;
+import com.atsuishio.superbwarfare.physics.ground.GroundDriveInput;
+import com.atsuishio.superbwarfare.physics.ground.GroundDriveOutput;
 import com.google.common.collect.MapMaker;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
 import net.minecraft.world.entity.EntityType;
@@ -12,99 +12,115 @@ import net.minecraft.world.entity.EntityType;
 import java.util.Map;
 
 /**
- * SBW 0.8.10 在游戏线程为每个物理车身生成独立规格，在 Spark 线程创建并推进变速箱。
- * 以规格对象身份关联两端。物理线程只读不可变驾驶快照，不持有或访问实体和世界。
+ * SBW 为每个物理车身生成独立的动力配置，按对象身份关联游戏和 Spark 线程。
+ * 子步只读不可变驾驶快照，不持有实体和世界。
  */
 public final class GroundDrive {
     private static final Map<VehicleEntity, Body> BODIES = new MapMaker().weakKeys().makeMap();
-    private static final Map<ResolvedGroundTransmissionSpec, Channel> CHANNELS =
-            new MapMaker().weakKeys().makeMap();
+    private static final Map<GroundDriveConfig, Channel> CHANNELS = new MapMaker().weakKeys().makeMap();
 
     private GroundDrive() {}
 
-    private record Body(ResolvedGroundTransmissionSpec spec, PowertrainSpec defaults, Channel channel) {}
+    private record Body(GroundDriveConfig spec, Channel channel) {}
+
+    public record Command(int slot, boolean manual, boolean stalled, boolean canReverse,
+                          double speedLimit, double steeringScale, double motionSlope) {
+        public boolean disconnected() { return manual && (stalled || slot == Transmission.NEUTRAL); }
+    }
 
     public static final class Channel {
         private final boolean tuneGrades;
-        private volatile DrivingState command;
-        private volatile GroundTransmissionOutput output;
+        private volatile Command command;
+        private volatile GroundDriveOutput output;
+        private volatile double slope;
+        private volatile boolean holdUpshift;
         private volatile boolean powered;
-        private volatile double motionSlope;
 
         private Channel(boolean tuneGrades) { this.tuneGrades = tuneGrades; }
         public boolean tuneGrades() { return tuneGrades; }
-        public double motionSlope() { return motionSlope; }
-        public DrivingState command() { return command; }
+        public Command command() { return command; }
 
-        public void publish(GroundTransmissionOutput output, boolean powered) {
-            this.powered = powered;
+        public void publish(GroundDriveOutput output, boolean powered, double slope, boolean holdUpshift) {
+            this.powered = powered && !output.getFlooded();
+            this.slope = slope;
+            this.holdUpshift = holdUpshift;
             this.output = output;
         }
     }
 
-    /** 在 SBW 将规格交给物理线程之前调用。重新装配的车身获得全新的通道。 */
-    public static void bind(VehicleEntity vehicle, ResolvedGroundTransmissionSpec spec) {
+    /** 重新装配的车身获得全新的通道。 */
+    public static void bind(VehicleEntity vehicle, GroundDriveConfig spec) {
         if (spec == null || !AdvancedDriving.ground(vehicle)) return;
-        Channel channel = new Channel(spec.getDriveKind() != GroundDriveKind.ELECTRIC_DIRECT
+        Channel channel = new Channel(vehicle.computed().getEngineType() != EngineType.WHEELCHAIR
                 && Dragonrise_reforge.MODID.equals(EntityType.getKey(vehicle.getType()).getNamespace()));
-        channel.command = DrivingState.get(vehicle);
-        var defaults = VehiclePowertrain.defaultSpec(vehicle);
-        var fallback = new PowertrainSpec((float) spec.getIdleRpm(), (float) spec.getRedlineRpm(),
-                spec.getForwardGears().size(), spec.getReverseGears().size(),
-                defaults.pitchIdle(), defaults.pitchMax(), defaults.throttleRpmBoost(),
-                defaults.shiftDownRpm(), defaults.shiftDownRpmStep(), defaults.steerDroop(),
-                defaults.steerSpeedFloor(), defaults.sound());
-        BODIES.put(vehicle, new Body(spec, fallback, channel));
+        BODIES.put(vehicle, new Body(spec, channel));
         CHANNELS.put(spec, channel);
+        command(vehicle, DrivingState.get(vehicle));
     }
 
     /** 跨线程到达的换挡快照可能早于对应按键帧。旧帧不得在新挂入的挡位继续驱动。 */
-    public static GroundTransmissionInput filter(GroundTransmissionInput input, int slot, boolean stalled,
-                                                   GroundDriveKind driveKind) {
-        if (slot == Transmission.NONE) return input;
-        boolean neutral = stalled || slot == Transmission.NEUTRAL;
-        double throttle = neutral || Transmission.reverse(slot) != (input.getThrottle() < 0) ? 0 : input.getThrottle();
-        double steer = stalled || (neutral && driveKind == GroundDriveKind.TRACKED) ? 0 : input.getSteer();
+    public static GroundDriveInput filter(GroundDriveInput input, Command command, boolean tracked) {
+        if (command == null) return input;
+        double throttle = input.getThrottle();
+        if ((throttle < 0 && !command.canReverse) || (command.manual &&
+                Clutch.drive(command.slot, DrivingState.Mode.MANUAL, command.stalled, throttle < 0) != Clutch.Drive.ENGAGED)) {
+            throttle = 0;
+        }
+        double steer = command.stalled || (tracked && command.disconnected())
+                ? 0 : input.getSteer() * command.steeringScale;
         if (throttle == input.getThrottle() && steer == input.getSteer()) return input;
         return input.copy(throttle, steer, input.getBrake(), input.getPowered(), input.getForwardSpeedMps(),
-                input.getForwardSlopeSin(), input.getGroundedFraction(), input.getDt());
+                input.getForwardSlopeSin(), input.getGroundedFraction(), input.getDt(), input.getWater(),
+                input.getGroundSupport(), input.getGripLimitN(), input.getStepContact(), input.getParkingBrake());
     }
 
-    public static Channel channel(ResolvedGroundTransmissionSpec spec) {
+    public static Channel channel(GroundDriveConfig spec) {
         return CHANNELS.get(spec);
     }
 
-    /** 轮胎法线和车体前轴在匀坡上接近垂直，松油时的接触坡度可能为零。补充世界系实际下降角。 */
+    /** 转速和坡度会在持续按住方向键期间改变，不能只在收包时更新。 */
     static void sampleMotion(VehicleEntity vehicle) {
-        Body body = BODIES.get(vehicle);
-        if (body == null || !body.channel.tuneGrades) return;
-        var velocity = vehicle.getDeltaMovement();
-        double speed = velocity.horizontalDistance();
-        body.channel.motionSlope = speed > 0.02 && velocity.y < 0 ? velocity.y / velocity.length() : 0;
+        var state = DrivingState.get(vehicle);
+        if (state != null) command(vehicle, state);
     }
 
     static void command(VehicleEntity vehicle, DrivingState state) {
         Body body = BODIES.get(vehicle);
-        if (body != null) body.channel.command = state;
+        if (body == null) return;
+        if (state == null) {
+            body.channel.command = null;
+            return;
+        }
+        var spec = VehiclePowertrain.specFor(vehicle);
+        int slot = state.slot();
+        boolean manual = state.mode() != DrivingState.Mode.AUTO;
+        double limit = Double.POSITIVE_INFINITY;
+        if (!state.stalled() && slot != Transmission.NEUTRAL) {
+            var table = VehicleGearTable.of(vehicle, Transmission.reverse(slot));
+            limit = spec.maxRpm() / VehicleGearTable.at(table, Transmission.index(slot)).rpmPerKmh() / 3.6;
+        }
+        var velocity = VehiclePowertrain.velocityMps(vehicle);
+        double slope = velocity.horizontalDistance() > 0.4 && velocity.y < 0 ? velocity.y / velocity.length() : 0;
+        body.channel.command = new Command(slot, manual, state.stalled(), spec.reverseGears() > 0,
+                limit, Steering.demand(vehicle, 1), slope);
     }
 
-    static ResolvedGroundTransmissionSpec spec(VehicleEntity vehicle) {
+    static GroundDriveConfig spec(VehicleEntity vehicle) {
         Body body = BODIES.get(vehicle);
         return body == null ? null : body.spec;
     }
 
-    static PowertrainSpec defaults(VehicleEntity vehicle) {
+    static double selectionSlope(VehicleEntity vehicle) {
         Body body = BODIES.get(vehicle);
-        return body == null ? VehiclePowertrain.defaultSpec(vehicle) : body.defaults;
+        return body != null && body.channel.tuneGrades ? body.channel.slope : VehiclePowertrain.slope(vehicle);
     }
 
-    static GroundTransmissionOutput output(VehicleEntity vehicle) {
+    static boolean holdUpshift(VehicleEntity vehicle) {
         Body body = BODIES.get(vehicle);
-        return body == null ? null : body.channel.output;
+        return body != null && body.channel.holdUpshift;
     }
 
-    /** 本地有动力解算时，读取同一子步的负载、转速和挡位。远端插值车可能没有通道。 */
-    public static GroundTransmissionOutput runningOutput(VehicleEntity vehicle) {
+    static GroundDriveOutput runningOutput(VehicleEntity vehicle) {
         Body body = BODIES.get(vehicle);
         return body != null && body.channel.powered ? body.channel.output : null;
     }

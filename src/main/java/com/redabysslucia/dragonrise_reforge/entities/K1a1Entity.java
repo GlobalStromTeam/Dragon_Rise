@@ -15,9 +15,4 @@ public class K1a1Entity extends DragonriseVehicleBase {
     public K1a1Entity(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
-
-    @Override
-    public int getTrackAnimationLength() {
-        return 80;
-    }
 }

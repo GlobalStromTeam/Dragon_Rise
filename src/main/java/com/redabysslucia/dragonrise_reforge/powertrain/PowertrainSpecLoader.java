@@ -39,7 +39,7 @@ import java.util.Map;
  *   }
  * </pre>
  * 全部可选：缺项沿用该传动类型的默认值（履带 1000~3000/6 前 1 倒，轮式 800~7000/5 前 1 倒）。
- * 地面极速与齿比由 {@code Physics.Transmission} 定义。
+ * 地面极速由 EngineInfo 的 MaxForwardSpeed 和 MaxReverseSpeed 定义，单位为米/秒。
  */
 @Mod.EventBusSubscriber(modid = Dragonrise_reforge.MODID)
 public final class PowertrainSpecLoader extends SimpleJsonResourceReloadListener {

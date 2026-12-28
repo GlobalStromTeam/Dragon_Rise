@@ -3,31 +3,43 @@
   "MaxHealth": 300,
   "MaxEnergy": 10000000,
   "OBB": [
-    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,1.0251],"Position": [-0.007,-0.0023,0.9751]},
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,1.0251],"Position": [-0.007,-0.0023,0.9751], "MassBody": "Hull", "Mass": 0.015071409},
     {
       "Size": [0.62,1.123,1.633],
-      "Position": [0.0,1.736,2.161]
+      "Position": [0.0,1.736,2.161],
+      "MassBody": "Hull",
+      "Mass": 2.063764947
     },
     {
       "Size": [0.62,0.498,6.945],
-      "Position": [0.0,1.361,-1.964]
+      "Position": [0.0,1.361,-1.964],
+      "MassBody": "Hull",
+      "Mass": 3.89220659
     },
     {
       "Size": [1.995,0.155,0.602],
-      "Position": [0.0,1.517,0.005]
+      "Position": [0.0,1.517,0.005],
+      "MassBody": "Hull",
+      "Mass": 0.337888718
     },
     {
       "Size": [0.183,0.373,0.602],
-      "Position": [0.0,2.048,-8.745]
+      "Position": [0.0,2.048,-8.745],
+      "MassBody": "Hull",
+      "Mass": 0.074586291
     },
     {
       "Size": [0.183,0.592,0.914],
-      "Position": [0.0,3.017,-9.808]
+      "Position": [0.0,3.017,-9.808],
+      "MassBody": "Hull",
+      "Mass": 0.179730422
     },
     {
       "Size": [0.656,0.87,1.58],
       "Position": [0.0,2.555,-1.03],
-      "Part": "MainEngine"
+      "Part": "MainEngine",
+      "MassBody": "Hull",
+      "Mass": 1.636751623
     }
   ],
   "Seats": [
@@ -105,6 +117,7 @@
       "DefaultFireMode": "Auto",
       "AvailableFireModes": "Auto",
       "Projectile": "superbwarfare:small_cannon_shell",
+      "ShootShake": [7, 3, 30],
       "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm.png",
       "DefaultZoom": 3,
       "RPM": 625,
@@ -559,7 +572,6 @@
     "EngineSoundVolume": 2
   },
   "EngineSound": "superbwarfare:mi_28_engine",
-  "Mass": 8.2,
   "AllowFreeCam": true,
   "HasDecoy": true,
   "SmokeDecoy": false,
@@ -610,9 +622,8 @@
     {"Side": "Right", "Index": 1, "Position": [-1.725, 0.089, 2.362], "Radius": 0.08, "Width": 0.08}
   ],
   "Physics": {
-    "Air": {
-      "ReferenceComFoot": [0.0, 1.6890325, -1.964]
-    }
+    "Air": {},
+    "CenterOfMassOffset": [1.287e-05, -0.05114207, 1.60796578]
   },
   "Turrets": [
     {

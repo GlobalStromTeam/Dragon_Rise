@@ -90,7 +90,7 @@ public class ModTabs {
                         //俄罗斯 坦克
                         output.accept(ContainerBlockItem.createInstance(ModEntities.T90MH.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.T80.get()));
-                        output.accept(ContainerBlockItem.createInstance(ModEntities.T80B.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.T80U.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.T72B3.get()));
                         // 苏联 坦克
                         output.accept(ContainerBlockItem.createInstance(ModEntities.T55A.get()));
@@ -358,6 +358,7 @@ public class ModTabs {
                         output.accept(ModItems.IR_STROBE.get());
                         output.accept(ModItems.SIGNAL_FLARE.get());
                         output.accept(ModItems.SIGNAL_GUN.get());
+                        output.accept(ModItems.TOOL_GUN.get());
                         //便携电台（Java 立体模型物品）
                         output.accept(ModItems.RADIO.get());
                         //无人机

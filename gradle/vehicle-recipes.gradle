@@ -30,7 +30,7 @@ static Map maxSalvage(List pools, String part) {
     return maximum
 }
 
-// 以创造栏为准，避免把测试实体、旧型号和弹射物自动开放给生存模式。
+// 以创造栏为准，避免把调试用占位对象、旧型号和弹射物自动开放给生存模式。
 tasks.register('vehicleRecipeCheck') {
     group = 'verification'
     description = '核对载具与部署物品的合成覆盖、产物、材料和残骸回收上限'

@@ -10,10 +10,4 @@ public class ChurchillVIIEntity extends SyncCameraVehicle {
     public ChurchillVIIEntity(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
-
-
-    @Override
-    public int getTrackAnimationLength() {
-        return 80;
-    }
 }

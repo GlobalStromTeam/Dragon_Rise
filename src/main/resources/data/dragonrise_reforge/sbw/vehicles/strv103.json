@@ -3,8 +3,8 @@
   "MaxHealth":  420,
   "MaxEnergy":  20000000,
   "OBB":  [
-    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.7736,2.4184],"Position": [0.0003,-0.7136,2.3684]},
-    {"Size": [1.5, 0.6125, 1.5234375], "Position": [0, 1.05, -0.3984375]},
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.7736,2.4184],"Position": [0.0003,-0.7136,2.3684], "MassBody": "Barrel:main", "Mass": 0.39744},
+    {"Size": [1.5, 0.6125, 1.5234375], "Position": [0, 1.05, -0.3984375], "MassBody": "Hull", "Mass": 29.2321031},
     {
       "Part": "Turret",
       "Size": [
@@ -19,12 +19,13 @@
       ],
       "Transform": "Turret:main",
       "Rotation": "Turret:main",
-      "Turret": "main"
+      "Turret": "main",
+      "Mass": 0
     },
-    {"Part": "MainEngine", "Size": [1.25, 0.171875, 0.8500919], "Position": [0, 1.0765015, -2.586408], "CustomRotate": [36.02737, 0, 0]},
-    {"Part": "Body", "Position": [0, 1.484375, -2.53125], "Size": [1.4375, 0.140625, 0.65625]},
-    {"Part": "Body", "Position": [0, 0.8560431, 2.184437], "Size": [1.25, 0.0906872, 1.1355003], "CustomRotate": [-16.99082, 0, 0]},
-    {"Part": "Body", "Position": [0, 1.4518454, 1.8196758], "Size": [1.5, 0.0882402, 1.4863962], "CustomRotate": [10.61966, 0, 0]},
+    {"Part": "MainEngine", "Size": [1.25, 0.171875, 0.8500919], "Position": [0, 1.0765015, -2.586408], "CustomRotate": [36.02737, 0, 0], "MassBody": "Hull", "Mass": 3.814403834},
+    {"Part": "Body", "Position": [0, 1.484375, -2.53125], "Size": [1.4375, 0.140625, 0.65625], "MassBody": "Hull", "Mass": 2.770625157},
+    {"Part": "Body", "Position": [0, 0.8560431, 2.184437], "Size": [1.25, 0.0906872, 1.1355003], "CustomRotate": [-16.99082, 0, 0], "MassBody": "Hull", "Mass": 2.688322255},
+    {"Part": "Body", "Position": [0, 1.4518454, 1.8196758], "Size": [1.5, 0.0882402, 1.4863962], "CustomRotate": [10.61966, 0, 0], "MassBody": "Hull", "Mass": 4.108945654},
     {
       "Part": "WheelLeft",
       "Size": [
@@ -36,7 +37,8 @@
         -1.59375,
         0.578125,
         -0.140625
-      ]
+      ],
+      "Mass": 0
     },
     {
       "Part": "WheelRight",
@@ -49,8 +51,20 @@
         1.59375,
         0.578125,
         -0.140625
-      ]
-    }
+      ],
+      "Mass": 0
+    },
+    {"MassBody": "Turret:main", "Mass": 0.92736},
+    {"MassBody": "Turret:passenger", "Mass": 0.15456},
+    {"MassBody": "Barrel:passenger", "Mass": 0.06624},
+    {"MassBody": "Wheel:0", "Mass": 0.48},
+    {"MassBody": "Wheel:1", "Mass": 0.48},
+    {"MassBody": "Wheel:2", "Mass": 0.48},
+    {"MassBody": "Wheel:3", "Mass": 0.48},
+    {"MassBody": "Wheel:4", "Mass": 0.48},
+    {"MassBody": "Wheel:5", "Mass": 0.48},
+    {"MassBody": "Wheel:6", "Mass": 0.48},
+    {"MassBody": "Wheel:7", "Mass": 0.48}
   ],
   "Seats":  [
     {
@@ -136,9 +150,9 @@
       "ExplosionRadius": 4,
       "RecoilForce": 0.1,
       "ShootShake": [
-        0.5,
-        0.5,
-        0.5
+        8,
+        10,
+        60
       ],
       "Spread": 0.02,
       "Crosshair": "dragonrise_reforge:textures/overlay/vehicle/crosshair/ru_tank_cannon_cross.png",
@@ -234,10 +248,12 @@
     "Increment": 0.0097,
     "Decrement": 0.01,
     "SteeringSpeed": 0.8,
-    "EngineSoundVolume": 0.8
+    "EngineSoundVolume": 0.8,
+    "MaxForwardSpeed": 16.5,
+    "MaxReverseSpeed": 3.5,
+    "EngineAudio": {"idle_rpm": 120, "max_rpm": 3600, "forward_gears": 1, "reverse_gears": 1}
   },
   "HasDecoy":  true,
-  "Mass":  48,
   "DamageModifiers":  [
                             "minecraft:arrow 0",
                             "minecraft:trident 0",
@@ -315,11 +331,7 @@
     {"Side": "Right", "Index": 3, "Name": "wheelR2", "Position": [-1.271978, 0.466072, -1.420511], "Radius": 0.466072, "Width": 0.167223}
   ],
   "Physics": {
-    "Transmission": {
-      "DriveKind": "ElectricDirect",
-      "MaxForwardSpeedMps": 16.5,
-      "MaxReverseSpeedMps": 3.5
-    }
+    "CenterOfMassOffset": [-0.00625, -0.64105235, 0.34968689]
   },
   "Turrets": [
     {
@@ -328,7 +340,7 @@
       "PitchBone": "barrel",
       "TurnSpeed": [
         1,
-        0
+        0.001
       ],
       "BarrelPitchRange": [
         -10,

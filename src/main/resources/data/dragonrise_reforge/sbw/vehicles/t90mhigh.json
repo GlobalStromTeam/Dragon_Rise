@@ -3,7 +3,7 @@
   "ContainerIcon":  "dragonrise_reforge:textures/gui/vehicle/type/ru_land.png",
   "VehicleIcon":  "dragonrise_reforge:textures/vehicle_icon/t90mhigh_icon.png",
   "OBB": [
-    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,2.8259],"Position": [0.0035,0.001,2.7759]},
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,2.8259],"Position": [0.0035,0.001,2.7759], "MassBody": "Barrel:main", "Mass": 0.09},
       {
         "Part": "Body",
         "Size": [
@@ -15,8 +15,11 @@
           0.0,
           0.742322,
           0.1875
-        ]
-      }
+        ],
+        "MassBody": "Hull",
+        "Mass": 0.7
+      },
+    {"MassBody": "Turret:main", "Mass": 0.21}
     ],
   "Turrets": [
     {

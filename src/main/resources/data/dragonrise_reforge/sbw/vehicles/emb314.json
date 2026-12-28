@@ -4,7 +4,6 @@
   "EngineType": "Aircraft",
   "MaxHealth": 230,
   "MaxEnergy": 10000000,
-  "Mass": 3.2,
   "PassengerRenderScale": 0.56,
   "MouseSensitivity": 0.25,
   "AllowFreeCam": true,
@@ -103,7 +102,9 @@
         0.0,
         1.3125,
         2.5625
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.342603293
     },
     {
       "Size": [
@@ -115,7 +116,9 @@
         0.0,
         1.375,
         0.09375
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.93660396
     },
     {
       "Size": [
@@ -127,7 +130,9 @@
         0.0,
         2.1875,
         0.0625
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.270776237
     },
     {
       "Size": [
@@ -139,7 +144,9 @@
         0.0,
         1.46875,
         -2.4375
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.272338427
     },
     {
       "Size": [
@@ -151,7 +158,9 @@
         0.0,
         1.5625,
         -4.625
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.151617651
     },
     {
       "Size": [
@@ -163,7 +172,9 @@
         0.0,
         2.5625,
         -5.4375
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.076645398
     },
     {
       "Size": [
@@ -175,7 +186,9 @@
         0.0,
         1.75,
         -5.0
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.217258196
     },
     {
       "Size": [
@@ -187,7 +200,9 @@
         -1.75,
         1.05625,
         -0.15
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.254650381
     },
     {
       "Size": [
@@ -199,7 +214,9 @@
         -4.125,
         1.25937,
         0.0375
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.139428038
     },
     {
       "Size": [
@@ -211,7 +228,9 @@
         1.75,
         1.05625,
         -0.15
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.254650381
     },
     {
       "Size": [
@@ -223,8 +242,13 @@
         4.125,
         1.25937,
         0.0375
-      ]
-    }
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.139428038
+    },
+    {"MassBody": "Wheel:0", "Mass": 0.048},
+    {"MassBody": "Wheel:1", "Mass": 0.048},
+    {"MassBody": "Wheel:2", "Mass": 0.048}
   ],
   "EngineInfo": {
     "HasGear": true,
@@ -399,6 +423,7 @@
     {"Side": "Left", "Index": 1, "Position": [1.47313, 0.237256, -0.35625], "Radius": 0.237256, "Width": 0.071177}
   ],
   "Physics": {
-    "Air": {}
+    "Air": {},
+    "CenterOfMassOffset": [0, -0.60041149, 0.8694335]
   }
 }

@@ -13,7 +13,9 @@
         0.0,
         2.46875,
         3.40625
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 3.471548579
     },
     {
       "Size":  [
@@ -25,7 +27,9 @@
         0.0,
         2.25,
         -0.96875
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 1.497530759
     },
     {
       "Size":  [
@@ -37,7 +41,9 @@
         0.0,
         1.96875,
         -3.3125
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 5.604395418
     },
     {
       "Size":  [
@@ -49,7 +55,9 @@
         0.0,
         1.5625,
         -3.6875
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 2.445318625
     },
     {
       "Size":  [
@@ -61,7 +69,9 @@
         0.0,
         1.5625,
         -5.75
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.745523971
     },
     {
       "Size":  [
@@ -73,7 +83,9 @@
         -2.84375,
         1.5625,
         -7.6875
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.326733984
     },
     {
       "Size":  [
@@ -85,7 +97,9 @@
         2.84375,
         1.5625,
         -7.6875
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.326733984
     },
     {
       "Size":  [
@@ -97,7 +111,9 @@
         0.0,
         2.09375,
         7.3125
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.525108188
     },
     {
       "Part":  "MainEngine",
@@ -110,7 +126,9 @@
         0.90625,
         1.8125,
         -5.65625
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 2.078553246
     },
     {
       "Part":  "MainEngine",
@@ -123,8 +141,13 @@
         -0.90625,
         1.8125,
         -5.65625
-      ]
-    }
+      ],
+      "MassBody": "Hull",
+      "Mass": 2.078553246
+    },
+    {"MassBody": "Wheel:0", "Mass": 0.3},
+    {"MassBody": "Wheel:1", "Mass": 0.3},
+    {"MassBody": "Wheel:2", "Mass": 0.3}
   ],
   "Seats":  {
     "HasNightVision": true,
@@ -630,7 +653,6 @@
       }
     }
   },
-  "Mass":  20,
   "AllowFreeCam":  true,
   "HasDecoy":  true,
   "SmokeDecoy": false,
@@ -694,9 +716,8 @@
     {"Side": "Left", "Index": 0, "Position": [2.068984, 0.334401, -1.753001], "Radius": 0.364384, "Width": 0.085}
   ],
   "Physics": {
-    "Air": {
-      "ReferenceComFoot": [0.0, 1.54271689, -0.03125]
-    }
+    "Air": {},
+    "CenterOfMassOffset": [0, -0.42662443, 2.38715422]
   },
   "PartHealth": {
     "LeftWheel": 100.0,

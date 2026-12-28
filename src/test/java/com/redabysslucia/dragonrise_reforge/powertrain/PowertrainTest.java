@@ -1,8 +1,9 @@
 package com.redabysslucia.dragonrise_reforge.powertrain;
 
-import com.atsuishio.superbwarfare.physics.ground.GroundTransmission;
-import com.atsuishio.superbwarfare.physics.ground.GroundTransmissionInput;
-import com.atsuishio.superbwarfare.physics.ground.GroundTransmissionResolver;
+import com.atsuishio.superbwarfare.physics.ground.GroundDriveConfig;
+import com.atsuishio.superbwarfare.physics.ground.GroundDriveController;
+import com.atsuishio.superbwarfare.physics.ground.GroundDriveInput;
+import com.atsuishio.superbwarfare.physics.ground.GroundWaterState;
 import com.redabysslucia.dragonrise_reforge.util.AdvancedDrivingHooks;
 import com.redabysslucia.dragonrise_reforge.client.driving.DrivingDisplayTest;
 import com.redabysslucia.dragonrise_reforge.network.message.DrivingSyncMessage;
@@ -33,12 +34,12 @@ public final class PowertrainTest {
 
     private static void gradeResponse() {
         var control = new GradeControl();
-        var climb = new GroundTransmissionInput(1, 0, false, true, 7, 0.42, 1, 1.0 / 60);
+        var climb = input(1, 0, false, true, 7, 0.42, 1, 1.0 / 60);
         for (int i = 0; i < 5; i++) control.sample(climb);
-        assert control.fadeStart(0.48) == 0.48 && control.recovery(0.20) == 0.20;
+        assert control.fadeStart(0.48) == 0.48 && control.loss(0.28) == 0.28;
         assert control.selectionGrade(0.42) < 0.11;
         for (int i = 0; i < 90; i++) control.sample(climb);
-        assert control.recovery(0.20) < 0.03 && control.loss(0.28) >= 0.45;
+        assert control.fadeStart(0.48) < 0.11 && control.loss(0.28) >= 0.45;
         assert control.resistance(0.42, 10000, 252) > 1900;
         assert control.selectionGrade(0.42) > 0.40 && control.selectionGrade(-0.42) < -0.40;
         assert control.selectionGrade(0) == 0;
@@ -50,11 +51,18 @@ public final class PowertrainTest {
         assert control.allowAutomaticShift(3, 2, 11);
         for (int i = 0; i < 60; i++) control.sample(climb);
         assert !control.allowAutomaticShift(2, 3, 8);
-        var flat = new GroundTransmissionInput(1, 0, false, true, 7, 0, 1, 1.0 / 60);
+        var config = new GroundDriveConfig();
+        var controller = new GroundDriveController(config);
+        for (int i = 0; i < 90; i++) controller.step(climb);
+        var stock = controller.step(climb);
+        var tuned = control.apply(config, climb, stock, null);
+        assert tuned.getDriveForceN() > 0 && tuned.getDriveForceN() < stock.getDriveForceN();
+        assert tuned.getClimb() == stock.getClimb() && tuned.getWaterForceN() == stock.getWaterForceN();
+        var flat = input(1, 0, false, true, 7, 0, 1, 1.0 / 60);
         for (int i = 0; i < 60; i++) control.sample(flat);
         assert control.allowAutomaticShift(2, 3, 8);
         assert control.resistance(0.03, 10000, 18) == 18;
-        var coast = new GroundTransmissionInput(0, 0, false, true, 7, -0.35, 1, 1.0 / 60);
+        var coast = input(0, 0, false, true, 7, -0.35, 1, 1.0 / 60);
         for (int i = 0; i < 90; i++) control.sample(coast);
         double first = control.coastBrake(coast, 1, 10000, 0.85, 500);
         double second = control.coastBrake(coast, 2, 10000, 0.85, 500);
@@ -63,15 +71,15 @@ public final class PowertrainTest {
         for (int gear : new int[]{-1, 0, 4, 6}) {
             assert control.coastBrake(coast, gear, 10000, 1, 500) == 500;
         }
-        for (var skip : new GroundTransmissionInput[]{
-                new GroundTransmissionInput(0, 0, false, true, 0.1, -0.35, 1, 0.05),
-                new GroundTransmissionInput(0, 0, true, true, 7, -0.35, 1, 0.05),
-                new GroundTransmissionInput(1, 0, false, true, 7, -0.35, 1, 0.05),
-                new GroundTransmissionInput(0, 0, false, true, 7, -0.35, 0, 0.05),
-                new GroundTransmissionInput(0, 0, false, false, 7, -0.35, 1, 0.05)}) {
+        for (var skip : new GroundDriveInput[]{
+                input(0, 0, false, true, 0.1, -0.35, 1, 0.05),
+                input(0, 0, true, true, 7, -0.35, 1, 0.05),
+                input(1, 0, false, true, 7, -0.35, 1, 0.05),
+                input(0, 0, false, true, 7, -0.35, 0, 0.05),
+                input(0, 0, false, false, 7, -0.35, 1, 0.05)}) {
             assert control.coastBrake(skip, 1, 10000, 1, 500) == 500;
         }
-        var coastFlat = new GroundTransmissionInput(0, 0, false, true, 7, 0, 1, 0.05);
+        var coastFlat = input(0, 0, false, true, 7, 0, 1, 0.05);
         control.sample(coastFlat);
         assert control.coastBrake(coastFlat, 1, 10000, 1, 500) == 500;
         for (int i = 0; i < 30; i++) control.sample(coastFlat, -0.4);
@@ -135,6 +143,8 @@ public final class PowertrainTest {
     }
 
     private static void fallbackShiftHysteresis() {
+        assert 0 == automatic(NEUTRAL, 0, 2f, 8, 1, false);
+        assert NEUTRAL == automatic(0, NEUTRAL, 0f, 8, 1, false);
         assert 1 == automatic(0, 1, 8.01f, 8, 60, false);
         assert 1 == automatic(1, 0, 7.84f, 8, 1, false);
         assert 1 == automatic(1, 0, 8.01f * 0.84f, 8, 30, false);
@@ -220,32 +230,46 @@ public final class PowertrainTest {
         assert fromSbw(-1) == REVERSE && fromSbw(1) == 0;
         for (int slot = -8; slot <= 15; slot++) assert fromSbw(toSbw(slot)) == slot;
         for (boolean tracked : new boolean[]{false, true}) {
-            var spec = GroundTransmissionResolver.resolve(null, 8000, .45, tracked, false,
-                    20.0, 6.0, null, null, null, null, 9.81);
-            var tx = new GroundTransmission(spec);
-            var stale = new GroundTransmissionInput(1, 1, false, true, 3, .2, 1, 1.0 / 60);
-            var kind = spec.getDriveKind();
-            assert GroundDrive.filter(stale, NONE, false, kind) == stale;
-            assert GroundDrive.filter(stale, 0, false, kind) == stale;
-            var neutral = GroundDrive.filter(stale, NEUTRAL, false, kind);
+            var spec = new GroundDriveConfig(8000, 9.81, tracked, 20, 6, 3.5, 7.5, .2, 2.5, 1, .3, 1, 0, 0);
+            var tx = new GroundDriveController(spec);
+            var stale = input(1, 1, false, true, 3, .2, 1, 1.0 / 60);
+            assert GroundDrive.filter(stale, null, tracked) == stale;
+            assert GroundDrive.filter(stale, command(0, false), tracked) == stale;
+            var neutral = GroundDrive.filter(stale, command(NEUTRAL, false), tracked);
             assert neutral.getThrottle() == 0 && neutral.getSteer() == (tracked ? 0 : 1);
             assert neutral.getPowered() && neutral.getForwardSpeedMps() == 3 && neutral.getForwardSlopeSin() == .2;
-            assert GroundDrive.filter(stale, 0, true, kind).getSteer() == 0;
-            assert GroundDrive.filter(stale, REVERSE, false, kind).getThrottle() == 0;
-            assert GroundDrive.filter(input(-1, 0), REVERSE, false, kind).getThrottle() == -1;
+            assert GroundDrive.filter(stale, command(0, true), tracked).getSteer() == 0;
+            assert GroundDrive.filter(stale, command(REVERSE, false), tracked).getThrottle() == 0;
+            assert GroundDrive.filter(input(-1, 0), command(REVERSE, false), tracked).getThrottle() == -1;
+            var auto = new GroundDrive.Command(0, false, false, false, 12, .3, 0);
+            var wet = new GroundDriveInput(-1, 1, true, true, 4, .1, .5, .02,
+                    new GroundWaterState(), .3, 1234, .4, true);
+            var filtered = GroundDrive.filter(wet, auto, tracked);
+            assert filtered.getSteer() == .3 && filtered.getThrottle() == 0;
+            assert filtered.getBrake() && filtered.getParkingBrake() && filtered.getWater() == wet.getWater();
+            assert filtered.getGroundSupport() == .3 && filtered.getGripLimitN() == 1234 && filtered.getStepContact() == .4;
             var forward = tx.step(input(1, 0));
-            assert forward.getGear() == 1 && forward.getMaxDriveForceN() > 0;
-            assert spec.gearRedlineSpeedMps(1) > 0 && spec.gearRedlineSpeedMps(-1) > 0;
+            assert forward.getTargetSpeedMps() > 0 && forward.getDriveForceN() > 0;
             var reversing = tx.step(input(-1, 8));
             assert reversing.getReversingBrake() && reversing.getEffectiveThrottle() == 0;
             var reverse = tx.step(input(-1, 0));
-            assert reverse.getGear() == -1 && reverse.getDirectionalMaxSpeedMps() == spec.getMaxReverseSpeedMps();
-            assert tx.step(input(0, 0)).getGear() == 0;
+            assert reverse.getTargetSpeedMps() < 0 && reverse.getDriveForceN() > 0;
+            assert tx.step(input(0, 0)).getTargetSpeedMps() == 0;
         }
     }
 
-    private static GroundTransmissionInput input(double throttle, double speed) {
-        return new GroundTransmissionInput(throttle, 0, false, true, speed, 0, 1, 1.0 / 60);
+    private static GroundDrive.Command command(int slot, boolean stalled) {
+        return new GroundDrive.Command(slot, true, stalled, true, 10, 1, 0);
+    }
+
+    private static GroundDriveInput input(double throttle, double speed) {
+        return input(throttle, 0, false, true, speed, 0, 1, 1.0 / 60);
+    }
+
+    private static GroundDriveInput input(double throttle, double steer, boolean brake, boolean powered,
+                                          double speed, double slope, double support, double dt) {
+        return new GroundDriveInput(throttle, steer, brake, powered, speed, slope, support, dt,
+                new GroundWaterState(), support, Double.POSITIVE_INFINITY, 0, false);
     }
 
     private static void unloadedNeutralAndReverseNeverDamage() {

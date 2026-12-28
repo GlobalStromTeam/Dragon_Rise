@@ -6,85 +6,122 @@
   "OBB": [
     {
       "Size": [1.692,0.966,2.383],
-      "Position": [0.0,2.492,-2.054]
+      "Position": [0.0,2.492,-2.054],
+      "MassBody": "Hull",
+      "Mass": 2.086438881
     },
     {
       "Size": [1.692,0.45,2.813],
-      "Position": [0.0,1.976,3.141]
+      "Position": [0.0,1.976,3.141],
+      "MassBody": "Hull",
+      "Mass": 1.147325761
     },
     {
       "Size": [1.692,0.481,2.875],
       "Position": [0.0,2.456,3.086],
-      "CustomRotate": [10.75,0.0,0.0]
+      "CustomRotate": [10.75,0.0,0.0],
+      "MassBody": "Hull",
+      "Mass": 1.25339346
     },
     {
       "Size": [1.692,0.231,1.156],
-      "Position": [0.0,1.258,2.297]
+      "Position": [0.0,1.258,2.297],
+      "MassBody": "Hull",
+      "Mass": 0.242032849
     },
     {
       "Size": [0.645,0.434,1.344],
-      "Position": [0.0,1.305,-0.203]
+      "Position": [0.0,1.305,-0.203],
+      "MassBody": "Hull",
+      "Mass": 0.201536101
     },
     {
       "Size": [0.067,1.747,0.813],
       "Position": [2.007,4.74,-4.176],
-      "CustomRotate": [-32.5,0.0,-10.0]
+      "CustomRotate": [-32.5,0.0,-10.0],
+      "MassBody": "Hull",
+      "Mass": 0.050975606
     },
     {
       "Size": [0.067,1.747,0.781],
       "Position": [2.005,4.73,-4.659],
-      "CustomRotate": [-17.5,0.0,-10.0]
+      "CustomRotate": [-17.5,0.0,-10.0],
+      "MassBody": "Hull",
+      "Mass": 0.048969186
     },
     {
       "Size": [0.067,0.372,1.531],
       "Position": [2.005,4.73,-4.659],
-      "CustomRotate": [2.5,0.0,-10.0]
+      "CustomRotate": [2.5,0.0,-10.0],
+      "MassBody": "Hull",
+      "Mass": 0.020440762
     },
     {
       "Size": [0.067,1.122,0.906],
       "Position": [1.732,3.182,-3.169],
-      "CustomRotate": [-67.5,0.0,-10.0]
+      "CustomRotate": [-67.5,0.0,-10.0],
+      "MassBody": "Hull",
+      "Mass": 0.036483794
     },
     {
       "Size": [0.067,0.911,0.805],
       "Position": [1.732,3.182,-3.169],
-      "CustomRotate": [-80.0,0.0,-10.0]
+      "CustomRotate": [-80.0,0.0,-10.0],
+      "MassBody": "Hull",
+      "Mass": 0.026320443
     },
     {
       "Size": [0.067,0.911,0.805],
       "Position": [-1.732,3.182,-3.169],
-      "CustomRotate": [-80.0,0.0,10.0]
+      "CustomRotate": [-80.0,0.0,10.0],
+      "MassBody": "Hull",
+      "Mass": 0.026320443
     },
     {
       "Size": [0.067,1.747,0.813],
       "Position": [-2.007,4.74,-4.176],
-      "CustomRotate": [-32.5,0.0,10.0]
+      "CustomRotate": [-32.5,0.0,10.0],
+      "MassBody": "Hull",
+      "Mass": 0.050975606
     },
     {
       "Size": [0.067,1.747,0.781],
       "Position": [-2.005,4.73,-4.659],
-      "CustomRotate": [-17.5,0.0,10.0]
+      "CustomRotate": [-17.5,0.0,10.0],
+      "MassBody": "Hull",
+      "Mass": 0.048969186
     },
     {
       "Size": [0.067,0.372,1.531],
       "Position": [-2.005,4.73,-4.659],
-      "CustomRotate": [2.5,0.0,10.0]
+      "CustomRotate": [2.5,0.0,10.0],
+      "MassBody": "Hull",
+      "Mass": 0.020440762
     },
     {
       "Size": [0.067,1.122,0.906],
       "Position": [-1.732,3.182,-3.169],
-      "CustomRotate": [-67.5,0.0,10.0]
+      "CustomRotate": [-67.5,0.0,10.0],
+      "MassBody": "Hull",
+      "Mass": 0.036483794
     },
     {
       "Size": [1.228,1.258,1.531],
       "Position": [-5.312,1.827,0.069],
-      "Part": "MainEngine"
+      "Part": "MainEngine",
+      "MassBody": "Hull",
+      "Mass": 1.266946683
     },
     {
       "Size": [1.228,1.258,1.531],
       "Position": [5.313,1.827,0.069],
-      "Part": "MainEngine"
-    }
+      "Part": "MainEngine",
+      "MassBody": "Hull",
+      "Mass": 1.266946683
+    },
+    {"MassBody": "Wheel:0", "Mass": 0.123},
+    {"MassBody": "Wheel:1", "Mass": 0.123},
+    {"MassBody": "Wheel:2", "Mass": 0.123}
   ],
   "Seats": [
     {
@@ -124,6 +161,7 @@
       "DefaultFireMode": "Auto",
       "AvailableFireModes": "Auto",
       "Projectile": "superbwarfare:small_cannon_shell",
+      "ShootShake": [7, 3, 30],
       "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/cannon_23mm.png",
       "DefaultZoom": 3,
       "RPM": 800,
@@ -177,7 +215,6 @@
     "EngineSoundVolume": 2
   },
   "EngineSound": "dragonrise_reforge:jet_engine",
-  "Mass": 8.2,
   "AllowFreeCam": true,
   "HasDecoy": true,
   "SmokeDecoy": false,
@@ -228,8 +265,7 @@
     {"Side": "Left", "Index": 1, "Position": [2.481, 0.16, 0.328], "Radius": 0.16, "Width": 0.048}
   ],
   "Physics": {
-    "Air": {
-      "ReferenceComFoot": [0.0, 0.79512147, 1.696]
-    }
+    "Air": {},
+    "CenterOfMassOffset": [-0.00016179, -1.41166104, 1.38882469]
   }
 }

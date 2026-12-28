@@ -78,7 +78,6 @@
       "SoundRadius": 32
     }
   },
-  "Mass": 0.1,
   "DamageModifiers": [
     "minecraft:lava * 2.667",
     "All * 1.75",
@@ -87,7 +86,7 @@
   ],
   "VehicleContainerType": "Mini",
   "EngineType": "Fixed",
-  "Physics": { "RecoilFactor": 0.0, "ArticulationEnabled": false },
+  "Physics": { "RecoilFactor": 0.0 },
   "HasLowHealthWarning": false,
   "SelfHurtPercent": 0,
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/spg9_icon.png",
@@ -109,7 +108,9 @@
         0.108,
         0.8285
       ],
-      "Bone": "obb_spg9_barrel"
+      "Bone": "obb_spg9_barrel",
+      "MassBody": "Barrel:main",
+      "Mass": 0.009
     },
     {
       "Part": "Body",
@@ -122,7 +123,9 @@
         0,
         0.105,
         -0.35
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.066949707
     },
     {
       "Size": [
@@ -134,7 +137,9 @@
         0.0,
         0.781,
         -0.193
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.003050293
     },
     {
       "Size": [
@@ -151,7 +156,9 @@
       "Transform": "Turret:main",
       "Rotation": "Turret:main",
       "Turret": "main",
-      "Bone": "obb_spg9_turret"
+      "Bone": "obb_spg9_turret",
+      "MassBody": "Turret:main",
+      "Mass": 0.021
     }
   ],
   "Turrets": [

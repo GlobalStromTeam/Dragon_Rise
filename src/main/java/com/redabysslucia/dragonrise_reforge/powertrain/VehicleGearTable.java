@@ -1,7 +1,6 @@
 package com.redabysslucia.dragonrise_reforge.powertrain;
 
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
-import com.atsuishio.superbwarfare.physics.ground.ResolvedGroundTransmissionSpec;
 import com.google.common.collect.MapMaker;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -43,7 +42,7 @@ public final class VehicleGearTable {
     private VehicleGearTable() {
     }
 
-    private record Tables(int revision, PowertrainSpec spec, ResolvedGroundTransmissionSpec physical,
+    private record Tables(int revision, PowertrainSpec spec,
                           double forwardTop, double reverseTop,
                           Entry[] forward, Entry[] reverse) {}
 
@@ -61,30 +60,29 @@ public final class VehicleGearTable {
     public static Entry[] of(VehicleEntity vehicle, boolean reverse) {
         int revision = PowertrainSpecLoader.revision();
         var spec = VehiclePowertrain.specFor(vehicle);
-        var physical = GroundDrive.spec(vehicle);
         double forwardTop = VehiclePowertrain.topKmh(vehicle);
         double reverseTop = VehiclePowertrain.reverseTopKmh(vehicle);
         Tables tables = TABLES.get(vehicle);
-        if (tables == null || tables.revision != revision || tables.spec != spec || tables.physical != physical
+        if (tables == null || tables.revision != revision || tables.spec != spec
                 || tables.forwardTop != forwardTop || tables.reverseTop != reverseTop) {
             ResourceLocation id = EntityType.getKey(vehicle.getType());
-            tables = new Tables(revision, spec, physical, forwardTop, reverseTop,
-                    build(id, false, spec.forwardGears(), forwardTop, spec.maxRpm(), physical),
-                    build(id, true, spec.reverseGears(), reverseTop, spec.maxRpm(), physical));
+            tables = new Tables(revision, spec, forwardTop, reverseTop,
+                    build(id, false, spec.forwardGears(), forwardTop, spec.maxRpm()),
+                    build(id, true, spec.reverseGears(), reverseTop, spec.maxRpm()));
             TABLES.put(vehicle, tables);
         }
         return reverse ? tables.reverse : tables.forward;
     }
 
-    private static Entry[] build(ResourceLocation id, boolean reverse, int count, double top, float maxRpm,
-                                 ResolvedGroundTransmissionSpec physical) {
+    static Entry[] build(ResourceLocation id, boolean reverse, int count, double top, float maxRpm) {
         Entry[] table = PowertrainSpecLoader.gearTable(id, reverse);
         if (table == null) {
             int gears = Math.max(1, count);
+            float[] ratios = reverse ? null : PowertrainSpecLoader.ratios(id);
             table = new Entry[gears];
             for (int i = 0; i < gears; i++) {
-                double speed = physical == null ? 0.0 : physical.gearRedlineSpeedMps(reverse ? -i - 1 : i + 1) * 3.6;
-                if (!(speed > 0.0)) speed = top * (i + 1) / gears;
+                double speed = ratios != null && ratios.length == gears && ratios[i] > 0
+                        ? top * ratios[gears - 1] / ratios[i] : top * (i + 1) / gears;
                 table[i] = new Entry((float) Math.min(speed, top), maxRpm, 0f, 1f);
             }
         }

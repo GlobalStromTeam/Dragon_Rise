@@ -51,6 +51,9 @@ public final class LandingGearGameTests {
             var monitor = (MonitorItem) ModItems.MONITOR.get();
             operator.setItemInHand(hand, new ItemStack(monitor));
             monitor.bindTo(drone, operator, hand);
+            // Bind within range, then leave the operator body clear of the wings and the runway.
+            var station = test.absolutePos(new BlockPos(2, 3, 2));
+            operator.moveTo(station.getX() + 0.5, station.getY(), station.getZ() + 0.5, 0, 0);
             if (!RemoteControl.startSession(operator, drone, hand))
                 test.fail("Cannot start remote control " + plane.getType());
             return operator;
@@ -100,12 +103,16 @@ public final class LandingGearGameTests {
                             "Waiting for airframe " + type))
                     .thenExecute(() -> {
                         var start = test.absolutePos(AIR_START);
+                        // The next native assembly must start at altitude. Moving only the
+                        // Minecraft entity leaves the existing Bullet body on the runway.
+                        VehiclePhysics.INSTANCE.releaseEntity(run.plane);
                         run.plane.moveTo(start.getX() + 0.5, start.getY(), start.getZ() + 0.5, 0, 0);
                     })
                     .thenExecuteAfter(10, () -> {
                         if (run.pilot == null) run.pilot = board(test, run.plane);
+                        if (run.plane instanceof RCEntity && run.plane.getActiveDriver() != run.pilot)
+                            test.fail("Remote control lost after moving " + type);
                         run.plane.setEnergy(1000000);
-                        run.plane.setPower(0.5f);
                     })
                     .thenWaitUntil(() -> test.assertTrue(!run.plane.onGround() && VehiclePhysicsApi.hasBody(run.plane)
                                     && (type == ModEntities.IK_FIGHTCAT.get() || type == ModEntities.IK_LOCUST.get()

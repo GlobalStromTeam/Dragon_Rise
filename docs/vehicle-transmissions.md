@@ -32,17 +32,17 @@
 | 通用军车 | `mv3`、`mv3_armed`、`mv3_supply`、`csk181` | MV3 的 AMT 可自动选挡。CSK-181 存在不同配置，选自动挡版。[东风猛士车型表](https://www.dongfengmengshi.com/products) |
 | 乘用车 | `toyota_seiki` | 按丰田世纪自动挡版本。[丰田车型资料](https://global.toyota/en/newsroom/toyota/22217332.html) |
 
-## 手动挡 MT（71 份）
+## 手动挡 MT（70 份）
 
 | 车系 | 载具 ID | 配置依据与假设 |
 | --- | --- | --- |
 | 早期及二战车型 | `ba10`、`bm13n`、`churchill_vii`、`comet`、`is2`、`kv1`、`kv2`、`lvt`、`m3stuart`、`m4a2`、`m4a2_105`、`markv`、`panzer4`、`t26b`、`t3476`、`t3485`、`tiger`、`type3`、`type97`、`type97q` | 按早期手动变速箱选挡。 |
 | 需要驾驶员选挡的变速箱 | `pershing`、`m48ga2_448_edge`、`chieftain_mk10`、`amx_10p` | 含液力或半自动机构，仍由驾驶员选择挡位。 |
-| 其他传统履带战车 | `amx_30b`、`chonmaho5`、`pt_76b`、`t55a`、`t62_obr67`、`t62m`、`t80`、`t80b`、`zsu234`、`ztz59a`、`ztz96a` | 按手动选挡版。T-80BVM 沿用机械选挡，未按驾驶轻便程度推断。 |
+| 其他传统履带战车 | `amx_30b`、`chonmaho5`、`pt_76b`、`t55a`、`t62_obr67`、`t62m`、`t80`、`t80u`、`zsu234`、`ztz59a`、`ztz96a` | 按手动选挡版。T-80BVM 沿用机械选挡，未按驾驶轻便程度推断。 |
 | T-72 系 | `t72b3`、`bmpt72` | T-72B3 按早期基础型处理。厂方确认自动选挡的 B3M 属于升级版本。[Rostec 对 B3M 的说明](https://rostec.ru/media/news/i-tanki-nashi-bystry/) |
 | BMP 及空降车系 | `bmp3`、`2s38`、`bmd4m`、`2s25m` | BMP-3 的操作手册要求用选挡杆换挡。其余暂按同类底盘手动选挡处理，具体批次待确认。[BMP-3 使用手册](https://www.military-references.com/wp-content/uploads/books/ifv/ussr/bmp-3/%D0%91%D0%BE%D0%B5%D0%B2%D0%B0%D1%8F_%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%B0_%D0%BF%D0%B5%D1%85%D0%BE%D1%82%D1%8B_%D0%91%D0%9C%D0%9F-3_%D0%A0%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE_%D0%BF%D0%BE_%D1%8D%D0%BA%D1%81%D0%BF%D0%BB%D1%83%D0%B0%D1%82%D0%B0%D1%86%D0%B8%D0%B8_%D0%A7%D0%B0%D1%81%D1%82%D1%8C_2_2015.pdf#page=121) |
 | 传统轮式车辆 | `akm`、`brdm2`、`karak_640`、`karak_640_commander`、`karak_640_milan_f1`、`motuo`、`sba60k2`、`ural4320`、`ural4320_supply`、`ural4320_zu23` | 按现有底盘的手动选挡版本。 |
 | 国产早期装甲车辆 | `92b`、`zsl92`、`zsd89a`、`zsd89a_covered` | 按早期手动选挡配置。 |
 | 乘用车及改装车 | `santana`、`wlhgzu23`、`wlsc` | 按手动挡桑塔纳与五菱宏光。 |
 | 特殊传动、原型和非标准载具 | `maus`、`pak40`、`project640` | 缺少可直接套用的自动选挡依据，沿用旧驾驶规则。 |
-| 虚构、未识别或测试车辆 | `cav`、`cyborg_tank`、`darkbear`、`fav_a`、`hyr0`、`pzbjy`、`silverhand_mk_iv`、`sx1`、`test`、`type100` | 无可靠原型或版本未明确，沿用旧驾驶规则。 |
+| 虚构或原型未明确的车辆 | `cav`、`cyborg_tank`、`darkbear`、`fav_a`、`hyr0`、`pzbjy`、`silverhand_mk_iv`、`sx1`、`type100` | 无可靠原型或版本未明确，沿用旧驾驶规则。 |

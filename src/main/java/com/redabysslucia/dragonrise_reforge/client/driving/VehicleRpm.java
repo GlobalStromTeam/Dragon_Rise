@@ -5,7 +5,6 @@ import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.redabysslucia.dragonrise_reforge.powertrain.AdvancedDriving;
 import com.redabysslucia.dragonrise_reforge.powertrain.DrivingState;
 import com.redabysslucia.dragonrise_reforge.powertrain.PowertrainSpec;
-import com.redabysslucia.dragonrise_reforge.powertrain.GroundDrive;
 import com.redabysslucia.dragonrise_reforge.powertrain.Transmission;
 import com.redabysslucia.dragonrise_reforge.powertrain.VehicleGearTable;
 import com.redabysslucia.dragonrise_reforge.powertrain.VehiclePowertrain;
@@ -90,19 +89,10 @@ public final class VehicleRpm {
         stalled = VehiclePowertrain.isStalled(vehicle);
         var state = DrivingState.get(vehicle);
         boolean running = !stalled && VehiclePowertrain.engineRunning(vehicle);
-        var tx = GroundDrive.runningOutput(vehicle);
-        var render = VehiclePhysicsApi.hasBody(vehicle) ? VehiclePhysicsApi.getRenderState(vehicle) : null;
-        // SBW 已对渲染快照作了插值。转速和接合挡必须成对读取，不能再按 HUD 换挡计时捏造掉转。
-        if (running && render != null && render.getEngineRpm() > 0f) {
-            rpm = render.getEngineRpm();
-            gearKey = Transmission.fromSbw(render.getGear());
-        } else if (running && tx != null && tx.getEngineRpm() > 0) {
-            rpm = (float) tx.getEngineRpm();
-            gearKey = Transmission.fromSbw(tx.getGear());
-        } else {
-            gearKey = VehiclePowertrain.gearKey(vehicle);
-            rpm = running ? VehiclePowertrain.instantRpm(vehicle) : 0f;
-        }
+        var render = VehiclePhysicsApi.isManaged(vehicle) ? VehiclePhysicsApi.getRenderState(vehicle) : null;
+        // 新版物理快照只提供归一化的运转强度，挡位和实际转速由双方共用的挡位表计算。
+        gearKey = VehiclePowertrain.gearKey(vehicle);
+        rpm = running ? VehiclePowertrain.instantRpm(vehicle) : 0f;
         var table = VehicleGearTable.of(vehicle, Transmission.reverse(gearKey));
         shiftRpm = VehicleGearTable.at(table, Transmission.index(gearKey)).shiftRpm();
 
@@ -113,12 +103,12 @@ public final class VehicleRpm {
         // 独服和内置服务器都从变速箱同步扭矩需求。旧服务端、无驾驶快照时才需估计。
         float demand;
         boolean shifting;
-        if (tx != null) {
-            demand = (float) tx.getEngineLoad();
-            shifting = tx.getShifting();
-        } else if (state != null && state.loadStep() >= 0) {
+        if (state != null && state.loadStep() >= 0) {
             demand = state.engineLoad();
             shifting = state.shifting();
+        } else if (render != null) {
+            demand = render.getEngineLoad();
+            shifting = false;
         } else {
             demand = Math.abs(power) * (0.74f + 0.26f * Mth.clamp((float) VehiclePowertrain.slope(vehicle) * 3f, -1f, 1f));
             shifting = false;

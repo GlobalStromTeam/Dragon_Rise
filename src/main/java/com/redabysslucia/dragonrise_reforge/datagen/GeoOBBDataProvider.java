@@ -136,17 +136,22 @@ public class GeoOBBDataProvider implements DataProvider {
             JsonArray existingBoxes = asArray(vehicle.get("OBB"));
             boolean boneBound = existingBoxes.asList().stream()
                     .anyMatch(box -> box.isJsonObject() && box.getAsJsonObject().has("Bone"));
+            // 数值盒也会承载刚体质量。仅含 MassBody 的条目可能按 Wheels 下标绑定，
+            // 从模型重新提取碰撞盒或追加起落架都会破坏已配置的质量分配。
+            boolean hasMassData = existingBoxes.asList().stream()
+                    .anyMatch(box -> box.isJsonObject() && (box.getAsJsonObject().has("Mass")
+                            || box.getAsJsonObject().has("MassBody")));
             // 地面载具的车头斜面按运行时模型单独校准，旧版模型中的矩形盒会盖住斜面。
             boolean fittedHull = Set.of("Track", "Wheel", "WheelChair").contains(engine)
                     && vehicle.has("Physics") && vehicle.has("Wheels") && !existingBoxes.isEmpty();
-            if (!boneBound && !fittedHull) {
+            if (!hasMassData && !boneBound && !fittedHull) {
                 JsonArray turretPos = turret == null ? null : extractTurretPos(geoJson);
                 JsonArray obb = extractOBBList(geoJson, turretPos, extractTurretCustomPitch(geoJson), turret);
                 if (!obb.isEmpty()) vehicle.add("OBB", obb);
             }
 
             // SBW 0.8.10 takes wheel hubs. Existing measured radii, suspension and track definitions win.
-            if (!vehicle.has("Wheels") && (isAircraft(geoJson)
+            if (!hasMassData && !vehicle.has("Wheels") && (isAircraft(geoJson)
                     || Set.of("Aircraft", "Helicopter", "AirShip").contains(engine))) {
                 List<JsonArray> contacts = extractTerrainCompatPositions(geoJson);
                 if (!contacts.isEmpty()) vehicle.add("Wheels", landingGear(contacts, engine));

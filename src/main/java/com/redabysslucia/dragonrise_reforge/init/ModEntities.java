@@ -451,8 +451,8 @@ public class ModEntities {
                     .sized(4.0f, 2.7f)
     );
 
-    public static final RegistryObject<EntityType<T80BEntity>> T80B = register("t80b",
-            EntityType.Builder.of(T80BEntity::new, MobCategory.MISC)
+    public static final RegistryObject<EntityType<T80UEntity>> T80U = register("t80u",
+            EntityType.Builder.of(T80UEntity::new, MobCategory.MISC)
                     .setTrackingRange(512)
                     .setUpdateInterval(2)
                     .fireImmune()
@@ -581,9 +581,9 @@ public class ModEntities {
     );
 
     public static final RegistryObject<EntityType<RoadTransportEntity>> ZSL92 =
-            register("zsl92", transport(3.6f, 3.98f, 8.5));
+            register("zsl92", transport(3.6f, 3.98f));
     public static final RegistryObject<EntityType<RoadTransportEntity>> TYPE92B =
-            register("92b", transport(3.6f, 3.8f, 8.0));
+            register("92b", transport(3.6f, 3.8f));
 
     public static final RegistryObject<EntityType<CM34Entity>> CM34 = register("cm34",
             EntityType.Builder.of(CM34Entity::new, MobCategory.MISC)
@@ -1002,14 +1002,6 @@ public class ModEntities {
                     .sized(4.5f, 2.4f)
     );
 
-    public static final RegistryObject<EntityType<TESTEntity>> TEST = register("test",
-            EntityType.Builder.of(TESTEntity::new, MobCategory.MISC)
-                    .setTrackingRange(512)
-                    .setUpdateInterval(2)
-                    .fireImmune()
-                    .sized(2.5f, 2.4f)
-    );
-
     public static final RegistryObject<EntityType<SpacebagEntity>> SPACEBAG = register("spacebag",
             EntityType.Builder.of(SpacebagEntity::new, MobCategory.MISC)
                     .setTrackingRange(512)
@@ -1054,7 +1046,7 @@ public class ModEntities {
                     .setTrackingRange(512)
                     .setUpdateInterval(1)
                     .fireImmune()
-                    .sized(4.0f, 2.9f)
+                    .sized(3.635f, 3.197f)
     );
 
     public static final RegistryObject<EntityType<IS2Entity>> IS2 = register("is2",
@@ -1062,7 +1054,7 @@ public class ModEntities {
                     .setTrackingRange(512)
                     .setUpdateInterval(2)
                     .fireImmune()
-                    .sized(4.0f, 2.7f)
+                    .sized(3.724f, 3.357f)
     );
 
     public static final RegistryObject<EntityType<TigerEntity>> TIGER = register("tiger",
@@ -1102,7 +1094,7 @@ public class ModEntities {
                     .setTrackingRange(512)
                     .setUpdateInterval(2)
                     .fireImmune()
-                    .sized(4.0f, 2.7f)
+                    .sized(3.635f, 3.504f)
     );
 
     public static final RegistryObject<EntityType<PershingEntity>> PERSHING = register("pershing",
@@ -1206,7 +1198,7 @@ public class ModEntities {
                     .setTrackingRange(512)
                     .setUpdateInterval(2)
                     .fireImmune()
-                    .sized(3.0f, 2.7f)
+                    .sized(3.984f, 3.430f)
     );
 
     public static final RegistryObject<EntityType<PZBJYEntity>> PZBJY = register("pzbjy",
@@ -1304,7 +1296,7 @@ public class ModEntities {
                     .setTrackingRange(512)
                     .setUpdateInterval(2)
                     .fireImmune()
-                    .sized(2.0f, 1.7f)
+                    .sized(2.544f, 2.625f)
     );
 
     public static final RegistryObject<EntityType<type97QEntity>> type97Q = register("type97q",
@@ -1312,7 +1304,7 @@ public class ModEntities {
                     .setTrackingRange(512)
                     .setUpdateInterval(2)
                     .fireImmune()
-                    .sized(2.0f, 1.7f)
+                    .sized(2.865f, 2.689f)
     );
 
     public static final RegistryObject<EntityType<type3Entity>> type3 = register("type3",
@@ -1320,7 +1312,7 @@ public class ModEntities {
                     .setTrackingRange(512)
                     .setUpdateInterval(2)
                     .fireImmune()
-                    .sized(2.0f, 1.7f)
+                    .sized(3.662f, 4.613f)
     );
 
     public static final RegistryObject<EntityType<AirBomb500kgEntity>> AIRBOMB500KG = register("airbomb500kg",
@@ -1777,21 +1769,21 @@ public class ModEntities {
                     .setTrackingRange(512)
                     .setUpdateInterval(2)
                     .fireImmune()
-                    .sized(4.0f, 2.9f)
+                    .sized(2.484f, 2.550f)
     );
     public static final RegistryObject<EntityType<Kv2Entity>> KV2 = register("kv2",
             EntityType.Builder.of(Kv2Entity::new, MobCategory.MISC)
                     .setTrackingRange(512)
                     .setUpdateInterval(2)
                     .fireImmune()
-                    .sized(4.0f, 2.9f)
+                    .sized(3.984f, 4.034f)
     );
     public static final RegistryObject<EntityType<T26bEntity>> T26B = register("t26b",
             EntityType.Builder.of(T26bEntity::new, MobCategory.MISC)
                     .setTrackingRange(512)
                     .setUpdateInterval(2)
                     .fireImmune()
-                    .sized(4.0f, 2.9f)
+                    .sized(2.928f, 2.798f)
     );
     public static final RegistryObject<EntityType<SilverhandMkIvEntity>> SILVERHAND_MK_IV = register("silverhand_mk_iv",
             EntityType.Builder.of(SilverhandMkIvEntity::new, MobCategory.MISC)
@@ -1899,7 +1891,7 @@ public class ModEntities {
                     .setTrackingRange(512)
                     .setUpdateInterval(2)
                     .fireImmune()
-                    .sized(4.0f, 2.9f)
+                    .sized(2.914f, 3.190f)
     );
 
     public static final RegistryObject<EntityType<LegacyAim54Entity>> LEGACY_AIM54 = register("aim54",
@@ -2021,34 +2013,34 @@ public class ModEntities {
 
 
     public static final RegistryObject<EntityType<RoadTransportEntity>> TPZ1_FUCHS =
-            register("tpz1_fuchs", transport(3.684f, 2.952f, 10.0));
+            register("tpz1_fuchs", transport(3.684f, 2.952f));
     public static final RegistryObject<EntityType<RoadTransportEntity>> VAB =
-            register("vab", transport(2.916f, 2.58f, 7.92));
+            register("vab", transport(2.916f, 2.58f));
     public static final RegistryObject<EntityType<RoadTransportEntity>> AMX_10P =
-            register("amx_10p", transport(3.432f, 3.084f, 7.0));
+            register("amx_10p", transport(3.432f, 3.084f));
     public static final RegistryObject<EntityType<RoadTransportEntity>> MCV_80_WARRIOR =
-            register("mcv_80_warrior", transport(3.696f, 3.336f, 0.0));
+            register("mcv_80_warrior", transport(3.696f, 3.336f));
     // 2026-12-18 装甲包
     public static final RegistryObject<EntityType<RoadTransportEntity>> LUCHS_A1 =
-            register("luchs_a1", transport(3.5f, 3.2f, 10.0));
+            register("luchs_a1", transport(3.5f, 3.2f));
     public static final RegistryObject<EntityType<RoadTransportEntity>> M109G =
-            register("m109g", transport(4.0f, 3.3f, 0.0));
+            register("m109g", transport(4.0f, 3.3f));
     public static final RegistryObject<EntityType<RoadTransportEntity>> CHALLENGER_1_MK3 =
-            register("challenger_1_mk3", transport(4.1f, 3.2f, 0.0));
+            register("challenger_1_mk3", transport(4.1f, 3.2f));
     public static final RegistryObject<EntityType<RoadTransportEntity>> CHIEFTAIN_MK10 =
-            register("chieftain_mk10", transport(4.1f, 3.2f, 0.0));
+            register("chieftain_mk10", transport(4.1f, 3.2f));
     public static final RegistryObject<EntityType<RoadTransportEntity>> AMX_30B =
-            register("amx_30b", transport(3.8f, 3.1f, 0.0));
+            register("amx_30b", transport(3.8f, 3.1f));
     public static final RegistryObject<EntityType<RoadTransportEntity>> LEOPARD_1 =
-            register("leopard_1", transport(4.0f, 3.0f, 0.0));
+            register("leopard_1", transport(4.0f, 3.0f));
     public static final RegistryObject<EntityType<RoadTransportEntity>> T62_OBR67 =
-            register("t62_obr67", transport(4.0f, 3.1f, 0.0));
+            register("t62_obr67", transport(4.0f, 3.1f));
     public static final RegistryObject<EntityType<RoadTransportEntity>> T62M =
-            register("t62m", transport(4.15f, 3.25f, 0.0));
+            register("t62m", transport(4.15f, 3.25f));
     public static final RegistryObject<EntityType<RoadTransportEntity>> PT_76B =
-            register("pt_76b", transport(3.5f, 2.85f, 10.0));
+            register("pt_76b", transport(3.5f, 2.85f));
     public static final RegistryObject<EntityType<RoadTransportEntity>> M48GA2_448_EDGE =
-            register("m48ga2_448_edge", transport(4.1f, 3.1f, 0.0));
+            register("m48ga2_448_edge", transport(4.1f, 3.1f));
 
     // 2026-12-19 以色列/出口装甲包
     public static final RegistryObject<EntityType<EitanEntity>> EITAN = register("eitan",
@@ -2079,9 +2071,9 @@ public class ModEntities {
             EntityType.Builder.of(Vn20Entity::new, MobCategory.MISC)
                     .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.15f, 3.3f));
 
-    private static EntityType.Builder<RoadTransportEntity> transport(float width, float height, double swimKmh) {
+    private static EntityType.Builder<RoadTransportEntity> transport(float width, float height) {
         return EntityType.Builder.<RoadTransportEntity>of(
-                        (type, level) -> new RoadTransportEntity(type, level, swimKmh), MobCategory.MISC)
+                        RoadTransportEntity::new, MobCategory.MISC)
                 .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(width, height);
     }
 

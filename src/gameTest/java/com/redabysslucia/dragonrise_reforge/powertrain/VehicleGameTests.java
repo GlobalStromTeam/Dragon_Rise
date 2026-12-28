@@ -7,8 +7,9 @@ import com.atsuishio.superbwarfare.entity.projectile.ProjectileEntity;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.atsuishio.superbwarfare.entity.vehicle.model.VehicleBoneRuntime;
 import com.atsuishio.superbwarfare.physics.VehiclePhysics;
-import com.atsuishio.superbwarfare.physics.ground.GroundTransmission;
-import com.atsuishio.superbwarfare.physics.ground.GroundTransmissionInput;
+import com.atsuishio.superbwarfare.physics.ground.GroundDriveController;
+import com.atsuishio.superbwarfare.physics.ground.GroundDriveInput;
+import com.atsuishio.superbwarfare.physics.ground.GroundWaterState;
 import com.redabysslucia.dragonrise_reforge.init.ModEntities;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -22,6 +23,7 @@ import org.joml.Vector3f;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,7 +37,7 @@ public final class VehicleGameTests {
         var manual = List.of("amx_30b", "challenger_1_mk3", "challenger_ds", "chieftain_mk10",
                 "chonmaho5", "leopard_1", "luchs_a1", "m109g", "m10booker",
                 "m48ga2_448_edge", "m4a2", "merkava_mk1", "merkava_mk2", "t72b3",
-                "t55a", "t80", "t80b", "zlt11", "zsd05", "zsd89a", "zsd89a_covered", "zsl10",
+                "t55a", "t80", "t80u", "zlt11", "zsd05", "zsd89a", "zsd89a_covered", "zsl10",
                 "ztd05", "ztz59a", "ztz96a");
         var enclosed = List.of("2s25m", "k1a1", "m1a2sepv2", "t90mh", "vt4a1", "ztz99bh",
                 "cm34", "m1128", "m1a2sepv1", "ztz99a", "ztz99ah");
@@ -177,7 +179,7 @@ public final class VehicleGameTests {
         sequence.thenSucceed();
     }
 
-    @GameTest(template = "dr_sbw_floor", timeoutTicks = 2400)
+    @GameTest(template = "dr_sbw_floor", timeoutTicks = 4200)
     public static void armorRunningGear(GameTestHelper test) {
         List<EntityType<?>> types = new ArrayList<>();
         for (var entry : ModEntities.REGISTRY.getEntries()) {
@@ -189,26 +191,40 @@ public final class VehicleGameTests {
         types.addAll(List.of(ModEntities.LUCHS_A1.get(), ModEntities.EITAN.get(),
                 ModEntities.TYPE92B.get(), ModEntities.TPZ1_FUCHS.get(), ModEntities.VAB.get(),
                 ModEntities.SPYDER_AIO.get()));
-        // 每批只放三辆，避免长车身、炮管或履带与邻车的碰撞干扰测量。
+        // Spark 可能跳过过载的物理步。上一批实际完成行驶并清场，再放下一批。
+        var sequence = test.startSequence();
         for (int start = 0; start < types.size(); start += 3) {
             var batch = types.subList(start, Math.min(start + 3, types.size()));
-            boolean lastBatch = start + batch.size() == types.size();
-            test.runAfterDelay(1 + start / 3 * 60L, () -> {
-                var vehicles = new ArrayList<VehicleEntity>();
+            var vehicles = new ArrayList<VehicleEntity>();
+            var checks = new ArrayDeque<Runnable>();
+            sequence.thenExecuteAfter(6, () -> {
                 for (var type : batch) {
                     var entity = test.spawn(type, 5 + 6 * vehicles.size(), 2, 11);
                     if (entity instanceof VehicleEntity vehicle) vehicles.add(vehicle);
                     else test.fail("Expected vehicle for " + type);
                 }
-                test.runAfterDelay(30, () -> {
-                    for (var vehicle : vehicles) checkDrive(test, vehicle);
-                    if (lastBatch) test.runAfterDelay(21, test::succeed);
-                });
+            }).thenIdle(30).thenWaitUntil(() -> {
+                // Spark attaches the body before publishing the first track snapshot.
+                var physics = VehiclePhysics.INSTANCE;
+                for (var vehicle : vehicles) {
+                    test.assertTrue(physics.hasBody(vehicle), "Waiting for ground physics on " + vehicle);
+                    if (vehicle.computed().getEngineType() == EngineType.TRACK)
+                        test.assertTrue(physics.renderState(vehicle).getTracked() != null,
+                                "Waiting for track snapshot on " + vehicle);
+                }
+            }).thenExecute(() -> {
+                for (var vehicle : vehicles) checks.add(startDrive(test, vehicle));
+            }).thenWaitUntil(() -> {
+                while (!checks.isEmpty()) {
+                    checks.element().run();
+                    checks.remove();
+                }
             });
         }
+        sequence.thenSucceed();
     }
 
-    private static void checkDrive(GameTestHelper test, VehicleEntity vehicle) {
+    private static Runnable startDrive(GameTestHelper test, VehicleEntity vehicle) {
         var physics = VehiclePhysics.INSTANCE;
         if (!vehicle.isAlive() || !physics.hasBody(vehicle) || GroundDrive.spec(vehicle) == null)
             test.fail("Missing ground physics on " + vehicle);
@@ -229,12 +245,14 @@ public final class VehicleGameTests {
         var origin = vehicle.position();
         var forward = vehicle.getForwardDirection();
         vehicle.processInput((short) 4); // SBW forward
-        test.runAfterDelay(20, () -> {
+        // GroundEngine 冷启动默认需 28 刻，Puma 需 33 刻。以实际牵引和行程判定启动成功。
+        return () -> {
             var drive = physics.renderState(vehicle);
             var delta = vehicle.position().subtract(origin);
             double travel = delta.x * forward.x + delta.z * forward.z;
-            if (!drive.finite() || drive.getGear() <= 0 || !(travel > 0.05))
-                test.fail("No forward drive on " + vehicle + ", gear=" + drive.getGear() + ", travel=" + travel);
+            var output = GroundDrive.runningOutput(vehicle);
+            if (!drive.finite() || output == null || output.getEffectiveThrottle() <= 0 || !(travel > 0.05))
+                test.fail("No forward drive on " + vehicle + ", output=" + output + ", travel=" + travel);
             var tracks = state.getTracked();
             var moving = drive.getTracked();
             if (tracks != null && (moving == null
@@ -243,7 +261,7 @@ public final class VehicleGameTests {
                 test.fail("Stationary belt on " + vehicle);
             driver.discard();
             vehicle.discard();
-        });
+        };
     }
 
     @GameTest(template = "dr_sbw_floor", timeoutTicks = 120)
@@ -269,21 +287,34 @@ public final class VehicleGameTests {
     private static void checkTransmission(GameTestHelper test, VehicleEntity vehicle) {
         var spec = GroundDrive.spec(vehicle);
         if (spec == null || vehicle.getTurret(1) == null) test.fail("Missing gearbox or station for " + vehicle);
-        // Use the real body's spec to exercise the injected transmission with deterministic 60 Hz inputs.
-        var gearbox = new GroundTransmission(spec);
+        // 用真实车身配置检查物理子步的目标速度。新快照不再从控制器返回挡位序号。
+        var gearbox = new GroundDriveController(spec);
         try {
             for (int gear : new int[]{1, 2, 0, -1, 0, 1}) {
-                GroundDrive.command(vehicle, new DrivingState(1, DrivingState.Mode.MANUAL, Transmission.fromSbw(gear), false));
-                var input = new GroundTransmissionInput(gear < 0 ? -1 : 1, 0, false, true, 0, 0, 1, 1.0 / 60);
-                for (int step = 0; step < 90; step++) gearbox.step(input);
-                int actual = gearbox.step(input).getGear();
-                if (actual != gear) test.fail(vehicle + " expected gear " + gear + ", got " + actual);
+                int slot = Transmission.fromSbw(gear);
+                GroundDrive.command(vehicle, new DrivingState(1, DrivingState.Mode.MANUAL, slot, false));
+                var input = input(gear < 0 ? -1 : 1);
+                for (int step = 0; step < 180; step++) gearbox.step(input);
+                var actual = gearbox.step(input);
+                var entry = VehicleGearTable.at(VehicleGearTable.of(vehicle, gear < 0), Transmission.index(slot));
+                double top = gear < 0 ? spec.getMaxReverseSpeedMps() : spec.getMaxForwardSpeedMps();
+                double cap = VehiclePowertrain.specFor(vehicle).maxRpm() / entry.rpmPerKmh() / 3.6;
+                double expected = Integer.signum(gear) * Math.min(top, cap);
+                if (!(Math.abs(actual.getTargetSpeedMps() - expected) < .01)
+                        || (gear == 0 ? actual.getDriveForceN() != 0 : !(actual.getDriveForceN() > 0)))
+                    test.fail(vehicle + " expected gear " + gear + " at " + expected + " m/s, got " + actual);
             }
             GroundDrive.command(vehicle, new DrivingState(1, DrivingState.Mode.HARDCORE, 0, true));
-            var stalled = gearbox.step(new GroundTransmissionInput(1, 0, false, true, 0, 0, 1, 1.0 / 60));
-            if (stalled.getGear() != 0) test.fail("Stalled engine still in gear for " + vehicle);
+            var stalled = gearbox.step(input(1));
+            if (stalled.getDriveForceN() != 0 || stalled.getTargetSpeedMps() != 0)
+                test.fail("Stalled engine still driving " + vehicle);
         } finally {
             GroundDrive.command(vehicle, null);
         }
+    }
+
+    private static GroundDriveInput input(double throttle) {
+        return new GroundDriveInput(throttle, 0, false, true, 0, 0, 1, 1.0 / 60,
+                new GroundWaterState(), 1, Double.POSITIVE_INFINITY, 0, false);
     }
 }

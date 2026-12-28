@@ -1,17 +1,13 @@
 package com.redabysslucia.dragonrise_reforge.entities;
 
-import com.atsuishio.superbwarfare.physics.water.AmphibiousWaterSpec;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 
-/** 陆地由 SBW 变速箱限速，水中只限制水上推进器，不直接改写刚体速度。 */
+/** 水陆限速均由 SBW 读取 EngineInfo，水推速度使用 MaxWaterSpeed（米/秒）。 */
 public final class RoadTransportEntity extends PatrolTankEntity {
-    private final double swimKmh;
-
-    public RoadTransportEntity(EntityType<?> type, Level level, double swimKmh) {
+    public RoadTransportEntity(EntityType<?> type, Level level) {
         super(type, level);
-        this.swimKmh = swimKmh;
     }
 
     @Override
@@ -24,13 +20,5 @@ public final class RoadTransportEntity extends PatrolTankEntity {
             clampTurretRuntime(turret);
         }
         super.tickTurrets();
-    }
-
-    public AmphibiousWaterSpec limitWaterSpeed(AmphibiousWaterSpec spec) {
-        if (spec == null) return null;
-        double limit = Math.max(0.0, swimKmh) / 3.6;
-        return spec.copy(spec.getVehicleId(), spec.getBuoyancyPointsLocal(), spec.getDesignDraftM(),
-                Math.min(spec.getMaxForwardSpeedMps(), limit), Math.min(spec.getMaxBackwardSpeedMps(), limit),
-                spec.getMaxYawRateRadPerS(), spec.getTracked());
     }
 }

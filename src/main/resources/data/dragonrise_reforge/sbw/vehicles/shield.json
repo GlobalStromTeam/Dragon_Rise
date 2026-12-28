@@ -3,13 +3,13 @@
   "ContainerIcon":  "superbwarfare:textures/gui/vehicle/type/defense.png",
   "MaxHealth":  40,
   "MaxEnergy":  0,
-  "OBB":  [],
+  "OBB":  [{"MassBody": "Hull", "Mass": 0.05}],
   "EngineType":  "Fixed",
-  "Mass":  0.05,
   "HasLowHealthWarning":  false,
   "SelfHurtPercent":  0,
   "VehicleContainerType":  "One",
   "SendHitParticles":  false,
   "Type":  "Artillery",
-  "VehicleIcon":  "dragonrise_reforge:textures/vehicle_icon/shield_icon.png"
+  "VehicleIcon":  "dragonrise_reforge:textures/vehicle_icon/shield_icon.png",
+  "Physics": {"Model": "None"}
 }

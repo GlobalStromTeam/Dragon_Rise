@@ -2,7 +2,7 @@
 
 **区域伏击**。请使用[实体传感器版和伏击示例](entity-sensor.md)。这个版本包含[脚本实体与载具生成器](script-spawners.md)和下文全部 P0 命令。只装一份 Dragon Rise 即可。
 
-适用于 Minecraft Java 1.20.1、Forge 47.4.0 和 [SBW 0.8.10 快照 03cec170](sbw-0810.md)。试用时，客户端和服务端用同一份以 `-sbw0810-p0-forge.jar` 结尾的文件替换旧版 Dragon Rise，保留原有依赖。建议先在测试世界试跑。单人世界开启作弊，专服设置 `enable-command-block=true`。
+适用于 Minecraft Java 1.20.1、Forge 47.4.0 和 [SBW 0.8.10 快照 32456d7c](sbw-0810.md)。试用时，客户端和服务端用同一份以 `-sbw0810-forge.jar` 结尾的文件替换旧版 Dragon Rise，保留原有依赖。建议先在测试世界试跑。单人世界开启作弊，专服设置 `enable-command-block=true`。
 
 下文按命令方块或 `.mcfunction` 写法给出，每行一块。在聊天框执行时在行首加 `/`。DR 命令需要权限等级 2。无需安装 KubeJS、外部数据包或放置战局控制台。
 

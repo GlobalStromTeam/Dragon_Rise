@@ -10,9 +10,4 @@ public class ZTQ15Entity extends VehicleEntity {
     public ZTQ15Entity(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
-
-@Override
-    public int getTrackAnimationLength() {
-        return 80;
-    }
 }

@@ -100,8 +100,8 @@ public final class DrivingServer {
         var tx = GroundDrive.runningOutput(vehicle);
         int load = stalled ? 0 : tx == null ? -1
                 : (int) Math.round(Math.max(0, Math.min(1, tx.getEngineLoad())) * DrivingState.MAX_LOAD);
-        boolean shifting = !stalled && tx != null && tx.getShifting();
         long now = vehicle.level().getGameTime();
+        boolean shifting = !stalled && s.transmission.shifting(now);
         // 状态边沿立即同步。仅负载变化时至多每 4 tick 发一次，忽略相邻量化级的抖动。
         if (old != null && old.driverId() == s.driver && old.mode() == mode && old.slot() == slot
                 && old.stalled() == stalled && old.shifting() == shifting) {

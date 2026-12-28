@@ -84,7 +84,6 @@
       }
     }
   },
-  "Mass":  0.05,
   "DamageModifiers":  [
     "minecraft:lava * 2.667",
     "All * 1.75",
@@ -100,7 +99,9 @@
   "ContainerIcon":  "superbwarfare:textures/gui/vehicle/type/defense.png",
   "Type":  "Defense",
   "OBB": [
-    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.0927,0.6286],"Position": [0.0003,0.0327,0.5786]}
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.0927,0.6286],"Position": [0.0003,0.0327,0.5786], "MassBody": "Barrel:main", "Mass": 0.0045},
+    {"MassBody": "Turret:main", "Mass": 0.0105},
+    {"MassBody": "Hull", "Mass": 0.035}
   ],
   "Turrets": [
     {

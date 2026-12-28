@@ -3,7 +3,7 @@
   "MaxHealth":  300,
   "MaxEnergy":  10000000,
   "OBB":  [
-    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,0.8625],"Position": [-0.0,0.0055,0.8125]},
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,0.8625],"Position": [-0.0,0.0055,0.8125], "MassBody": "Hull", "Mass": 0.008069734},
                 {
                     "Size":  [
                                  1.0,
@@ -14,7 +14,9 @@
                                      0.0,
                                      2.03125,
                                      2.96875
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 4.048448547
                 },
                 {
                     "Size":  [
@@ -26,7 +28,9 @@
                                      0.0,
                                      1.4375,
                                      -3.71875
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 2.375601181
                 },
                 {
                     "Size":  [
@@ -38,7 +42,9 @@
                                      0.03125,
                                      2.8125,
                                      -7.78125
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 0.1145641
                 },
                 {
                     "Size":  [
@@ -50,7 +56,9 @@
                                      0.0,
                                      1.84375,
                                      2.0625
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 0.463896479
                 },
                 {
                     "Part":  "MainEngine",
@@ -63,7 +71,9 @@
                                      -0.15625,
                                      2.5,
                                      0.21875
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 0.777273356
                 },
                 {
                     "Part":  "SubEngine",
@@ -76,8 +86,13 @@
                                      0.25,
                                      3.03125,
                                      -7.84375
-                                 ]
-                }
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 0.043146603
+                },
+    {"MassBody": "Wheel:0", "Mass": 0.123},
+    {"MassBody": "Wheel:1", "Mass": 0.123},
+    {"MassBody": "Wheel:2", "Mass": 0.123}
             ],
   "Seats":  [
     {
@@ -153,6 +168,7 @@
       "DefaultFireMode": "Auto",
       "AvailableFireModes": "Auto",
       "Projectile": "superbwarfare:small_cannon_shell",
+      "ShootShake": [7, 3, 30],
       "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_30mm.png",
       "DefaultZoom": 3,
       "RPM": 625,
@@ -607,7 +623,6 @@
     "EngineSoundVolume": 2
   },
   "EngineSound":  "superbwarfare:mi_28_engine",
-  "Mass":  8.2,
   "AllowFreeCam":  true,
   "HasDecoy":  true,
   "SmokeDecoy": false,
@@ -657,9 +672,8 @@
     {"Side": "Left", "Index": 1, "Position": [0, 0.47, -11.1], "Radius": 0.47, "Width": 0.141}
   ],
   "Physics": {
-    "Air": {
-      "ReferenceComFoot": [-0.15625, 1.56400313, -0.6875]
-    }
+    "Air": {},
+    "CenterOfMassOffset": [-0.14257586, -0.33739827, -1.08183704]
   },
   "Turrets": [
     {

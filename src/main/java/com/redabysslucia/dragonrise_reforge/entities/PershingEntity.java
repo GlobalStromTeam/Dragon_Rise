@@ -10,10 +10,4 @@ public class PershingEntity extends SyncCameraVehicle {
     public PershingEntity(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
-
-
-    @Override
-    public int getTrackAnimationLength() {
-        return 80;
-    }
 }

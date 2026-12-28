@@ -4,7 +4,6 @@
   "EngineType": "Aircraft",
   "MaxHealth": 280,
   "MaxEnergy": 10000000,
-  "Mass": 6.2,
   "PassengerRenderScale": 0.69,
   "MouseSensitivity": 0.25,
   "AllowFreeCam": true,
@@ -100,80 +99,121 @@
   "OBB": [
     {
       "Size": [0.42231,0.44205,1.22814],
-      "Position": [0,2.55907,-5.46186]
+      "Position": [0,2.55907,-5.46186],
+      "MassBody": "Hull",
+      "Mass": 0.12872757
     },
     {
       "Size": [0.58098,0.66038,1.35741],
-      "Position": [0,2.36479,-2.87631]
+      "Position": [0,2.36479,-2.87631],
+      "MassBody": "Hull",
+      "Mass": 0.292406534
     },
     {
       "Size": [0.6495,0.8441,1.87452],
-      "Position": [0,2.1874,0.35562]
+      "Position": [0,2.1874,0.35562],
+      "MassBody": "Hull",
+      "Mass": 0.577010969
     },
     {
       "Size": [0.73875,0.93712,1.29278],
-      "Position": [0,2.27588,3.52292]
+      "Position": [0,2.27588,3.52292],
+      "MassBody": "Hull",
+      "Mass": 0.502502539
     },
     {
       "Size": [0.70605,0.72876,0.71103],
-      "Position": [0,2.17645,5.52672]
+      "Position": [0,2.17645,5.52672],
+      "MassBody": "Hull",
+      "Mass": 0.205413435
     },
     {
       "Size": [0.418,0.418,0.36037],
-      "Position": [0,2.235,6.59962]
+      "Position": [0,2.235,6.59962],
+      "MassBody": "Hull",
+      "Mass": 0.035352663
     },
     {
       "Size": [0.52681,0.3706,1.52363],
-      "Position": [0,3.27662,1.27013]
+      "Position": [0,3.27662,1.27013],
+      "MassBody": "Hull",
+      "Mass": 0.167016691
     },
     {
       "Size": [0.1487,1.21875,0.88131],
-      "Position": [0,3.71025,-6.07869]
+      "Position": [0,3.71025,-6.07869],
+      "MassBody": "Hull",
+      "Mass": 0.089675794
     },
     {
       "Size": [0.1635,1.13534,0.72107],
-      "Position": [0,3.67398,-4.47632]
+      "Position": [0,3.67398,-4.47632],
+      "MassBody": "Hull",
+      "Mass": 0.075152262
     },
     {
       "Size": [2.96475,0.12975,1.71075],
-      "Position": [0,2.59804,-5.088]
+      "Position": [0,2.59804,-5.088],
+      "MassBody": "Hull",
+      "Mass": 0.369490203
     },
     {
       "Size": [0.4575,0.1755,0.75038],
-      "Position": [0,1.371,2.64712]
+      "Position": [0,1.371,2.64712],
+      "MassBody": "Hull",
+      "Mass": 0.033827539
     },
     {
       "Size": [1.59244,0.41671,2.4465],
-      "Position": [1.97119,1.89404,1.755]
+      "Position": [1.97119,1.89404,1.755],
+      "MassBody": "Hull",
+      "Mass": 0.911513607
     },
     {
       "Size": [1.50862,0.29711,1.76135],
-      "Position": [5.07225,1.91937,2.02755]
+      "Position": [5.07225,1.91937,2.02755],
+      "MassBody": "Hull",
+      "Mass": 0.443265294
     },
     {
       "Size": [1.08956,0.18294,1.24831],
-      "Position": [7.67044,2.06874,1.69343]
+      "Position": [7.67044,2.06874,1.69343],
+      "MassBody": "Hull",
+      "Mass": 0.139702189
     },
     {
       "Size": [0.396,0.60188,1.70175],
-      "Position": [2.10975,1.48988,2.70525]
+      "Position": [2.10975,1.48988,2.70525],
+      "MassBody": "Hull",
+      "Mass": 0.227730811
     },
     {
       "Size": [1.08956,0.18294,1.24831],
-      "Position": [-7.67044,2.06874,1.69343]
+      "Position": [-7.67044,2.06874,1.69343],
+      "MassBody": "Hull",
+      "Mass": 0.139702189
     },
     {
       "Size": [1.50862,0.29711,1.76135],
-      "Position": [-5.07225,1.91937,2.02755]
+      "Position": [-5.07225,1.91937,2.02755],
+      "MassBody": "Hull",
+      "Mass": 0.443265294
     },
     {
       "Size": [1.59244,0.41671,2.4465],
-      "Position": [-1.97119,1.89404,1.755]
+      "Position": [-1.97119,1.89404,1.755],
+      "MassBody": "Hull",
+      "Mass": 0.911513606
     },
     {
       "Size": [0.396,0.60188,1.70175],
-      "Position": [-2.10975,1.48988,2.70525]
-    }
+      "Position": [-2.10975,1.48988,2.70525],
+      "MassBody": "Hull",
+      "Mass": 0.227730811
+    },
+    {"MassBody": "Wheel:0", "Mass": 0.093},
+    {"MassBody": "Wheel:1", "Mass": 0.093},
+    {"MassBody": "Wheel:2", "Mass": 0.093}
   ],
   "EngineInfo": {
     "HasGear": true,
@@ -201,6 +241,7 @@
       "AvailableFireModes": "Auto",
       "AmmoType": "superbwarfare:small_shell_ap",
       "Projectile": "superbwarfare:small_cannon_shell",
+      "ShootShake": [7, 3, 30],
       "DefaultZoom": 2,
       "RPM": 550,
       "Velocity": 30,
@@ -317,6 +358,7 @@
     {"Side": "Right", "Index": 0, "Position": [-2.10975, 0.474546, 3.6686881], "Radius": 0.474546, "Width": 0.142364}
   ],
   "Physics": {
-    "Air": {}
+    "Air": {},
+    "CenterOfMassOffset": [0, -1.0955629, -1.02048443]
   }
 }

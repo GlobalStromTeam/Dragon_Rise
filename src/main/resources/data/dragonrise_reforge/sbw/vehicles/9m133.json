@@ -74,7 +74,6 @@
       "Crosshair": "@VehicleCommonMissile"
     }
   },
-  "Mass":  0.05,
   "DamageModifiers":  [
                             "minecraft:lava * 2.667",
                             "All * 0.75",
@@ -91,7 +90,9 @@
   "ContainerIcon":  "superbwarfare:textures/gui/vehicle/type/defense.png",
   "Type":  "Defense",
   "OBB": [
-    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.1103,0.1702,0.25],"Position": [0.0503,-0.1102,-0.0429]}
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.1103,0.1702,0.25],"Position": [0.0503,-0.1102,-0.0429], "MassBody": "Barrel:main", "Mass": 0.0045},
+    {"MassBody": "Turret:main", "Mass": 0.0105},
+    {"MassBody": "Hull", "Mass": 0.035}
   ],
   "Turrets": [
     {

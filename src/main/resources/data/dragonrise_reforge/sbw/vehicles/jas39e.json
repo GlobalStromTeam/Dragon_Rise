@@ -5,63 +5,92 @@
   "OBB": [
     {
       "Size": [0.505,0.763,5.414],
-      "Position": [0.0,1.726,0.727]
+      "Position": [0.0,1.726,0.727],
+      "MassBody": "Hull",
+      "Mass": 9.198884646
     },
     {
       "Size": [0.255,0.544,3.82],
-      "Position": [0.75,1.508,-0.867]
+      "Position": [0.75,1.508,-0.867],
+      "MassBody": "Hull",
+      "Mass": 2.336702636
     },
     {
       "Size": [0.255,0.544,3.82],
-      "Position": [-0.75,1.508,-0.867]
+      "Position": [-0.75,1.508,-0.867],
+      "MassBody": "Hull",
+      "Mass": 2.336702636
     },
     {
       "Size": [1.911,0.075,0.633],
-      "Position": [-2.406,1.601,-4.054]
+      "Position": [-2.406,1.601,-4.054],
+      "MassBody": "Hull",
+      "Mass": 0.400061414
     },
     {
       "Size": [2.942,0.075,0.633],
       "Position": [-1.903,1.601,-1.548],
-      "CustomRotate": [0.0,-52.5,0.0]
+      "CustomRotate": [0.0,-52.5,0.0],
+      "MassBody": "Hull",
+      "Mass": 0.615897792
     },
     {
       "Size": [2.473,0.075,0.602],
       "Position": [-0.8,1.601,-1.804],
-      "CustomRotate": [0.0,-52.5,0.0]
+      "CustomRotate": [0.0,-52.5,0.0],
+      "MassBody": "Hull",
+      "Mass": 0.492360129
     },
     {
       "Size": [1.911,0.075,0.633],
-      "Position": [2.406,1.601,-4.054]
+      "Position": [2.406,1.601,-4.054],
+      "MassBody": "Hull",
+      "Mass": 0.400061414
     },
     {
       "Size": [2.942,0.075,0.633],
       "Position": [1.903,1.601,-1.548],
-      "CustomRotate": [0.0,52.5,0.0]
+      "CustomRotate": [0.0,52.5,0.0],
+      "MassBody": "Hull",
+      "Mass": 0.615897792
     },
     {
       "Size": [2.473,0.075,0.602],
       "Position": [0.8,1.601,-1.804],
-      "CustomRotate": [0.0,52.5,0.0]
+      "CustomRotate": [0.0,52.5,0.0],
+      "MassBody": "Hull",
+      "Mass": 0.492360129
     },
     {
       "Size": [0.067,1.075,0.32],
-      "Position": [0.0,3.414,-6.617]
+      "Position": [0.0,3.414,-6.617],
+      "MassBody": "Hull",
+      "Mass": 0.101632884
     },
     {
       "Size": [0.067,1.575,0.32],
       "Position": [0.0,3.323,-5.262],
-      "CustomRotate": [-51.0,0.0,0.0]
+      "CustomRotate": [-51.0,0.0,0.0],
+      "MassBody": "Hull",
+      "Mass": 0.148903993
     },
     {
       "Size": [0.067,1.356,0.602],
       "Position": [0.0,2.675,-5.505],
-      "CustomRotate": [-51.0,0.0,0.0]
+      "CustomRotate": [-51.0,0.0,0.0],
+      "MassBody": "Hull",
+      "Mass": 0.241174834
     },
     {
       "Size": [0.445,0.445,1.969],
       "Position": [0.0,1.639,-3.244],
-      "Part": "MainEngine"
-    }
+      "Part": "MainEngine",
+      "MassBody": "Hull",
+      "Mass": 1.719359701
+    },
+    {"MassBody": "Wheel:0", "Mass": 0.3},
+    {"MassBody": "Wheel:1", "Mass": 0.3},
+    {"MassBody": "Wheel:2", "Mass": 0.3}
   ],
   "Seats": [
     {
@@ -101,6 +130,9 @@
       "AvailableFireModes": "Auto",
       "AmmoType": "superbwarfare:small_shell_ap",
       "Projectile": "superbwarfare:small_cannon_shell",
+      "ShootShake": [7, 3, 30],
+      "RecoilForce": 0.01,
+      "RecoilFactor": 0,
       "DefaultZoom": 2,
       "RPM": 1200,
       "Velocity": 34,
@@ -572,7 +604,6 @@
       }
     }
   },
-  "Mass": 20,
   "AllowFreeCam": true,
   "HasDecoy": true,
   "SmokeDecoy": false,
@@ -638,8 +669,7 @@
     {"Side": "Left", "Index": 1, "Position": [1.356, 0.26405, -1.922], "Radius": 0.26405, "Width": 0.079215}
   ],
   "Physics": {
-    "Air": {
-      "ReferenceComFoot": [0.0, 0.78484809, 0.04]
-    }
+    "Air": {},
+    "CenterOfMassOffset": [0, -0.89365267, 0.70243529]
   }
 }

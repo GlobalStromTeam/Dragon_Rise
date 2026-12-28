@@ -73,8 +73,9 @@
     }
   },
   "OBB": [
-    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,0.55],"Position": [0.0,0.0,0.5]},
-    {"Position": [0, 0.57, 0.03], "Size": [0.44, 0.57, 0.6]}
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,0.55],"Position": [0.0,0.0,0.5], "MassBody": "Barrel:main", "Mass": 0.09},
+    {"Position": [0, 0.57, 0.03], "Size": [0.44, 0.57, 0.6], "MassBody": "Hull", "Mass": 0.7},
+    {"MassBody": "Turret:main", "Mass": 0.21}
   ],
   "ID": "dragonrise_reforge:milan_f1",
   "Turrets": [

@@ -2,7 +2,7 @@ package com.redabysslucia.dragonrise_reforge.powertrain;
 
 /**
  * 服务端加载、双端共用的动力与音效参数。保留协议 2 的字段名和旧落点参数。
- * 自动挡读取 SBW 物理变速箱，手动拖挡和磨损沿用逐挡参数。
+ * 自动选挡、手动拖挡和磨损共用逐挡参数。
  */
 public record PowertrainSpec(
         float idleRpm,

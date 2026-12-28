@@ -224,9 +224,4 @@ public class HYR0Entity extends VehicleEntity {
             player.displayClientMessage(Component.literal(text), true);
         }
     }
-
-    @Override
-    public int getTrackAnimationLength() {
-        return 80;
-    }
 }

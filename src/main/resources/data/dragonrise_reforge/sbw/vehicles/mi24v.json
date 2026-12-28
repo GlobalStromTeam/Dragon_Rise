@@ -3,46 +3,67 @@
   "MaxHealth": 300,
   "MaxEnergy": 10000000,
   "OBB": [
-    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,0.6141],"Position": [-0.0007,0.0003,0.5641]},
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,0.6141],"Position": [-0.0007,0.0003,0.5641], "MassBody": "Hull", "Mass": 0.008875812},
     {
       "Size": [0.848,0.575,1.602],
-      "Position": [0.0,1.513,3.197]
+      "Position": [0.0,1.513,3.197],
+      "MassBody": "Hull",
+      "Mass": 1.393831276
     },
     {
       "Size": [0.848,0.388,0.82],
-      "Position": [0.0,2.451,2.416]
+      "Position": [0.0,2.451,2.416],
+      "MassBody": "Hull",
+      "Mass": 0.481421439
     },
     {
       "Size": [0.848,0.106,2.133],
-      "Position": [0.0,1.044,-0.397]
+      "Position": [0.0,1.044,-0.397],
+      "MassBody": "Hull",
+      "Mass": 0.342118508
     },
     {
       "Size": [0.094,0.95,2.133],
-      "Position": [-0.745,1.888,-0.397]
+      "Position": [-0.745,1.888,-0.397],
+      "MassBody": "Hull",
+      "Mass": 0.339880549
     },
     {
       "Size": [0.094,0.95,2.133],
-      "Position": [0.745,1.888,-0.397]
+      "Position": [0.745,1.888,-0.397],
+      "MassBody": "Hull",
+      "Mass": 0.339880549
     },
     {
       "Size": [0.723,0.575,1.602],
       "Position": [0.0,1.951,-3.866],
-      "CustomRotate": [15.0,0.0,0.0]
+      "CustomRotate": [15.0,0.0,0.0],
+      "MassBody": "Hull",
+      "Mass": 1.188372656
     },
     {
       "Size": [0.473,0.356,2.656],
       "Position": [0.0,2.507,-7.92],
-      "CustomRotate": [8.75,0.0,0.0]
+      "CustomRotate": [8.75,0.0,0.0],
+      "MassBody": "Hull",
+      "Mass": 0.798037328
     },
     {
       "Size": [0.473,0.356,3.688],
-      "Position": [0.0,2.945,-6.888]
+      "Position": [0.0,2.945,-6.888],
+      "MassBody": "Hull",
+      "Mass": 1.108118098
     },
     {
       "Size": [0.789,0.57,2.281],
       "Position": [0.0,3.202,-0.244],
-      "Part": "MainEngine"
-    }
+      "Part": "MainEngine",
+      "MassBody": "Hull",
+      "Mass": 1.830463785
+    },
+    {"MassBody": "Wheel:0", "Mass": 0.123},
+    {"MassBody": "Wheel:1", "Mass": 0.123},
+    {"MassBody": "Wheel:2", "Mass": 0.123}
   ],
   "Seats": [
     {
@@ -110,6 +131,7 @@
       "DefaultFireMode": "Auto",
       "AvailableFireModes": "Auto",
       "Projectile": "superbwarfare:small_cannon_shell",
+      "ShootShake": [7, 3, 30],
       "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/cannon_23mm.png",
       "DefaultZoom": 3,
       "RPM": 900,
@@ -566,7 +588,6 @@
     "EngineSoundVolume": 2
   },
   "EngineSound": "superbwarfare:mi_28_engine",
-  "Mass": 8.2,
   "AllowFreeCam": true,
   "HasDecoy": true,
   "SmokeDecoy": false,
@@ -617,9 +638,8 @@
     {"Side": "Left", "Index": 1, "Position": [1.481, 0.4434, -2.125], "Radius": 0.2094, "Width": 0.06282}
   ],
   "Physics": {
-    "Air": {
-      "ReferenceComFoot": [0.0, 0.90601656, 0.014]
-    }
+    "Air": {},
+    "CenterOfMassOffset": [7.9e-07, -1.44018973, 1.77310376]
   },
   "Turrets": [
     {

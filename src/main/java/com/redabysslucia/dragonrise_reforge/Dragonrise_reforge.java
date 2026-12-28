@@ -82,6 +82,7 @@ public class Dragonrise_reforge {
                         switch (mapping.getKey().getPath()) {
                                 case "ac130" -> mapping.remap(com.atsuishio.superbwarfare.init.ModEntities.AC_130H.get());
                                 case "ac130_missile" -> mapping.remap(com.atsuishio.superbwarfare.init.ModEntities.AGM_65.get());
+                                case "t80b" -> mapping.remap(ModEntities.T80U.get());
                                 case "sbc" -> mapping.remap(ModEntities.KARAK_640.get());
                                 case "kraka_commander" -> mapping.remap(ModEntities.KARAK_640_COMMANDER.get());
                                 case "kraka_milan_f1" -> mapping.remap(ModEntities.KARAK_640_MILAN_F1.get());

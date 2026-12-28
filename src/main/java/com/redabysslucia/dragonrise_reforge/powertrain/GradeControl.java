@@ -1,8 +1,8 @@
 package com.redabysslucia.dragonrise_reforge.powertrain;
 
-import com.atsuishio.superbwarfare.physics.ground.GroundTransmissionInput;
-import com.atsuishio.superbwarfare.physics.ground.GroundTransmissionOutput;
-import com.atsuishio.superbwarfare.physics.ground.ResolvedGroundTransmissionSpec;
+import com.atsuishio.superbwarfare.physics.ground.GroundDriveConfig;
+import com.atsuishio.superbwarfare.physics.ground.GroundDriveInput;
+import com.atsuishio.superbwarfare.physics.ground.GroundDriveOutput;
 
 /** 一台物理变速箱的坡道状态。时间单位为秒，坡度为前向坡角的正弦值。 */
 public final class GradeControl {
@@ -12,16 +12,17 @@ public final class GradeControl {
     private double speed;
     private double recoverySpeed;
     private double holdSeconds;
+    private int previousGear;
 
     private static double unit(double value) {
         return Math.max(0, Math.min(1, value));
     }
 
-    public void sample(GroundTransmissionInput input) {
+    public void sample(GroundDriveInput input) {
         sample(input, 0);
     }
 
-    public void sample(GroundTransmissionInput input, double motionSlope) {
+    public void sample(GroundDriveInput input, double motionSlope) {
         double slope = input.getForwardSlopeSin();
         if (!input.getPowered() || !Double.isFinite(slope) || !Double.isFinite(input.getDt())
                 || !Double.isFinite(input.getForwardSpeedMps())) {
@@ -66,7 +67,7 @@ public final class GradeControl {
         return holdSeconds <= 0;
     }
 
-    // SBW 0.8.10 的坡道补偿为 1 - loss * clamp((sin - start) / 0.24)。
+    // 只修改连续爬坡的重力补偿，不削减新控制器额外提供的台阶牵引力。
     public double fadeStart(double original) {
         return original + (0.10 - original) * sustained();
     }
@@ -75,17 +76,13 @@ public final class GradeControl {
         return original + (0.50 - original) * sustained();
     }
 
-    public double recovery(double original) {
-        return original * (1 - 0.94 * sustained());
-    }
-
     public double resistance(double uphill, double weight, double original) {
         if (uphill <= 0 || sustained() == 0) return original;
         double unaided = loss(0.28) * unit((uphill - fadeStart(0.48)) / 0.24);
         return Math.max(original, weight * uphill * unaided);
     }
 
-    double coastBrake(GroundTransmissionInput input, int gear, double weight, double rpmRatio, double base) {
+    double coastBrake(GroundDriveInput input, int gear, double weight, double rpmRatio, double base) {
         if (!input.getPowered() || input.getBrake() || Math.abs(input.getThrottle()) > 0.001
                 || gear < 1 || gear > 3 || input.getForwardSpeedMps() <= 0.4
                 || input.getGroundedFraction() <= 0.1 || !descending) return base;
@@ -97,15 +94,37 @@ public final class GradeControl {
         return Math.max(base, Math.min(weight * 0.23, base + extra));
     }
 
-    public GroundTransmissionOutput applyBrake(ResolvedGroundTransmissionSpec spec,
-                                                GroundTransmissionInput input, GroundTransmissionOutput tx) {
-        if (tx.getShifting() || tx.getReversingBrake()) return tx;
-        double force = coastBrake(input, tx.getGear(), spec.getVehicleMassKg() * spec.getGravity(),
-                tx.getRpmAboveIdle(), tx.getEngineBrakeForceN());
-        if (force == tx.getEngineBrakeForceN()) return tx;
-        return tx.copy(tx.getGear(), tx.getEngineRpm(), tx.getShifting(), tx.getReversingBrake(),
-                tx.getMaxDriveForceN(), tx.getMaxWheelTorqueNm(), tx.getAvailableAccelMps2(), tx.getBrakeDecelMps2(),
-                tx.getDirectionalMaxSpeedMps(), tx.getEffectiveThrottle(), force, tx.getSteerAgilityScale(),
-                tx.getTotalGearRatio(), tx.getEngineLoad(), tx.getRpmAboveIdle());
+    public boolean holdUpshift(GroundDrive.Command command) {
+        if (command == null || command.manual() || command.slot() < 0) {
+            previousGear = 0;
+            holdSeconds = 0;
+            return false;
+        }
+        int gear = Transmission.toSbw(command.slot());
+        if (previousGear > gear) allowAutomaticShift(previousGear, gear, command.speedLimit());
+        previousGear = gear;
+        return !allowAutomaticShift(gear, gear + 1, command.speedLimit());
+    }
+
+    public GroundDriveOutput apply(GroundDriveConfig spec, GroundDriveInput input, GroundDriveOutput tx,
+                                   GroundDrive.Command command) {
+        if (tx.getReversingBrake() || tx.getFlooded() || input.getParkingBrake()) return tx;
+        double weight = spec.getMassKg() * spec.getGravity();
+        double traction = tx.getDriveForceN();
+        double brake = tx.getEngineBrakeForceN();
+        if (command != null && command.disconnected()) {
+            brake = 0;
+        } else {
+            double grade = selectionGrade(input.getForwardSlopeSin()) * Math.signum(tx.getEffectiveThrottle());
+            double loss = resistance(grade, weight, 0) * Math.abs(tx.getEffectiveThrottle());
+            traction = Math.max(0, traction - loss * unit(input.getGroundSupport()));
+            if (command != null) brake = coastBrake(input, Transmission.toSbw(command.slot()), weight,
+                    tx.getEngineRev(), brake);
+        }
+        if (brake == tx.getEngineBrakeForceN() && traction == tx.getDriveForceN()) return tx;
+        return tx.copy(tx.getTargetSpeedMps(), traction, tx.getPivotSpeedMps(), tx.getBrakeDecelMps2(),
+                tx.getEffectiveThrottle(), tx.getSteering(), tx.getReversingBrake(), brake,
+                tx.getSteerAgilityScale(), tx.getEngineLoad(), tx.getEngineRev(), tx.getFlooding(), tx.getFlooded(),
+                tx.getWaterForceN(), tx.getWaterSteer(), tx.getClimb(), tx.getBrakeStrength());
     }
 }

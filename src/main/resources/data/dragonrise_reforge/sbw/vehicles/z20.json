@@ -5,56 +5,80 @@
   "OBB": [
     {
       "Size": [1.348,0.231,4.57],
-      "Position": [0.0,1.076,3.197]
+      "Position": [0.0,1.076,3.197],
+      "MassBody": "Hull",
+      "Mass": 1.251227883
     },
     {
       "Size": [1.348,1.669,0.227],
       "Position": [0.0,2.574,3.854],
-      "CustomRotate": [-55.0,0.0,0.0]
+      "CustomRotate": [-55.0,0.0,0.0],
+      "MassBody": "Hull",
+      "Mass": 0.449045582
     },
     {
       "Size": [0.192,1.106,1.633],
-      "Position": [0.0,2.574,3.854]
+      "Position": [0.0,2.574,3.854],
+      "MassBody": "Hull",
+      "Mass": 0.304902428
     },
     {
       "Size": [0.192,1.106,0.664],
-      "Position": [-1.469,1.918,-3.115]
+      "Position": [-1.469,1.918,-3.115],
+      "MassBody": "Hull",
+      "Mass": 0.123977472
     },
     {
       "Size": [0.192,1.106,1.633],
-      "Position": [0.0,2.574,3.854]
+      "Position": [0.0,2.574,3.854],
+      "MassBody": "Hull",
+      "Mass": 0.304902428
     },
     {
       "Size": [0.192,1.106,0.664],
-      "Position": [1.469,1.918,-3.115]
+      "Position": [1.469,1.918,-3.115],
+      "MassBody": "Hull",
+      "Mass": 0.123977472
     },
     {
       "Size": [0.192,1.106,1.57],
       "Position": [1.219,1.918,-3.459],
-      "CustomRotate": [0.0,20.0,0.0]
+      "CustomRotate": [0.0,20.0,0.0],
+      "MassBody": "Hull",
+      "Mass": 0.293139505
     },
     {
       "Size": [0.192,1.106,1.57],
       "Position": [-1.219,1.918,-3.459],
-      "CustomRotate": [0.0,-20.0,0.0]
+      "CustomRotate": [0.0,-20.0,0.0],
+      "MassBody": "Hull",
+      "Mass": 0.293139505
     },
     {
       "Size": [0.567,0.606,4.164],
-      "Position": [0.0,1.418,-6.834]
+      "Position": [0.0,1.418,-6.834],
+      "MassBody": "Hull",
+      "Mass": 1.258011889
     },
     {
       "Size": [0.567,0.45,4.164],
       "Position": [0.0,2.018,-6.834],
-      "CustomRotate": [-8.5,0.0,0.0]
+      "CustomRotate": [-8.5,0.0,0.0],
+      "MassBody": "Hull",
+      "Mass": 0.934167245
     },
     {
       "Size": [1.348,0.231,4.227],
-      "Position": [0.0,3.076,3.197]
+      "Position": [0.0,3.076,3.197],
+      "MassBody": "Hull",
+      "Mass": 1.157317344
     },
     {
       "Size": [0.789,0.57,2.281],
       "Position": [0.0,3.202,-0.244],
-      "Part": "MainEngine"
+      "Part": "MainEngine",
+      "MassBody": "Hull",
+      "Mass": 0.901977047
     },
     {
       "Size": [
@@ -68,7 +92,9 @@
         -0.333660625
       ],
       "Transform": "DoorLeft",
-      "Part": "Body"
+      "Part": "Body",
+      "MassBody": "Hull",
+      "Mass": 0.2176071
     },
     {
       "Size": [
@@ -82,8 +108,13 @@
         -0.333660625
       ],
       "Transform": "DoorRight",
-      "Part": "Body"
-    }
+      "Part": "Body",
+      "MassBody": "Hull",
+      "Mass": 0.2176071
+    },
+    {"MassBody": "Wheel:0", "Mass": 0.123},
+    {"MassBody": "Wheel:1", "Mass": 0.123},
+    {"MassBody": "Wheel:2", "Mass": 0.123}
   ],
   "Seats": [
     {
@@ -270,7 +301,6 @@
     "EngineSoundVolume": 2
   },
   "EngineSound": "superbwarfare:mi_28_engine",
-  "Mass": 8.2,
   "AllowFreeCam": true,
   "HasDecoy": true,
   "SmokeDecoy": false,
@@ -320,8 +350,7 @@
     {"Side": "Left", "Index": 1, "Position": [0.0, 0.548, -10.375], "Radius": 0.47, "Width": 0.141}
   ],
   "Physics": {
-    "Air": {
-      "ReferenceComFoot": [0.0, 0.87540707, 0.014]
-    }
+    "Air": {},
+    "CenterOfMassOffset": [0, -1.24738199, -1.33823208]
   }
 }

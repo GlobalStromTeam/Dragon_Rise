@@ -9,7 +9,4 @@ public class VT4A1Entity extends VehicleEntity {
     public VT4A1Entity(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
-
-    @Override
-    public int getTrackAnimationLength() { return 80; }
 }

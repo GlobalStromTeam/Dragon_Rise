@@ -37,7 +37,7 @@ public final class VehicleAudioManager {
     /** 周期诊断开关（定位问题时才开） */
     private static final boolean DIAG_ENABLED = false;
     private static final int DIAG_INTERVAL_TICKS = 200;
-    private static final double MOVING_EPSILON = 0.02;
+    private static final double MOVING_EPSILON_MPS = 0.4;
 
     /**
      * 行走层开关：履带开启（用自备素材 track_roll），轮式仍然关闭（轮胎压地声按要求去掉）。
@@ -190,7 +190,7 @@ public final class VehicleAudioManager {
         MovementLoopSound movement = MOVEMENT.get(id);
         if (movement != null && !movement.isStopped()) return;
 
-        boolean relevant = vehicle.getDeltaMovement().horizontalDistance() > MOVING_EPSILON
+        boolean relevant = VehiclePowertrain.velocityMps(vehicle).horizontalDistance() > MOVING_EPSILON_MPS
                 || !vehicle.getPassengers().isEmpty()
                 || Math.abs(VehiclePowertrain.throttle(vehicle)) > 0.01f;
         if (!relevant) return;

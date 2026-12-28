@@ -4,7 +4,6 @@
   "EngineType": "Aircraft",
   "MaxHealth": 190,
   "MaxEnergy": 10000000,
-  "Mass": 3.1,
   "PassengerRenderScale": 0.68,
   "MouseSensitivity": 0.25,
   "AllowFreeCam": true,
@@ -70,72 +69,109 @@
   "OBB": [
     {
       "Size": [0.3271,0.5888,0.8721],
-      "Position": [0,2.33218,-3.6804]
+      "Position": [0,2.33218,-3.6804],
+      "MassBody": "Hull",
+      "Mass": 0.124546071
     },
     {
       "Size": [0.4838,0.82635,0.9639],
-      "Position": [0,2.27904,-1.8444]
+      "Position": [0,2.27904,-1.8444],
+      "MassBody": "Hull",
+      "Mass": 0.285744102
     },
     {
       "Size": [0.55275,0.90487,1.3311],
-      "Position": [0,2.22337,0.4506]
+      "Position": [0,2.22337,0.4506],
+      "MassBody": "Hull",
+      "Mass": 0.493674872
     },
     {
       "Size": [0.72174,0.73848,0.918],
-      "Position": [0.08649,2.08355,2.6997]
+      "Position": [0.08649,2.08355,2.6997],
+      "MassBody": "Hull",
+      "Mass": 0.362808618
     },
     {
       "Size": [0.61005,0.60405,0.5049],
-      "Position": [0,2.0614,4.1226]
+      "Position": [0,2.0614,4.1226],
+      "MassBody": "Hull",
+      "Mass": 0.137961876
     },
     {
       "Size": [0.38613,0.38613,0.39225],
-      "Position": [0,2.11875,5.03025]
+      "Position": [0,2.11875,5.03025],
+      "MassBody": "Hull",
+      "Mass": 0.043365608
     },
     {
       "Size": [0.43125,0.33262,1.11375],
-      "Position": [0,2.87512,0.44625]
+      "Position": [0,2.87512,0.44625],
+      "MassBody": "Hull",
+      "Mass": 0.118462416
     },
     {
       "Size": [0.10377,0.93938,0.56513],
-      "Position": [0,2.96513,-4.82062]
+      "Position": [0,2.96513,-4.82062],
+      "MassBody": "Hull",
+      "Mass": 0.040848573
     },
     {
       "Size": [0.11325,0.87495,0.46237],
-      "Position": [0,2.98045,-3.79312]
+      "Position": [0,2.98045,-3.79312],
+      "MassBody": "Hull",
+      "Mass": 0.033972421
     },
     {
       "Size": [1.833,0.08063,0.8055],
-      "Position": [0,2.7035,-4.0245]
+      "Position": [0,2.7035,-4.0245],
+      "MassBody": "Hull",
+      "Mass": 0.088275476
     },
     {
       "Size": [0.2745,0.16837,0.6705],
-      "Position": [0,1.35337,3.2655]
+      "Position": [0,1.35337,3.2655],
+      "MassBody": "Hull",
+      "Mass": 0.022978477
     },
     {
       "Size": [1.06903,0.28728,1.53],
-      "Position": [1.40653,1.75171,0.8625]
+      "Position": [1.40653,1.75171,0.8625],
+      "MassBody": "Hull",
+      "Mass": 0.348419229
     },
     {
       "Size": [1.01277,0.24135,1.05984],
-      "Position": [3.48834,1.95649,1.11326]
+      "Position": [3.48834,1.95649,1.11326],
+      "MassBody": "Hull",
+      "Mass": 0.192094017
     },
     {
       "Size": [0.73144,0.15759,0.74197],
-      "Position": [5.23255,2.13067,1.37113]
+      "Position": [5.23255,2.13067,1.37113],
+      "MassBody": "Hull",
+      "Mass": 0.063417499
     },
     {
       "Size": [0.73144,0.15759,0.74197],
-      "Position": [-5.23255,2.13067,1.37113]
+      "Position": [-5.23255,2.13067,1.37113],
+      "MassBody": "Hull",
+      "Mass": 0.063417499
     },
     {
       "Size": [1.01277,0.24135,1.05984],
-      "Position": [-3.48834,1.95649,1.11326]
+      "Position": [-3.48834,1.95649,1.11326],
+      "MassBody": "Hull",
+      "Mass": 0.192094017
     },
     {
       "Size": [1.06903,0.28728,1.53],
-      "Position": [-1.40653,1.75171,0.8625]
-    }
+      "Position": [-1.40653,1.75171,0.8625],
+      "MassBody": "Hull",
+      "Mass": 0.348419229
+    },
+    {"MassBody": "Wheel:0", "Mass": 0.0465},
+    {"MassBody": "Wheel:1", "Mass": 0.0465},
+    {"MassBody": "Wheel:2", "Mass": 0.0465}
   ],
   "EngineInfo": {
     "HasGear": true,
@@ -163,6 +199,7 @@
       "AvailableFireModes": "Auto",
       "AmmoType": "superbwarfare:small_shell_ap",
       "Projectile": "superbwarfare:small_cannon_shell",
+      "ShootShake": [7, 3, 30],
       "DefaultZoom": 2,
       "RPM": 700,
       "Velocity": 26,
@@ -238,6 +275,7 @@
     {"Side": "Right", "Index": 0, "Position": [-1.19475, 0.39675, 2.4091253], "Radius": 0.3969953, "Width": 0.119099}
   ],
   "Physics": {
-    "Air": {}
+    "Air": {},
+    "CenterOfMassOffset": [-0.01059933, -1.09004731, -0.55832127]
   }
 }

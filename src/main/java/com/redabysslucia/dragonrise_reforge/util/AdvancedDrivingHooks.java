@@ -4,7 +4,7 @@ import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.redabysslucia.dragonrise_reforge.powertrain.DrivingState;
 import com.redabysslucia.dragonrise_reforge.powertrain.Transmission;
 
-/** 在 SBW 本地预测和服务端共同的 processInput 入口转换按键。不引用客户端类。 */
+/** 在 SBW 的 serverInput 入口同时转换实体和物理驱动模块读取的按键。 */
 public final class AdvancedDrivingHooks {
     private static final int FORWARD = 4;
     private static final int BACK = 8;

@@ -13,9 +13,4 @@ public class T26bEntity extends DragonriseVehicleBase {
     public T26bEntity(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
-
-    @Override
-    public int getTrackAnimationLength() {
-        return 80;
-    }
 }

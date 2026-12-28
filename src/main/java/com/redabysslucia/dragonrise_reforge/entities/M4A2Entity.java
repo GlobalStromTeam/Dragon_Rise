@@ -29,9 +29,4 @@ public class M4A2Entity extends SyncCameraVehicle {
 //    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
 //        data.add(new AnimationController<>(this, "cannon", 0, this::cannonFirePredicate));
 //    }
-
-    @Override
-    public int getTrackAnimationLength() {
-        return 80;
-    }
 }

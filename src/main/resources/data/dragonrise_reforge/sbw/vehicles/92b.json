@@ -15,7 +15,8 @@
         0.2725,
         0.78,
         0.78
-      ]
+      ],
+      "Mass": 0
     },
     {
       "Bone": "obb_wheel_l1",
@@ -29,7 +30,8 @@
         0.2725,
         0.78,
         0.78
-      ]
+      ],
+      "Mass": 0
     },
     {
       "Bone": "obb_wheel_l2",
@@ -43,7 +45,8 @@
         0.2725,
         0.78,
         0.78
-      ]
+      ],
+      "Mass": 0
     },
     {
       "Bone": "obb_wheel_r0",
@@ -57,7 +60,8 @@
         0.2725,
         0.78,
         0.78
-      ]
+      ],
+      "Mass": 0
     },
     {
       "Bone": "obb_wheel_r1",
@@ -71,7 +75,8 @@
         0.2725,
         0.78,
         0.78
-      ]
+      ],
+      "Mass": 0
     },
     {
       "Bone": "obb_wheel_r2",
@@ -85,7 +90,8 @@
         0.2725,
         0.78,
         0.78
-      ]
+      ],
+      "Mass": 0
     },
     {
       "Bone": "obb_belly",
@@ -99,7 +105,9 @@
         1.075,
         0.63125,
         3.321875
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 6.25678068
     },
     {
       "Bone": "obb_nose",
@@ -118,7 +126,9 @@
         -49,
         0,
         0
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.607692666
     },
     {
       "Bone": "obb_glacis",
@@ -137,7 +147,9 @@
         60,
         0,
         0
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.435034109
     },
     {
       "Bone": "obb_crew",
@@ -151,7 +163,9 @@
         1.377188,
         0.425,
         0.44125
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.716844023
     },
     {
       "Bone": "obb_engine",
@@ -165,7 +179,9 @@
         0.884062,
         0.453125,
         0.966875
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 1.075050508
     },
     {
       "Bone": "obb_corridor",
@@ -179,7 +195,9 @@
         0.5375,
         0.440625,
         0.966875
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.635588051
     },
     {
       "Bone": "obb_cabin",
@@ -193,7 +211,9 @@
         1.376562,
         0.438125,
         2.128437
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 3.562971941
     },
     {
       "Bone": "obb_shoulder_l",
@@ -207,7 +227,9 @@
         0.168437,
         0.261875,
         3.525937
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.431681937
     },
     {
       "Bone": "obb_shoulder_r",
@@ -221,7 +243,9 @@
         0.168437,
         0.261875,
         3.525937
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.431681937
     },
     {
       "Bone": "obb_stern",
@@ -235,7 +259,9 @@
         1.100937,
         0.387188,
         0.256563
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.303554148
     },
     {
       "Bone": "obb_race",
@@ -252,7 +278,9 @@
         0.87,
         0.073125,
         0.823125
-      ]
+      ],
+      "MassBody": "Turret:main",
+      "Mass": 0.063164775
     },
     {
       "Bone": "obb_housing",
@@ -269,7 +297,9 @@
         0.935625,
         0.282187,
         0.475625
-      ]
+      ],
+      "MassBody": "Turret:main",
+      "Mass": 0.151470315
     },
     {
       "Bone": "obb_rear",
@@ -286,7 +316,9 @@
         0.712187,
         0.280625,
         0.261875
-      ]
+      ],
+      "MassBody": "Turret:main",
+      "Mass": 0.06313039
     },
     {
       "Bone": "obb_cheek_l",
@@ -308,7 +340,9 @@
         27,
         0,
         0
-      ]
+      ],
+      "MassBody": "Turret:main",
+      "Mass": 0.01760926
     },
     {
       "Bone": "obb_cheek_r",
@@ -330,7 +364,9 @@
         27,
         0,
         0
-      ]
+      ],
+      "MassBody": "Turret:main",
+      "Mass": 0.01760926
     },
     {
       "Bone": "obb_trunnion",
@@ -347,7 +383,9 @@
         0.219375,
         0.19625,
         0.2025
-      ]
+      ],
+      "MassBody": "Barrel:main",
+      "Mass": 0.085562031
     },
     {
       "Bone": "obb_barrel",
@@ -364,8 +402,16 @@
         0.060312,
         0.061875,
         1.32625
-      ]
-    }
+      ],
+      "MassBody": "Barrel:main",
+      "Mass": 0.048573969
+    },
+    {"MassBody": "Wheel:0", "Mass": 0.216},
+    {"MassBody": "Wheel:1", "Mass": 0.216},
+    {"MassBody": "Wheel:2", "Mass": 0.216},
+    {"MassBody": "Wheel:3", "Mass": 0.216},
+    {"MassBody": "Wheel:4", "Mass": 0.216},
+    {"MassBody": "Wheel:5", "Mass": 0.216}
   ],
   "Seats": [
     {
@@ -539,6 +585,7 @@
       "CrosshairColor": "0xFFC700",
       "Name": "weapon.superbwarfare.30mm_2a42_ap",
       "Projectile": "superbwarfare:small_cannon_shell",
+      "ShootShake": [7, 3, 30],
       "SoundInfo": {
         "Fire1P": "superbwarfare:bmp_2_cannon_fire_1p",
         "Fire3P": "superbwarfare:bmp_2_cannon_fire_3p",
@@ -632,7 +679,7 @@
   "EngineType": "Wheel",
   "EngineInfo": {
     "TransmissionType": "MT",
-    "Buoyancy": 0.043333333,
+    "Buoyancy": 2.1,
     "EnergyCostRate": 16,
     "WheelRotSpeed": 0.801282,
     "WheelDifferential": -0.3,
@@ -647,10 +694,13 @@
       "max_rpm": 2500,
       "forward_gears": 6,
       "reverse_gears": 1
-    }
+    },
+    "MaxForwardSpeed": 45,
+    "MaxReverseSpeed": 4.8,
+    "WadingDepth": -1,
+    "MaxWaterSpeed": 2.222222222
   },
   "HasDecoy": false,
-  "Mass": 16.2,
   "DamageModifiers": [
     "All - 11",
     "minecraft:lava + 11",
@@ -785,15 +835,7 @@
     }
   ],
   "Physics": {
-    "Transmission": {
-      "DriveKind": "Wheeled",
-      "IdleRpm": 700,
-      "RedlineRpm": 2500,
-      "ForwardGears": [6.0, 3.0, 2.0, 1.5, 1.2, 1.0],
-      "ReverseGears": [9.375],
-      "MaxForwardSpeedMps": 45,
-      "MaxReverseSpeedMps": 4.8
-    }
+    "CenterOfMassOffset": [0.00152294, -0.92976016, -0.00712035]
   },
   "Turrets": [
     {

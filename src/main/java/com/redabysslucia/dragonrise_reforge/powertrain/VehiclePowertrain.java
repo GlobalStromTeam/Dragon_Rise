@@ -14,7 +14,7 @@ public final class VehiclePowertrain {
 
     public static PowertrainSpec specFor(VehicleEntity vehicle) {
         PowertrainSpec custom = PowertrainSpecLoader.find(EntityType.getKey(vehicle.getType()));
-        return custom == null ? GroundDrive.defaults(vehicle) : custom;
+        return custom == null ? defaultSpec(vehicle) : custom;
     }
 
     static PowertrainSpec defaultSpec(VehicleEntity vehicle) {
@@ -53,7 +53,7 @@ public final class VehiclePowertrain {
     }
 
     public static boolean engineRunning(VehicleEntity vehicle) {
-        if (!AdvancedDriving.ground(vehicle)) return vehicle.engineRunning();
+        if (!AdvancedDriving.ground(vehicle)) return Math.abs(vehicle.getPower()) > 0;
         if (vehicle.isWreck() || vehicle.getMainEngineDamaged() || vehicle.getActiveDriver() == null
                 || (vehicle.hasEnergyStorage() && vehicle.getEnergy() <= 0)) return false;
         // 远端车只插值服务器姿态，不一定在本地执行动力求解。
@@ -71,6 +71,9 @@ public final class VehiclePowertrain {
     private static double topKmh(VehicleEntity vehicle, boolean reverse) {
         var spec = GroundDrive.spec(vehicle);
         if (spec != null) return (reverse ? spec.getMaxReverseSpeedMps() : spec.getMaxForwardSpeedMps()) * 3.6;
+        // 新快照只在服务端装配刚体，客户端按同一份 EngineInfo 计算挡位表。
+        float speed = engineNumber(vehicle, reverse ? "MaxReverseSpeed" : "MaxForwardSpeed", 0);
+        if (speed > 0) return speed * 3.6;
         Double override = vehicle.getGroundTargetSpeedMps(reverse);
         if (override != null) return override * 3.6;
         float rate = reverse ? Math.abs(engineNumber(vehicle, "MaxBackwardSpeedRate", 0.1f))
@@ -78,15 +81,17 @@ public final class VehiclePowertrain {
         return Math.max(0.05, Math.min(4.0, rate)) * PowertrainSpec.RATE_TO_KMH;
     }
 
-    /** 带符号车速（米/秒）：速度投影到车体朝向的水平方向，倒车为负。 */
+    /** SBW 刚体和客户端快照已使用米/秒，只有原版实体速度需要从格/刻换算。 */
+    public static Vec3 velocityMps(VehicleEntity vehicle) {
+        Vec3 velocity = VehiclePhysicsApi.getVelocityMps(vehicle);
+        return velocity != null ? velocity : vehicle.getDeltaMovement().scale(20.0);
+    }
+
+    /** 沿车体水平前向投影，倒车为负，不把侧滑、悬挂跳动计入传动转速。 */
     public static double signedMps(VehicleEntity vehicle) {
-        Vec3 motion = vehicle.getDeltaMovement();
-        Vec3 look = vehicle.getLookAngle();
-        double len = Math.sqrt(look.x * look.x + look.z * look.z);
-        if (len < 1.0e-4) {
-            return motion.horizontalDistance() * 20.0;
-        }
-        return (motion.x * look.x + motion.z * look.z) / len * 20.0;
+        Vec3 velocity = velocityMps(vehicle);
+        var forward = vehicle.getForwardDirection();
+        return velocity.x * forward.x + velocity.z * forward.z;
     }
 
     public static boolean isReverse(VehicleEntity vehicle) {
@@ -98,9 +103,9 @@ public final class VehiclePowertrain {
      * 水平速度太小时返回 0，避免静止在斜坡上读出巨大值。
      */
     public static double slope(VehicleEntity vehicle) {
-        Vec3 motion = vehicle.getDeltaMovement();
-        double horiz = Math.sqrt(motion.x * motion.x + motion.z * motion.z);
-        if (horiz < 0.02) {
+        Vec3 motion = velocityMps(vehicle);
+        double horiz = motion.horizontalDistance();
+        if (horiz < 0.4) {
             return 0.0;
         }
         return motion.y / horiz;
@@ -133,7 +138,7 @@ public final class VehiclePowertrain {
         if (Math.abs(signedMps(vehicle) * 3.6) >= 1.5f) return 0f;
         if (!vehicle.leftInputDown() && !vehicle.rightInputDown()) return 0f;
         int slot = gearKey(vehicle);
-        // 原地转向由 SBW 挂在 1 挡；刚按下方向键的那一 tick 可能还是 N，直接按 1 挡取上限。
+        // 刚按下方向键时仍可能处于 N，原地转向按 1 挡取上限。
         int gear = slot < 0 ? 0 : Transmission.index(slot);
         return Math.min(specFor(vehicle).maxRpm(),
                 VehicleGearTable.at(VehicleGearTable.of(vehicle), gear).shiftRpm());
@@ -144,20 +149,10 @@ public final class VehiclePowertrain {
         if (pivot > 0f) return pivot;
         DrivingState state = DrivingState.get(vehicle);
         int slot = slot(vehicle, state);
-        if (state == null || state.mode() == Mode.AUTO) {
-            if (vehicle.level().isClientSide && VehiclePhysicsApi.hasBody(vehicle)) {
-                var render = VehiclePhysicsApi.getRenderState(vehicle);
-                if (render.getEngineRpm() > 0f && Transmission.fromSbw(render.getGear()) == slot) {
-                    return render.getEngineRpm();
-                }
-            }
-            var output = GroundDrive.output(vehicle);
-            if (output != null && GroundDrive.powered(vehicle) && Transmission.fromSbw(output.getGear()) == slot) {
-                return (float) output.getEngineRpm();
-            }
-        }
-        return rpm(vehicle, specFor(vehicle), VehicleGearTable.of(vehicle, Transmission.reverse(slot)),
-                slot, state == null ? Mode.AUTO : state.mode());
+        Mode mode = state == null ? Mode.AUTO : state.mode();
+        PowertrainSpec spec = specFor(vehicle);
+        float value = rpm(vehicle, spec, VehicleGearTable.of(vehicle, Transmission.reverse(slot)), slot, mode);
+        return mode == Mode.AUTO ? Math.max(spec.idleRpm(), value) : value;
     }
 
     static float rpm(VehicleEntity vehicle, PowertrainSpec spec, VehicleGearTable.Entry[] table,

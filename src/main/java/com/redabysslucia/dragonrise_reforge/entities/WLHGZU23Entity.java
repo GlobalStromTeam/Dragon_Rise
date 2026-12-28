@@ -15,10 +15,4 @@ public class WLHGZU23Entity extends SyncCameraVehicle {
             {0f, 36f, 23f, 0f, -10f},
             {0f, -36f, 23f, 0f, -10f},
     };
-
-
-    @Override
-    public int getTrackAnimationLength() {
-        return 80;
-    }
 }

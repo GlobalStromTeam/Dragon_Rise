@@ -2,7 +2,6 @@
   "ID": "dragonrise_reforge:dgsw_mk_l2",
   "MaxHealth": 60,
   "MaxEnergy": 20000,
-  "Mass": 0.6,
   "VehicleContainerType": "Mini",
   "SendHitParticles": false,
   "SelfHurtPercent": 0,
@@ -72,6 +71,7 @@
       "CrosshairColor": "0x66FF00",
       "Name": "weapon.superbwarfare.30mm_2a42_ap",
       "Projectile": "superbwarfare:small_cannon_shell",
+      "ShootShake": [7, 3, 30],
       "SoundInfo": {
         "Fire1P": "superbwarfare:bmp_2_cannon_fire_1p",
         "Fire3P": "superbwarfare:bmp_2_cannon_fire_3p",
@@ -135,7 +135,7 @@
     }
   },
   "OBB": [
-    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.63,1.2316],"Position": [0.0,-0.57,1.1816]},
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.63,1.2316],"Position": [0.0,-0.57,1.1816], "MassBody": "Hull", "Mass": 0.028473649},
     {
       "Size": [
         1.4594,
@@ -146,7 +146,9 @@
         1.0732,
         1.4605,
         -1.451
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.133430022
     },
     {
       "Size": [
@@ -158,7 +160,9 @@
         -1.0732,
         1.4605,
         -1.451
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.13343002
     },
     {
       "Size": [
@@ -170,7 +174,9 @@
         1.0732,
         1.398,
         1.201
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.13343002
     },
     {
       "Size": [
@@ -182,7 +188,9 @@
         -1.0732,
         1.398,
         1.201
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.13343002
     },
     {
       "Part": "MainEngine",
@@ -195,7 +203,9 @@
         0,
         1.78,
         -0.15
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.022018319
     },
     {
       "Part": "Body",
@@ -208,7 +218,9 @@
         0.02,
         0.93,
         0.45
-      ]
+      ],
+      "MassBody": "Hull",
+      "Mass": 0.01578795
     }
   ],
   "EngineType": "Drone",
@@ -230,5 +242,6 @@
         0
       ]
     }
-  ]
+  ],
+  "Physics": {"CenterOfMassOffset": [-0.00052627, -0.53410808, 0.0487812]}
 }

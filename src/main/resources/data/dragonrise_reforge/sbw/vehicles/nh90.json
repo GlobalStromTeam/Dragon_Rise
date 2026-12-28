@@ -13,7 +13,9 @@
                                      0.0,
                                      0.8125,
                                      -0.53125
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 1.508543567
                 },
                 {
                     "Size":  [
@@ -25,7 +27,9 @@
                                      0.0,
                                      3.5,
                                      -1.65625
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 2.878030252
                 },
                 {
                     "Size":  [
@@ -37,7 +41,9 @@
                                      0.0,
                                      2.59375,
                                      -4.8125
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 1.717235365
                 },
                 {
                     "Size":  [
@@ -49,7 +55,9 @@
                                      0.0,
                                      2.59375,
                                      -8.5625
-                                 ]
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 1.574132418
                 },
                 {
                     "Size":  [
@@ -61,8 +69,13 @@
                                      0.0,
                                      4.03125,
                                      -11.15625
-                                 ]
-                }
+                                 ],
+                    "MassBody": "Hull",
+                    "Mass": 0.153058398
+                },
+                {"MassBody": "Wheel:0", "Mass": 0.123},
+                {"MassBody": "Wheel:1", "Mass": 0.123},
+                {"MassBody": "Wheel:2", "Mass": 0.123}
             ],
   "Seats":  [
     {
@@ -249,7 +262,6 @@
     "EngineSoundVolume": 2
   },
   "EngineSound":  "superbwarfare:mi_28_engine",
-  "Mass":  8.2,
   "AllowFreeCam":  true,
   "HasDecoy":  true,
   "SmokeDecoy": false,
@@ -299,8 +311,7 @@
     {"Side": "Left", "Index": 1, "Position": [2.0, 0.233984, -1.96875], "Radius": 0.337109, "Width": 0.101133}
   ],
   "Physics": {
-    "Air": {
-      "ReferenceComFoot": [0.0, 1.900752, -3.40625]
-    }
+    "Air": {},
+    "CenterOfMassOffset": [0, -0.71102164, 2.95042581]
   }
 }

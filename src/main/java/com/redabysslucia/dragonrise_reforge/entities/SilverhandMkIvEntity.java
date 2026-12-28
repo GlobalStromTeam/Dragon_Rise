@@ -16,7 +16,4 @@ public class SilverhandMkIvEntity extends DragonriseVehicleBase {
     public SilverhandMkIvEntity(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
-
-    @Override
-    public int getTrackAnimationLength() { return 80; }
 }

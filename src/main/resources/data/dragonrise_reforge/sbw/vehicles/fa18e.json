@@ -5,82 +5,117 @@
   "OBB": [
     {
       "Size": [0.505,0.763,5.414],
-      "Position": [0.0,2.226,0.727]
+      "Position": [0.0,2.226,0.727],
+      "MassBody": "Hull",
+      "Mass": 5.500692533
     },
     {
       "Size": [0.505,0.481,1.82],
       "Position": [0.0,1.947,7.367],
-      "CustomRotate": [10.0,0.0,0.0]
+      "CustomRotate": [10.0,0.0,0.0],
+      "MassBody": "Hull",
+      "Mass": 1.165711404
     },
     {
       "Size": [1.286,0.606,2.758],
-      "Position": [0.0,1.758,-1.929]
+      "Position": [0.0,1.758,-1.929],
+      "MassBody": "Hull",
+      "Mass": 5.667493849
     },
     {
       "Size": [2.567,0.075,0.945],
       "Position": [-3.781,2.226,-3.117],
-      "CustomRotate": [0.0,0.0,2.5]
+      "CustomRotate": [0.0,0.0,2.5],
+      "MassBody": "Hull",
+      "Mass": 0.479735816
     },
     {
       "Size": [2.755,0.075,0.945],
       "Position": [-3.4,2.243,-1.819],
-      "CustomRotate": [0.0,-27.5,2.5]
+      "CustomRotate": [0.0,-27.5,2.5],
+      "MassBody": "Hull",
+      "Mass": 0.514870344
     },
     {
       "Size": [2.755,0.075,0.945],
       "Position": [3.4,2.243,-1.819],
-      "CustomRotate": [0.0,27.5,-2.5]
+      "CustomRotate": [0.0,27.5,-2.5],
+      "MassBody": "Hull",
+      "Mass": 0.514870344
     },
     {
       "Size": [2.567,0.075,0.945],
       "Position": [3.781,2.226,-3.117],
-      "CustomRotate": [0.0,0.0,-2.5]
+      "CustomRotate": [0.0,0.0,-2.5],
+      "MassBody": "Hull",
+      "Mass": 0.479735816
     },
     {
       "Size": [0.067,1.45,0.57],
       "Position": [1.411,3.514,-6.242],
-      "CustomRotate": [0.0,0.0,-20.0]
+      "CustomRotate": [0.0,0.0,-20.0],
+      "MassBody": "Hull",
+      "Mass": 0.14601614
     },
     {
       "Size": [0.067,1.45,0.57],
       "Position": [1.411,3.514,-5.242],
-      "CustomRotate": [-40.0,0.0,-20.0]
+      "CustomRotate": [-40.0,0.0,-20.0],
+      "MassBody": "Hull",
+      "Mass": 0.14601614
     },
     {
       "Size": [0.067,1.45,0.57],
       "Position": [-1.411,3.514,-5.242],
-      "CustomRotate": [-40.0,0.0,20.0]
+      "CustomRotate": [-40.0,0.0,20.0],
+      "MassBody": "Hull",
+      "Mass": 0.14601614
     },
     {
       "Size": [0.067,1.45,0.57],
       "Position": [-1.411,3.514,-6.242],
-      "CustomRotate": [0.0,0.0,20.0]
+      "CustomRotate": [0.0,0.0,20.0],
+      "MassBody": "Hull",
+      "Mass": 0.14601614
     },
     {
       "Size": [1.848,0.075,0.602],
       "Position": [1.875,1.976,-6.858],
-      "CustomRotate": [0.0,47.5,0.0]
+      "CustomRotate": [0.0,47.5,0.0],
+      "MassBody": "Hull",
+      "Mass": 0.220010255
     },
     {
       "Size": [1.848,0.075,0.602],
       "Position": [1.722,1.976,-7.569],
-      "CustomRotate": [0.0,30.0,0.0]
+      "CustomRotate": [0.0,30.0,0.0],
+      "MassBody": "Hull",
+      "Mass": 0.220010255
     },
     {
       "Size": [1.848,0.075,0.602],
       "Position": [-1.875,1.976,-6.858],
-      "CustomRotate": [0.0,-47.5,0.0]
+      "CustomRotate": [0.0,-47.5,0.0],
+      "MassBody": "Hull",
+      "Mass": 0.220010255
     },
     {
       "Size": [1.848,0.075,0.602],
       "Position": [-1.722,1.976,-7.569],
-      "CustomRotate": [0.0,-30.0,0.0]
+      "CustomRotate": [0.0,-30.0,0.0],
+      "MassBody": "Hull",
+      "Mass": 0.220010255
     },
     {
       "Size": [1.008,0.633,1.969],
       "Position": [0.0,1.952,-5.994],
-      "Part": "MainEngine"
-    }
+      "Part": "MainEngine",
+      "MassBody": "Hull",
+      "Mass": 3.312784314
+    },
+    {"MassBody": "Wheel:0", "Mass": 0.3},
+    {"MassBody": "Wheel:1", "Mass": 0.3},
+    {"MassBody": "Wheel:2", "Mass": 0.3}
   ],
   "Seats": [
     {
@@ -120,6 +155,9 @@
       "AvailableFireModes": "Auto",
       "AmmoType": "superbwarfare:small_shell_ap",
       "Projectile": "superbwarfare:small_cannon_shell",
+      "ShootShake": [7, 3, 30],
+      "RecoilForce": 0.01,
+      "RecoilFactor": 0,
       "DefaultZoom": 2,
       "RPM": 1200,
       "Velocity": 38.1667,
@@ -666,7 +704,6 @@
       }
     }
   },
-  "Mass": 20,
   "AllowFreeCam": true,
   "HasDecoy": true,
   "SmokeDecoy": false,
@@ -732,8 +769,7 @@
     {"Side": "Left", "Index": 1, "Position": [1.356, 0.42965, -2.859], "Radius": 0.30465, "Width": 0.091395}
   ],
   "Physics": {
-    "Air": {
-      "ReferenceComFoot": [0.0, 0.90386368, 0.04]
-    }
+    "Air": {},
+    "CenterOfMassOffset": [0, -1.14750004, 1.7556163]
   }
 }

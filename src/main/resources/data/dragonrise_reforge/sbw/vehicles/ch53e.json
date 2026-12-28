@@ -5,22 +5,33 @@
   "OBB": [
     {
       "Size": [2.004,2.012,10.169],
-      "Position": [-0.016,3.106,2.332]
+      "Position": [-0.016,3.106,2.332],
+      "MassBody": "Hull",
+      "Mass": 7.304430879
     },
     {
       "Size": [1.161,1.074,6.981],
-      "Position": [0.188,4.919,-11.106]
+      "Position": [0.188,4.919,-11.106],
+      "MassBody": "Hull",
+      "Mass": 1.550731404
     },
     {
       "Size": [0.629,3.231,1.419],
       "Position": [0.266,7.309,-18.047],
-      "CustomRotate": [-35.0,0.0,0.0]
+      "CustomRotate": [-35.0,0.0,0.0],
+      "MassBody": "Hull",
+      "Mass": 0.513750718
     },
     {
       "Size": [2.814,1.226,6.51],
       "Position": [0.0,5.578,1.752],
-      "Part": "MainEngine"
-    }
+      "Part": "MainEngine",
+      "MassBody": "Hull",
+      "Mass": 4.001086999
+    },
+    {"MassBody": "Wheel:0", "Mass": 0.21},
+    {"MassBody": "Wheel:1", "Mass": 0.21},
+    {"MassBody": "Wheel:2", "Mass": 0.21}
   ],
   "Seats": [
     {
@@ -207,7 +218,6 @@
     "EngineSoundVolume": 2
   },
   "EngineSound": "superbwarfare:mi_28_engine",
-  "Mass": 14.0,
   "AllowFreeCam": true,
   "HasDecoy": true,
   "SmokeDecoy": false,
@@ -257,8 +267,7 @@
     {"Side": "Left", "Index": 1, "Position": [0, 0.47, -11.1], "Radius": 0.47, "Width": 0.141}
   ],
   "Physics": {
-    "Air": {
-      "ReferenceComFoot": [0.031, 5.034, -4.006]
-    }
+    "Air": {},
+    "CenterOfMassOffset": [0.00771471, 0.81644747, -3.82273561]
   }
 }

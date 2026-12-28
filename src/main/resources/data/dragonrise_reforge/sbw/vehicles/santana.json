@@ -127,9 +127,10 @@
           "rpm_rate": 1
         }
       ]
-    }
+    },
+    "MaxForwardSpeed": 38.888889,
+    "MaxReverseSpeed": 7.0
   },
-  "Mass": 0.85,
   "DamageModifiers": [
     "minecraft:arrow * 0.2",
     "minecraft:trident * 0.4",
@@ -169,47 +170,65 @@
   "OBB": [
     {
       "Size": [1.223,0.512,1.95],
-      "Position": [0.0,0.95,-0.637]
+      "Position": [0.0,0.95,-0.637],
+      "MassBody": "Hull",
+      "Mass": 0.387950342
     },
     {
       "Size": [0.973,0.074,1.044],
-      "Position": [0.0,2.075,-0.668]
+      "Position": [0.0,2.075,-0.668],
+      "MassBody": "Hull",
+      "Mass": 0.023883071
     },
     {
       "Size": [1.223,0.449,0.606],
       "Position": [0.0,0.95,-3.041],
-      "CustomRotate": [5.0,0.0,0.0]
+      "CustomRotate": [5.0,0.0,0.0],
+      "MassBody": "Hull",
+      "Mass": 0.105728126
     },
     {
       "Size": [1.223,0.324,0.513],
       "Position": [0.0,1.202,-3.037],
-      "CustomRotate": [-5.0,0.0,0.0]
+      "CustomRotate": [-5.0,0.0,0.0],
+      "MassBody": "Hull",
+      "Mass": 0.064585339
     },
     {
       "Size": [0.973,0.074,0.325],
-      "Position": [0.0,2.325,-0.7]
+      "Position": [0.0,2.325,-0.7],
+      "MassBody": "Hull",
+      "Mass": 0.007434864
     },
-    {"Size": [1.125, 0.546875, 0.984375], "Position": [0, 1.015625, 2.234375], "Part": "MainEngine"},
+    {"Size": [1.125, 0.546875, 0.984375], "Position": [0, 1.015625, 2.234375], "Part": "MainEngine", "MassBody": "Hull", "Mass": 0.192418258},
     {
       "Size": [0.184,0.473,0.449],
       "Position": [1.089,0.477,1.972],
-      "Part": "WheelLeft"
+      "Part": "WheelLeft",
+      "Mass": 0
     },
     {
       "Size": [0.184,0.473,0.449],
       "Position": [1.089,0.477,-2.028],
-      "Part": "WheelLeft"
+      "Part": "WheelLeft",
+      "Mass": 0
     },
     {
       "Size": [0.184,0.473,0.449],
       "Position": [-1.089,0.477,-2.028],
-      "Part": "WheelRight"
+      "Part": "WheelRight",
+      "Mass": 0
     },
     {
       "Size": [0.184,0.473,0.449],
       "Position": [-1.089,0.477,1.972],
-      "Part": "WheelRight"
-    }
+      "Part": "WheelRight",
+      "Mass": 0
+    },
+    {"MassBody": "Wheel:0", "Mass": 0.017},
+    {"MassBody": "Wheel:1", "Mass": 0.017},
+    {"MassBody": "Wheel:2", "Mass": 0.017},
+    {"MassBody": "Wheel:3", "Mass": 0.017}
   ],
   "Wheels": [
     {"Side": "Left", "Index": 0, "Name": "wheelL0Turn", "Position": [1.091616, 0.416135, 1.964862], "Radius": 0.348306, "Width": 0.146134},
@@ -218,16 +237,7 @@
     {"Side": "Right", "Index": 1, "Name": "wheelR1", "Position": [-1.091616, 0.416135, -2.048454], "Radius": 0.348306, "Width": 0.146134}
   ],
   "Physics": {
-    "Transmission": {
-      "DriveKind": "Wheeled",
-      "IdleRpm": 800,
-      "RedlineRpm": 7000,
-      "ForwardGears": [10.5, 3.733333, 1.866667, 1.4, 1.0],
-      "ReverseGears": [5.555556],
-      "MaxForwardSpeedMps": 38.888889,
-      "MaxReverseSpeedMps": 7.0
-    },
-    "CenterOfMassOffset": [0.0, -2.50, 0.0]
+    "CenterOfMassOffset": [0.0, -0.61825675, 0.41346362]
   },
   "PartHealth": {
     "LeftWheel": 30.0,

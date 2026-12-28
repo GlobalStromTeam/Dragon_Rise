@@ -10,10 +10,4 @@ public class CometEntity extends SyncCameraVehicle {
     public CometEntity(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
-
-
-    @Override
-    public int getTrackAnimationLength() {
-        return 80;
-    }
 }

@@ -8,8 +8,4 @@ public class ZTZ99BHEntity extends DragonriseVehicleBase {
         public ZTZ99BHEntity(EntityType<?> pEntityType, Level pLevel) {
                 super(pEntityType, pLevel);
         }
-@Override
-        public int getTrackAnimationLength() {
-                return 80;
-        }
 }

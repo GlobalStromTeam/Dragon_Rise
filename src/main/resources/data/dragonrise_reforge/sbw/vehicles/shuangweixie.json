@@ -2,7 +2,6 @@
   "ID": "dragonrise_reforge:shuangweixie",
   "MaxHealth": 80,
   "MaxEnergy": 100000000,
-  "Mass": 1.5,
   "VehicleContainerType": "Mini",
   "SendHitParticles": false,
   "SelfHurtPercent": 0,
@@ -144,6 +143,9 @@
       "AvailableFireModes": "Auto",
       "AmmoType": "superbwarfare:small_shell_ap",
       "Projectile": "superbwarfare:small_cannon_shell",
+      "ShootShake": [7, 3, 30],
+      "RecoilForce": 0.01,
+      "RecoilFactor": 0,
       "DefaultZoom": 2,
       "RPM": 1200,
       "Velocity": 23.8333,
@@ -306,38 +308,57 @@
   "OBB": [
     {
       "Size": [0.556,0.515,5.017],
-      "Position": [0.0,1.365,1.528]
+      "Position": [0.0,1.365,1.528],
+      "MassBody": "Hull",
+      "Mass": 0.728597054
     },
     {
       "Size": [0.337,0.436,2.793],
-      "Position": [-2.031,1.468,-1.938]
+      "Position": [-2.031,1.468,-1.938],
+      "MassBody": "Hull",
+      "Mass": 0.208136676
     },
     {
       "Size": [0.337,0.436,2.793],
-      "Position": [2.031,1.468,-1.938]
+      "Position": [2.031,1.468,-1.938],
+      "MassBody": "Hull",
+      "Mass": 0.208136676
     },
     {
       "Size": [1.984,0.051,0.542],
-      "Position": [0.082,2.95,-5.616]
+      "Position": [0.082,2.95,-5.616],
+      "MassBody": "Hull",
+      "Mass": 0.027814574
     },
     {
       "Size": [0.117,1.149,0.542],
-      "Position": [-2.004,2.181,-5.616]
+      "Position": [-2.004,2.181,-5.616],
+      "MassBody": "Hull",
+      "Mass": 0.036954426
     },
     {
       "Size": [0.117,1.149,0.542],
-      "Position": [2.004,2.181,-5.616]
+      "Position": [2.004,2.181,-5.616],
+      "MassBody": "Hull",
+      "Mass": 0.036954426
     },
     {
       "Size": [0.331,0.452,1.225],
       "Position": [1.949,1.399,1.979],
-      "Part": "MainEngine"
+      "Part": "MainEngine",
+      "MassBody": "Hull",
+      "Mass": 0.092953084
     },
     {
       "Size": [0.331,0.452,1.225],
       "Position": [-1.949,1.399,1.979],
-      "Part": "SubEngine"
-    }
+      "Part": "SubEngine",
+      "MassBody": "Hull",
+      "Mass": 0.092953084
+    },
+    {"MassBody": "Wheel:0", "Mass": 0.0225},
+    {"MassBody": "Wheel:1", "Mass": 0.0225},
+    {"MassBody": "Wheel:2", "Mass": 0.0225}
   ],
   "UsePassengerCreativeAmmoBox": true,
   "Wheels": [
@@ -346,8 +367,7 @@
     {"Side": "Right", "Index": 1, "Position": [-1.999406, 0.2561327, 0.6942262], "Radius": 0.2561327, "Width": 0.07684}
   ],
   "Physics": {
-    "Air": {
-      "ReferenceComFoot": [0.0, 1.486, 0.045]
-    }
+    "Air": {},
+    "CenterOfMassOffset": [-0.00159218, 0.01377997, 1.24309463]
   }
 }

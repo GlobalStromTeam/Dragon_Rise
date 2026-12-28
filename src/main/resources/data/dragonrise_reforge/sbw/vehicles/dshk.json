@@ -80,7 +80,6 @@
       "SoundRadius": 16
     }
   },
-  "Mass":  0.05,
   "DamageModifiers":  [
     "minecraft:lava * 2.667",
     "All * 1.75",
@@ -96,7 +95,9 @@
   "ContainerIcon":  "superbwarfare:textures/gui/vehicle/type/defense.png",
   "Type":  "Defense",
   "OBB": [
-    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.1583,0.6924],"Position": [0.0003,0.0983,0.6424]}
+    {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.1583,0.6924],"Position": [0.0003,0.0983,0.6424], "MassBody": "Barrel:main", "Mass": 0.0045},
+    {"MassBody": "Turret:main", "Mass": 0.0105},
+    {"MassBody": "Hull", "Mass": 0.035}
   ],
   "Turrets": [
     {
