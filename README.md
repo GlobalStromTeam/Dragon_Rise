@@ -9,6 +9,7 @@
 
 本分支适用于 Minecraft 1.20.1、Forge 和卓越前线 0.8.10 快照。请按[安装与构建说明](docs/sbw-0810.md)准备匹配的版本。
 
+- [更新日志](CHANGELOG.md)
 - [载具数据生成](docs/载具数据生成.md)
 - [战场指令与命令方块](docs/command-blocks.md)
 
