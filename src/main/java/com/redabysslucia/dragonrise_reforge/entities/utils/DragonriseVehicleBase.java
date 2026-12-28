@@ -37,6 +37,7 @@ public abstract class DragonriseVehicleBase extends VehicleEntity {
 
     /** 涂装自带模型时使用的动画实例（懒创建，见 {@link #getSkinAnimationInstance()}） */
     private VehicleAnimationInstance<VehicleEntity> skinAnimation;
+    private boolean skinGearUp;
     private String skinAnimationKey;
     /** 创建涂装动画时所绑定的烘焙模型，用于识别资源重载后需要重建 */
     private Object skinAnimationModel;
@@ -157,6 +158,7 @@ public abstract class DragonriseVehicleBase extends VehicleEntity {
         if (VehicleModelReloadListener.INSTANCE.getAnimation(animPath) == null) return null;
 
         skinAnimation = new VehicleAnimationInstance<>(this, animPath);
+        skinGearUp = isGearUpByDefault();
         skinAnimationKey = key;
         skinAnimationModel = baked;
         return skinAnimation;
@@ -173,34 +175,34 @@ public abstract class DragonriseVehicleBase extends VehicleEntity {
         if (!level().isClientSide()) return;
         var animationInstance = getAnimationInstance();
         if (animationInstance == null) return;
+        // SBW 在 super.baseTick() 内已驱动默认模型。独立涂装有自己的动画实例和停留姿态。
+        boolean skin = animationInstance == skinAnimation;
+        boolean initialDeploy = !skin && !gearAnimInitialized && isGearUpByDefault() && getSynchedGearRot() == 0f;
+        if (!skin) {
+            gearAnimInitialized = true;
+            var gear = computed().getGearAnimations();
+            if (!initialDeploy && ((gear.getUp() != null && !gear.getUp().isBlank())
+                    || (gear.getDown() != null && !gear.getDown().isBlank()))) return;
+        }
         var ctx = animationInstance.getContext();
 
         String prefix = "animation." + EntityType.getKey(getType()).getPath();
         String retractAnim = gearRetractAnimation(prefix);   // 收起动作播放的动画
         String extendAnim = gearExtendAnimation(prefix);     // 放下动作播放的动画
 
-        // 模型默认收起、但当前语义为"放下"（synchedGearRot == 0）的载具：
-        // 出生后主动播放一次放下动画，让轮子落下来（否则状态机只在状态变化时播放，
-        // 初始收起与"放下"状态不一致）。
-        if (!gearAnimInitialized) {
-            gearAnimInitialized = true;
-            if (isGearUpByDefault() && !getWasGearUp() && getSynchedGearRot() == 0f) {
-                ctx.stopAnimation(retractAnim, 0);
-                ctx.playAnimation(extendAnim, AnimationPlayType.PLAY_ONCE_HOLD, 0);
-            }
-        }
-
+        boolean wasGearUp = skin ? skinGearUp : initialDeploy || getWasGearUp();
         boolean gearUp = (getGearUp() && getSynchedGearRot() > 0 && getSynchedGearRot() < 1) || getSynchedGearRot() == 1f;
         boolean gearDown = (!getGearUp() && getSynchedGearRot() > 0 && getSynchedGearRot() < 1) || getSynchedGearRot() == 0f;
 
-        if (gearUp && !getWasGearUp()) {
+        if (gearUp && !wasGearUp) {
             ctx.stopAnimation(extendAnim, 0);
             ctx.playAnimation(retractAnim, AnimationPlayType.PLAY_ONCE_HOLD, 0);
-        } else if (gearDown && getWasGearUp()) {
+        } else if (gearDown && wasGearUp) {
             ctx.stopAnimation(retractAnim, 0);
             ctx.playAnimation(extendAnim, AnimationPlayType.PLAY_ONCE_HOLD, 0);
         }
-        setWasGearUp(gearUp);
+        if (skin) skinGearUp = gearUp;
+        else setWasGearUp(gearUp);
     }
 
     /**

@@ -2,6 +2,12 @@
   "ID": "dragonrise_reforge:chonmaho5",
   "MaxHealth": 450,
   "MaxEnergy": 20000000,
+  "PartHealth": {
+    "LeftWheel": 100,
+    "RightWheel": 100,
+    "MainEngine": 150,
+    "SubEngine": 150
+  },
   "OBB": [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,0.5215],"Position": [0.015,0.0055,0.4715], "MassBody": "Barrel:main", "Mass": 0.3024},
     {"Size": [1.661, 0.559, 1.82475], "Position": [0, 1.059, 0.48775], "MassBody": "Hull", "Mass": 22.340465862},
@@ -178,7 +184,7 @@
       "Damage": 400,
       "ExplosionDamage": 70,
       "ExplosionRadius": 4.0,
-      "RecoilForce": 1.0,
+      "RecoilForce": 0.333333333,
       "ShootShake": [
         8,
         10,

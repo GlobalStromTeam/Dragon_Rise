@@ -2,6 +2,12 @@
   "ID": "dragonrise_reforge:ztz96a",
   "MaxHealth": 380,
   "MaxEnergy": 20000000,
+  "PartHealth": {
+    "LeftWheel": 100,
+    "RightWheel": 100,
+    "MainEngine": 150,
+    "SubEngine": 150
+  },
   "OBB": [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,2.9479],"Position": [0.0004,-0.0033,2.8979], "MassBody": "Barrel:main", "Mass": 0.36288},
     {
@@ -376,7 +382,7 @@
       "Damage": 500,
       "ExplosionDamage": 80,
       "ExplosionRadius": 4,
-      "RecoilForce": 1.0,
+      "RecoilForce": 0.333333333,
       "ShootShake": [
         8,
         10,
@@ -403,6 +409,7 @@
         {
           "Ammo": "superbwarfare:medium_anti_ground_missile",
           "Override": {
+            "RecoilForce": 1.0,
             "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_gp_125.png",
             "Velocity": 10,
             "Damage": 600,

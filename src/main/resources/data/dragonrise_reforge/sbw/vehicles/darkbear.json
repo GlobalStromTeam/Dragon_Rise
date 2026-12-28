@@ -2,6 +2,12 @@
   "ID":  "dragonrise_reforge:darkbear",
   "MaxHealth":  620,
   "MaxEnergy":  20000000,
+  "PartHealth": {
+    "LeftWheel": 100,
+    "RightWheel": 100,
+    "MainEngine": 150,
+    "SubEngine": 150
+  },
   "OBB":  [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.1076,0.09,2.8732],"Position": [0.0476,-0.0254,2.8232], "MassBody": "Barrel:main", "Mass": 0.488376},
     {"Size": [1.348, 0.49675, 3.35775], "Position": [0, 1.05925, -0.79525], "MassBody": "Hull", "Mass": 24.149905263},
@@ -178,7 +184,7 @@
       "Damage": 500,
       "ExplosionDamage": 80,
       "ExplosionRadius": 4,
-      "RecoilForce": 0.1,
+      "RecoilForce": 0.333333333,
       "ShootShake": [
         8,
         10,

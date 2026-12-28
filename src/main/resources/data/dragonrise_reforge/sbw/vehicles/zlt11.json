@@ -2,6 +2,12 @@
   "ID": "dragonrise_reforge:zlt11",
   "MaxHealth": 270,
   "MaxEnergy": 5000000,
+  "PartHealth": {
+    "LeftWheel": 50,
+    "RightWheel": 50,
+    "MainEngine": 80,
+    "SubEngine": 80
+  },
   "OBB": [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,2.9064],"Position": [0.0009,0.0044,2.8564], "MassBody": "Barrel:main", "Mass": 0.19044},
     {"Size": [1.5, 0.7890625, 3.5859375], "Position": [0, 1.3203125, -1.1484375], "MassBody": "Hull", "Mass": 16.476840149},

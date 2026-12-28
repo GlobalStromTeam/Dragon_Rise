@@ -2,11 +2,22 @@
   "ID":  "dragonrise_reforge:motuo",
   "MaxHealth":  100,
   "MaxEnergy":  5000000,
+  "PartHealth": {
+    "LeftWheel": 30,
+    "RightWheel": 30,
+    "MainEngine": 50,
+    "SubEngine": 50
+  },
   "OBB":  [
-      {"Part": "Body", "Position": [0, 0.6875, -0.34375], "Size": [0.21875, 0.34375, 0.78125], "MassBody": "Hull", "Mass": 0.252703313},
+      {"Part": "Body", "Position": [0, 0.90625, -0.34375], "Size": [0.21875, 0.125, 0.78125], "MassBody": "Hull", "Mass": 0.091892113},
+      {"Part": "Body", "Position": [0, 0.5625, -0.71875], "Size": [0.21875, 0.21875, 0.40625], "MassBody": "Hull", "Mass": 0.083621824},
+      {"Part": "MainEngine", "Position": [0, 0.5625, 0.0625], "Size": [0.21875, 0.21875, 0.375], "MassBody": "Hull", "Mass": 0.077189376},
       {"Part": "Body", "Position": [-0.775, 0.55, -0.5], "Size": [0.41875, 0.325, 0.6875], "MassBody": "Hull", "Mass": 0.402476956},
       {"Part": "Body", "Position": [0, 0.7202992, 0.6382187], "Size": [0.21875, 0.15, 0.4074502], "CustomRotate": [-32.47119, 0, 0], "MassBody": "Hull", "Mass": 0.057510083},
       {"Part": "Body", "Position": [-0.775, 0.5341216, 0.4244865], "Size": [0.41875, 0.1875, 0.3414125], "CustomRotate": [-23.74949, 0, 0], "MassBody": "Hull", "Mass": 0.115309648},
+      {"Part": "WheelLeft", "Position": [0, 0.375, 0.9375], "Size": [0.1875, 0.375, 0.375], "Mass": 0},
+      {"Part": "WheelLeft", "Position": [0, 0.375, -0.9375], "Size": [0.1875, 0.375, 0.375], "Mass": 0},
+      {"Part": "WheelRight", "Position": [-1.308854, 0.375, -0.9375], "Size": [0.1875, 0.375, 0.375], "Mass": 0},
       {"MassBody": "Wheel:0", "Mass": 0.018},
       {"MassBody": "Wheel:1", "Mass": 0.018},
       {"MassBody": "Wheel:2", "Mass": 0.018},

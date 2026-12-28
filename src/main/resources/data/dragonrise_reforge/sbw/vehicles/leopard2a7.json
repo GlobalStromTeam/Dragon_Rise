@@ -2,6 +2,12 @@
   "ID": "dragonrise_reforge:leopard2a7",
   "MaxHealth": 575,
   "MaxEnergy": 20000000,
+  "PartHealth": {
+    "LeftWheel": 100,
+    "RightWheel": 100,
+    "MainEngine": 150,
+    "SubEngine": 150
+  },
   "OBB": [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.17,1.36],"Position": [0.026,-0.11,1.31], "MassBody": "Barrel:main", "Mass": 0.5103},
     {"Size": [1.224, 0.318875, 2.50775], "Position": [0, 0.975125, 0.30475], "MassBody": "Hull", "Mass": 10.101445478},
@@ -180,7 +186,7 @@
       "Damage": 560,
       "ExplosionDamage": 90,
       "ExplosionRadius": 4,
-      "RecoilForce": 0.1,
+      "RecoilForce": 0.333333333,
       "ShootShake": [
         8,
         10,

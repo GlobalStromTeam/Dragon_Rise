@@ -2,6 +2,8 @@
   "ID":  "dragonrise_reforge:su24m",
   "MaxHealth":  250,
   "MaxEnergy":  10000000,
+  "SyncedBones": ["wheel2", "bone2", "bone14"],
+  "GearAnimations": {"Up": "animation.su24m.gear_up", "Down": "animation.su24m.gear_down"},
   "OBB":  [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,0.55],"Position": [0.0,0.0,0.5], "MassBody": "Hull", "Mass": 0.004419263},
                 {
@@ -90,7 +92,16 @@
                 },
     {"MassBody": "Wheel:0", "Mass": 0.3},
     {"MassBody": "Wheel:1", "Mass": 0.3},
-    {"MassBody": "Wheel:2", "Mass": 0.3}
+    {"MassBody": "Wheel:2", "Mass": 0.3},
+    {"Bone": "obb_gear_strut_1", "Part": "WheelLeft", "Mass": 0, "Position": [0.00428665, 0.78307313, 8.15628377], "Size": [0.06125656, 0.454825, 0.06125625], "CustomRotate": [0, -45.0, 0]},
+    {"Bone": "obb_gear_strut_2", "Part": "WheelLeft", "Mass": 0, "Position": [1.21083797, 1.18210605, -1.31880228], "Size": [0.07146594, 0.7970875, 0.07146563], "CustomRotate": [6.82737339, 46.33101199, 14.10570052]},
+    {"Bone": "obb_gear_strut_3", "Part": "WheelRight", "Mass": 0, "Position": [-1.21083797, 1.18210605, -1.31880228], "Size": [0.07146594, 0.7970875, 0.07146563], "CustomRotate": [6.82737339, -46.33101199, -14.10570052]},
+    {"Bone": "obb_gear_wheel_1", "Part": "WheelLeft", "Mass": 0, "Position": [0.22460625, 0.26037544, 8.1542625], "Size": [0.11230313, 0.30628125, 0.30628125]},
+    {"Bone": "obb_gear_wheel_2", "Part": "WheelRight", "Mass": 0, "Position": [-0.2248075, 0.26037544, 8.1542625], "Size": [0.11230313, 0.30628125, 0.30628125]},
+    {"Bone": "obb_gear_wheel_3", "Part": "WheelLeft", "Mass": 0, "Position": [1.7871725, 0.3764858, -1.53563156], "Size": [0.09164063, 0.38795625, 0.38795625]},
+    {"Bone": "obb_gear_wheel_4", "Part": "WheelLeft", "Mass": 0, "Position": [1.5684225, 0.3764858, -1.53563156], "Size": [0.09164063, 0.38795625, 0.38795625]},
+    {"Bone": "obb_gear_wheel_5", "Part": "WheelRight", "Mass": 0, "Position": [-1.7871725, 0.3764858, -1.53563156], "Size": [0.09164063, 0.38795625, 0.38795625]},
+    {"Bone": "obb_gear_wheel_6", "Part": "WheelRight", "Mass": 0, "Position": [-1.5684225, 0.3764858, -1.53563156], "Size": [0.09164063, 0.38795625, 0.38795625]}
             ],
   "Seats":  [
     {

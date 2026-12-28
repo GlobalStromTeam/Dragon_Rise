@@ -135,6 +135,7 @@ public final class VehicleDataTest {
                                 throw new IllegalStateException("A fixed weapon can impart recoil to its base");
                         }
                         case TRACK, WHEEL, WHEELCHAIR -> {
+                            GroundVehiclePartsTest.check(data, source);
                             if (checkGround(data, source, skeleton, model, masses)) tracked++;
                             ground++;
                         }
@@ -187,8 +188,8 @@ public final class VehicleDataTest {
         if (track != null && !track.getModel().equals(model.get("Model").getAsString()))
             throw new IllegalStateException("Tracked physics references a different model");
         var geometry = asset(model.get("Model"));
-        var skeleton = new VehicleSkeleton(geometry,
-                manifest.has("Animation") ? asset(manifest.get("Animation")) : null);
+        var animation = manifest.has("Animation") ? asset(manifest.get("Animation")) : null;
+        var skeleton = new VehicleSkeleton(geometry, animation);
         Set<String> ids = new HashSet<>();
         for (var turret : data.getTurrets()) {
             if (!ids.add(turret.getId()) || (!turret.getParent().isBlank() && !ids.contains(turret.getParent())))
@@ -217,6 +218,7 @@ public final class VehicleDataTest {
         if (source.has("OBB") && source.getAsJsonArray("OBB").asList().stream()
                 .anyMatch(entry -> entry.getAsJsonObject().has("Bone"))) {
             checkArmorModel(data, source, geometry, skeleton);
+            checkLandingGear(data, skeleton, animation);
             if (data.getId().equals("dragonrise_reforge:challenger_1_mk3")) {
                 var skin = asset(new JsonPrimitive(model.get("Model").getAsString()
                         .replace(".geo.json", "_granby.geo.json")));
@@ -429,6 +431,12 @@ public final class VehicleDataTest {
                     throw new IllegalStateException("OBB rotation disagrees with bind pose for " + bone);
             }
         }
+        // Aircraft use support stations, including numeric positions without render bones.
+        // checkAir resolves them against the production landing gear plan.
+        switch (data.getEngineType()) {
+            case AIRCRAFT, HELICOPTER, AIRSHIP, DRONE, FPV_DRONE, TOM6 -> { return; }
+            default -> { }
+        }
         for (var wheel : data.getWheels()) {
             if (model.getBone(wheel.getName()) == null)
                 throw new IllegalStateException("Wheel merged during baking: " + wheel.getName());
@@ -441,6 +449,39 @@ public final class VehicleDataTest {
             int index = baked.getIndex(name);
             if (index < 0 || Arrays.stream(baked.cubeChunks()).noneMatch(c -> c.attachBoneIndex() == index))
                 throw new IllegalStateException("No baked quads on " + name);
+        }
+    }
+
+    private static void checkLandingGear(DefaultVehicleData data, VehicleSkeleton skeleton, JsonObject animation) {
+        var boxes = new HashSet<String>();
+        for (var entry : data.getObb()) {
+            String bone = entry.getBone();
+            if (bone == null || !bone.startsWith("obb_gear_")) continue;
+            if (!boxes.add(bone) || entry.getMass() != 0 || entry.getMassBody() != null)
+                throw new IllegalStateException("Duplicate or mass-bearing landing gear hitbox " + bone);
+        }
+        if (boxes.isEmpty()) return;
+        var gear = data.getGearAnimations();
+        var synced = data.getSyncedBones();
+        // LandingGearModule already supplies the rolling colliders. SyncedBones keeps
+        // hit-only children (including fixed tailwheels) out of the rigid airframe.
+        boolean wheelBodies = data.getObb().stream().anyMatch(entry ->
+                entry.getMassBody() != null && entry.getMassBody().startsWith("Wheel:"));
+        if (wheelBodies && boxes.stream().anyMatch(box -> !skeleton.isDescendantOf(box, synced)))
+            throw new IllegalStateException("Landing gear hitbox also contributes to the rigid airframe");
+        if (gear.getUp() == null && gear.getDown() == null && boxes.containsAll(synced)) return;
+        var clips = animation == null ? null : animation.getAsJsonObject("animations");
+        if (synced.isEmpty() || clips == null || gear.getUp() == null || gear.getDown() == null
+                || !clips.has(gear.getUp()) || !clips.has(gear.getDown()))
+            throw new IllegalStateException("Incomplete landing gear animation bindings");
+        var up = clips.getAsJsonObject(gear.getUp()).getAsJsonObject("bones");
+        var down = clips.getAsJsonObject(gear.getDown()).getAsJsonObject("bones");
+        // Fixed tailwheels may sit outside the two animated main legs.
+        for (String bone : synced) {
+            if (boxes.contains(bone)) continue;
+            if (skeleton.bindPivot(bone) == null || !up.has(bone) || !down.has(bone)
+                    || boxes.stream().noneMatch(box -> skeleton.isDescendantOf(box, List.of(bone))))
+                throw new IllegalStateException("Missing landing gear channel or detached hitbox for " + bone);
         }
     }
 
@@ -535,6 +576,13 @@ public final class VehicleDataTest {
             }
             if (model != null && model.isGround() &&
                     (entry.getPart() == OBB.Part.WHEEL_LEFT || entry.getPart() == OBB.Part.WHEEL_RIGHT)) continue;
+            // VehiclePhysics.collectBoxes excludes animated hitboxes from the rigid airframe.
+            if (model != null && model.isAir() && entry.getBone() != null
+                    && skeleton.isDescendantOf(entry.getBone(), data.getSyncedBones())) {
+                if (entry.getMass() != 0)
+                    throw new IllegalStateException("Animated airframe OBB has mass: " + entry.getBone());
+                continue;
+            }
             if (key == null) key = "Hull";
             if (!pivots.containsKey(key)) throw new IllegalStateException("Unknown MassBody " + key);
             if (entry.isBodyReference()) {

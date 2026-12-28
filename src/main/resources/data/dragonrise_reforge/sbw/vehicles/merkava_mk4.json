@@ -2,6 +2,12 @@
   "ID": "dragonrise_reforge:merkava_mk4",
   "MaxHealth": 600,
   "MaxEnergy": 20000000,
+  "PartHealth": {
+    "LeftWheel": 100,
+    "RightWheel": 100,
+    "MainEngine": 150,
+    "SubEngine": 150
+  },
   "OBB": [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,2.0167],"Position": [-0.0001,-0.0277,1.9667], "MassBody": "Barrel:main", "Mass": 0.488376},
     {"Size": [1.063, 0.521625, 2.96375], "Position": [0, 0.990375, 0.22375], "MassBody": "Hull", "Mass": 18.373634395},
@@ -258,7 +264,7 @@
       "Damage": 500,
       "ExplosionDamage": 80,
       "ExplosionRadius": 4,
-      "RecoilForce": 0.1,
+      "RecoilForce": 0.333333333,
       "ShootShake": [
         8,
         10,

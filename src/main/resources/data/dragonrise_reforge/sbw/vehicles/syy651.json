@@ -2,6 +2,8 @@
   "ID":  "dragonrise_reforge:syy651",
   "MaxHealth":  250,
   "MaxEnergy":  10000000,
+  "SyncedBones": ["Tyre", "bone24", "bone17", "LeftTyre2", "wheel2", "bone20", "bone18", "RightTyre3", "wheel3"],
+  "GearAnimations": {"Up": "animation.syy651.gear_up", "Down": "animation.syy651.gear_down"},
   "OBB":  [
                 {
                     "Size":  [
@@ -132,7 +134,16 @@
                 },
                 {"MassBody": "Wheel:0", "Mass": 0.3},
                 {"MassBody": "Wheel:1", "Mass": 0.3},
-                {"MassBody": "Wheel:2", "Mass": 0.3}
+                {"MassBody": "Wheel:2", "Mass": 0.3},
+    {"Bone": "obb_gear_strut_1", "Part": "WheelLeft", "Mass": 0, "Position": [0, 0.4871169, 1.74353718], "Size": [0.33375, 0.0728125, 0.06499469], "CustomRotate": [-35.0, 0, 90.0]},
+    {"Bone": "obb_gear_strut_2", "Part": "WheelLeft", "Mass": 0, "Position": [1.17338812, 1.15763576, -1.90079656], "Size": [0.365, 0.0915625, 0.08374469], "CustomRotate": [0, 0, 121.25]},
+    {"Bone": "obb_gear_strut_3", "Part": "WheelRight", "Mass": 0, "Position": [-1.17338812, 1.15763576, -1.90079656], "Size": [0.365, 0.0915625, 0.08374469], "CustomRotate": [0, 0, -121.25]},
+    {"Bone": "obb_gear_strut_4", "Part": "WheelLeft", "Mass": 0, "Position": [1.4976214, 0.62331584, -1.90079656], "Size": [0.3025, 0.0728125, 0.06499469], "CustomRotate": [0, 0, 121.25]},
+    {"Bone": "obb_gear_strut_5", "Part": "WheelRight", "Mass": 0, "Position": [-1.4976214, 0.62331584, -1.90079656], "Size": [0.3025, 0.0728125, 0.06499469], "CustomRotate": [0, 0, -121.25]},
+    {"Bone": "obb_gear_wheel_1", "Part": "WheelRight", "Mass": 0, "Position": [-0.09338875, 0.19428375, 1.90688438], "Size": [0.06813063, 0.19287063, 0.19287062]},
+    {"Bone": "obb_gear_wheel_2", "Part": "WheelLeft", "Mass": 0, "Position": [0.09338875, 0.19428375, 1.90688438], "Size": [0.06813063, 0.19287063, 0.19287062]},
+    {"Bone": "obb_gear_wheel_3", "Part": "WheelLeft", "Mass": 0, "Position": [1.75704125, 0.23255656, -1.90119031], "Size": [0.09732938, 0.27865438, 0.27865438]},
+    {"Bone": "obb_gear_wheel_4", "Part": "WheelRight", "Mass": 0, "Position": [-1.76789562, 0.23358875, -1.9034], "Size": [0.09732938, 0.27552938, 0.27552938]}
             ],
   "Seats":  [
     {

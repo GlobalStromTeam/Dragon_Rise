@@ -4403,7 +4403,13 @@
 				{
 					"name": "dummy_dr_SeekMissile_muzzle3",
 					"pivot": [-23.309328, 13.648352, 30.98]
-				}
+				},
+			  {"name": "obb_gear_strut_1", "parent": "wheel3", "pivot": [0, 0, 39], "cubes": [{"origin": [13, 6, 9], "size": [2, 17, 2], "pivot": [14, 6, 10], "rotation": [25.67795, 11.77758, -16.16843], "uv": {}}]},
+			  {"name": "obb_gear_strut_2", "parent": "wheel2", "pivot": [0, 0, 39], "cubes": [{"origin": [-15, 6, 9], "size": [2, 17, 2], "pivot": [-14, 6, 10], "rotation": [25.67795, -11.77758, 16.16843], "uv": {}}]},
+			  {"name": "obb_gear_strut_3", "parent": "wheel1", "pivot": [0, 0, 39], "cubes": [{"origin": [-3.00002, 9.11424, 122.99128], "size": [6, 6, 9.63181], "pivot": [-2e-05, 2.11424, 128.99128], "rotation": [-12.5, 0, 0], "inflate": 2e-05, "uv": {}}]},
+			  {"name": "obb_gear_wheel_1", "parent": "wheel3", "pivot": [17.60344, 4.4995, 10.13618], "cubes": [{"origin": [15.72694, -0.002, 5.63468], "size": [3.753, 9.003, 9.003], "uv": {}}]},
+			  {"name": "obb_gear_wheel_2", "parent": "wheel2", "pivot": [-17.60344, 4.4995, 10.13618], "cubes": [{"origin": [-19.47994, -0.002, 5.63468], "size": [3.753, 9.003, 9.003], "uv": {}}]},
+			  {"name": "obb_gear_wheel_3", "parent": "wheel1", "pivot": [-0.175, 2.9995, 133.05], "cubes": [{"origin": [-1.3015, -0.002, 130.0485], "size": [2.253, 6.003, 6.003], "uv": {}}]}
 			]
 		}
 	]

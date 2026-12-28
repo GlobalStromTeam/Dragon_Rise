@@ -2,6 +2,12 @@
   "ID": "dragonrise_reforge:akm",
   "MaxHealth": 300,
   "MaxEnergy": 5000000,
+  "PartHealth": {
+    "LeftWheel": 50,
+    "RightWheel": 50,
+    "MainEngine": 80,
+    "SubEngine": 80
+  },
   "OBB": [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.353,0.5962,0.4221],"Position": [0.293,0.5362,-0.3721], "MassBody": "Barrel:main", "Mass": 0.112608},
     {"Size": [1.531, 0.531, 0.31275], "Position": [0, 1.156, 3.62475], "MassBody": "Hull", "Mass": 0.415412431},

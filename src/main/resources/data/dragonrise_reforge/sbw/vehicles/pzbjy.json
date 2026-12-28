@@ -2,6 +2,12 @@
   "ID":  "dragonrise_reforge:pzbjy",
   "MaxHealth":  380,
   "MaxEnergy":  20000000,
+  "PartHealth": {
+    "LeftWheel": 100,
+    "RightWheel": 100,
+    "MainEngine": 150,
+    "SubEngine": 150
+  },
   "OBB":  [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,3.6337],"Position": [-0.0006,-0.0006,3.5837], "MassBody": "Barrel:main", "Mass": 0.36288},
     {"Size": [2, 0.625, 1.15625], "Position": [0, 1.25, 3.96875], "MassBody": "Hull", "Mass": 3.682633261},
@@ -67,7 +73,7 @@
       "Mass": 0
     },
     {
-      "Part": "WheelLeft",
+      "Part": "WheelRight",
       "Size": [
         0.6875,
         0.65625,
@@ -81,7 +87,7 @@
       "Mass": 0
     },
     {
-      "Part": "WheelLeft",
+      "Part": "WheelRight",
       "Size": [
         0.6875,
         0.65625,
@@ -228,7 +234,7 @@
       "Damage": 500,
       "ExplosionDamage": 80,
       "ExplosionRadius": 4,
-      "RecoilForce": 0.1,
+      "RecoilForce": 0.333333333,
       "ShootShake": [
         8,
         10,

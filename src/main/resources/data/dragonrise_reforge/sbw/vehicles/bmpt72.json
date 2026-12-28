@@ -2,6 +2,12 @@
   "ID":  "dragonrise_reforge:bmpt72",
   "MaxHealth":  380,
   "MaxEnergy":  20000000,
+  "PartHealth": {
+    "LeftWheel": 70,
+    "RightWheel": 70,
+    "MainEngine": 100,
+    "SubEngine": 100
+  },
   "OBB":  [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.1201,0.5319],"Position": [0.0003,0.0601,0.4819], "MassBody": "Barrel:main", "Mass": 0.173124},
     {"Size": [1.8125, 0.5, 1.7421875], "Position": [0, 1.0625, -0.1796875], "MassBody": "Hull", "Mass": 10.206452805},

@@ -3,9 +3,19 @@
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/btr90_icon.png",
   "MaxHealth": 300,
   "MaxEnergy": 5000000,
+  "PartHealth": {
+    "LeftWheel": 50,
+    "RightWheel": 50,
+    "MainEngine": 80,
+    "SubEngine": 80
+  },
   "OBB": [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,0.389],"Position": [0.0047,-0.0009,0.339], "MassBody": "Barrel:main", "Mass": 0.173052},
-    {"Part": "Body", "Size": [1.5241916, 0.765625, 2.9319841], "Position": [0.010039, 1.296875, -0.8069841], "Transform": "Vehicle", "Rotation": "Vehicle", "MassBody": "Hull", "Mass": 15.773173118},
+    {"Part": "Body", "Size": [1.5241916, 0.765625, 2.23], "Position": [0.010039, 1.296875, -0.105], "Transform": "Vehicle", "Rotation": "Vehicle", "MassBody": "Hull", "Mass": 11.996714462},
+    {"Part": "Body", "Size": [1.5241916, 0.409375, 0.7019841], "Position": [0.010039, 0.940625, -3.0369841], "Transform": "Vehicle", "Rotation": "Vehicle", "MassBody": "Hull", "Mass": 2.019249322},
+    {"Part": "Body", "Size": [0.2470763, 0.35625, 0.7019841], "Position": [-1.2670763, 1.70625, -3.0369841], "Transform": "Vehicle", "Rotation": "Vehicle", "MassBody": "Hull", "Mass": 0.284849215},
+    {"Part": "Body", "Size": [0.2571153, 0.35625, 0.7019841], "Position": [1.2771153, 1.70625, -3.0369841], "Transform": "Vehicle", "Rotation": "Vehicle", "MassBody": "Hull", "Mass": 0.296422973},
+    {"Part": "MainEngine", "Size": [1.02, 0.35625, 0.7019841], "Position": [0, 1.70625, -3.0369841], "Transform": "Vehicle", "Rotation": "Vehicle", "MassBody": "Hull", "Mass": 1.175937146},
     {"Part": "Body", "Position": [0, 1.2042824, 2.434375], "Size": [1.0625, 0.6730324, 0.315625], "MassBody": "Hull", "Mass": 1.040490442},
     {"Part": "Body", "Position": [0, 1.1004012, 3.1005992], "Size": [1.0625, 0.2276771, 0.628503], "CustomRotate": [-38.45371, 0, 0], "MassBody": "Hull", "Mass": 0.700902218},
     {"Part": "Body", "Position": [0, 1.6457777, 2.8768589], "Size": [1.3125, 0.1859582, 0.8392669], "CustomRotate": [16.50436, 0, 0], "MassBody": "Hull", "Mass": 0.944314222},

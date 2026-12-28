@@ -2,6 +2,12 @@
   "ID":  "dragonrise_reforge:zbd04a",
   "MaxHealth":  300,
   "MaxEnergy":  5000000,
+  "PartHealth": {
+    "LeftWheel": 70,
+    "RightWheel": 70,
+    "MainEngine": 100,
+    "SubEngine": 100
+  },
   "OBB":  [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,1.4509],"Position": [0.0108,-0.0148,1.4009], "MassBody": "Barrel:main", "Mass": 0.173124},
     {
@@ -253,7 +259,7 @@
       "Damage": 200,
       "ExplosionDamage": 150,
       "ExplosionRadius": 6,
-      "RecoilForce": 0.1,
+      "RecoilForce": 0.85,
       "ShootShake": [
         8,
         10,

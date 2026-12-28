@@ -2,6 +2,12 @@
   "ID": "dragonrise_reforge:challenger_ds",
   "MaxHealth": 620,
   "MaxEnergy": 20000000,
+  "PartHealth": {
+    "LeftWheel": 100,
+    "RightWheel": 100,
+    "MainEngine": 150,
+    "SubEngine": 150
+  },
   "OBB": [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,2.6198],"Position": [0.0004,-0.0019,2.5698], "MassBody": "Barrel:main", "Mass": 0.488376},
     {
@@ -194,7 +200,7 @@
       "Damage": 500,
       "ExplosionDamage": 80,
       "ExplosionRadius": 4,
-      "RecoilForce": 0.1,
+      "RecoilForce": 0.333333333,
       "ShootShake": [
         8,
         10,

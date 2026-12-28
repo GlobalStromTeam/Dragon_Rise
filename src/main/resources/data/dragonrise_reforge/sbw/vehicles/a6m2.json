@@ -66,6 +66,8 @@
       ]
     }
   ],
+  "SyncedBones": ["gear_l", "gear_r", "gear_tail"],
+  "GearAnimations": {"Up": "animation.a6m2.gear_up", "Down": "animation.a6m2.gear_down"},
   "OBB": [
     {
       "Size": [0.27754,0.42351,0.98824],
@@ -165,7 +167,13 @@
     },
     {"MassBody": "Wheel:0", "Mass": 0.036},
     {"MassBody": "Wheel:1", "Mass": 0.036},
-    {"MassBody": "Wheel:2", "Mass": 0.036}
+    {"MassBody": "Wheel:2", "Mass": 0.036},
+    {"Bone": "obb_gear_wheel_1", "Part": "WheelLeft", "Mass": 0, "Position": [1.91025, 0.39375, 3.12075], "Size": [0.1305, 0.388302, 0.388302]},
+    {"Bone": "obb_gear_strut_1", "Part": "WheelLeft", "Mass": 0, "Position": [1.96125, 1.045125, 2.914125], "Size": [0.1044, 0.68526219, 0.11484], "CustomRotate": [-17.549337, -1.35240612, 4.47689178]},
+    {"Bone": "obb_gear_wheel_2", "Part": "WheelRight", "Mass": 0, "Position": [-1.91025, 0.39375, 3.12075], "Size": [0.1305, 0.388302, 0.388302]},
+    {"Bone": "obb_gear_strut_2", "Part": "WheelRight", "Mass": 0, "Position": [-1.96125, 1.045125, 2.914125], "Size": [0.1044, 0.68526219, 0.11484], "CustomRotate": [-17.549337, 1.35240612, -4.47689178]},
+    {"Bone": "obb_gear_wheel_3", "Part": "WheelLeft", "Mass": 0, "Position": [0, 1.566, -3.46725], "Size": [0.066375, 0.13234575, 0.13234575]},
+    {"Bone": "obb_gear_strut_3", "Part": "WheelLeft", "Mass": 0, "Position": [0, 1.74862503, -3.34987498], "Size": [0.0531, 0.21709166, 0.05841], "CustomRotate": [32.72928, 0, 0]}
   ],
   "EngineInfo": {
     "HasGear": true,

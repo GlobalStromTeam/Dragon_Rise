@@ -1,6 +1,12 @@
 {
   "ID": "dragonrise_reforge:marder_1a1_milan_f1",
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/marder_1a1_milan_f1_icon.png",
+  "PartHealth": {
+    "LeftWheel": 70,
+    "RightWheel": 70,
+    "MainEngine": 100,
+    "SubEngine": 100
+  },
   "OBB": [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.1226,0.481],"Position": [0.017,0.0626,0.431], "MassBody": "Barrel:main", "Mass": 0.173124},
     {"Position": [0, 1.59, -0.77125], "Size": [1.53, 0.28, 1.45875], "MassBody": "Hull", "Mass": 4.845929661},

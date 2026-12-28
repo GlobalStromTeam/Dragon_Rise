@@ -63,6 +63,27 @@ public final class LandingGearGameTests {
         return pilot;
     }
 
+    // Pairwise distances cancel the aircraft's translation and rotation during flight.
+    private static double[] gearShape(VehicleEntity plane) {
+        var bones = plane.computed().getObb().stream().map(b -> b.getBone())
+                .filter(name -> name != null && name.startsWith("obb_gear_")).toList();
+        if (bones.isEmpty()) return new double[0];
+        var runtime = plane.getBoneRuntime();
+        if (!runtime.allowedSyncedBones().containsAll(plane.computed().getSyncedBones()))
+            throw new IllegalStateException("Rejected gear bone on " + plane.getType());
+        var boxes = runtime.worldCubes(bones, 1f);
+        var distances = new double[bones.size() * (bones.size() - 1) / 2];
+        int n = 0;
+        for (int i = 0; i < bones.size(); i++) {
+            var list = boxes.get(bones.get(i));
+            if (list == null || list.isEmpty())
+                throw new IllegalStateException("Missing " + bones.get(i) + " on " + plane.getType());
+            for (int j = 0; j < i; j++)
+                distances[n++] = list.get(0).getCenter().distanceTo(boxes.get(bones.get(j)).get(0).getCenter());
+        }
+        return distances;
+    }
+
     // A single runway keeps all 41 aircraft inside the same loaded physics region.
     @GameTest(batch = "aircraft_gear", template = "dr_sbw_floor", timeoutTicks = 16000)
     public static void retractableAircraft(GameTestHelper test) {
@@ -86,7 +107,7 @@ public final class LandingGearGameTests {
                 ModEntities.MV22B.get(), ModEntities.IK_FIGHTCAT.get(), ModEntities.IK_LOCUST.get());
         var sequence = test.startSequence();
         for (var type : types) {
-            var run = new Object() { VehicleEntity plane; Player pilot; int tick; };
+            var run = new Object() { VehicleEntity plane; Player pilot; int tick; double[] retracted; };
             sequence.thenExecuteAfter(4, () -> run.plane = test.spawn(type, 11, 2, 11))
                     .thenExecuteAfter(30, () -> {
                         System.out.println("Gear check " + type);
@@ -141,8 +162,17 @@ public final class LandingGearGameTests {
                             System.out.println((closing ? "Retract " : "Extend ") + type + " "
                                     + run.plane.position() + " " + run.plane.getSynchedGearRot());
                         })
-                        .thenExecuteAfter(4, () -> test.assertTrue(
-                                run.plane.getSynchedGearRot() == (closing ? 1f : 0f), "Unstable gear " + type));
+                        .thenExecuteAfter(4, () -> {
+                            test.assertTrue(run.plane.getSynchedGearRot() == (closing ? 1f : 0f), "Unstable gear " + type);
+                            var shape = gearShape(run.plane);
+                            if (closing) run.retracted = shape;
+                            else if (shape.length > 0) {
+                                double change = 0;
+                                for (int i = 0; i < shape.length; i++)
+                                    change = Math.max(change, Math.abs(shape[i] - run.retracted[i]));
+                                test.assertTrue(change > 0.01, "Stationary gear hitboxes on " + type);
+                            }
+                        });
             }
             sequence.thenExecute(() -> {
                 if (run.plane instanceof RCEntity drone) {

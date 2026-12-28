@@ -52,7 +52,7 @@
       "Damage": 1050,
       "ExplosionDamage": 140,
       "ExplosionRadius": 5,
-      "RecoilForce": 1.1,
+      "RecoilForce": 0.333333333,
       "ShootShake": [
         12,
         14,
@@ -215,6 +215,12 @@
   },
   "HudType": "@Land",
   "HasDecoy": true,
+  "PartHealth": {
+    "LeftWheel": 70,
+    "RightWheel": 70,
+    "MainEngine": 100,
+    "SubEngine": 100
+  },
   "OBB": [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,4.3454],"Position": [-0.0005,0.0154,4.2954], "MassBody": "Barrel:main", "Mass": 0.3402},
     {"Size": [1.317, 0.58825, 3.12475], "Position": [0, 1.02575, -0.06225], "MassBody": "Hull", "Mass": 17.086280433},

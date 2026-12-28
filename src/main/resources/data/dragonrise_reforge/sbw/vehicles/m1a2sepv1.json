@@ -2,6 +2,12 @@
   "ID": "dragonrise_reforge:m1a2sepv1",
   "MaxHealth": 600,
   "MaxEnergy": 20000000,
+  "PartHealth": {
+    "LeftWheel": 100,
+    "RightWheel": 100,
+    "MainEngine": 150,
+    "SubEngine": 150
+  },
   "OBB": [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,2.3094],"Position": [0.0177,-0.005,2.2594], "MassBody": "Barrel:main", "Mass": 0.488376},
     {"Size": [1.25, 0.5, 2.8665], "Position": [0, 1, -0.6165], "MassBody": "Hull", "Mass": 18.720592654},
@@ -216,7 +222,7 @@
       "Damage": 500,
       "ExplosionDamage": 80,
       "ExplosionRadius": 4,
-      "RecoilForce": 0.1,
+      "RecoilForce": 0.333333333,
       "ShootShake": [
         8,
         10,

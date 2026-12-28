@@ -2,6 +2,12 @@
   "ID": "dragonrise_reforge:m270",
   "MaxHealth": 100,
   "MaxEnergy": 5000000,
+  "PartHealth": {
+    "LeftWheel": 70,
+    "RightWheel": 70,
+    "MainEngine": 100,
+    "SubEngine": 100
+  },
   "OBB": [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,1.195,0.9655],"Position": [0.0,-1.135,0.9155], "MassBody": "Barrel:main", "Mass": 0.006048},
     {"Size": [0.995, 0.33575, 3.0845], "Position": [0, 0.77325, -0.0845], "MassBody": "Hull", "Mass": 0.270748385},

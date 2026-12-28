@@ -2,6 +2,8 @@
   "ID":  "dragonrise_reforge:tjgc",
   "MaxHealth":  2300,
   "MaxEnergy":  100000000,
+  "SyncedBones": ["bone367", "bone372", "bone359", "bone363"],
+  "GearAnimations": {"Up": "animation.tjgc.bay_off", "Down": "animation.tjgc.bay_on"},
   "OBB":  [
     {
       "Size":  [
@@ -147,7 +149,14 @@
     },
     {"MassBody": "Wheel:0", "Mass": 0.3},
     {"MassBody": "Wheel:1", "Mass": 0.3},
-    {"MassBody": "Wheel:2", "Mass": 0.3}
+    {"MassBody": "Wheel:2", "Mass": 0.3},
+    {"Bone": "obb_gear_strut_1", "Part": "WheelLeft", "Mass": 0, "Position": [0, 0.71880949, 3.70352379], "Size": [0.034375, 0.49375, 0.0375], "CustomRotate": [2.5, 0, 0]},
+    {"Bone": "obb_gear_strut_2", "Part": "WheelLeft", "Mass": 0, "Position": [1.80160266, 0.73994886, -1.52793524], "Size": [0.034375, 0.49375, 0.0375], "CustomRotate": [24.09293473, 6.88170373, 16.47027292]},
+    {"Bone": "obb_gear_strut_3", "Part": "WheelRight", "Mass": 0, "Position": [-1.80160266, 0.73994886, -1.52793524], "Size": [0.034375, 0.49375, 0.0375], "CustomRotate": [24.09293473, -6.88170373, -16.47027292]},
+    {"Bone": "obb_gear_wheel_1", "Part": "WheelLeft", "Mass": 0, "Position": [0.13361094, 0.20716819, 3.67264031], "Size": [0.08499969, 0.195, 0.195]},
+    {"Bone": "obb_gear_wheel_2", "Part": "WheelRight", "Mass": 0, "Position": [-0.13361094, 0.20716819, 3.67264031], "Size": [0.08499969, 0.195, 0.195]},
+    {"Bone": "obb_gear_wheel_3", "Part": "WheelLeft", "Mass": 0, "Position": [2.06898426, 0.33440061, -1.75300133], "Size": [0.08499969, 0.33125, 0.33125], "CustomRotate": [-2.6e-07, -1.9e-07, -1.1e-07]},
+    {"Bone": "obb_gear_wheel_4", "Part": "WheelRight", "Mass": 0, "Position": [-2.06898426, 0.33440061, -1.75300133], "Size": [0.08499969, 0.33125, 0.33125], "CustomRotate": [-2.6e-07, 1.9e-07, 1.1e-07]}
   ],
   "Seats":  {
     "HasNightVision": true,

@@ -2,6 +2,12 @@
   "ID": "dragonrise_reforge:tunguska",
   "MaxHealth": 350,
   "MaxEnergy": 6000000,
+  "PartHealth": {
+    "LeftWheel": 70,
+    "RightWheel": 70,
+    "MainEngine": 100,
+    "SubEngine": 100
+  },
   "OBB": [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.5315,0.09,1.8215],"Position": [-0.4715,-0.0075,1.7715], "MassBody": "Barrel:main", "Mass": 0.25704},
     {"Size": [1.808, 0.35, 2.1425], "Position": [0, 1.775, -0.1425], "MassBody": "Hull", "Mass": 6.49849175},

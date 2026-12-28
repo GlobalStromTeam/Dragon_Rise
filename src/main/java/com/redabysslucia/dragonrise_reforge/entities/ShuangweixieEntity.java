@@ -13,13 +13,6 @@ public class ShuangweixieEntity extends AbstractRemotePilotDrone {
     /** 起落架放下动画 */
     private static final String GEAR_DOWN_ANIM = "animation.shuangweixie.gear_down";
 
-    /**
-     * 上一 tick 起落架是否处于"收起"状态（仅客户端）。
-     * <p>
-     * SBW 的固定翼物理负责收放。这里只根据同步状态切换动画。
-     */
-    private boolean dr$wasGearUp;
-
     public ShuangweixieEntity(EntityType<? extends RCEntity> type, Level world) {
         super(type, world);
     }
@@ -39,6 +32,10 @@ public class ShuangweixieEntity extends AbstractRemotePilotDrone {
         if (!this.level().isClientSide()) {
             return;
         }
+        // SBW 已播放配置的 GearAnimations，仅旧数据包需要本地回退。
+        var gear = computed().getGearAnimations();
+        if ((gear.getUp() != null && !gear.getUp().isBlank())
+                || (gear.getDown() != null && !gear.getDown().isBlank())) return;
         var ani = this.getAnimationInstance();
         if (ani == null) {
             return;
@@ -50,13 +47,13 @@ public class ShuangweixieEntity extends AbstractRemotePilotDrone {
         boolean gearDown = (!this.getGearUp() && this.getSynchedGearRot() > 0 && this.getSynchedGearRot() < 1)
                 || this.getSynchedGearRot() == 0f;
 
-        if (gearUp && !this.dr$wasGearUp) {
+        if (gearUp && !getWasGearUp()) {
             ctx.stopAnimation(GEAR_DOWN_ANIM, 0);
             ctx.playAnimation(GEAR_UP_ANIM, AnimationPlayType.PLAY_ONCE_HOLD, 0);
-        } else if (gearDown && this.dr$wasGearUp) {
+        } else if (gearDown && getWasGearUp()) {
             ctx.stopAnimation(GEAR_UP_ANIM, 0);
             ctx.playAnimation(GEAR_DOWN_ANIM, AnimationPlayType.PLAY_ONCE_HOLD, 0);
         }
-        this.dr$wasGearUp = gearUp;
+        setWasGearUp(gearUp);
     }
 }

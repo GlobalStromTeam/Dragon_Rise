@@ -3,6 +3,8 @@
   "MaxHealth": 300,
   "MaxEnergy": 10000000,
   "Gravity": 0.06,
+  "SyncedBones": ["bone33", "bone31", "bone32"],
+  "GearAnimations": {"Up": "animation.ik_fightcat.gear_down", "Down": "animation.ik_fightcat.gear_up"},
   "OBB": [
     {
       "Size": [1.692,0.966,2.383],
@@ -121,7 +123,13 @@
     },
     {"MassBody": "Wheel:0", "Mass": 0.123},
     {"MassBody": "Wheel:1", "Mass": 0.123},
-    {"MassBody": "Wheel:2", "Mass": 0.123}
+    {"MassBody": "Wheel:2", "Mass": 0.123},
+    {"Bone": "obb_gear_strut_1", "Part": "Body", "Mass": 0, "Position": [0.01348625, 1.13241363, 3.62449772], "Size": [0.0796875, 0.4875, 0.07265625], "CustomRotate": [30.0, 0, 0]},
+    {"Bone": "obb_gear_strut_2", "Part": "Body", "Mass": 0, "Position": [2.11381544, 1.47961309, 0.06316958], "Size": [0.10625, 0.65, 0.096875], "CustomRotate": [-28.87909402, -8.4987807, 17.19212373]},
+    {"Bone": "obb_gear_strut_3", "Part": "Body", "Mass": 0, "Position": [-2.11381544, 1.47961309, 0.06316958], "Size": [0.10625, 0.65, 0.096875], "CustomRotate": [-28.87909402, 8.4987807, -17.19212373]},
+    {"Bone": "obb_gear_pad_1", "Part": "Body", "Mass": 0, "Position": [0.00879875, 0.065625, 3.40703125], "Size": [0.3890625, 0.065625, 0.54140625]},
+    {"Bone": "obb_gear_pad_2", "Part": "Body", "Mass": 0, "Position": [2.534375, 0.0875, 0.353125], "Size": [0.396875, 0.0875, 0.721875]},
+    {"Bone": "obb_gear_pad_3", "Part": "Body", "Mass": 0, "Position": [-2.534375, 0.0875, 0.353125], "Size": [0.396875, 0.0875, 0.721875]}
   ],
   "Seats": [
     {

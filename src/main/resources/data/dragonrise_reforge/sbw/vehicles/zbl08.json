@@ -2,6 +2,12 @@
   "ID":  "dragonrise_reforge:zbl08",
   "MaxHealth":  270,
   "MaxEnergy":  5000000,
+  "PartHealth": {
+    "LeftWheel": 50,
+    "RightWheel": 50,
+    "MainEngine": 80,
+    "SubEngine": 80
+  },
   "OBB":  [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,1.2573],"Position": [0.0037,0.0069,1.2073], "MassBody": "Barrel:main", "Mass": 0.17388},
     {"Size": [1.567, 0.776875, 3.733], "Position": [0, 1.308125, -0.358], "MassBody": "Hull", "Mass": 15.258149363},

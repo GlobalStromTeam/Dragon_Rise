@@ -2,6 +2,12 @@
   "ID": "dragonrise_reforge:markv",
   "MaxHealth": 300,
   "MaxEnergy": 20000000,
+  "PartHealth": {
+    "LeftWheel": 100,
+    "RightWheel": 100,
+    "MainEngine": 150,
+    "SubEngine": 150
+  },
   "OBB": [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,0.55],"Position": [0.0,0.0,0.5], "MassBody": "Barrel:main", "Mass": 0.39744},
     {"Size": [0.868, 0.828125, 1.6875], "Position": [0, 1.296875, 0.1875], "MassBody": "Hull", "Mass": 14.521763637},
@@ -12,6 +18,7 @@
       "Mass": 6.809655734
     },
     {
+      "Part": "MainEngine",
       "Size": [0.868,0.69,0.81],
       "Position": [0.0,1.132,-1.69],
       "MassBody": "Hull",

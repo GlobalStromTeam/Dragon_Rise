@@ -2,6 +2,8 @@
   "ID":  "dragonrise_reforge:av8b",
   "MaxHealth":  350,
   "MaxEnergy":  10000000,
+  "SyncedBones": ["gear_wing_l", "gear_wing_r", "gear_nose", "gear_main"],
+  "GearAnimations": {"Up": "animation.av8b.gear_up", "Down": "animation.av8b.gear_down"},
   "OBB":  [
                 {
                     "Part":  "MainEngine",
@@ -133,7 +135,16 @@
                 {"MassBody": "Wheel:0", "Mass": 0.24},
                 {"MassBody": "Wheel:1", "Mass": 0.24},
                 {"MassBody": "Wheel:2", "Mass": 0.24},
-                {"MassBody": "Wheel:3", "Mass": 0.24}
+                {"MassBody": "Wheel:3", "Mass": 0.24},
+    {"Bone": "obb_gear_strut_1", "Part": "WheelLeft", "Mass": 0, "Position": [0, 0.78270467, 1.8660647], "Size": [0.39375, 0.084375, 0.084375], "CustomRotate": [-12.27658673, 46.35706837, 77.43146693]},
+    {"Bone": "obb_gear_strut_2", "Part": "WheelLeft", "Mass": 0, "Position": [0, 0.66760125, -1.1321], "Size": [0.45, 0.084375, 0.084375], "CustomRotate": [0, 45.0, 90.0]},
+    {"Bone": "obb_gear_strut_3", "Part": "WheelLeft", "Mass": 0, "Position": [2.24946687, 0.93068906, -1.79104938], "Size": [0.05625, 0.48668531, 0.05625]},
+    {"Bone": "obb_gear_strut_4", "Part": "WheelRight", "Mass": 0, "Position": [-2.24946687, 0.93068906, -1.79104938], "Size": [0.05625, 0.48668531, 0.05625]},
+    {"Bone": "obb_gear_wheel_1", "Part": "WheelRight", "Mass": 0, "Position": [-3.1e-07, 0.24885062, 1.503125], "Size": [0.09885156, 0.25, 0.25]},
+    {"Bone": "obb_gear_wheel_2", "Part": "WheelLeft", "Mass": 0, "Position": [0.21875031, 0.24885125, -1.121875], "Size": [0.09885156, 0.25, 0.25]},
+    {"Bone": "obb_gear_wheel_3", "Part": "WheelRight", "Mass": 0, "Position": [-0.28125031, 0.24885125, -1.121875], "Size": [0.09885156, 0.25, 0.25]},
+    {"Bone": "obb_gear_wheel_4", "Part": "WheelLeft", "Mass": 0, "Position": [2.25000031, 0.21760125, -1.809375], "Size": [0.05197656, 0.1875, 0.1875]},
+    {"Bone": "obb_gear_wheel_5", "Part": "WheelRight", "Mass": 0, "Position": [-2.25000031, 0.21760125, -1.809375], "Size": [0.05197656, 0.1875, 0.1875]}
             ],
   "Seats":  [
     {

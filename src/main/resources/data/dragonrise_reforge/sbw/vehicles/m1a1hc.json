@@ -2,6 +2,12 @@
   "ID": "dragonrise_reforge:m1a1hc",
   "MaxHealth": 600,
   "MaxEnergy": 20000000,
+  "PartHealth": {
+    "LeftWheel": 100,
+    "RightWheel": 100,
+    "MainEngine": 150,
+    "SubEngine": 150
+  },
   "OBB":  [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.1062,0.0958,2.4121],"Position": [-0.0462,0.0358,2.3621], "MassBody": "Barrel:main", "Mass": 0.488376},
     {"Size": [1.348, 0.4341216, 3.85775], "Position": [0, 1.0591216, -0.29525], "MassBody": "Hull", "Mass": 25.945912272},
@@ -167,7 +173,7 @@
       "Damage": 500,
       "ExplosionDamage": 80,
       "ExplosionRadius": 4,
-      "RecoilForce": 0.1,
+      "RecoilForce": 0.333333333,
       "ShootShake": [
         8,
         10,

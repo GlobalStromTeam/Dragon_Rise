@@ -2,6 +2,12 @@
   "ID":  "dragonrise_reforge:bmp3",
   "MaxHealth":  300,
   "MaxEnergy":  5000000,
+  "PartHealth": {
+    "LeftWheel": 70,
+    "RightWheel": 70,
+    "MainEngine": 100,
+    "SubEngine": 100
+  },
   "OBB":  [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,1.4957],"Position": [0.0094,-0.0061,1.4457], "MassBody": "Barrel:main", "Mass": 0.173124},
     {"Size": [1.6875, 0.75, 2.8125], "Position": [0, 1.3125, -0.9375], "MassBody": "Hull", "Mass": 13.99870018},
@@ -205,7 +211,7 @@
       "Damage": 200,
       "ExplosionDamage": 150,
       "ExplosionRadius": 6,
-      "RecoilForce": 0.1,
+      "RecoilForce": 0.85,
       "ShootShake": [
         8,
         10,

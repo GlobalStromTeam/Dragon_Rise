@@ -3,6 +3,8 @@
   "MaxHealth": 300,
   "MaxEnergy": 10000000,
   "Gravity": 0.06,
+  "SyncedBones": ["bone39", "bone38", "bone37"],
+  "GearAnimations": {"Up": "animation.ik_locust.gear_up", "Down": "animation.ik_locust.gear_down"},
   "OBB": [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.1252,0.3905],"Position": [-0.0004,-0.0652,0.3405], "MassBody": "Hull", "Mass": 0.004286107},
     {
@@ -316,7 +318,13 @@
     },
     {"MassBody": "Wheel:0", "Mass": 0.123},
     {"MassBody": "Wheel:1", "Mass": 0.123},
-    {"MassBody": "Wheel:2", "Mass": 0.123}
+    {"MassBody": "Wheel:2", "Mass": 0.123},
+    {"Bone": "obb_gear_strut_1", "Part": "Body", "Mass": 0, "Position": [0.03760938, 0.66624895, 1.30842141], "Size": [0.04701562, 0.287625, 0.04286719], "CustomRotate": [-30.0, 0, 0]},
+    {"Bone": "obb_gear_strut_2", "Part": "Body", "Mass": 0, "Position": [1.03134844, 0.81378716, -1.36286833], "Size": [0.0584375, 0.3575, 0.05328125], "CustomRotate": [28.87909402, 8.4987807, 17.19212373]},
+    {"Bone": "obb_gear_strut_3", "Part": "Body", "Mass": 0, "Position": [-1.03134844, 0.81378716, -1.36286833], "Size": [0.0584375, 0.3575, 0.05328125], "CustomRotate": [28.87909402, -8.4987807, -17.19212373]},
+    {"Bone": "obb_gear_pad_1", "Part": "Body", "Mass": 0, "Position": [0.03484375, 0.03684375, 1.43672656], "Size": [0.22954687, 0.03871875, 0.31942969]},
+    {"Bone": "obb_gear_pad_2", "Part": "Body", "Mass": 0, "Position": [1.264375, 0.048125, -1.52234375], "Size": [0.2165625, 0.048125, 0.39703125]},
+    {"Bone": "obb_gear_pad_3", "Part": "Body", "Mass": 0, "Position": [-1.264375, 0.048125, -1.52234375], "Size": [0.2165625, 0.048125, 0.39703125]}
   ],
   "Seats": [
     {

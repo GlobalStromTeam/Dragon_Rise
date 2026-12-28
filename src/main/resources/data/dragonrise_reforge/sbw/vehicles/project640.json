@@ -2,6 +2,12 @@
   "ID":  "dragonrise_reforge:project640",
   "MaxHealth":  450,
   "MaxEnergy":  20000000,
+  "PartHealth": {
+    "LeftWheel": 100,
+    "RightWheel": 100,
+    "MainEngine": 150,
+    "SubEngine": 150
+  },
   "OBB":  [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,3.2863],"Position": [-0.0006,-0.0141,3.2363], "MassBody": "Barrel:main", "Mass": 0.36288},
     {"Size": [2, 0.5625, 3.1875], "Position": [0, 1.125, -1.625], "MassBody": "Hull", "Mass": 29.060675137},
@@ -179,7 +185,7 @@
       "Damage": 500,
       "ExplosionDamage": 80,
       "ExplosionRadius": 4,
-      "RecoilForce": 1.0,
+      "RecoilForce": 0.333333333,
       "ShootShake": [
         8,
         10,

@@ -3,6 +3,8 @@
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/ef2000_icon.png",
   "MaxHealth": 350,
   "MaxEnergy": 10000000,
+  "SyncedBones": ["group9", "group2", "group"],
+  "GearAnimations": {"Up": "animation.ef2000.gear_up", "Down": "animation.ef2000.gear_down"},
   "OBB": [
     {
       "Part": "Body",
@@ -465,7 +467,13 @@
     },
     {"MassBody": "Wheel:0", "Mass": 0.3},
     {"MassBody": "Wheel:1", "Mass": 0.3},
-    {"MassBody": "Wheel:2", "Mass": 0.3}
+    {"MassBody": "Wheel:2", "Mass": 0.3},
+    {"Bone": "obb_gear_strut_1", "Part": "WheelLeft", "Mass": 0, "Position": [0.00357631, 0.86622813, 2.78737461], "Size": [0.07530469, 0.24618375, 0.07530469], "CustomRotate": [0, 45.0, 0]},
+    {"Bone": "obb_gear_strut_2", "Part": "WheelLeft", "Mass": 0, "Position": [1.75116839, 0.96581252, -1.1517974], "Size": [0.78293781, 0.05848625, 0.06510469], "CustomRotate": [2.14101331, 90.03028727, -88.26461825]},
+    {"Bone": "obb_gear_strut_3", "Part": "WheelRight", "Mass": 0, "Position": [-1.75116839, 0.96581252, -1.1517974], "Size": [0.78293781, 0.05848625, 0.06510469], "CustomRotate": [2.14101331, -90.03028727, 88.26461825]},
+    {"Bone": "obb_gear_wheel_1", "Part": "WheelLeft", "Mass": 0, "Position": [0.00157406, 0.00884869, 2.78465731], "Size": [0.07971719, 0.20903, 0.20903]},
+    {"Bone": "obb_gear_wheel_2", "Part": "WheelLeft", "Mass": 0, "Position": [1.9530925, 0.10909525, -1.21681531], "Size": [0.10446125, 0.27391281, 0.27391281]},
+    {"Bone": "obb_gear_wheel_3", "Part": "WheelRight", "Mass": 0, "Position": [-1.9530925, 0.10909525, -1.21681531], "Size": [0.10446125, 0.27391281, 0.27391281]}
   ],
   "Seats": [
     {

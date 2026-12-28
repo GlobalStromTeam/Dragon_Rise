@@ -2,6 +2,12 @@
   "ID":  "dragonrise_reforge:wlsc",
   "MaxHealth":  100,
   "MaxEnergy":  5000000,
+  "PartHealth": {
+    "LeftWheel": 30,
+    "RightWheel": 30,
+    "MainEngine": 50,
+    "SubEngine": 50
+  },
   "OBB":  [
                 {
                     "Size":  [
@@ -48,7 +54,7 @@
                 {"Size": [1.21875, 1.0625, 0.8616159], "Position": [0, 1.5625, 1.8883841], "MassBody": "Hull", "Mass": 0.38260492},
                 {"Size": [0.53125, 0.25, 3.0491159], "Position": [0, 0.75, 0.5133841], "MassBody": "Hull", "Mass": 0.138869273},
                 {"Part": "Body", "Position": [0, 1.2670833, 3.153125], "Size": [1.0625, 0.2745833, 0.409375], "MassBody": "Hull", "Mass": 0.040956011},
-                {"Part": "Body", "Position": [0, 0.9626085, 3.5953826], "Size": [1.0625, 0.40625, 0.223716], "CustomRotate": [-24.77514, 0, 0], "MassBody": "Hull", "Mass": 0.033114076},
+                {"Part": "MainEngine", "Position": [0, 0.9626085, 3.5953826], "Size": [1.0625, 0.40625, 0.223716], "CustomRotate": [-24.77514, 0, 0], "MassBody": "Hull", "Mass": 0.033114076},
                 {"Part": "Body", "Position": [0, 1.56875, 3.034375], "Size": [1.1875, 0.40625, 1.015625], "CustomRotate": [53.1301, 0, 0], "MassBody": "Hull", "Mass": 0.168017165},
                 {"Part": "Body", "Position": [0, 0.84375, 3.6734375], "Size": [1.0625, 0.15625, 0.2671875], "MassBody": "Hull", "Mass": 0.015211021},
                 {"Part": "WheelLeft", "Position": [1.125, 0.4605525, -1.1294819], "Size": [0.18125, 0.4668, 0.46875], "Mass": 0},

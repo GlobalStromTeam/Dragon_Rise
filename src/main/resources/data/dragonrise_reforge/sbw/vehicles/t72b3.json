@@ -2,6 +2,12 @@
   "ID": "dragonrise_reforge:t72b3",
   "MaxHealth": 500,
   "MaxEnergy": 20000000,
+  "PartHealth": {
+    "LeftWheel": 100,
+    "RightWheel": 100,
+    "MainEngine": 150,
+    "SubEngine": 150
+  },
   "OBB": [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,2.9443],"Position": [0.0,0.0001,2.8943], "MassBody": "Barrel:main", "Mass": 0.36288},
     {"Size": [2.0126864, 0.4620472, 2.7971965], "Position": [-0.356564, 1.2254528, -0.6721965], "MassBody": "Hull", "Mass": 23.050631642},
@@ -181,7 +187,7 @@
       "Damage": 500,
       "ExplosionDamage": 80,
       "ExplosionRadius": 4,
-      "RecoilForce": 1.0,
+      "RecoilForce": 0.333333333,
       "ShootShake": [
         8,
         10,

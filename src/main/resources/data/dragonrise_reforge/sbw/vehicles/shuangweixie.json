@@ -305,6 +305,8 @@
       "SoundRadius": 8
     }
   },
+  "SyncedBones": ["bone13", "bone10", "bone12"],
+  "GearAnimations": {"Up": "animation.shuangweixie.gear_up", "Down": "animation.shuangweixie.gear_down"},
   "OBB": [
     {
       "Size": [0.556,0.515,5.017],
@@ -358,7 +360,13 @@
     },
     {"MassBody": "Wheel:0", "Mass": 0.0225},
     {"MassBody": "Wheel:1", "Mass": 0.0225},
-    {"MassBody": "Wheel:2", "Mass": 0.0225}
+    {"MassBody": "Wheel:2", "Mass": 0.0225},
+    {"Bone": "obb_gear_strut_1", "Part": "WheelLeft", "Mass": 0, "Position": [0.05819326, 0.43798979, 4.14371758], "Size": [0.04527228, 0.31689116, 0.03281406]},
+    {"Bone": "obb_gear_strut_2", "Part": "WheelLeft", "Mass": 0, "Position": [1.85008187, 0.59130634, 0.69427344], "Size": [0.04527173, 0.42252118, 0.04375172]},
+    {"Bone": "obb_gear_strut_3", "Part": "WheelRight", "Mass": 0, "Position": [-1.85008186, 0.59130634, 0.69427344], "Size": [0.04527173, 0.42252118, 0.04375172]},
+    {"Bone": "obb_gear_wheel_1", "Part": "WheelRight", "Mass": 0, "Position": [-0.09113081, 0.18660925, 4.14368188], "Size": [0.08179225, 0.19375, 0.19375]},
+    {"Bone": "obb_gear_wheel_2", "Part": "WheelLeft", "Mass": 0, "Position": [1.99940594, 0.25613269, 0.69422625], "Size": [0.08179169, 0.256875, 0.256875]},
+    {"Bone": "obb_gear_wheel_3", "Part": "WheelRight", "Mass": 0, "Position": [-1.99940594, 0.25613269, 0.69422625], "Size": [0.08179169, 0.256875, 0.256875]}
   ],
   "UsePassengerCreativeAmmoBox": true,
   "Wheels": [

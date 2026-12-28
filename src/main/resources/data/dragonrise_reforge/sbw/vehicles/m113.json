@@ -2,6 +2,12 @@
   "ID": "dragonrise_reforge:m113",
   "MaxHealth": 100,
   "MaxEnergy": 5000000,
+  "PartHealth": {
+    "LeftWheel": 70,
+    "RightWheel": 70,
+    "MainEngine": 100,
+    "SubEngine": 100
+  },
   "OBB": [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.1126,0.1251,0.6715],"Position": [-0.0526,0.0651,0.6215], "MassBody": "Barrel:main", "Mass": 0.006048},
     {"Size": [1.72, 0.55225, 2.33075], "Position": [0, 1.76025, -0.76825], "MassBody": "Hull", "Mass": 0.334306193},

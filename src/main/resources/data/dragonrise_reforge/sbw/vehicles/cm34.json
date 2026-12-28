@@ -2,6 +2,12 @@
   "ID":  "dragonrise_reforge:cm34",
   "MaxHealth":  200,
   "MaxEnergy":  5000000,
+  "PartHealth": {
+    "LeftWheel": 50,
+    "RightWheel": 50,
+    "MainEngine": 80,
+    "SubEngine": 80
+  },
   "OBB":  [
     {"Part": "Body", "Position": [0.0, 1.025, -0.2925], "Size": [0.898125, 0.50125, 3.50125], "MassBody": "Hull", "Mass": 6.225925797},
     {"Part": "Body", "Position": [0.0, 2.020625, -1.690625], "Size": [1.45125, 0.50125, 2.27875], "MassBody": "Hull", "Mass": 6.547612174},

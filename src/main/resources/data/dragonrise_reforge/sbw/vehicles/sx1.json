@@ -2,6 +2,12 @@
   "ID":  "dragonrise_reforge:sx1",
   "MaxHealth":  100,
   "MaxEnergy":  5000000,
+  "PartHealth": {
+    "LeftWheel": 30,
+    "RightWheel": 30,
+    "MainEngine": 50,
+    "SubEngine": 50
+  },
   "OBB":  [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.1464,0.8547],"Position": [-0.017,0.0864,0.8047], "MassBody": "Barrel:main", "Mass": 0.006624},
                 {
@@ -19,6 +25,7 @@
                     "Mass": 0.343574645
                 },
                 {
+                    "Part": "MainEngine",
                     "Size":  [
                                  1.3125,
                                  0.25,
@@ -38,41 +45,13 @@
     {"Part": "Body", "Position": [0, 1.0982827, 1.0153354], "Size": [0.9375, 0.1990625, 0.2379929], "CustomRotate": [23.19859, 0, 0], "MassBody": "Hull", "Mass": 0.026397934},
                 {
                     "Size":  [
-                                 0.21875,
-                                 0.53125,
-                                 0.53125
+                                 0.1875,
+                                 0.5,
+                                 0.5
                              ],
                     "Position":  [
-                                     -1.15625,
-                                     0.53125,
-                                     0.5625
-                                 ],
-                    "Part":  "WheelLeft",
-                    "Mass": 0
-                },
-                {
-                    "Size":  [
-                                 0.21875,
-                                 0.53125,
-                                 0.53125
-                             ],
-                    "Position":  [
-                                     -1.15625,
-                                     0.53125,
-                                     -3.6875
-                                 ],
-                    "Part":  "WheelLeft",
-                    "Mass": 0
-                },
-                {
-                    "Size":  [
-                                 0.21875,
-                                 0.53125,
-                                 0.53125
-                             ],
-                    "Position":  [
-                                     1.15625,
-                                     0.53125,
+                                     -1.159375,
+                                     0.5,
                                      0.5625
                                  ],
                     "Part":  "WheelRight",
@@ -80,16 +59,44 @@
                 },
                 {
                     "Size":  [
-                                 0.21875,
-                                 0.53125,
-                                 0.53125
+                                 0.1875,
+                                 0.5,
+                                 0.5
                              ],
                     "Position":  [
-                                     1.15625,
-                                     0.53125,
+                                     -1.159375,
+                                     0.5,
                                      -3.6875
                                  ],
                     "Part":  "WheelRight",
+                    "Mass": 0
+                },
+                {
+                    "Size":  [
+                                 0.1875,
+                                 0.5,
+                                 0.5
+                             ],
+                    "Position":  [
+                                     1.159375,
+                                     0.5,
+                                     0.5625
+                                 ],
+                    "Part":  "WheelLeft",
+                    "Mass": 0
+                },
+                {
+                    "Size":  [
+                                 0.1875,
+                                 0.5,
+                                 0.5
+                             ],
+                    "Position":  [
+                                     1.159375,
+                                     0.5,
+                                     -3.6875
+                                 ],
+                    "Part":  "WheelLeft",
                     "Mass": 0
                 },
     {"MassBody": "Turret:main", "Mass": 0.015456},

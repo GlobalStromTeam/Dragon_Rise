@@ -2,6 +2,12 @@
   "ID":  "dragonrise_reforge:m10booker",
   "MaxHealth":  250,
   "MaxEnergy":  20000000,
+  "PartHealth": {
+    "LeftWheel": 70,
+    "RightWheel": 70,
+    "MainEngine": 100,
+    "SubEngine": 100
+  },
   "OBB":  [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.0905,0.09,2.3187],"Position": [0.0305,-0.0172,2.2687], "MassBody": "Barrel:main", "Mass": 0.3024},
     {"Part": "MainEngine", "Size": [0.8015625, 0.199349, 1.1132812], "Position": [-0.8015625, 1.268099, 2.1976563], "MassBody": "Hull", "Mass": 1.902422935},
@@ -155,7 +161,7 @@
       "Damage": 450,
       "ExplosionDamage": 70,
       "ExplosionRadius": 4,
-      "RecoilForce": 1.6,
+      "RecoilForce": 0.333333333,
       "ShootShake": [
         8,
         10,

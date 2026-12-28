@@ -3,6 +3,8 @@
   "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/jh7_icon.png",
   "MaxHealth": 350,
   "MaxEnergy": 10000000,
+  "SyncedBones": ["group", "group16", "group8", "group17", "group9"],
+  "GearAnimations": {"Up": "animation.jh7.gear_up", "Down": "animation.jh7.gear_down"},
   "OBB": [
     {
       "Size": [
@@ -560,7 +562,16 @@
     },
     {"MassBody": "Wheel:0", "Mass": 0.3},
     {"MassBody": "Wheel:1", "Mass": 0.3},
-    {"MassBody": "Wheel:2", "Mass": 0.3}
+    {"MassBody": "Wheel:2", "Mass": 0.3},
+    {"Bone": "obb_gear_strut_1", "Part": "WheelLeft", "Mass": 0, "Position": [0.00328003, 0.8417134, 5.62656964], "Size": [0.0625, 0.5875, 0.0625], "CustomRotate": [3.53329041, -45.10921682, -3.54002551]},
+    {"Bone": "obb_gear_strut_2", "Part": "WheelLeft", "Mass": 0, "Position": [1.09816197, 1.20483682, -1.07251128], "Size": [0.06850156, 0.96459187, 0.06850156], "CustomRotate": [3.03695477, 59.30783772, 39.82394639]},
+    {"Bone": "obb_gear_strut_3", "Part": "WheelRight", "Mass": 0, "Position": [-1.09816197, 1.20483682, -1.07251128], "Size": [0.06850156, 0.96459187, 0.06850156], "CustomRotate": [3.03695477, -59.30783772, -39.82394639]},
+    {"Bone": "obb_gear_wheel_1", "Part": "WheelLeft", "Mass": 0, "Position": [0.18914938, 0.2671675, 5.50585713], "Size": [0.07690625, 0.2654775, 0.2654775]},
+    {"Bone": "obb_gear_wheel_2", "Part": "WheelRight", "Mass": 0, "Position": [-0.18914938, 0.2671675, 5.50585713], "Size": [0.07690625, 0.2654775, 0.2654775]},
+    {"Bone": "obb_gear_wheel_3", "Part": "WheelLeft", "Mass": 0, "Position": [1.67769313, 0.34310544, -1.9324885], "Size": [0.115645, 0.33447844, 0.33447844]},
+    {"Bone": "obb_gear_wheel_4", "Part": "WheelLeft", "Mass": 0, "Position": [1.09644312, 0.34310544, -1.9324885], "Size": [0.115645, 0.33447844, 0.33447844]},
+    {"Bone": "obb_gear_wheel_5", "Part": "WheelRight", "Mass": 0, "Position": [-1.67769313, 0.34310544, -1.9324885], "Size": [0.115645, 0.33447844, 0.33447844]},
+    {"Bone": "obb_gear_wheel_6", "Part": "WheelRight", "Mass": 0, "Position": [-1.09644312, 0.34310544, -1.9324885], "Size": [0.115645, 0.33447844, 0.33447844]}
   ],
   "Seats": [
     {

@@ -2,6 +2,12 @@
   "ID":  "dragonrise_reforge:toyota_seiki",
   "MaxHealth":  150,
   "MaxEnergy":  5000000,
+  "PartHealth": {
+    "LeftWheel": 30,
+    "RightWheel": 30,
+    "MainEngine": 50,
+    "SubEngine": 50
+  },
   "OBB":  [
                 {"Size": [1.375, 0.453125, 2.59375], "Position": [0, 0.796875, -0.40625], "MassBody": "Hull", "Mass": 61439.475022806},
                 {
@@ -20,7 +26,11 @@
                 },
                 {"Part": "Body", "Position": [0, 0.5965074, 3.059375], "Size": [1, 0.2527574, 0.878125], "MassBody": "Hull", "Mass": 8438.376155695},
                 {"Part": "Body", "Position": [0, 0.5741555, 4.0219404], "Size": [1, 0.1802049, 0.1665625], "CustomRotate": [-22.61986, 0, 0], "MassBody": "Hull", "Mass": 1141.149348234},
-                {"Part": "Body", "Position": [0, 0.8711786, 3.1658286], "Size": [1.1875, 0.1762807, 1.0586862], "CustomRotate": [14.82648, 0, 0], "MassBody": "Hull", "Mass": 8425.66711425},
+                {"Part": "MainEngine", "Position": [0, 0.8711786, 3.1658286], "Size": [1.1875, 0.1762807, 1.0586862], "CustomRotate": [14.82648, 0, 0], "MassBody": "Hull", "Mass": 8425.66711425},
+                {"Part": "WheelLeft", "Position": [1.383594, 0.415625, 3.175781], "Size": [0.14375, 0.415625, 0.415625], "Mass": 0},
+                {"Part": "WheelLeft", "Position": [1.383594, 0.415625, -1.136719], "Size": [0.14375, 0.415625, 0.415625], "Mass": 0},
+                {"Part": "WheelRight", "Position": [-1.383594, 0.415625, 3.175781], "Size": [0.14375, 0.415625, 0.415625], "Mass": 0},
+                {"Part": "WheelRight", "Position": [-1.383594, 0.415625, -1.136719], "Size": [0.14375, 0.415625, 0.415625], "Mass": 0},
                 {"MassBody": "Wheel:0", "Mass": 2290.28},
                 {"MassBody": "Wheel:1", "Mass": 2290.28},
                 {"MassBody": "Wheel:2", "Mass": 2290.28},

@@ -2,6 +2,12 @@
   "ID": "dragonrise_reforge:brdm2",
   "MaxHealth": 300,
   "MaxEnergy": 5000000,
+  "PartHealth": {
+    "LeftWheel": 50,
+    "RightWheel": 50,
+    "MainEngine": 80,
+    "SubEngine": 80
+  },
   "OBB": [
     {"Part": "Turret","Turret": "main","Transform": "Barrel:main","Rotation": "Barrel:main","Size": [0.09,0.09,0.8088],"Position": [0.0271,-0.0026,0.7588], "MassBody": "Barrel:main", "Mass": 0.189612},
     {"Size": [1.442, 0.419, 2.74975], "Position": [0, 1.445, -0.68725], "MassBody": "Hull", "Mass": 7.132444528},

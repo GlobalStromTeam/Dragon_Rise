@@ -2,6 +2,7 @@
   "ID":  "dragonrise_reforge:camel",
   "MaxHealth":  120,
   "MaxEnergy":  10000000,
+  "SyncedBones": ["obb_gear_strut_1", "obb_gear_strut_2", "obb_gear_wheel_1", "obb_gear_wheel_2", "obb_gear_tail_skid"],
   "OBB":  [
                 {
                     "Part":  "MainEngine",
@@ -42,7 +43,12 @@
                 },
                 {"MassBody": "Wheel:0", "Mass": 0.3},
                 {"MassBody": "Wheel:1", "Mass": 0.3},
-                {"MassBody": "Wheel:2", "Mass": 0.3}
+                {"MassBody": "Wheel:2", "Mass": 0.3},
+    {"Bone": "obb_gear_strut_1", "Part": "WheelLeft", "Mass": 0, "Position": [0.38306598, 0.69428853, 1.15302526], "Size": [0.04280623, 0.42200126, 0.02765358], "CustomRotate": [17.5, -90.0, -22.5]},
+    {"Bone": "obb_gear_strut_2", "Part": "WheelRight", "Mass": 0, "Position": [-0.38306598, 0.69428853, 1.15302527], "Size": [0.04280623, 0.42200126, 0.02765358], "CustomRotate": [17.5, 90.0, 22.5]},
+    {"Bone": "obb_gear_wheel_1", "Part": "WheelLeft", "Mass": 0, "Position": [0.5614032, 0.27005277, 0.99477926], "Size": [0.035, 0.3975, 0.3975]},
+    {"Bone": "obb_gear_wheel_2", "Part": "WheelRight", "Mass": 0, "Position": [-0.5614032, 0.27005277, 0.99477926], "Size": [0.035, 0.3975, 0.3975]},
+    {"Bone": "obb_gear_tail_skid", "Part": "Body", "Mass": 0, "Position": [0, 1.159375, -2.85], "Size": [0.0425, 0.053125, 0.096875]}
             ],
   "Seats":  [
     {
