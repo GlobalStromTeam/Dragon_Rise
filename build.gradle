@@ -316,7 +316,7 @@ tasks.named('processResources', ProcessResources).configure {
     from(['LICENSE', 'THIRD_PARTY_NOTICES.md']) {
         into 'META-INF'
     }
-    from('LICENSES/DragonRise-1.0.txt') {
+    from(['LICENSES/DragonRise-1.0.txt', 'LICENSES/DragonRise-1.1.txt']) {
         into 'META-INF/licenses'
     }
 
