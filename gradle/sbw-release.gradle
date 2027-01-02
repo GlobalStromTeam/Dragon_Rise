@@ -1,42 +1,14 @@
-import groovy.json.JsonOutput
-import groovy.json.JsonSlurper
-import java.nio.file.FileSystems
-import java.nio.file.Files
-import java.nio.file.StandardCopyOption
-
-// Spark 2.1.3 ships its SRG refmap but does not declare it. Only the production
-// loader needs this fix. Keep both the original SBW jar and the dev jars untouched.
-tasks.register('sbwForgePair') {
+// Spark Core 2.1.6 declares its refmap. Copy the SBW build without rewriting nested jars.
+tasks.register('sbwForgePair', Copy) {
     group = 'build'
-    description = '输出配套的 Dragon Rise 和已修正 Spark 映射声明的 SBW 发行包'
+    description = '输出配套的 Dragon Rise 和 SBW 发行包'
     dependsOn 'forgeJar', 'check'
     def sbwName = "superbwarfare-${sbw_version}-mc${minecraft_version}-${sbw_revision}"
     def source = file(".gradle/sbw-update/${sbw_revision}/build/libs/${sbwName}.jar")
     def addon = layout.buildDirectory.file("libs/${project.name}-${project.version}-forge.jar")
-    def output = layout.buildDirectory.dir("sbw-${sbw_revision}")
-    inputs.files(source, addon)
-    outputs.files(output.map { it.file("${sbwName}-dr.jar") }, output.map { it.file(addon.get().asFile.name) })
-    doLast {
-        def folder = output.get().asFile.toPath()
-        Files.createDirectories(folder)
-        def staged = temporaryDir.toPath().resolve("${sbwName}-dr.jar")
-        Files.copy(source.toPath(), staged, StandardCopyOption.REPLACE_EXISTING)
-        FileSystems.newFileSystem(staged, [:]).withCloseable { sbw ->
-            def embedded = sbw.getPath('/META-INF/jarjar/spark-core-forge-1.20.1-2.1.3.jar')
-            def spark = temporaryDir.toPath().resolve('spark.jar')
-            Files.copy(embedded, spark, StandardCopyOption.REPLACE_EXISTING)
-            FileSystems.newFileSystem(spark, [:]).withCloseable { jar ->
-                def config = jar.getPath('/spark_core.mixins.json')
-                def json = new JsonSlurper().parseText(Files.readString(config))
-                if (json.refmap || !Files.isRegularFile(jar.getPath('/spark_core.refmap.json'))) {
-                    throw new GradleException('Spark Core 映射配置已变化，请重新检查发行包兼容性')
-                }
-                json.refmap = 'spark_core.refmap.json'
-                Files.writeString(config, JsonOutput.prettyPrint(JsonOutput.toJson(json)) + '\n')
-            }
-            Files.copy(spark, embedded, StandardCopyOption.REPLACE_EXISTING)
-        }
-        Files.move(staged, folder.resolve(staged.fileName), StandardCopyOption.REPLACE_EXISTING)
-        Files.copy(addon.get().asFile.toPath(), folder.resolve(addon.get().asFile.name), StandardCopyOption.REPLACE_EXISTING)
-    }
+    inputs.file(source)
+    inputs.file(addon)
+    from(source) { rename { "${sbwName}-dr.jar" } }
+    from(addon)
+    into layout.buildDirectory.dir("sbw-${sbw_revision}")
 }

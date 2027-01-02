@@ -59,11 +59,15 @@ public class IedEntity extends C4Entity implements GeoEntity {
         super.tick();
         if (this.fuse > 0 && !this.level().isClientSide) {
             if (--this.fuse == 0) {
-                this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
-                        SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 4.0F, 1.0F);
-                this.explode();
+                detonate();
             }
         }
+    }
+
+    void detonate() {
+        if (level().isClientSide || isRemoved()) return;
+        level().playSound(null, getX(), getY(), getZ(), SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 4.0F, 1.0F);
+        explode();
     }
 
     @Override

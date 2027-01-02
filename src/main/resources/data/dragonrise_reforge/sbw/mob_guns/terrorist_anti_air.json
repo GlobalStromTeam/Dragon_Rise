@@ -4,18 +4,41 @@
   ],
   "Probability": 1,
   "GoalPriority": 1,
-  "Guns": {
-    "ID": "superbwarfare:igla_9k38",
-    "Key": "igla",
-    "AimTime": 42,
-    "BackupAmmo": 4,
-    "SpawnWithLoadedAmmo": true,
-    "ShootDistance": 6400,
-    "Spread": 1,
-    "Zoom": true,
-    "Drop": {
-      "ClearAmmo": true,
-      "StripOverride": true
+  "Guns": [
+    {
+      "ID": "superbwarfare:igla_9k38",
+      "Key": "igla",
+      "AimTime": 42,
+      "BackupAmmo": 4,
+      "SpawnWithLoadedAmmo": true,
+      "ShootDistance": 6400,
+      "Spread": 1,
+      "Zoom": true,
+      "Drop": {
+        "ClearAmmo": true,
+        "StripOverride": true
+      },
+      "SemiFireInterval": 0
+    },
+    {
+      "ID": "superbwarfare:sks",
+      "Key": "sks",
+      "Weight": 0,
+      "AimTime": 24,
+      "ClearAimTimeWhenLostSight": true,
+      "BackupAmmo": 40,
+      "SpawnWithLoadedAmmo": true,
+      "ShootDistance": 6400,
+      "Spread": 2.7,
+      "Zoom": true,
+      "SemiFireInterval": 0,
+      "Override": {
+        "Damage": 6
+      },
+      "Drop": {
+        "ClearAmmo": true,
+        "StripOverride": true
+      }
     }
-  }
+  ]
 }

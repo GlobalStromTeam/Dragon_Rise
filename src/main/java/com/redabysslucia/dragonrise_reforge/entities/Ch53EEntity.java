@@ -5,7 +5,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 
 /**
- * CH-53E 超种马重型运输直升机。
+ * CH-53G 运输直升机沿用原有 ch53e 注册名，兼容存档与载具箱。
  * 载具性能（EngineInfo / OBB / Seats）全部来自 data/dragonrise_reforge/sbw/vehicles/ch53e.json，
  * 模型是 SBM 的 poly_mesh（assets/.../models/bedrock/vehicle/ch53e.geo.json）。
  */

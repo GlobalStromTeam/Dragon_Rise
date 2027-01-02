@@ -23,6 +23,13 @@ public class ModSounds {
         }
     }
 
+    public static final RegistryObject<SoundEvent> TOOL_GUN_SELECT = REGISTRY.register("tool_gun.select", () ->
+            SoundEvent.createVariableRangeEvent(new ResourceLocation(Dragonrise_reforge.MODID, "tool_gun.select")));
+    public static final RegistryObject<SoundEvent> TOOL_GUN_COPY = REGISTRY.register("tool_gun.copy", () ->
+            SoundEvent.createVariableRangeEvent(new ResourceLocation(Dragonrise_reforge.MODID, "tool_gun.copy")));
+    public static final RegistryObject<SoundEvent> TOOL_GUN_PASTE = REGISTRY.register("tool_gun.paste", () ->
+            SoundEvent.createVariableRangeEvent(new ResourceLocation(Dragonrise_reforge.MODID, "tool_gun.paste")));
+
     public static final RegistryObject<SoundEvent> PTSD_UNLOCK = REGISTRY.register("ptsd_unlock", () ->
         SoundEvent.createVariableRangeEvent(new ResourceLocation(Dragonrise_reforge.MODID, "ptsd_unlock")));
 

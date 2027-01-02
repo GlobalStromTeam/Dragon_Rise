@@ -27,8 +27,22 @@ public class AljinHelmet extends ArmorItem {
     /** SBM armor texture: assets/dragonrise_reforge/textures/armor/aljin_helmet.png */
     public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("dragonrise_reforge", "textures/armor/aljin_helmet.png");
 
+    private final ResourceLocation geometry;
+    private final ResourceLocation texture;
+
     public AljinHelmet() {
+        this(GEO, TEXTURE);
+    }
+
+    public AljinHelmet(String itemId) {
+        this(ResourceLocation.fromNamespaceAndPath("dragonrise_reforge", "models/bedrock/armor/" + itemId + ".geo.json"),
+                ResourceLocation.fromNamespaceAndPath("dragonrise_reforge", "textures/armor/" + itemId + ".png"));
+    }
+
+    private AljinHelmet(ResourceLocation geometry, ResourceLocation texture) {
         super(ModArmorMaterial.CEMENTED_CARBIDE, Type.HELMET, new Properties());
+        this.geometry = geometry;
+        this.texture = texture;
     }
 
     @Override
@@ -36,7 +50,7 @@ public class AljinHelmet extends ArmorItem {
         consumer.accept(new IClientItemExtensions() {
             @Override
             public HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
-                SbmArmorRenderer renderer = SbmArmorRenderer.get(GEO, equipmentSlot, TEXTURE);
+                SbmArmorRenderer renderer = SbmArmorRenderer.get(geometry, equipmentSlot, texture);
                 if (renderer == null) {
                     return original;
                 }
@@ -46,7 +60,7 @@ public class AljinHelmet extends ArmorItem {
 
             @Override
             public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                return SbmArmorItemRenderer.get(GEO, TEXTURE);
+                return SbmArmorItemRenderer.get(geometry, texture);
             }
         });
     }

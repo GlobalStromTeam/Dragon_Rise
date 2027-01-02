@@ -82,7 +82,7 @@ final class RaidPursuit {
         return selected;
     }
 
-    private void resetRoute() {
+    void resetRoute() {
         planAt = detourUntil = attempts = 0;
         best = Double.POSITIVE_INFINITY;
         pathNode = -1;
@@ -152,6 +152,9 @@ final class RaidPursuit {
         if (now > lastWalk + 1) resetRoute();
         lastWalk = now;
         if (now < planAt) return;
+        // GroundPathNavigation cannot begin a route while falling. In particular,
+        // don't spend the first planning window before a newly spawned unit lands.
+        if (!mob.onGround() && !mob.isInWaterOrBubble() && mob.getNavigation().isDone()) return;
         var goal = tracked == null ? destination() : approach(tracked);
         if (goal == null) return;
         if (goal.equals(mob.position())) {
@@ -160,7 +163,7 @@ final class RaidPursuit {
             return;
         }
         var delta = goal.subtract(mob.position());
-        if (tracked == null && delta.lengthSqr() < 9 && Math.abs(delta.y) < 1.5
+        if ((tracked == null || mob.role.launcher()) && delta.lengthSqr() < 9 && Math.abs(delta.y) < .4
                 && CombatSenses.clear(mob, mob.getEyePosition(), goal.add(0, 1, 0))) {
             mob.getNavigation().stop();
             planAt = now + 8;
@@ -170,18 +173,24 @@ final class RaidPursuit {
         // Don't cut short a path that is still going round a wall to the same side of the player.
         var route = nav.getPath();
         if (route != null && !route.isDone() && route.canReach() && route.getTarget().equals(waypoint)
-                && now >= detourUntil && waypoint.distToCenterSqr(goal) < delta.lengthSqr() - 4) {
+                && now >= detourUntil && (waypoint.equals(BlockPos.containing(goal))
+                || waypoint.distToCenterSqr(goal) < delta.lengthSqr() - 4
+                && Math.abs(waypoint.getY() - goal.y) < 1.5)) {
             planAt = now + 6;
             return;
         }
         var work = CombatWork.of(mob.level());
-        if (!work.path()) return;
+        if (!work.path()) {
+            planAt = now + 1 + Math.floorMod(mob.getId(), 3);
+            return;
+        }
         planAt = now + 12 + Math.floorMod(mob.getId(), 6);
         var origin = mob.blockPosition();
         // A short straight-line distance can conceal a long walk around walls and up stairs.
         // PathNavigationRegion reads getChunkNow. Validate the actual route instead of
         // requiring the entire square around a nearby player to be loaded.
-        boolean local = delta.lengthSqr() < 24 * 24;
+        boolean local = delta.lengthSqr() < 24 * 24
+                || Math.abs(delta.y) > 1 && delta.horizontalDistanceSqr() < 40 * 40;
         int routeReach = local ? CombatSenses.SIGHT : loadedRange(origin);
         if (routeReach == 0) return;
         // A complete route to the target's actual floor comes first. The old straight-line
@@ -191,6 +200,14 @@ final class RaidPursuit {
         if (targetFloor != null && mob.level().getWorldBorder().isWithinBounds(targetFloor)) {
             var path = nav.createPath(targetFloor, 0, routeReach);
             if (follow(path, targetFloor, true)) return;
+            // A solid ceiling or a sealed landing is not a request to walk
+            // directly underneath it. Retry after the door/blocks can change.
+            if (local && delta.y > 1 && delta.horizontalDistanceSqr() < 12 * 12
+                    && path != null && !path.canReach()) {
+                progressAt = now;
+                planAt = now + 24 + Math.floorMod(mob.getId(), 7);
+                return;
+            }
         }
         if (local) routeReach = loadedRange(origin);
         if (routeReach == 0) return;
@@ -236,7 +253,7 @@ final class RaidPursuit {
             return false;
         // Sprint on long indoor detours. Keep normal approach speed for nearby corners.
         boolean longClimb = requireReach && route.getNodeCount() > 40 && Math.abs(floor.getY() - mob.getY()) > 1;
-        double speed = longClimb ? 1.32 : 1.12;
+        double speed = longClimb ? 1.32 : mob.role == TerroristEntity.Role.BOMBER ? 1.25 : 1.12;
         if (!mob.getNavigation().moveTo(route, speed)) return false;
         pursuitPath = mob.getNavigation().getPath();
         waypoint = floor;

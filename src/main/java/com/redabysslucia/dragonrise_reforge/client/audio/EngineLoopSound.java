@@ -24,12 +24,17 @@ public class EngineLoopSound extends AbstractTickableSoundInstance {
     private static final float MIN_VOLUME = 0.002f;
 
     private final VehicleEntity vehicle;
+    private final boolean high;
     private float volumeNow = MIN_VOLUME;
     private float targetVolume;
     private float pitchNow = 1f;
 
     public EngineLoopSound(VehicleEntity vehicle, SoundEvent sound) {
+        this(vehicle,sound,false);
+    }
+    EngineLoopSound(VehicleEntity vehicle, SoundEvent sound,boolean high) {
         super(sound, SoundSource.AMBIENT, vehicle.level().getRandom());
+        this.high=high;
         this.vehicle = vehicle;
         this.looping = true;
         this.delay = 0;
@@ -49,7 +54,10 @@ public class EngineLoopSound extends AbstractTickableSoundInstance {
     static float volume(VehicleEntity vehicle, VehicleRpm rpm) {
         if (rpm.isStalled()) return 0f;
         float intensity = 0.70f + 0.37f * rpm.load() + 0.07f * Math.abs(rpm.power());
-        return Math.min(1f, staticVolume(vehicle) * intensity * (1f + STEER_VOLUME_GAIN * rpm.steer()));
+        float t=Mth.clamp((rpm.rpm()-rpm.spec().idleRpm())/(rpm.spec().maxRpm()-rpm.spec().idleRpm()),0,1);
+        float volume=Mth.lerp(t,ToolAudio.read(vehicle,"idle.gain",staticVolume(vehicle)),
+                ToolAudio.read(vehicle,"high.gain",staticVolume(vehicle)));
+        return Math.min(1f,volume*intensity*(1f+STEER_VOLUME_GAIN*rpm.steer()))*ToolAudio.cabin(vehicle);
     }
 
     static float pitch(VehicleRpm rpm, float pulse) {
@@ -65,7 +73,10 @@ public class EngineLoopSound extends AbstractTickableSoundInstance {
 
     @Nullable
     static SoundEvent resolveSound(VehicleEntity vehicle) {
-        String configured = VehicleRpm.of(vehicle).spec().sound();
+        return ToolAudio.event(com.redabysslucia.dragonrise_reforge.toolgun.Tuning.values(vehicle),"idle",original(vehicle));
+    }
+    static SoundEvent original(VehicleEntity vehicle) {
+        String configured = VehiclePowertrain.originalSpec(vehicle).sound();
         if (configured != null) {
             ResourceLocation id = ResourceLocation.tryParse(configured);
             SoundEvent event = id == null ? null : ForgeRegistries.SOUND_EVENTS.getValue(id);
@@ -102,14 +113,16 @@ public class EngineLoopSound extends AbstractTickableSoundInstance {
         boolean audible = VehicleAudioManager.shouldBeHeard(this.vehicle)
                 && VehicleAudioManager.isInBudget(this.vehicle.getId());
 
-        this.targetVolume = audible ? volume(this.vehicle, rpm) : 0f;
+        float mix=ToolAudio.read(vehicle,"high.source",0)>0?
+                Mth.clamp((rpm.rpm()-rpm.spec().idleRpm())/(rpm.spec().maxRpm()-rpm.spec().idleRpm()),0,1):0;
+        this.targetVolume = audible ? volume(this.vehicle, rpm)*(high?mix:1-mix) : 0f;
         this.volumeNow = Mth.lerp(VOLUME_LERP, this.volumeNow, this.targetVolume);
         if (this.volumeNow < MIN_VOLUME) {
             this.volumeNow = MIN_VOLUME;
         }
 
         float pulse = rpm.lug() > 0.01f ? Mth.sin(vehicle.tickCount * 1.77f) : 0f;
-        this.volume = Math.min(1f, volumeNow * (1f + 0.17f * rpm.lug() * pulse));
+        this.volume = targetVolume==0 && volumeNow<=MIN_VOLUME?0:Math.min(1f, volumeNow * (1f + 0.17f * rpm.lug() * pulse));
         this.pitch = pitch(rpm, pulse);
         this.pitchNow = this.pitch;
 

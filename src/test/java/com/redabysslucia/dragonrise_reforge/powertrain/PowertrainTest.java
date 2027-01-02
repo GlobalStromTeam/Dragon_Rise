@@ -29,7 +29,8 @@ public final class PowertrainTest {
         heatAndOverspeedAreExclusiveAndModeSpecific();
         networkRoundTrip();
         PowertrainProfilesTest.run();
-        System.out.println("Gearbox regression passed (powertrain, display, protocol 2, vehicle data)");
+        com.redabysslucia.dragonrise_reforge.toolgun.ToolGunTest.run();
+        System.out.println("Gearbox regression passed (powertrain, display, driving packets, vehicle data, tool gun)");
     }
 
     private static void gradeResponse() {

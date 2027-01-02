@@ -1209,7 +1209,7 @@ volume   = 基础音量 × (1 + 0.12 × steer)
 
 ### 11.11 转速 → 转向速度：低转打方向变慢
 
-在 0.8.10 快照 `32456d7c` 中，轮式和履带车共用 `GroundDriveController`。
+在 0.8.10 快照 `5fc11614` 中，轮式和履带车共用 `GroundDriveController`。
 当玩家驾驶时，服务端每个游戏 tick 通过 `Steering.demand` 计算转向倍率，
 把结果写入 `GroundDrive.Command`。物理线程在每个子步读取这份快照，
 用 `GroundDrive.filter` 缩放转向输入。下面的公式只计算转速带来的倍率。
@@ -1663,7 +1663,7 @@ keys & ~256 & ~32
 
 ### 11.20 当前快照的地面驾驶输入
 
-`32456d7c` 在服务端装配车身。创建轮式或履带底盘时，`VehicleEnginePhysicsMixin` 把原生
+`5fc11614` 在服务端装配车身。创建轮式或履带底盘时，`VehicleEnginePhysicsMixin` 把原生
 `GroundDriveConfig` 与该车关联。SBW 根据载具各部件的质量和 `Physics.CenterOfMassOffset`
 计算底座质心，DR 的轮式车在数据里将目标质心设在轮组中心。
 

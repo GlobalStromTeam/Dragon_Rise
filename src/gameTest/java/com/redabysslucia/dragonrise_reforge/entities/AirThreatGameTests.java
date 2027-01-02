@@ -20,14 +20,14 @@ import java.util.HashSet;
 @GameTestHolder(Dragonrise_reforge.MODID)
 @PrefixGameTestTemplate(false)
 public final class AirThreatGameTests {
-    private static BlockPos field(GameTestHelper test) {
+    static BlockPos field(GameTestHelper test) {
         BlockPos center = test.absolutePos(new BlockPos(11, 7, 11));
         for (int x = -26; x <= 26; x++) for (int z = -26; z <= 26; z++)
             test.getLevel().setBlock(center.offset(x, -1, z), Blocks.STONE.defaultBlockState(), 2);
         return center;
     }
 
-    private static Ac130hEntity support(GameTestHelper test, ServerPlayer p, BlockPos origin) {
+    static Ac130hEntity support(GameTestHelper test, ServerPlayer p, BlockPos origin) {
         p.setPos(Vec3.atBottomCenterOf(origin));
         var ac = AirSupport.call(p, 24);
         test.assertTrue(ac != null && ac.getLoiterRadius() == 150 && ac.getY() == p.getY() + 150, "Missing native orbit");
@@ -80,7 +80,7 @@ public final class AirThreatGameTests {
         });
     }
 
-    private static PatrolTankEntity tank(GameTestHelper test) {
+    static PatrolTankEntity tank(GameTestHelper test) {
         var tank = test.spawn(ModEntities.T55A.get(), 11, 7, 11);
         tank.setBodyRotationFromEuler(0, 0, 0);
         tank.setEnergy(tank.getMaxEnergy());

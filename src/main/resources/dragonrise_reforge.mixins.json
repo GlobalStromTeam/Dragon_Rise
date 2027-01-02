@@ -6,6 +6,9 @@
   "refmap": "dragonrise_reforge.refmap.json",
   "plugin": "com.redabysslucia.dragonrise_reforge.mixin.DragonriseMixinPlugin",
   "mixins": [
+    "ToolVehicleMixin",
+    "ToolDataMixin",
+    "ToolWeaponMixin",
     "PumaLauncherPoseMixin",
     "VehicleSeatDataValidatorMixin",
     "S75AutomationMixin",
@@ -32,6 +35,11 @@
     "VehicleModelBonePatternMixin"
   ],
   "client": [
+    "ToolBarrelMixin",
+    "ToolSeatCameraMixin",
+    "ToolSeatVisibilityMixin",
+    "ToolCameraMixin",
+    "ToolDisplayMixin",
     "CommanderOpticsInputMixin",
     "ParticleDeserializerLenientIdentifierMixin",
     "AircraftHudWeaponNameMixin",

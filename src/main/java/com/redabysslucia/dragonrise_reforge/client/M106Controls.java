@@ -5,7 +5,7 @@ import com.atsuishio.superbwarfare.client.overlay.VehicleMainWeaponHudOverlay;
 import com.atsuishio.superbwarfare.event.ClientEventHandler;
 import com.atsuishio.superbwarfare.init.ModMobEffects;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
-import com.redabysslucia.dragonrise_reforge.entities.M106Entity;
+import com.redabysslucia.dragonrise_reforge.entities.WheelAimedArtillery;
 import com.redabysslucia.dragonrise_reforge.network.ModNetwork;
 import com.redabysslucia.dragonrise_reforge.network.message.M106ElevationMessage;
 import net.minecraft.client.Minecraft;
@@ -23,9 +23,9 @@ public final class M106Controls {
     private M106Controls() {}
 
     @Nullable
-    public static M106Entity gunnerVehicle() {
+    public static WheelAimedArtillery gunnerVehicle() {
         var player = Minecraft.getInstance().player;
-        return player != null && player.getVehicle() instanceof M106Entity vehicle
+        return player != null && player.getVehicle() instanceof WheelAimedArtillery vehicle
                 && vehicle.isMortarGunner(player) ? vehicle : null;
     }
 

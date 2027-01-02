@@ -130,7 +130,8 @@ public final class BattleOrders {
 
     // Autonomous pursuit does not count as a scripted movement order.
     static RaidPursuit playerOrder(PathfinderMob mob) {
-        if (!(mob instanceof TerroristEntity npc) || npc.disperse == null || holding(mob)
+        if (!(mob instanceof TerroristEntity npc) || npc.role == TerroristEntity.Role.BOMBER
+                || (mob.isPassenger() && npc.disperse == null) || holding(mob)
                 || tagged(mob, "dr_passive"))
             return null;
         var data = order(mob);

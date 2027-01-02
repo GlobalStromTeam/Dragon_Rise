@@ -4,7 +4,8 @@ import com.atsuishio.superbwarfare.client.overlay.MortarInfoOverlay;
 import com.atsuishio.superbwarfare.client.overlay.OverlayTraceHandler;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.redabysslucia.dragonrise_reforge.client.M106Controls;
-import com.redabysslucia.dragonrise_reforge.entities.M106Entity;
+import com.redabysslucia.dragonrise_reforge.entities.FieldArtilleryEntity;
+import com.redabysslucia.dragonrise_reforge.entities.WheelAimedArtillery;
 import com.redabysslucia.dragonrise_reforge.init.ModEntities;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
@@ -39,7 +40,7 @@ public abstract class MortarInfoOverlayMixin {
         var howitzer = dragonrise$howitzer();
         if (howitzer != null) return howitzer;
         var hit = OverlayTraceHandler.playerReachEntity;
-        return hit instanceof M106Entity ? null : hit;
+        return hit instanceof WheelAimedArtillery ? null : hit;
     }
 
     @Redirect(method = {"shouldRender", "preRender"}, require = 2, at = @At(value = "INVOKE",
@@ -51,6 +52,7 @@ public abstract class MortarInfoOverlayMixin {
     // SBW looks up direction, velocity and gravity separately using the same weapon key.
     @ModifyConstant(method = "preRender", constant = @Constant(stringValue = "Main"), require = 3)
     private String dragonrise$artilleryWeapon(String original) {
-        return dragonrise$howitzer() != null ? "Cannon" : original;
+        return M106Controls.gunnerVehicle() instanceof FieldArtilleryEntity || dragonrise$howitzer() != null
+                ? "Cannon" : original;
     }
 }

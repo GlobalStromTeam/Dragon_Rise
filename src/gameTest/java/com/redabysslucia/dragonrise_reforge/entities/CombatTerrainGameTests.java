@@ -1,6 +1,7 @@
 package com.redabysslucia.dragonrise_reforge.entities;
 
 import com.atsuishio.superbwarfare.entity.projectile.ProjectileEntity;
+import com.atsuishio.superbwarfare.data.gun.GunProp;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
 import com.redabysslucia.dragonrise_reforge.init.ModEntities;
 import net.minecraft.core.BlockPos;
@@ -93,6 +94,7 @@ public final class CombatTerrainGameTests {
         var npc = test.spawn(ModEntities.TERRORIST.get(), START);
         npc.addTag("dr_def_unit");
         var gun = InfantryFireGameTests.rifle(npc).gunData();
+        int interval = (int)Math.ceil(1200.0 / (gun.get(GunProp.RPM) * gun.get(GunProp.RPM_MULTIPLIER)));
         var log = new Object() {
             int time, seen, arrived, hit, shots, lastShot, rounds = gun.ammo.get();
             float health = player.getHealth();
@@ -110,7 +112,7 @@ public final class CombatTerrainGameTests {
                 if (t <= 15 || log.seen == 0) log.early = true;
                 if (close) {
                     // Three rounds at the configured AK cadence, not three unrelated peeks.
-                    log.shots = t - log.lastShot == 4 ? log.shots + 1 : 1;
+                    log.shots = t - log.lastShot == interval ? log.shots + 1 : 1;
                     log.lastShot = t;
                 }
             }

@@ -5,6 +5,7 @@ import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
 import com.redabysslucia.dragonrise_reforge.events.DefenderAdvancement;
 import com.redabysslucia.dragonrise_reforge.raid.VillageRaids;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -47,6 +48,42 @@ public class TerroristEntity extends Monster implements ArmedNpc {
     private static final EntityDataAccessor<CompoundTag> DEATH_DATA =
             SynchedEntityData.defineId(TerroristEntity.class, EntityDataSerializers.COMPOUND_TAG);
     private final CombatantState combat;
+    private float spreadMultiplier = 1;
+    private float damageMultiplier = 1;
+    private boolean avoidAircraft = true;
+    final TerroristWeapons weapons = new TerroristWeapons(this);
+
+    float spreadMultiplier() { return spreadMultiplier; }
+    float damageMultiplier() { return damageMultiplier; }
+    boolean avoidsAircraft() { return avoidAircraft; }
+
+    private static float multiplier(CompoundTag tag, String key, int max) {
+        if (!tag.contains(key, Tag.TAG_ANY_NUMERIC)) return 1;
+        double value = tag.getDouble(key);
+        return Double.isFinite(value) ? (float)Math.max(0, Math.min(max, value)) : 1;
+    }
+
+    @Override public void addAdditionalSaveData(@NotNull CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putFloat("DrSpreadMultiplier", spreadMultiplier);
+        tag.putFloat("DrDamageMultiplier", damageMultiplier);
+        tag.putBoolean("DrAvoidAircraft", avoidAircraft);
+        weapons.save(tag);
+    }
+
+    @Override public void readAdditionalSaveData(@NotNull CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        spreadMultiplier = multiplier(tag, "DrSpreadMultiplier", 10);
+        damageMultiplier = multiplier(tag, "DrDamageMultiplier", 100);
+        boolean avoid = !tag.contains("DrAvoidAircraft", Tag.TAG_ANY_NUMERIC) || tag.getBoolean("DrAvoidAircraft");
+        if (avoidAircraft != avoid) {
+            avoidAircraft = avoid;
+            if (disperse != null) disperse.resetThreat();
+            if (shelter != null) shelter.reset();
+        }
+        weapons.load(tag);
+    }
+
     final DisperseGoal disperse;
     final TankShelter shelter;
     RaidPursuit pursuit;
@@ -57,7 +94,8 @@ public class TerroristEntity extends Monster implements ArmedNpc {
         ANTI_TANK("terrorist_anti_tank", "anti_tank"),
         ANTI_AIR("terrorist_anti_air", "anti_air"),
         DRIVER("terrorist_driver", "driver"),
-        PILOT("terrorist_pilot", "driver");
+        PILOT("terrorist_pilot", "driver"),
+        BOMBER("terrorist_bomber", "bomber");
 
         public final String id;
         public final ResourceLocation skin;
@@ -144,14 +182,17 @@ public class TerroristEntity extends Monster implements ArmedNpc {
         super(type, level);
         this.role = role;
         combat = new CombatantState(this, role.skin, DEATH_DATA);
-        disperse = role == Role.ANTI_AIR || role == Role.PILOT ? null : new DisperseGoal(this);
+        disperse = role == Role.ANTI_AIR || role == Role.PILOT || role == Role.BOMBER ? null : new DisperseGoal(this);
         shelter = role == Role.DRIVER ? new TankShelter() : null;
-        if (!level.isClientSide) {
-            if (disperse != null) {
-                goalSelector.addGoal(-2, disperse);
-                ((GroundPathNavigation) getNavigation()).setCanOpenDoors(true);
-                goalSelector.addGoal(1, new OpenDoorGoal(this, true));
-            }
+        xpReward = 40;
+        if (level.isClientSide) return;
+        ((GroundPathNavigation) getNavigation()).setCanOpenDoors(true);
+        goalSelector.addGoal(1, new OpenDoorGoal(this, true));
+        if (role == Role.BOMBER) {
+            goalSelector.addGoal(0, new IedChargeGoal(this));
+        } else {
+            registerCombatGoals();
+            if (disperse != null) goalSelector.addGoal(-2, disperse);
             targetSelector.addGoal(0, combat.senses);
             goalSelector.addGoal(1, combat.escort);
             goalSelector.addGoal(2, new RaidAdvanceGoal(this));
@@ -162,11 +203,11 @@ public class TerroristEntity extends Monster implements ArmedNpc {
             if (role == Role.PILOT) goalSelector.addGoal(-1, new PilotGoal(this));
             goalSelector.addGoal(0, role.launcher() ? new LauncherAttackGoal(this) : new InfantryCombatGoal(this));
         }
-        xpReward = 40;
     }
 
     @Override
     public boolean canAttack(@NotNull LivingEntity target) {
+        if (role == Role.BOMBER && !IedChargeGoal.canPursue(target)) return false;
         if (disperse != null && AirThreat.airborne(target)) return false;
         if (!BattleOrders.opponent(this, target, !(target instanceof TerroristEntity)) || !super.canAttack(target)) return false;
         // Only a crewed stationary ZU-23 can engage ground contacts. A dismounted
@@ -176,8 +217,9 @@ public class TerroristEntity extends Monster implements ArmedNpc {
             return target instanceof Player || target instanceof ArmedNpc
                     || target instanceof CivilianEntity || VillageRaids.attacksResident(this, target);
         }
-        return !role.launcher() || (target instanceof PeacekeeperEntity && !target.isPassenger())
-                || LauncherAttackGoal.targetFor(this, target) != null;
+        return !role.launcher() || LauncherAttackGoal.onFoot(target)
+                || (target instanceof PeacekeeperEntity && !target.isPassenger())
+                || LauncherAttackGoal.targetFor(this, target) != null && (isPassenger() || weapons.launcherAvailable());
     }
 
     @Override
@@ -194,7 +236,7 @@ public class TerroristEntity extends Monster implements ArmedNpc {
     public void onAddedToWorld() {
         super.onAddedToWorld();
         // SBW has already restored saved loadouts (including empty magazines) on EntityJoinLevelEvent.
-        if (level().isClientSide || MobGunState.INSTANCE.selectionKey(this) != null) return;
+        if (role == Role.BOMBER || level().isClientSide || MobGunState.INSTANCE.selectionKey(this) != null) return;
 
         // Migrate old bow placeholders and equip the role even when random guns for ordinary mobs are off.
         if (getMainHandItem().is(Items.BOW)) setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
@@ -204,6 +246,7 @@ public class TerroristEntity extends Monster implements ArmedNpc {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (role == Role.BOMBER) return;
         if (role == Role.PILOT && AirRaid.orphan(this)) {
             discard();
             return;
@@ -213,9 +256,13 @@ public class TerroristEntity extends Monster implements ArmedNpc {
 
     @Override
     protected void registerGoals() {
+        goalSelector.addGoal(0, new FloatGoal(this));
+    }
+
+    // Mob calls registerGoals before the role is assigned.
+    private void registerCombatGoals() {
         goalSelector.addGoal(0, new ArmoredCarGoal(this));
         goalSelector.addGoal(0, new TankGunnerGoal(this));
-        goalSelector.addGoal(0, new FloatGoal(this));
         // Keep vehicle and combat orders ahead of the generic goal installed when SBW equips a gun.
         goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.15, false));
         goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.8));

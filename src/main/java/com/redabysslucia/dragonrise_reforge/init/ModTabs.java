@@ -184,15 +184,35 @@ public class ModTabs {
                         output.accept(ContainerBlockItem.createInstance(ModEntities.M109G.get()));
                         //德国 防空
                         output.accept(ContainerBlockItem.createInstance(ModEntities.FLARAKPZ1.get()));
-                        //德国/荷兰 装甲车辆（克拉卡-640 车族与黄鼠狼米兰型）
+                        //德国/荷兰 装甲车辆
                         output.accept(ContainerBlockItem.createInstance(ModEntities.LUCHS_A1.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.TPZ1_FUCHS.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.PUMA.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.MARDER_1A1_MILAN_F1.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.MARDER_1A2_MILAN_F1.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.BMD_1.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.BMD_2.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.BMD_3.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.BTR_D.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.BTR_60.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.BTR_80.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.GTMU_1D.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.MTLB.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.MTLB_STRELA10.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.T10M.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.WIESEL_MK20.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.WIESEL_TOW.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.KARAK_640_MILAN_F1.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.KARAK_640_COMMANDER.get()));
                         output.accept(ContainerBlockItem.createInstance(ModEntities.KARAK_640.get()));
+                        //德国 运输车辆
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.DAIMLERBENZ_TYP1017.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.ILTIS.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.ILTIS_TRANS.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.UNIMOG_S_404.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.MAN_KAT_6X6.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.MAN_KAT_8X8_SUPPLY.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.MAN_630_L2AE_SUPPLY.get()));
 
                         //英国 坦克
                         output.accept(ContainerBlockItem.createInstance(ModEntities.CHALLENGER_DS.get()));
@@ -207,6 +227,7 @@ public class ModTabs {
                         //output.accept(ContainerBlockItem.createInstance(ModEntities.BKAN1C.get()));
                         //瑞典 装甲车辆
                         output.accept(ContainerBlockItem.createInstance(ModEntities.CV90.get()));
+                        output.accept(ContainerBlockItem.createInstance(ModEntities.BV206.get()));
                         //瑞典 固定翼
                         output.accept(ContainerBlockItem.createInstance(ModEntities.JAS39E.get()));
 
@@ -338,6 +359,14 @@ public class ModTabs {
                         //陆战武器部署器
                         output.accept(ModItems.MK19_DEPLOYER.get());
                         output.accept(ModItems.ZU23_DEPLOYER.get());
+                        output.accept(ModItems.FH70_155MM_DEPLOYER.get());
+                        output.accept(ModItems.HOWZ_MOD56_105MM_DEPLOYER.get());
+                        output.accept(ModItems.HOWZ_M101_105MM_L27_DEPLOYER.get());
+                        output.accept(ModItems.TAMPELLA_120MM_DEPLOYER.get());
+                        output.accept(ModItems.DCA_BOFORS_UPGRADE_DEPLOYER.get());
+                        output.accept(ModItems.BOFORS_40MM_L70_DEPLOYER.get());
+                        output.accept(ModItems.FAGOT_DEPLOYER.get());
+                        output.accept(ModItems.DCA_FK20_2_20MM_DEPLOYER.get());
                         output.accept(ModItems.HJ8_DEPLOYER.get());
                         output.accept(ModItems.R9M133_DEPLOYER.get());
                         output.accept(ModItems.qjz89_DEPLOYER.get());
@@ -373,7 +402,48 @@ public class ModTabs {
                         output.accept(ModItems.CNFAST.get());
                         output.accept(ModItems.MSV_CHEST.get());
                         output.accept(ModItems.MSV_PANTS.get());
+                        output.accept(ModItems.USMC_2001_HELMET.get());
+                        output.accept(ModItems.USMC_2001_CHEST.get());
+                        output.accept(ModItems.USMC_2001_PANTS.get());
+                        output.accept(ModItems.SOVIET_1988_HELMET.get());
+                        output.accept(ModItems.SOVIET_1988_CHEST.get());
+                        output.accept(ModItems.SOVIET_1988_PANTS.get());
+                        output.accept(ModItems.VDV_BEREZKA_HELMET.get());
+                        output.accept(ModItems.VDV_BEREZKA_CHEST.get());
+                        output.accept(ModItems.VDV_BEREZKA_PANTS.get());
+                        output.accept(ModItems.RUSSIAN_1995_HELMET.get());
+                        output.accept(ModItems.RUSSIAN_1995_CHEST.get());
+                        output.accept(ModItems.RUSSIAN_1995_PANTS.get());
+                        output.accept(ModItems.BRITISH_1991_HELMET.get());
+                        output.accept(ModItems.BRITISH_1991_CHEST.get());
+                        output.accept(ModItems.BRITISH_1991_PANTS.get());
+                        output.accept(ModItems.GERMAN_FLECKTARN_HELMET.get());
+                        output.accept(ModItems.GERMAN_FLECKTARN_BOONIE.get());
+                        output.accept(ModItems.GERMAN_FLECKTARN_CHEST.get());
+                        output.accept(ModItems.GERMAN_FLECKTARN_PANTS.get());
+                        output.accept(ModItems.OMON_HELMET.get());
+                        output.accept(ModItems.OMON_CHEST.get());
+                        output.accept(ModItems.OMON_PANTS.get());
+                        output.accept(ModItems.SAS_HELMET.get());
+                        output.accept(ModItems.SAS_CHEST.get());
+                        output.accept(ModItems.SAS_PANTS.get());
+                        output.accept(ModItems.FSB_HELMET.get());
+                        output.accept(ModItems.FSB_CHEST.get());
+                        output.accept(ModItems.FSB_PANTS.get());
+                        output.accept(ModItems.DELTA_1993_HELMET.get());
+                        output.accept(ModItems.DELTA_1993_CHEST.get());
+                        output.accept(ModItems.DELTA_1993_PANTS.get());
+                        output.accept(ModItems.RU_FROGMAN_HELMET.get());
+                        output.accept(ModItems.RU_FROGMAN_CHEST.get());
+                        output.accept(ModItems.RU_FROGMAN_PANTS.get());
+                        ModItems.COLD_WAR_UNIFORMS.forEach(piece -> output.accept(piece.get()));
+                        output.accept(ModItems.SU_ALPHA_FOREST_HELMET.get());
+                        output.accept(ModItems.SU_ALPHA_SLATE_HELMET.get());
+                        output.accept(ModItems.SU_ALPHA_SAND_HELMET.get());
                         output.accept(ModItems.ALJIN_HELMET.get());
+                        output.accept(ModItems.ALJIN_FOREST_HELMET.get());
+                        output.accept(ModItems.ALJIN_SLATE_HELMET.get());
+                        output.accept(ModItems.ALJIN_SAND_HELMET.get());
                         output.accept(ModItems.GORKA3.get());
                         output.accept(ModItems.GORKA3_LEGGINGS.get());
                         output.accept(ModItems.MED21_CHEST.get());
@@ -442,6 +512,7 @@ public class ModTabs {
                         output.accept(ModItems.TERRORIST_ANTI_AIR_SPAWN_EGG.get());
                         output.accept(ModItems.TERRORIST_DRIVER_SPAWN_EGG.get());
                         output.accept(ModItems.TERRORIST_PILOT_SPAWN_EGG.get());
+                        output.accept(ModItems.TERRORIST_BOMBER_SPAWN_EGG.get());
                         output.accept(ModItems.CIVILIAN_MALE_SPAWN_EGG.get());
                         output.accept(ModItems.CIVILIAN_FEMALE_SPAWN_EGG.get());
                         output.accept(ModItems.PEACEKEEPER_SPAWN_EGG.get());

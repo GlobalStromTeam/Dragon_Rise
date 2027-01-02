@@ -8834,8 +8834,8 @@
 				},
 				{
 					"name": "dismount_roof",
-					"pivot": [0, 51.685467, 0],
-					"parent": "root"
+					"parent": "turret",
+					"pivot": [-11, 57.0, -4.0]
 				},
 				{
 					"name": "seat_2",
@@ -8914,6 +8914,16 @@
 							}
 						}
 					]
+				},
+				{
+					"name": "dismount_roof_left",
+					"parent": "turret",
+					"pivot": [8, 53.0, -0.0]
+				},
+				{
+					"name": "dismount_driver",
+					"parent": "root",
+					"pivot": [8, 58, -43]
 				}
 			]
 		}

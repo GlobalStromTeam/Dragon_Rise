@@ -1,6 +1,6 @@
 package com.redabysslucia.dragonrise_reforge.network.message;
 
-import com.redabysslucia.dragonrise_reforge.entities.M106Entity;
+import com.redabysslucia.dragonrise_reforge.entities.WheelAimedArtillery;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraftforge.network.NetworkEvent;
 
@@ -20,7 +20,7 @@ public record M106ElevationMessage(int vehicleId, float scroll) {
         var ctx = context.get();
         ctx.enqueueWork(() -> {
             var player = ctx.getSender();
-            if (player != null && player.getVehicle() instanceof M106Entity carrier
+            if (player != null && player.getVehicle() instanceof WheelAimedArtillery carrier
                     && carrier.getId() == message.vehicleId) {
                 carrier.adjustMortar(player, message.scroll);
             }

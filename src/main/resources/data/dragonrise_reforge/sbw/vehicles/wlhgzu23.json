@@ -64,6 +64,9 @@
   ],
   "Seats":  [
     {
+      "DismountInfo": {
+        "Position": "dismount_front_left"
+      },
       "HasNightVision": false,
       "IsEnclosed": false,
       "BanHand": true,
@@ -79,6 +82,9 @@
       ]
     },
     {
+      "DismountInfo": {
+        "Position": "dismount_front_right"
+      },
       "HasNightVision": false,
       "IsEnclosed": false,
       "Position": "dummy_dr_seat1",
@@ -93,6 +99,9 @@
       ]
     },
     {
+      "DismountInfo": {
+        "Position": "dismount_back_left"
+      },
       "HasNightVision": false,
       "IsEnclosed": false,
       "Position": "dummy_dr_seat2",
@@ -108,6 +117,9 @@
       ]
     },
     {
+      "DismountInfo": {
+        "Position": "dismount_back_right"
+      },
       "HasNightVision": false,
       "IsEnclosed": false,
       "Position": "dummy_dr_seat3",
@@ -123,6 +135,9 @@
       ]
     },
     {
+      "DismountInfo": {
+        "Position": "dismount_back_right"
+      },
       "HasNightVision": false,
       "IsEnclosed": false,
       "Position": "dummy_dr_seat4",
@@ -157,7 +172,7 @@
         1
       ],
       "DismountInfo": {
-        "Position": "dummy_dr_seat5_exit"
+        "Position": "dismount_rear"
       },
       "HasThermalImaging": true,
       "Turrets": [

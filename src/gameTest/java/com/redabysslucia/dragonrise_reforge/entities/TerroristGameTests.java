@@ -12,6 +12,7 @@ import com.atsuishio.superbwarfare.entity.projectile.RpgRocketStandardEntity;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.atsuishio.superbwarfare.init.ModDamageTypes;
 import com.mojang.authlib.GameProfile;
+import com.atsuishio.superbwarfare.data.gun.GunProp;
 import com.redabysslucia.dragonrise_reforge.Dragonrise_reforge;
 import com.redabysslucia.dragonrise_reforge.client.particle.FragmentMotion;
 import com.redabysslucia.dragonrise_reforge.client.particle.BloodStains;
@@ -497,9 +498,15 @@ public final class TerroristGameTests {
         if (auto) soldier.addTag("dr_def_unit");
         var player = targetPlayer(test, Vec3.atBottomCenterOf(test.absolutePos(new BlockPos(11, 2, auto ? 28 : 19))));
         var gun = InfantryFireGameTests.rifle(soldier).gunData();
+        // Isolate cover timing from a reload during the longer approach at native RPM.
+        // The regular 30-round magazine and reload are tested by InfantryFireGameTests.
+        gun.propertyOverrideString.set("{\"Damage\":4,\"Magazine\":[60]}");
+        gun.invalidateProperties();
+        gun.ammo.set(gun.get(GunProp.MAGAZINE));
         if (!auto) gun.selectedFireMode.set(0);
         test.assertTrue(gun.selectedFireModeInfo().mode == (auto ? FireMode.AUTO : FireMode.SEMI), "Wrong fire mode");
         var movement = soldier.combat().movement;
+        int interval = (int)Math.ceil(1200.0 / (gun.get(GunProp.RPM) * gun.get(GunProp.RPM_MULTIPLIER)));
         class Trial {
             int ticks, rounds, open, shot, cycles, released, burst, removed, resumed;
             boolean sheltered, irregular, restarted;
@@ -548,8 +555,8 @@ public final class TerroristGameTests {
                     if (trial.resumed == 0) trial.resumed = trial.ticks;
                     trial.burst++;
                 }
-                if (trial.resumed > 0) trial.irregular |= fired != ((trial.ticks - trial.resumed) % 4 == 0);
-                if (elapsed < 28 && (trial.resumed == 0 || trial.ticks - trial.resumed < 20)) return;
+                if (trial.resumed > 0) trial.irregular |= fired != ((trial.ticks - trial.resumed) % interval == 0);
+                if (elapsed < 28 && (trial.resumed == 0 || trial.ticks - trial.resumed < 5 * interval)) return;
                 String result = "Player cover gone: when=" + change + " shot=" + trial.shot
                         + " removed=" + trial.removed + " resumed=" + trial.resumed + " releasedAfter=" + trial.released
                         + " burst=" + trial.burst + " irregular=" + trial.irregular + " slot=" + movement.cover()
@@ -994,7 +1001,7 @@ public final class TerroristGameTests {
             test.fail("RPG must have a standard anti-tank rocket loaded");
         var car = test.spawn(ModEntities.BA10.get(), 19, 3, 10);
         var player = targetPlayer(test, gunner.position().add(13, 0, 0));
-        if (gunner.canAttack(player)) test.fail("RPG targeted infantry");
+        if (!gunner.canAttack(player) || LauncherAttackGoal.targetFor(gunner, player) != null) test.fail("RPG targeted infantry");
         if (!car.boardSeat(player, 0) || !gunner.canAttack(player)) test.fail("RPG ignored an occupied car");
         test.onEachTick(() -> {
             for (var rocket : level.getEntitiesOfClass(RpgRocketStandardEntity.class, gunner.getBoundingBox().inflate(28))) {
@@ -1024,7 +1031,7 @@ public final class TerroristGameTests {
         var gunner = test.spawn(ModEntities.TERRORIST_ANTI_AIR.get(), 3, sky, 10);
         gunner.setNoGravity(true);
         var player = targetPlayer(test, gunner.position().add(15, 0, 0));
-        if (gunner.canAttack(player)) test.fail("Igla targeted infantry");
+        if (!gunner.canAttack(player) || LauncherAttackGoal.targetFor(gunner, player) != null) test.fail("Igla targeted infantry");
         var aircraft = test.spawn(ModEntities.AH1F.get(), 19, sky + 60, 10);
         // Start in powered hover so the empty test controls can't crash the aircraft during lock-on.
         aircraft.setEnergy(aircraft.getMaxEnergy());

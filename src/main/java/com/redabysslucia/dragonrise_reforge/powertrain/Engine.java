@@ -1,5 +1,7 @@
 package com.redabysslucia.dragonrise_reforge.powertrain;
 
+import com.redabysslucia.dragonrise_reforge.toolgun.Tuning;
+
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.redabysslucia.dragonrise_reforge.powertrain.DrivingState.Mode;
 
@@ -51,7 +53,10 @@ public final class Engine {
         float loss = tick(mode, slot, loaded, rpm < line,
                 slot < table.length - 1 && rpm > spec.maxRpm() * EngineWear.HOT_RATIO,
                 rpm > entry.shiftRpm() * EngineWear.OVERSPEED_RATIO);
-        if (loss > 0) EngineWear.damageEngine(vehicle, loss);
+        if (loss > 0) {
+            float scaled = loss * (float) Tuning.read(vehicle, "wear", 1);
+            if (scaled > 0) EngineWear.damageEngine(vehicle, scaled);
+        }
     }
 
     /** 每个世界 tick 结算一次，返回应扣除的最大耐久比例。 */

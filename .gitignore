@@ -122,6 +122,24 @@ run/
 runs/
 run-data/
 
+# Keep the development instance's KubeJS menu scripts.
+!/run/
+/run/*
+!/run/kubejs/
+/run/kubejs/*
+!/run/kubejs/server_scripts/
+/run/kubejs/server_scripts/*
+!/run/kubejs/server_scripts/ammo_supply_station.js
+!/run/kubejs/server_scripts/radio.js
+!/run/kubejs/server_scripts/dr_danger.js
+!/run/kubejs/server_scripts/dr_supply.js
+!/run/kubejs/startup_scripts/
+/run/kubejs/startup_scripts/*
+!/run/kubejs/startup_scripts/dr_gunfire.js
+!/run/kubejs/client_scripts/
+/run/kubejs/client_scripts/*
+!/run/kubejs/client_scripts/dr_flyover.js
+
 # Avoid ignoring Gradle wrapper jar file (.jar files are usually ignored)
 !gradle-wrapper.jar
 

@@ -246,6 +246,7 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.M1A2SEPV2.get(), M1A2SEPV2Renderer::new);
                 event.registerEntityRenderer(ModEntities.AMX56.get(), AMX56Renderer::new);
                 event.registerEntityRenderer(ModEntities.CV90.get(), CV90Renderer::new);
+                event.registerEntityRenderer(ModEntities.BV206.get(), Bv206Renderer::new);
                 event.registerEntityRenderer(ModEntities.JAS39E.get(), JAS39ERenderer::new);
                 event.registerEntityRenderer(ModEntities.FA18E.get(), FA18ERenderer::new);
                 event.registerEntityRenderer(ModEntities.KA50.get(), KA50Renderer::new);
@@ -294,6 +295,13 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.Q5.get(), Q5Renderer::new);
                 event.registerEntityRenderer(ModEntities.MK19.get(), MK19Renderer::new);
                 event.registerEntityRenderer(ModEntities.ZU23.get(), ZU23Renderer::new);
+                event.registerEntityRenderer(ModEntities.FH70_155MM.get(), DragonriseVehicleRenderer::new);
+                event.registerEntityRenderer(ModEntities.HOWZ_MOD56_105MM.get(), DragonriseVehicleRenderer::new);
+                event.registerEntityRenderer(ModEntities.HOWZ_M101_105MM_L27.get(), DragonriseVehicleRenderer::new);
+                event.registerEntityRenderer(ModEntities.TAMPELLA_120MM.get(), TampellaRenderer::new);
+                event.registerEntityRenderer(ModEntities.DCA_BOFORS_UPGRADE.get(), DragonriseVehicleRenderer::new);
+                event.registerEntityRenderer(ModEntities.BOFORS_40MM_L70.get(), DragonriseVehicleRenderer::new);
+                event.registerEntityRenderer(ModEntities.DCA_FK20_2_20MM.get(), DragonriseVehicleRenderer::new);
                 event.registerEntityRenderer(ModEntities.BMPT72.get(), BMPT72Renderer::new);
                 event.registerEntityRenderer(ModEntities.T80U.get(), T80URenderer::new);
                 event.registerEntityRenderer(ModEntities.EC665.get(), EC665Renderer::new);
@@ -372,6 +380,7 @@ public class ModEntityRenderers {
                 event.registerEntityRenderer(ModEntities.F35B.get(), F35BRenderer::new);
                 event.registerEntityRenderer(ModEntities.TJGC.get(), TJGCRenderer::new);
                 for (var type : ModEntities.TERRORISTS) event.registerEntityRenderer(type.get(), TerroristRenderer::new);
+                event.registerEntityRenderer(ModEntities.TERRORIST_BOMBER.get(), TerroristRenderer::bomber);
                 event.registerEntityRenderer(ModEntities.CIVILIAN_MALE.get(), context -> new CivilianRenderer(context, false));
                 event.registerEntityRenderer(ModEntities.CIVILIAN_FEMALE.get(), context -> new CivilianRenderer(context, true));
                 for (var type : ModEntities.PEACEKEEPERS.values()) event.registerEntityRenderer(type.get(), TerroristRenderer::new);
@@ -466,6 +475,26 @@ public class ModEntityRenderers {
         event.registerEntityRenderer(ModEntities.MARDER_1A1_MILAN_F1.get(), Marder1a1Renderer::new);
         event.registerEntityRenderer(ModEntities.MARDER_1A2_MILAN_F1.get(),
                 context -> new AnimatedTrackedVehicleRenderer<>(context, "marder_1a2_milan_f1"));
+        event.registerEntityRenderer(ModEntities.BMD_1.get(), BmdRenderer::new);
+        event.registerEntityRenderer(ModEntities.BMD_2.get(), BmdRenderer::new);
+        event.registerEntityRenderer(ModEntities.BMD_3.get(), BmdRenderer::new);
+        event.registerEntityRenderer(ModEntities.BTR_D.get(), DragonriseVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.BTR_60.get(), DragonriseVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.BTR_80.get(), DragonriseVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.GTMU_1D.get(), DragonriseVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.MTLB.get(), DragonriseVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.MTLB_STRELA10.get(), DragonriseVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.T10M.get(), DragonriseVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.FAGOT.get(), DragonriseVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.WIESEL_MK20.get(), DragonriseVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.WIESEL_TOW.get(), DragonriseVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.DAIMLERBENZ_TYP1017.get(), DragonriseVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.ILTIS.get(), DragonriseVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.ILTIS_TRANS.get(), DragonriseVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.UNIMOG_S_404.get(), DragonriseVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.MAN_KAT_6X6.get(), DragonriseVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.MAN_KAT_8X8_SUPPLY.get(), DragonriseVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.MAN_630_L2AE_SUPPLY.get(), DragonriseVehicleRenderer::new);
         event.registerEntityRenderer(ModEntities.TPZ1_FUCHS.get(), GeoVehicleRenderer::new);
         event.registerEntityRenderer(ModEntities.VAB.get(), GeoVehicleRenderer::new);
         event.registerEntityRenderer(ModEntities.AMX_10P.get(),

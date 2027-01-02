@@ -189,7 +189,7 @@ public final class BattleCommand {
         return report(c, name, count);
     }
 
-    private static boolean repair(VehicleEntity v) {
+    public static boolean repair(VehicleEntity v) {
         boolean changed = v.getHealth() < v.getMaxHealth()
                 || v.getLeftWheelHealth() < v.getLeftWheelMaxHealth() || v.getRightWheelHealth() < v.getRightWheelMaxHealth()
                 || v.getMainEngineHealth() < v.getMainEngineMaxHealth() || v.getSubEngineHealth() < v.getSubEngineMaxHealth();

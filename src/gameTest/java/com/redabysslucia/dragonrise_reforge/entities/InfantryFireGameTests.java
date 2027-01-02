@@ -128,7 +128,9 @@ public final class InfantryFireGameTests {
             if (range == 12 || !pillar) {
                 int delay = log.get(0) - trial.seen + 1;
                 test.assertTrue(delay == (range == 12 ? 5 : data.getAimTime()), "Aim delay " + delay);
-                int step = semi ? 4 + (int)Math.ceil(data.getSemiFireInterval() / 50.0) : 4;
+                int step = (int)Math.ceil(1200.0 / (gun.get(GunProp.RPM) * gun.get(GunProp.RPM_MULTIPLIER))
+                        + (semi ? data.getSemiFireInterval() / 50.0 : 0));
+                test.assertTrue(gun.get(GunProp.RPM) == 600, "AK RPM override still installed");
                 for (int i = 1; i < Math.min(mag, log.size()); i++)
                     test.assertTrue(log.get(i) - log.get(i - 1) == step, "Unexpected cadence " + log);
                 if (checkReload) {

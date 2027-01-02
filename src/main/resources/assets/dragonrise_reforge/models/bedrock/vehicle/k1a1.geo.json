@@ -7314,13 +7314,9 @@
 				{"name": "dummy_dr_MachineGun_muzzle0", "parent": "barrel", "pivot": [-4.747176, 35.623958, -47.585754]},
 				{"name": "dummy_dr_PassengerMachineGun_muzzle0", "parent": "passengerWeaponStationPitch", "pivot": [-6.698, 48.864, -32.348]},
 				{
-				  "name": "dismount_roof",
-				  "pivot": [
-				    0.0,
-				    41.90316,
-				    0.0
-				  ],
-				  "parent": "K1A1"
+					"name": "dismount_roof",
+					"parent": "turret",
+					"pivot": [-11, 53, -2]
 				},
 				{
 				  "name": "seat_2",
@@ -7367,6 +7363,11 @@
 				    43.575031,
 				    -4.67
 				  ]
+				},
+				{
+					"name": "dismount_roof_left",
+					"parent": "turret",
+					"pivot": [10, 43, -1]
 				}
 			]
 		}

@@ -21,7 +21,7 @@ import java.util.function.Supplier;
 
 @SuppressWarnings("removal")
 public class ModNetwork {
-    private static final String PROTOCOL_VERSION = "2";
+    private static final String PROTOCOL_VERSION = "6";
     public static final SimpleChannel PACKET_HANDLER = net.minecraftforge.network.NetworkRegistry.newSimpleChannel(new ResourceLocation(Dragonrise_reforge.MODID, Dragonrise_reforge.MODID), () -> PROTOCOL_VERSION, PROTOCOL_VERSION::equals, PROTOCOL_VERSION::equals);
 
     public static int messageID = 0;
@@ -51,6 +51,8 @@ public class ModNetwork {
         SensorPackets.register();
         playToClient(InfraredSyncMessage.class, InfraredSyncMessage::encode,
                 InfraredSyncMessage::decode, InfraredSyncMessage::handle);
+        com.redabysslucia.dragonrise_reforge.toolgun.ToolPackets.register();
+        com.redabysslucia.dragonrise_reforge.toolgun.SpawnTool.register();
     }
 
     public static <T> void playToClient(Class<T> messageType, BiConsumer<T, FriendlyByteBuf> encoder, Function<FriendlyByteBuf, T> decoder, BiConsumer<T, Supplier<NetworkEvent.Context>> messageConsumer) {

@@ -1,5 +1,7 @@
 package com.redabysslucia.dragonrise_reforge.powertrain;
 
+import com.redabysslucia.dragonrise_reforge.toolgun.Tuning;
+
 import com.atsuishio.superbwarfare.api.physics.VehiclePhysicsApi;
 import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
@@ -13,6 +15,12 @@ public final class VehiclePowertrain {
     private VehiclePowertrain() {}
 
     public static PowertrainSpec specFor(VehicleEntity vehicle) {
+        var tuning = Tuning.of(vehicle);
+        var raw = originalSpec(vehicle);
+        return tuning == null ? raw : tuning.powertrain(raw);
+    }
+
+    public static PowertrainSpec originalSpec(VehicleEntity vehicle) {
         PowertrainSpec custom = PowertrainSpecLoader.find(EntityType.getKey(vehicle.getType()));
         return custom == null ? defaultSpec(vehicle) : custom;
     }

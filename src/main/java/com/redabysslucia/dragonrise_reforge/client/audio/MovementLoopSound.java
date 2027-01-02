@@ -35,7 +35,10 @@ public class MovementLoopSound extends AbstractTickableSoundInstance {
         this.z = vehicle.getZ();
     }
 
-    private static SoundEvent resolveSound(VehicleEntity vehicle) {
+    static SoundEvent resolveSound(VehicleEntity vehicle) {
+        return ToolAudio.event(com.redabysslucia.dragonrise_reforge.toolgun.Tuning.values(vehicle),"track",original(vehicle));
+    }
+    static SoundEvent original(VehicleEntity vehicle) {
         EngineType type = vehicle.computed().getEngineType();
         if (type == EngineType.TRACK) {
             // 履带滚动改用自备素材；事件缺失时退回 SBW 的 track_vehicle_step
@@ -62,15 +65,15 @@ public class MovementLoopSound extends AbstractTickableSoundInstance {
 
         VehicleRpm rpm = VehicleRpm.of(this.vehicle);
         boolean inBudget = VehicleAudioManager.isInBudget(this.vehicle.getId());
-        this.targetVolume = inBudget ? BASE_VOLUME * Mth.clamp(rpm.speedNorm() * 1.6f, 0f, 1f) : 0f;
+        this.targetVolume = inBudget ? ToolAudio.cabin(vehicle)*ToolAudio.read(vehicle,"track.gain",BASE_VOLUME) * Mth.clamp(rpm.speedNorm() * 1.6f, 0f, 1f) : 0f;
         this.volumeNow = Mth.lerp(VOLUME_LERP, this.volumeNow, this.targetVolume);
 
         if (this.volumeNow < MIN_VOLUME) {
             this.volumeNow = MIN_VOLUME;
         }
 
-        this.volume = this.volumeNow;
-        this.pitch = Mth.lerp(rpm.speedNorm(), 0.92f, 1.55f);
+        this.volume = targetVolume==0 && volumeNow<=MIN_VOLUME?0:this.volumeNow;
+        this.pitch = Mth.clamp(ToolAudio.read(vehicle,"track.pitch",1)*Mth.lerp(rpm.speedNorm(), 0.92f, 1.55f),.5f,2f);
 
         this.x = this.vehicle.getX();
         this.y = this.vehicle.getY();

@@ -7,8 +7,13 @@ import com.atsuishio.superbwarfare.data.DataLoader;
 import com.atsuishio.superbwarfare.data.vehicle.DefaultVehicleData;
 import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType;
 import com.atsuishio.superbwarfare.data.vehicle.subdata.OBBInfo;
+import com.atsuishio.superbwarfare.data.vehicle.subdata.WheelSide;
 import com.atsuishio.superbwarfare.entity.vehicle.model.VehicleSkeleton;
+import com.atsuishio.superbwarfare.entity.vehicle.utils.VehicleObbSpace;
 import com.atsuishio.superbwarfare.physics.AirPhysicsPolicy;
+import com.atsuishio.superbwarfare.physics.ChassisBody;
+import com.atsuishio.superbwarfare.physics.ChassisJointModuleKt;
+import com.atsuishio.superbwarfare.physics.ChassisSection;
 import com.atsuishio.superbwarfare.physics.GroundVehicleLayouts;
 import com.atsuishio.superbwarfare.physics.NativeAirPlan;
 import com.atsuishio.superbwarfare.physics.NativeHullBox;
@@ -20,6 +25,7 @@ import com.atsuishio.superbwarfare.physics.NativeWheeledPlan;
 import com.atsuishio.superbwarfare.physics.TrackedPhysicsPolicy;
 import com.atsuishio.superbwarfare.physics.TrackedSideBoneInputs;
 import com.atsuishio.superbwarfare.physics.VehicleMassKt;
+import com.atsuishio.superbwarfare.physics.WheelStationSpec;
 import com.atsuishio.superbwarfare.physics.WheeledPhysicsPolicy;
 import com.atsuishio.superbwarfare.physics.tracked.TrackSideDefinition;
 import com.atsuishio.superbwarfare.physics.tracked.TrackedDefinitionValidator;
@@ -43,6 +49,7 @@ import kotlin.Unit;
 import kotlinx.serialization.json.JsonKt;
 import net.minecraft.SharedConstants;
 import net.minecraft.server.Bootstrap;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaterniond;
 import org.joml.Vector3d;
@@ -209,8 +216,38 @@ public final class VehicleDataTest {
                 && data.automationBindings().size() != data.getAutomation().getControllers().size())
             throw new IllegalStateException("Unresolved automation controller");
         checkReferences(source, skeleton, ids);
+        if (data.getEngineType().getUsesGroundMotor()) checkDismounts(data, skeleton);
         checkRoofGunners(data, skeleton);
         String name = data.getId().substring(data.getId().indexOf(':') + 1);
+        checkTransportSeats(name, data, skeleton);
+        int combinedSeats = switch (name) {
+            case "bmd_1", "bmd_2", "bmd_3" -> 6;
+            case "btr_d" -> 12;
+            case "btr_60" -> 10;
+            case "btr_80" -> 9;
+            case "mtlb_strela10" -> 2;
+            case "t10m" -> 3;
+            default -> 0;
+        };
+        if (combinedSeats != 0) {
+            var gunner = data.seats().get(0);
+            if (data.seats().size() != combinedSeats || !gunner.turrets().contains("main")
+                    || !new HashSet<>(gunner.weapons()).equals(data.weaponKeys())
+                    || !skeleton.isDescendantOf(gunner.getPosition(), List.of("turret"))
+                    || !skeleton.isDescendantOf(gunner.getCameraPos().getPosition(), List.of("barrel"))
+                    || data.seats().stream().skip(1).anyMatch(seat -> !seat.weapons().isEmpty()
+                            || !seat.turrets().isEmpty()))
+                throw new IllegalStateException("Seat 1 must combine driver and gunner controls on " + name);
+        }
+        if (name.equals("mtlb")) {
+            var driver = data.seats().get(0);
+            var gunner = data.seats().get(1);
+            if (!driver.weapons().isEmpty() || !driver.turrets().isEmpty() || !driver.getCanRotateHead()
+                    || !gunner.weapons().equals(List.of("MachineGun")) || !gunner.turrets().equals(List.of("main"))
+                    || !skeleton.isDescendantOf("dummy_dr_MachineGun_muzzle0", List.of("barrel"))
+                    || !skeleton.isDescendantOf(gunner.getCameraPos().getPosition(), List.of("barrel")))
+                throw new IllegalStateException("MT-LB requires a separate driver and a second-seat PKT gunner");
+        }
         if (OBSERVERS.contains(name) || ARMED_COMMANDERS.contains(name))
             checkCommander(data, geometry, skeleton, name);
         if (Set.of("dragonrise_reforge:mi4", "dragonrise_reforge:mi8").contains(data.getId()))
@@ -224,6 +261,7 @@ public final class VehicleDataTest {
                         .replace(".geo.json", "_granby.geo.json")));
                 var skinSkeleton = new VehicleSkeleton(skin, null);
                 checkReferences(source, skinSkeleton, ids);
+                checkDismounts(data, skinSkeleton);
                 checkRoofGunners(data, skinSkeleton);
                 checkArmorModel(data, source, skin, skinSkeleton);
             }
@@ -327,6 +365,60 @@ public final class VehicleDataTest {
         }
     }
 
+    // Check the actual standing volume. SBW can otherwise accept a crouching or swimming pose
+    // at a blocked exit even when the anchor itself lies just outside the vehicle.
+    private static void checkDismounts(DefaultVehicleData data, VehicleSkeleton skeleton) {
+        var origins = new HashMap<String, Vector3d>();
+        for (var turret : data.getTurrets()) {
+            origins.put("Turret:" + turret.getId(), pivot(skeleton, turret.getYawBone()));
+            origins.put("Barrel:" + turret.getId(), pivot(skeleton, turret.getPitchBone()));
+        }
+        var blockers = new ArrayList<OBB>();
+        var zero = new Vector3d();
+        for (var entry : data.getObb()) {
+            if (entry.isBodyReference()) continue;
+            var origin = origins.getOrDefault(entry.getTransform(), zero);
+            for (var box : bindBoxes(entry, skeleton, origin)) {
+                blockers.add(new OBB(box.getCenter(), box.getHalfExtents(), box.getRotation(),
+                        entry.getPart(), entry.getTurretId()));
+            }
+        }
+        for (var seat : data.seats()) {
+            var exit = seat.getDismountInfo();
+            var anchor = exit == null ? null : skeleton.anchor(exit.getPosition());
+            if (anchor == null)
+                throw new IllegalStateException("Missing dismount anchor for " + seat.getPosition());
+            var feet = anchor.getTranslation(new Vector3d()).mul(-1, 1, -1);
+            var standing = EntityType.PLAYER.getDimensions().makeBoundingBox(feet.x, feet.y, feet.z);
+            if (!feet.isFinite() || VehicleObbSpace.intersectsPoseBlocker(blockers, standing))
+                throw new IllegalStateException("Blocked dismount " + seat.getPosition() + " -> " + exit.getPosition());
+        }
+    }
+
+    private static void checkTransportSeats(String name, DefaultVehicleData data, VehicleSkeleton skeleton) {
+        // Lowest inside roof over the seated head, in model pixels. The open Iltis has no roof.
+        double ceiling = switch (name) {
+            case "man_kat_6x6", "man_kat_8x8_supply" -> 56;
+            case "man_630_l2ae_supply" -> 52.8;
+            case "daimlerbenz_typ1017" -> 55.4;
+            case "unimog_s_404" -> 43.5;
+            case "iltis" -> 35.7;
+            case "iltis_trans" -> Double.POSITIVE_INFINITY;
+            case "bv206" -> 40.8;
+            default -> 0;
+        };
+        if (ceiling == 0) return;
+        for (var seat : data.seats()) {
+            if (seat.getCameraPos() != null || seat.getHidePassenger() || !seat.getCanRotateHead()
+                    || seat.getMinYaw() >= 0 || seat.getMaxYaw() <= 0 || seat.getSensitivity().y <= 0)
+                throw new IllegalStateException("Transport seat needs a visible rider and free look: " + seat.getPosition());
+            var feet = skeleton.bindPivot(seat.getPosition());
+            // Allow 32 model pixels for a rider including the tilted head and outer layer.
+            if (feet == null || feet.y * 16 + 32 * data.getPassengerRenderScale() >= ceiling)
+                throw new IllegalStateException("Insufficient headroom at " + seat.getPosition());
+        }
+    }
+
     private static void checkRoofGunners(DefaultVehicleData data, VehicleSkeleton skeleton) {
         for (var seat : data.seats()) {
             boolean standing = "MachineGunStand".equals(seat.pose);
@@ -375,12 +467,38 @@ public final class VehicleDataTest {
                                         VehicleSkeleton skeleton) {
         var track = data.getPhysics().getTracked();
         var patterns = new HashSet<>(VehicleModelReloadListener.INSTANCE.preservedBones(track));
+        // During a cold client load the model may bake before physics data is registered.
+        // Do not force preservation of the joint bones here; they must survive that bake.
         // Standalone tests do not apply VehicleModelBonePatternMixin.
         patterns.add(VehicleTrackAnimation.GUIDE_BONE_PATTERN);
         var baked = BakedBedrockModel.bake(GsonUtil.CLIENT_GSON.fromJson(geometry, BedrockModelPOJO.class),
                 BakerOptions.defaults().withPreservedBoneRegexes(patterns));
         var model = new VehicleModelInstance(baked);
         model.resetPose();
+        for (var body : data.getPhysics().getBodies()) {
+            if (model.getBone(body.getBone()) == null)
+                throw new IllegalStateException("Chassis pivot merged during baking: " + body.getBone());
+        }
+        List<String> vanes = switch (data.getId()) {
+            case "dragonrise_reforge:bmd_1", "dragonrise_reforge:bmd_2" -> List.of("move_vane_L", "move_vane_R");
+            case "dragonrise_reforge:bmd_3" -> List.of("move_vane_full");
+            default -> List.of();
+        };
+        for (String vane : vanes) {
+            if (model.getBone(vane) == null || !skeleton.isDescendantOf(vane, List.of("base"))
+                    || skeleton.isDescendantOf(vane, List.of("turret")))
+                throw new IllegalStateException("Missing or detached bow vane: " + vane);
+        }
+        if (data.getId().equals("dragonrise_reforge:bv206")) {
+            for (String suffix : List.of("LF", "RF", "LR", "RR")) {
+                String prefix = "move_belt" + suffix + "_";
+                String parent = suffix.endsWith("F") ? "move_cab" : "move_rear";
+                for (int i = 0; i < 93; ++i) {
+                    if (model.getBone(prefix + i) == null || !skeleton.isDescendantOf(prefix + i, List.of(parent)))
+                        throw new IllegalStateException("Detached belt link: " + prefix + i);
+                }
+            }
+        }
         for (var entry : source.getAsJsonArray("OBB")) {
             var box = entry.getAsJsonObject();
             if (!box.has("Bone")) continue;
@@ -500,7 +618,24 @@ public final class VehicleDataTest {
         }
     }
 
-    private record MassInputs(List<NativeHullBox> hull, List<Pair<Vector3d, Float>> mounts, List<Float> wheels) {}
+    private record MassInputs(List<NativeHullBox> hull, List<Pair<Vector3d, Float>> mounts,
+                              List<Float> wheels, List<ChassisSection> sections) {}
+
+    // ChassisJointModule resolves the nearest physical ancestor, including the bone itself.
+    private static String chassisOwner(DefaultVehicleData data, VehicleSkeleton skeleton, String bone) {
+        var bodies = data.getPhysics().getBodies();
+        if (bone == null || bodies.isEmpty()) return "Hull";
+        var nearest = skeleton.closestAncestor(bone, bodies.stream().map(ChassisBody::getBone).toList());
+        return bodies.stream().filter(b -> b.getBone().equals(nearest))
+                .map(ChassisBody::getId).findFirst().orElse("Hull");
+    }
+
+    private static String wheelOwner(DefaultVehicleData data, VehicleSkeleton skeleton, int sourceIndex) {
+        // GroundVehicleLayouts reorders stations. SBW uses the original Position reference, not Name.
+        var bone = data.getWheels().isEmpty() ? data.getObb().get(sourceIndex).getBone()
+                : data.getWheels().get(sourceIndex).getPosition().getString();
+        return chassisOwner(data, skeleton, bone);
+    }
 
     // SBW's bind cubes already use vehicle axes, but skeleton pivots use Bedrock axes.
     private static Vector3d pivot(VehicleSkeleton skeleton, String name) {
@@ -541,6 +676,19 @@ public final class VehicleDataTest {
     private static MassInputs checkMass(DefaultVehicleData data, VehicleSkeleton skeleton, VehiclePhysicsModel model) {
         var pivots = new HashMap<String, Vector3d>();
         pivots.put("Hull", new Vector3d());
+        var physics = data.getPhysics();
+        var links = ChassisJointModuleKt.orderedJoints(physics);
+        if (data.getId().equals("dragonrise_reforge:bv206")
+                && (data.getEngineType() != EngineType.WHEEL || links.size() != 1))
+            throw new IllegalStateException("Bv206 needs two articulated sections and wheel-joint suspension");
+        if (!links.isEmpty() && (model != VehiclePhysicsModel.WHEEL_JOINT || physics.getTracked() != null))
+            throw new IllegalStateException("Articulated chassis requires the native wheel-joint assembly");
+        var bodyBones = new HashMap<String, String>();
+        for (var body : physics.getBodies()) {
+            bodyBones.put(body.getId(), body.getBone());
+            // Numeric Body:* boxes are in the same root space as Hull, independent of the hinge pivot.
+            if (!body.getId().equals("Hull")) pivots.put("Body:" + body.getId(), new Vector3d());
+        }
         if (model != null && model.isEnabled() && !model.isAir()) {
             var turrets = data.getTurrets();
             if (model.isStaticTurret()) {
@@ -585,6 +733,11 @@ public final class VehicleDataTest {
             }
             if (key == null) key = "Hull";
             if (!pivots.containsKey(key)) throw new IllegalStateException("Unknown MassBody " + key);
+            if (!links.isEmpty() && entry.getBone() != null && (key.equals("Hull") || key.startsWith("Body:"))) {
+                var owner = chassisOwner(data, skeleton, entry.getBone());
+                if (!key.equals(owner.equals("Hull") ? owner : "Body:" + owner))
+                    throw new IllegalStateException("OBB " + entry.getBone() + " belongs to " + owner + ", not " + key);
+            }
             if (entry.isBodyReference()) {
                 if (references.put(key, (float) (entry.getMass() * 1000)) != null)
                     throw new IllegalStateException("Duplicate mass reference " + key);
@@ -598,6 +751,14 @@ public final class VehicleDataTest {
             String key = body.getKey();
             var boxes = groups.getOrDefault(key, List.of());
             var reference = references.get(key);
+            if (key.startsWith("Body:") || (!links.isEmpty() && key.equals("Hull"))) {
+                var part = VehicleMassKt.jointPlan(boxes, data.getObb(), key);
+                if (part == null) throw new IllegalStateException("Invalid articulated mass or geometry for " + key);
+                groups.put(key, part.getBoxes());
+                totalKg += part.getMassKg();
+                // NativeWheeledPlan includes every section in sprung mass. Never also pass it as a mount.
+                continue;
+            }
             Vector3d center;
             float kg;
             if (reference != null) {
@@ -625,7 +786,20 @@ public final class VehicleDataTest {
         }
         if (!VehicleMassKt.massMatches(data.getMass() * 1000, totalKg))
             throw new IllegalStateException("OBB total differs from assembled mass " + totalKg + " kg");
-        return new MassInputs(groups.getOrDefault("Hull", List.of()), mounts, wheels);
+        var sections = new ArrayList<ChassisSection>();
+        for (var joint : links) {
+            var bone = bodyBones.get(joint.getChild());
+            var candidates = bodyBones.values().stream().filter(b -> !b.equals(bone)).toList();
+            var rotation = skeleton.bindRotation(bone);
+            if (!bodyBones.get(joint.getParent()).equals(skeleton.closestAncestor(bone, candidates))
+                    || rotation == null || rotation.lengthSquared() != 0)
+                throw new IllegalStateException("Invalid parent or rotated pivot for joint " + joint.getId());
+            var section = NativeHullPlan.Companion.fromBindBoxes(groups.get("Body:" + joint.getChild()),
+                    VehicleMassKt.hullOffset(physics));
+            if (section == null) throw new IllegalStateException("Invalid chassis section " + joint.getChild());
+            sections.add(new ChassisSection(joint, pivot(skeleton, bone), section));
+        }
+        return new MassInputs(groups.getOrDefault("Hull", List.of()), mounts, wheels, sections);
     }
 
     // Both ground and ship drives silently fall back to default speeds for legacy rate fields.
@@ -670,8 +844,9 @@ public final class VehicleDataTest {
             var wheels = stations.stream().map(w -> masses.wheels().get(w.getSourceIndex())).toList();
             var plan = NativeWheeledPlan.Companion.build(profile, masses.hull(), stations,
                     VehicleMassKt.hullOffset(physics), wheels, physics, data.getEngineInfo(), null, null, masses.mounts(),
-                    List.of(), ignored -> "Hull");
+                    masses.sections(), index -> wheelOwner(data, skeleton, index));
             if (plan == null) throw new IllegalStateException("Wheeled assembly failed");
+            if (data.getId().equals("dragonrise_reforge:bv206")) checkBv206(data, skeleton, stations, plan);
             // Fixed track path, in model pixels: the lower run is at 0.37106 with a 2 px shoe.
             if (data.getId().equals("dragonrise_reforge:cyborg_tank")) {
                 for (var wheel : plan.getWheels()) {
@@ -713,6 +888,30 @@ public final class VehicleDataTest {
         checkBelt(baked, aligned.getLeftWheels(), aligned.getLeftVisual());
         checkBelt(baked, aligned.getRightWheels(), aligned.getRightVisual());
         return true;
+    }
+
+    // Bv206 steers at the centre hinge. Its front six stations per side follow the cab,
+    // while the rear six remain on the root hull. Wheels are indexed front to rear by SBW.
+    private static void checkBv206(DefaultVehicleData data, VehicleSkeleton skeleton,
+                                   List<WheelStationSpec> stations, NativeWheeledPlan plan) {
+        if (plan.getSections().size() != 1 || plan.getWheels().size() != 24
+                || !VehicleMassKt.massMatches(data.getMass() * 1000, plan.getTotalMassKg()))
+            throw new IllegalStateException("Bv206 assembly must contain both hulls and all 24 wheel bodies");
+        var joint = plan.getSections().get(0).getJoint();
+        if (!joint.getParent().equals("Hull") || !joint.getChild().equals("cab")
+                || !joint.getYaw().getMode().equals("Steering") || joint.getWheelSteeringRatio() != 0)
+            throw new IllegalStateException("Bv206 requires cab steering without individual wheel steering");
+        for (int i = 0; i < stations.size(); i++) {
+            var station = stations.get(i);
+            var wheel = plan.getWheels().get(i);
+            var name = (wheel.getSide() == WheelSide.LEFT ? "wheelL" : "wheelR") + wheel.getIndex();
+            var position = data.getWheels().get(station.getSourceIndex()).getPosition().getString();
+            var owner = wheel.getIndex() < 6 ? "cab" : "Hull";
+            if (wheel.getIndex() >= 12 || !name.equals(station.getName()) || !name.equals(position)
+                    || !owner.equals(wheel.getChassisId()) || wheel.getSteerable()
+                    || wheel.getHubLocal().distance(pivot(skeleton, name)) > 1e-5)
+                throw new IllegalStateException("Bv206 " + name + " must follow " + owner + " at its bind pivot");
+        }
     }
 
     // Check the actual baked vertices with SBW's flat lower-run pose, independently of the server's bind cubes.

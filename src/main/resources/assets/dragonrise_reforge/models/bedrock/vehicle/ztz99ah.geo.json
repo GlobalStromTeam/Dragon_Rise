@@ -20679,8 +20679,8 @@
 				},
 				{
 					"name": "dismount_roof",
-					"pivot": [0, 47.122368, 0],
-					"parent": "root"
+					"parent": "turret",
+					"pivot": [-11, 60.78306, 2.34244]
 				},
 				{
 					"name": "seat_2",
@@ -20869,6 +20869,11 @@
 					"name": "turret_commander_front_pitch",
 					"parent": "turret_commander_front_yaw",
 					"pivot": [-10.30654, 46.439157, -4.52959]
+				},
+				{
+					"name": "dismount_roof_left",
+					"parent": "turret",
+					"pivot": [10, 50.70533, 3.90434]
 				}
 			]
 		}

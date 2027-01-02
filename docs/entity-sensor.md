@@ -1,6 +1,6 @@
 # 实体传感器与伏击触发
 
-适用于 Minecraft Java 1.20.1、Forge 47.4.0 和 [SBW 0.8.10 快照 32456d7c](sbw-0810.md)。客户端和服务端用同一份以 `-sbw0810-forge.jar` 结尾的 Dragon Rise 替换旧版，保留原有依赖。已包含[两个脚本生成器](script-spawners.md)与 [P0 命令](command-blocks.md)。建议在测试地图中试跑。专服使用命令方块需启用 `enable-command-block=true`。
+适用于 Minecraft Java 1.20.1、Forge 47.4.0 和 [SBW 0.8.10 快照 5fc11614](sbw-0810.md)。客户端和服务端用同一份以 `-sbw0810-forge.jar` 结尾的 Dragon Rise 替换旧版，保留原有依赖。已包含[两个脚本生成器](script-spawners.md)与 [P0 命令](command-blocks.md)。建议在测试地图中试跑。专服使用命令方块需启用 `enable-command-block=true`。
 
 ## 不写脚本也能做伏击
 

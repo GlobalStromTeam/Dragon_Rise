@@ -25,7 +25,7 @@ final class TankShelter {
     }
 
     Vec3 destination(TerroristEntity driver, PatrolTankEntity tank) {
-        if (tank.isWreck() || tank.getEnergy() <= 0 || BattleOrders.standGround(driver)
+        if (!driver.avoidsAircraft() || tank.isWreck() || tank.getEnergy() <= 0 || BattleOrders.standGround(driver)
                 || BattleOrders.tagged(driver, "dr_passive")) {
             reset();
             return null;

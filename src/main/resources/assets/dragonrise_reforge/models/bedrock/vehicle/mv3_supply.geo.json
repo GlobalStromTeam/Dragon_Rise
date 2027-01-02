@@ -14750,7 +14750,13 @@
 				{"name": "dummy_dr_seat5", "pivot": [-13.552, 17.968, 47.328], "rotation": [0, 90.0, 0]},
 				{"name": "dummy_dr_seat6", "pivot": [-13.552, 17.968, 61.328], "rotation": [0, 90.0, 0]},
 				{"name": "dummy_dr_seat7", "pivot": [13.552, 17.968, 47.328], "rotation": [0, -90.0, 0]},
-				{"name": "dummy_dr_seat8", "pivot": [13.552, 17.968, 61.328], "rotation": [0, -90.0, 0]}
+				{"name": "dummy_dr_seat8", "pivot": [13.552, 17.968, 61.328], "rotation": [0, -90.0, 0]},
+				{"name": "dismount_front_left", "parent": "root", "pivot": [36, 4, -27.5]},
+				{"name": "dismount_front_right", "parent": "root", "pivot": [-36, 4, -27.5]},
+				{"name": "dismount_back_right", "parent": "root", "pivot": [-36, 4, -12.5]},
+				{"name": "dismount_back_left", "parent": "root", "pivot": [36, 4, -12.5]},
+				{"name": "dismount_rear_right", "parent": "root", "pivot": [-6, 4, 87]},
+				{"name": "dismount_rear_left", "parent": "root", "pivot": [6, 4, 87]}
 			]
 		}
 	]

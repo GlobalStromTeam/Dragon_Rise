@@ -29,6 +29,7 @@ import com.redabysslucia.dragonrise_reforge.entities.EitanEntity;
 
 import com.redabysslucia.dragonrise_reforge.entities.Sba60k2Entity;
 import com.redabysslucia.dragonrise_reforge.entities.RoadTransportEntity;
+import com.redabysslucia.dragonrise_reforge.entities.FieldArtilleryEntity;
 
 
 import com.redabysslucia.dragonrise_reforge.entities.Leopard2a7Entity;
@@ -940,6 +941,22 @@ public class ModEntities {
                     .fireImmune().sized(0.5f, 1.35f)
     );
 
+    // FH70 用炮架主体宽度检查放置空间，两侧张开的长驻锄由各自的 OBB 表达。
+    public static final RegistryObject<EntityType<FieldArtilleryEntity>> FH70_155MM =
+            register("fh70_155mm", fixedGun(FieldArtilleryEntity::new, 4.23f, 3.06f));
+    public static final RegistryObject<EntityType<FieldArtilleryEntity>> HOWZ_MOD56_105MM =
+            register("howz_mod56_105mm", fixedGun(FieldArtilleryEntity::new, 2.99f, 2.21f));
+    public static final RegistryObject<EntityType<FieldArtilleryEntity>> HOWZ_M101_105MM_L27 =
+            register("howz_m101_105mm_l27", fixedGun(FieldArtilleryEntity::new, 3.92f, 2.16f));
+    public static final RegistryObject<EntityType<FieldArtilleryEntity>> TAMPELLA_120MM =
+            register("tampella_120mm", fixedGun(FieldArtilleryEntity::new, 2.11f, 2.45f));
+    public static final RegistryObject<EntityType<VehicleEntity>> DCA_BOFORS_UPGRADE =
+            register("dca_bofors_upgrade", fixedGun(VehicleEntity::new, 5.54f, 2.88f));
+    public static final RegistryObject<EntityType<VehicleEntity>> BOFORS_40MM_L70 =
+            register("bofors_40mm_l70", fixedGun(VehicleEntity::new, 3.35f, 3.44f));
+    public static final RegistryObject<EntityType<VehicleEntity>> DCA_FK20_2_20MM =
+            register("dca_fk20_2_20mm", fixedGun(VehicleEntity::new, 2.16f, 1.98f));
+
     public static final RegistryObject<EntityType<SHIELDEntity>> SHIELD = register("shield",
             EntityType.Builder.of(com.redabysslucia.dragonrise_reforge.entities.SHIELDEntity::new, MobCategory.MISC)
                     .setTrackingRange(512)
@@ -1393,6 +1410,8 @@ public class ModEntities {
     public static final RegistryObject<EntityType<TerroristEntity>> TERRORIST_ANTI_AIR = terrorist(TerroristEntity.Role.ANTI_AIR);
     public static final RegistryObject<EntityType<TerroristEntity>> TERRORIST_DRIVER = terrorist(TerroristEntity.Role.DRIVER);
     public static final RegistryObject<EntityType<TerroristEntity>> TERRORIST_PILOT = terrorist(TerroristEntity.Role.PILOT);
+    public static final RegistryObject<EntityType<TerroristEntity>> TERRORIST_BOMBER = terrorist(TerroristEntity.Role.BOMBER);
+    // Gun-equipped roster. The manually summoned bomber has no SBW loadout or spawn placement.
     public static final List<RegistryObject<EntityType<TerroristEntity>>> TERRORISTS =
             List.of(TERRORIST, TERRORIST_SNIPER, TERRORIST_ANTI_TANK, TERRORIST_ANTI_AIR, TERRORIST_DRIVER, TERRORIST_PILOT);
 
@@ -2020,6 +2039,48 @@ public class ModEntities {
             register("amx_10p", transport(3.432f, 3.084f));
     public static final RegistryObject<EntityType<RoadTransportEntity>> MCV_80_WARRIOR =
             register("mcv_80_warrior", transport(3.696f, 3.336f));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> BMD_1 =
+            register("bmd_1", transport(3.336f, 2.63f));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> BMD_2 =
+            register("bmd_2", transport(3.336f, 3.52f));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> BMD_3 =
+            register("bmd_3", transport(4.152f, 3.62f));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> BTR_D =
+            register("btr_d", transport(3.864f, 3.01f));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> BTR_60 =
+            register("btr_60", transport(3.432f, 3.16f));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> BTR_80 =
+            register("btr_80", transport(3.708f, 3.18f));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> GTMU_1D =
+            register("gtmu_1d", transport(3.216f, 2.25f));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> MTLB =
+            register("mtlb", transport(3.624f, 2.44f));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> MTLB_STRELA10 =
+            register("mtlb_strela10", transport(3.624f, 4.24f));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> T10M =
+            register("t10m", transport(4.524f, 3.69f));
+    public static final RegistryObject<EntityType<VehicleEntity>> FAGOT =
+            register("fagot", fixedGun(VehicleEntity::new, 0.94f, 1.38f));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> WIESEL_MK20 =
+            register("wiesel_mk20", transport(2.521f, 2.297f));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> WIESEL_TOW =
+            register("wiesel_tow", transport(2.521f, 2.735f));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> DAIMLERBENZ_TYP1017 =
+            register("daimlerbenz_typ1017", transport(3.23f, 4.153f));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> ILTIS =
+            register("iltis", transport(1.95f, 2.437f));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> ILTIS_TRANS =
+            register("iltis_trans", transport(1.95f, 2.375f));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> UNIMOG_S_404 =
+            register("unimog_s_404", transport(2.8f, 3.373f));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> MAN_KAT_6X6 =
+            register("man_kat_6x6", transport(3.21f, 4.537f));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> MAN_KAT_8X8_SUPPLY =
+            register("man_kat_8x8_supply", transport(3.305f, 5.226f));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> MAN_630_L2AE_SUPPLY =
+            register("man_630_l2ae_supply", transport(3.27f, 3.896f));
+    public static final RegistryObject<EntityType<RoadTransportEntity>> BV206 =
+            register("bv206", transport(2.9f, 3.37f));
     // 2026-12-18 装甲包
     public static final RegistryObject<EntityType<RoadTransportEntity>> LUCHS_A1 =
             register("luchs_a1", transport(3.5f, 3.2f));
@@ -2071,6 +2132,12 @@ public class ModEntities {
             EntityType.Builder.of(Vn20Entity::new, MobCategory.MISC)
                     .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.15f, 3.3f));
 
+    private static <T extends VehicleEntity> EntityType.Builder<T> fixedGun(
+            EntityType.EntityFactory<T> factory, float width, float height) {
+        return EntityType.Builder.of(factory, MobCategory.MISC)
+                .setTrackingRange(512).setUpdateInterval(1).fireImmune().sized(width, height);
+    }
+
     private static EntityType.Builder<RoadTransportEntity> transport(float width, float height) {
         return EntityType.Builder.<RoadTransportEntity>of(
                         RoadTransportEntity::new, MobCategory.MISC)
@@ -2084,6 +2151,7 @@ public class ModEntities {
     @SubscribeEvent
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         for (var type : TERRORISTS) event.put(type.get(), TerroristEntity.createAttributes().build());
+        event.put(TERRORIST_BOMBER.get(), TerroristEntity.createAttributes().build());
         event.put(CIVILIAN_MALE.get(), CivilianEntity.createAttributes().build());
         event.put(CIVILIAN_FEMALE.get(), CivilianEntity.createAttributes().build());
         for (var type : PEACEKEEPERS.values()) event.put(type.get(), PeacekeeperEntity.createAttributes().build());

@@ -1,5 +1,7 @@
 package com.redabysslucia.dragonrise_reforge.powertrain;
 
+import com.redabysslucia.dragonrise_reforge.toolgun.Tuning;
+
 import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineType;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.atsuishio.superbwarfare.physics.ground.GroundDriveConfig;
@@ -30,7 +32,18 @@ public final class GroundDrive {
 
     public static final class Channel {
         private final boolean tuneGrades;
+        private double coast = 1, turnLoss, highSpeed;
         private volatile Command command;
+        public GroundDriveOutput adjust(GroundDriveInput in, GroundDriveOutput tx) {
+            if (coast == 1 && turnLoss == 0 && highSpeed == 0) return tx;
+            double scale = 1 - highSpeed * Math.min(1,Math.abs(in.getForwardSpeedMps()) / 20);
+            double force = tx.getDriveForceN() * (1 - turnLoss * Math.abs(tx.getSteering()));
+            return tx.copy(tx.getTargetSpeedMps(),force,tx.getPivotSpeedMps(),tx.getBrakeDecelMps2(),
+                    tx.getEffectiveThrottle(),tx.getSteering()*scale,tx.getReversingBrake(),
+                    tx.getEngineBrakeForceN()*coast,tx.getSteerAgilityScale(),tx.getEngineLoad(),
+                    tx.getEngineRev(),tx.getFlooding(),tx.getFlooded(),tx.getWaterForceN(),
+                    tx.getWaterSteer(),tx.getClimb(),tx.getBrakeStrength());
+        }
         private volatile GroundDriveOutput output;
         private volatile double slope;
         private volatile boolean holdUpshift;
@@ -53,6 +66,9 @@ public final class GroundDrive {
         if (spec == null || !AdvancedDriving.ground(vehicle)) return;
         Channel channel = new Channel(vehicle.computed().getEngineType() != EngineType.WHEELCHAIR
                 && Dragonrise_reforge.MODID.equals(EntityType.getKey(vehicle.getType()).getNamespace()));
+        channel.coast = Tuning.read(vehicle,"e.coast",1);
+        channel.turnLoss = Tuning.read(vehicle,"e.turnLoss",0);
+        channel.highSpeed = Tuning.read(vehicle,"e.highSpeed",0);
         BODIES.put(vehicle, new Body(spec, channel));
         CHANNELS.put(spec, channel);
         command(vehicle, DrivingState.get(vehicle));
@@ -104,6 +120,8 @@ public final class GroundDrive {
         body.channel.command = new Command(slot, manual, state.stalled(), spec.reverseGears() > 0,
                 limit, Steering.demand(vehicle, 1), slope);
     }
+
+    public static void unbind(VehicleEntity v) { BODIES.remove(v); }
 
     static GroundDriveConfig spec(VehicleEntity vehicle) {
         Body body = BODIES.get(vehicle);

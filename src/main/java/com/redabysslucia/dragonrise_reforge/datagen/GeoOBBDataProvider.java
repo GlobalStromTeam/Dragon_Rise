@@ -211,9 +211,12 @@ public class GeoOBBDataProvider implements DataProvider {
         if (vehicle.has("DestroyInfo")) vehicle.getAsJsonObject("DestroyInfo").remove("ParticleType");
 
         // Retain authored aliases, runtime/ variants, texture overrides and multiple LODs.
+        // SBW 5fc11614 only accepts Models, with Animation at the manifest root.
+        JsonElement legacy = manifest.remove("Model");
+        JsonObject entry = legacy != null && legacy.isJsonObject() ? legacy.getAsJsonObject() : new JsonObject();
+        JsonElement animation = entry.remove("Animation");
+        if (animation != null && !manifest.has("Animation")) manifest.add("Animation", animation);
         if (asArray(manifest.get("Models")).isEmpty()) {
-            JsonObject entry = manifest.has("Model") && manifest.get("Model").isJsonObject()
-                    ? manifest.getAsJsonObject("Model").deepCopy() : new JsonObject();
             if (!entry.has("Model")) entry.addProperty("Model", "dragonrise_reforge:models/bedrock/vehicle/" + id + ".geo.json");
             if (!entry.has("Texture")) entry.addProperty("Texture", "dragonrise_reforge:textures/entity/" + id + ".png");
             manifest.add("Models", asArray(entry));

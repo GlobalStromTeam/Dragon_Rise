@@ -22,7 +22,7 @@ final class DisperseGoal extends Goal {
     }
 
     private boolean exposed() {
-        if (mob.isPassenger() || mob.isInWaterOrBubble() || BattleOrders.tagged(mob, "dr_hold")
+        if (!mob.avoidsAircraft() || mob.isPassenger() || mob.isInWaterOrBubble() || BattleOrders.tagged(mob, "dr_hold")
                 || BattleOrders.tagged(mob, "dr_no_retreat") || BattleOrders.tagged(mob, "dr_passive")) return false;
         if (mob.tickCount >= nextCheck) {
             nextCheck = mob.tickCount + 10;
@@ -88,6 +88,15 @@ final class DisperseGoal extends Goal {
         return true;
     }
 
+    void resetThreat() {
+        // A soldier may already be firing from cover with a different navigation order.
+        var navigation = mob.getNavigation();
+        if (path != null && navigation.getPath() == path) navigation.stop();
+        clear();
+        nextCheck = nextPlan = 0;
+        threatened = false;
+    }
+
     private double distance() { return mob.distanceToSqr(Vec3.atBottomCenterOf(destination)); }
 
     @Override public void start() {
@@ -109,6 +118,7 @@ final class DisperseGoal extends Goal {
     @Override public boolean requiresUpdateEveryTick() { return true; }
 
     @Override public void tick() {
+        if (!active()) return;
         double d = distance();
         if (d < 2.25) {
             arrived = true;
@@ -121,6 +131,7 @@ final class DisperseGoal extends Goal {
     }
 
     @Override public void stop() {
+        if (!active()) return;
         mob.getNavigation().stop();
         if (arrived && exposed() && distance() < 9) return;
         if (!arrived) nextPlan = mob.tickCount + 25;

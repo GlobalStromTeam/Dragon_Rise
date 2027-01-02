@@ -21,10 +21,10 @@ final class ShiftSound {
         int slot = VehicleRpm.of(vehicle).slot();
         Integer previous = LAST_GEAR.put(vehicle, slot);
         if (previous == null || previous == slot) return;
-        var event = ForgeRegistries.SOUND_EVENTS.getValue(SHIFT);
+        var event = ToolAudio.event(com.redabysslucia.dragonrise_reforge.toolgun.Tuning.values(vehicle),"shift",ForgeRegistries.SOUND_EVENTS.getValue(SHIFT));
         if (event == null) return;
         float pitch = 0.92f + vehicle.level().getRandom().nextFloat() * 0.16f;
-        Minecraft.getInstance().getSoundManager().play(new VehicleOneShotSound(vehicle, event, 0.55f, pitch));
+        Minecraft.getInstance().getSoundManager().play(new VehicleOneShotSound(vehicle, event, ToolAudio.cabin(vehicle)*ToolAudio.read(vehicle,"shift.gain",.55f), pitch*ToolAudio.read(vehicle,"shift.pitch",1)));
     }
 
     static void retain(Set<Integer> budget) {

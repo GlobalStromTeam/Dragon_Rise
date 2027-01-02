@@ -52,6 +52,22 @@ public class ModItems {
     public static final RegistryObject<Item> IED = REGISTRY.register("ied", IedItem::new);
     public static final RegistryObject<Item> PHONE = REGISTRY.register("phone", PhoneItem::new);
     public static final RegistryObject<Item> ZU23_DEPLOYER = REGISTRY.register("zu23", ZU23Deployer::new);
+    public static final RegistryObject<Item> FH70_155MM_DEPLOYER = REGISTRY.register("fh70_155mm",
+            () -> new FixedGunDeployer(ModEntities.FH70_155MM));
+    public static final RegistryObject<Item> HOWZ_MOD56_105MM_DEPLOYER = REGISTRY.register("howz_mod56_105mm",
+            () -> new FixedGunDeployer(ModEntities.HOWZ_MOD56_105MM));
+    public static final RegistryObject<Item> HOWZ_M101_105MM_L27_DEPLOYER = REGISTRY.register("howz_m101_105mm_l27",
+            () -> new FixedGunDeployer(ModEntities.HOWZ_M101_105MM_L27));
+    public static final RegistryObject<Item> TAMPELLA_120MM_DEPLOYER = REGISTRY.register("tampella_120mm",
+            () -> new FixedGunDeployer(ModEntities.TAMPELLA_120MM));
+    public static final RegistryObject<Item> DCA_BOFORS_UPGRADE_DEPLOYER = REGISTRY.register("dca_bofors_upgrade",
+            () -> new FixedGunDeployer(ModEntities.DCA_BOFORS_UPGRADE));
+    public static final RegistryObject<Item> BOFORS_40MM_L70_DEPLOYER = REGISTRY.register("bofors_40mm_l70",
+            () -> new FixedGunDeployer(ModEntities.BOFORS_40MM_L70));
+    public static final RegistryObject<Item> FAGOT_DEPLOYER = REGISTRY.register("fagot",
+            () -> new FixedGunDeployer(ModEntities.FAGOT));
+    public static final RegistryObject<Item> DCA_FK20_2_20MM_DEPLOYER = REGISTRY.register("dca_fk20_2_20mm",
+            () -> new FixedGunDeployer(ModEntities.DCA_FK20_2_20MM));
     public static final RegistryObject<Item> qjz89_DEPLOYER = REGISTRY.register("qjz89", qjz89Deployer::new);
     public static final RegistryObject<Item> DSHK_DEPLOYER = REGISTRY.register("dshk", DSHKDeployer::new);
     public static final RegistryObject<Item> SPG9_DEPLOYER = REGISTRY.register("spg9", SPG9Deployer::new);
@@ -63,8 +79,86 @@ public class ModItems {
     public static final RegistryObject<Item> CNCHEST = REGISTRY.register("cnchest", CNchest::new);
     public static final RegistryObject<Item> CNFAST = REGISTRY.register("cnfast", CNfast::new);
     public static final RegistryObject<Item> MSV_CHEST = REGISTRY.register("msv_chest", MSVChest::new);
+    public static final RegistryObject<Item> USMC_2001_HELMET = REGISTRY.register("usmc_2001_helmet",
+            () -> new Usmc2001Armor(net.minecraft.world.item.ArmorItem.Type.HELMET));
+    public static final RegistryObject<Item> USMC_2001_CHEST = REGISTRY.register("usmc_2001_chest",
+            () -> new Usmc2001Armor(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE));
+    public static final RegistryObject<Item> USMC_2001_PANTS = REGISTRY.register("usmc_2001_pants",
+            () -> new Usmc2001Armor(net.minecraft.world.item.ArmorItem.Type.LEGGINGS));
+    public static final RegistryObject<Item> SOVIET_1988_HELMET = REGISTRY.register("soviet_1988_helmet",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.HELMET, "soviet_1988"));
+    public static final RegistryObject<Item> SOVIET_1988_CHEST = REGISTRY.register("soviet_1988_chest",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, "soviet_1988"));
+    public static final RegistryObject<Item> SOVIET_1988_PANTS = REGISTRY.register("soviet_1988_pants",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.LEGGINGS, "soviet_1988"));
+    public static final RegistryObject<Item> VDV_BEREZKA_HELMET = REGISTRY.register("vdv_berezka_helmet",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.HELMET, "vdv_berezka"));
+    public static final RegistryObject<Item> VDV_BEREZKA_CHEST = REGISTRY.register("vdv_berezka_chest",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, "vdv_berezka"));
+    public static final RegistryObject<Item> VDV_BEREZKA_PANTS = REGISTRY.register("vdv_berezka_pants",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.LEGGINGS, "vdv_berezka"));
+    public static final RegistryObject<Item> RUSSIAN_1995_HELMET = REGISTRY.register("russian_1995_helmet",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.HELMET, "russian_1995"));
+    public static final RegistryObject<Item> RUSSIAN_1995_CHEST = REGISTRY.register("russian_1995_chest",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, "russian_1995"));
+    public static final RegistryObject<Item> RUSSIAN_1995_PANTS = REGISTRY.register("russian_1995_pants",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.LEGGINGS, "russian_1995"));
+    public static final RegistryObject<Item> BRITISH_1991_HELMET = REGISTRY.register("british_1991_helmet",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.HELMET, "british_1991"));
+    public static final RegistryObject<Item> BRITISH_1991_CHEST = REGISTRY.register("british_1991_chest",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, "british_1991"));
+    public static final RegistryObject<Item> BRITISH_1991_PANTS = REGISTRY.register("british_1991_pants",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.LEGGINGS, "british_1991"));
+    public static final RegistryObject<Item> GERMAN_FLECKTARN_HELMET = REGISTRY.register("german_flecktarn_helmet",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.HELMET, "german_flecktarn"));
+    public static final RegistryObject<Item> GERMAN_FLECKTARN_BOONIE = REGISTRY.register("german_flecktarn_boonie",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.HELMET, "german_flecktarn_boonie"));
+    public static final RegistryObject<Item> GERMAN_FLECKTARN_CHEST = REGISTRY.register("german_flecktarn_chest",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, "german_flecktarn"));
+    public static final RegistryObject<Item> GERMAN_FLECKTARN_PANTS = REGISTRY.register("german_flecktarn_pants",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.LEGGINGS, "german_flecktarn"));
+    public static final RegistryObject<Item> OMON_HELMET = REGISTRY.register("omon_helmet",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.HELMET, "omon"));
+    public static final RegistryObject<Item> OMON_CHEST = REGISTRY.register("omon_chest",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, "omon"));
+    public static final RegistryObject<Item> OMON_PANTS = REGISTRY.register("omon_pants",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.LEGGINGS, "omon"));
+    public static final RegistryObject<Item> SAS_HELMET = REGISTRY.register("sas_helmet",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.HELMET, "sas"));
+    public static final RegistryObject<Item> SAS_CHEST = REGISTRY.register("sas_chest",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, "sas"));
+    public static final RegistryObject<Item> SAS_PANTS = REGISTRY.register("sas_pants",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.LEGGINGS, "sas"));
+    public static final RegistryObject<Item> FSB_HELMET = REGISTRY.register("fsb_helmet",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.HELMET, "fsb"));
+    public static final RegistryObject<Item> FSB_CHEST = REGISTRY.register("fsb_chest",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, "fsb"));
+    public static final RegistryObject<Item> FSB_PANTS = REGISTRY.register("fsb_pants",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.LEGGINGS, "fsb"));
+    public static final RegistryObject<Item> DELTA_1993_HELMET = REGISTRY.register("delta_1993_helmet",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.HELMET, "delta_1993"));
+    public static final RegistryObject<Item> DELTA_1993_CHEST = REGISTRY.register("delta_1993_chest",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, "delta_1993"));
+    public static final RegistryObject<Item> DELTA_1993_PANTS = REGISTRY.register("delta_1993_pants",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.LEGGINGS, "delta_1993"));
+    public static final RegistryObject<Item> RU_FROGMAN_HELMET = REGISTRY.register("ru_frogman_helmet",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.HELMET, "ru_frogman"));
+    public static final RegistryObject<Item> RU_FROGMAN_CHEST = REGISTRY.register("ru_frogman_chest",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, "ru_frogman"));
+    public static final RegistryObject<Item> RU_FROGMAN_PANTS = REGISTRY.register("ru_frogman_pants",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.LEGGINGS, "ru_frogman"));
+    public static final java.util.List<RegistryObject<Item>> COLD_WAR_UNIFORMS = ColdWarUniforms.register(REGISTRY);
+    public static final RegistryObject<Item> SU_ALPHA_FOREST_HELMET = REGISTRY.register("su_alpha_forest_helmet",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.HELMET, "su_alpha_forest"));
+    public static final RegistryObject<Item> SU_ALPHA_SLATE_HELMET = REGISTRY.register("su_alpha_slate_helmet",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.HELMET, "su_alpha_slate"));
+    public static final RegistryObject<Item> SU_ALPHA_SAND_HELMET = REGISTRY.register("su_alpha_sand_helmet",
+            () -> new FieldUniformArmor(net.minecraft.world.item.ArmorItem.Type.HELMET, "su_alpha_sand"));
     public static final RegistryObject<Item> GORKA3 = REGISTRY.register("gorka3", Gorka3::new);
     public static final RegistryObject<Item> ALJIN_HELMET = REGISTRY.register("aljin_helmet", AljinHelmet::new);
+    public static final RegistryObject<Item> ALJIN_FOREST_HELMET = REGISTRY.register("aljin_forest_helmet", () -> new AljinHelmet("aljin_forest_helmet"));
+    public static final RegistryObject<Item> ALJIN_SLATE_HELMET = REGISTRY.register("aljin_slate_helmet", () -> new AljinHelmet("aljin_slate_helmet"));
+    public static final RegistryObject<Item> ALJIN_SAND_HELMET = REGISTRY.register("aljin_sand_helmet", () -> new AljinHelmet("aljin_sand_helmet"));
     public static final RegistryObject<Item> GORKA3_LEGGINGS = REGISTRY.register("gorka3_leggings", Gorka3Leggings::new);
     public static final RegistryObject<Item> MED21_CHEST = REGISTRY.register("med21_chest", MED21Chest::new);
     public static final RegistryObject<Item> T21_HELMET = REGISTRY.register("t21_helmet", T21Helmet::new);
@@ -115,6 +209,8 @@ public class ModItems {
         () -> new ForgeSpawnEggItem(ModEntities.TERRORIST_ANTI_AIR, 0x3c4850, 0x82bbb8, new Item.Properties()));
     public static final RegistryObject<Item> TERRORIST_DRIVER_SPAWN_EGG = REGISTRY.register("terrorist_driver_spawn_egg",
         () -> new ForgeSpawnEggItem(ModEntities.TERRORIST_DRIVER, 0x292b30, 0xe9a94e, new Item.Properties()));
+    public static final RegistryObject<Item> TERRORIST_BOMBER_SPAWN_EGG = REGISTRY.register("terrorist_bomber_spawn_egg",
+        () -> new ForgeSpawnEggItem(ModEntities.TERRORIST_BOMBER, 0x382f28, 0xe2472f, new Item.Properties()));
     public static final RegistryObject<Item> TERRORIST_PILOT_SPAWN_EGG = REGISTRY.register("terrorist_pilot_spawn_egg",
         () -> new ForgeSpawnEggItem(ModEntities.TERRORIST_PILOT, 0x293644, 0x8ed7ee, new Item.Properties()));
     public static final RegistryObject<Item> CIVILIAN_MALE_SPAWN_EGG = REGISTRY.register("civilian_male_spawn_egg",

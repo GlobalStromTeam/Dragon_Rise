@@ -74,6 +74,8 @@ public abstract class VehicleEngineTransmissionMixin {
             slope = dragonrise$grade.selectionGrade(slope);
             hold = dragonrise$grade.holdUpshift(dragonrise$command);
         }
-        dragonrise$channel.publish(tx, input.getPowered(), slope, hold);
+        var adjusted = dragonrise$channel.adjust(input, tx);
+        if (adjusted != tx) cir.setReturnValue(adjusted);
+        dragonrise$channel.publish(adjusted, input.getPowered(), slope, hold);
     }
 }

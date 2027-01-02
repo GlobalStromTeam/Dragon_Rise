@@ -109,7 +109,11 @@ public final class LandingGearGameTests {
         for (var type : types) {
             var run = new Object() { VehicleEntity plane; Player pilot; int tick; double[] retracted; };
             sequence.thenExecuteAfter(4, () -> run.plane = test.spawn(type, 11, 2, 11))
-                    .thenExecuteAfter(30, () -> {
+                    .thenIdle(30)
+                    // The MV-22B ignores mode changes until Spark has attached the initial body.
+                    .thenWaitUntil(() -> test.assertTrue(VehiclePhysicsApi.hasBody(run.plane),
+                            "Waiting for initial airframe " + type))
+                    .thenExecute(() -> {
                         System.out.println("Gear check " + type);
                         // Mode changes need an active driver. Bind the drone's monitor before takeoff.
                         if (run.plane instanceof Mv22bEntity || run.plane instanceof RCEntity)

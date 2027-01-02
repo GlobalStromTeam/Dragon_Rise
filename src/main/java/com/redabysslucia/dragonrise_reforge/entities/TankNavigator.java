@@ -25,6 +25,12 @@ final class TankNavigator {
 
     void stop() { traffic.reset(); }
 
+    void clearWaypoint() {
+        waypoint = plannedGoal = lastProgress = null;
+        nextPlan = reverseUntil = 0;
+        advancing = false;
+    }
+
     void start(PatrolTankEntity tank) {
         endDuel();
         traffic.reset();

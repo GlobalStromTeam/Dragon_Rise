@@ -4,7 +4,7 @@
 
 ## SuperbWarfare（卓越前线）
 
-本分支依赖 [SuperbWarfare 快照 32456d7c](https://gitee.com/atsuishio/SuperbWarfare/commit/32456d7c79cb43c694a2a70d40a12ead77857bca)。该版本的 README 标明代码采用 GPL-3.0，制作组保留模型、贴图等美术资源的所有权利。龙之崛起的非商用条款不改变上游许可，也不授权重新分发上游内容。
+本分支依赖 [SuperbWarfare 快照 5fc11614](https://gitee.com/atsuishio/SuperbWarfare/commit/5fc116145ec7470b9e7b37bcba96a7990e4db7d3)。该版本的 README 标明代码采用 GPL-3.0，制作组保留模型、贴图等美术资源的所有权利。龙之崛起的非商用条款不改变上游许可，也不授权重新分发上游内容。
 
 下列贴图与该快照中的文件内容相同，龙之崛起不通过本协议对这些文件另行授权。路径分别相对于两方的 `assets/dragonrise_reforge/textures/` 和 `assets/superbwarfare/textures/`。
 

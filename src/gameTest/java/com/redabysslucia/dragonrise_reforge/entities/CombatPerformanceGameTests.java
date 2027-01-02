@@ -54,7 +54,7 @@ public final class CombatPerformanceGameTests {
                 test.setBlock(11, 2, 10, Blocks.OBSIDIAN);
                 test.setBlock(11, 3, 10, Blocks.OBSIDIAN);
                 senses.tick();
-                test.assertTrue(!senses.infantrySight(enemy, soldier.getEyePosition(), CombatSenses.aimPoint(enemy), true),
+                test.assertTrue(senses.infantryAim(enemy, CombatSenses.aimPoint(enemy), true) == null,
                         "Stale sight permitted a shot through a new wall");
                 test.succeed();
             } finally {

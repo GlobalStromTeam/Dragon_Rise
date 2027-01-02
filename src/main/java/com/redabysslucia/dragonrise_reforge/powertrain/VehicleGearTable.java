@@ -1,5 +1,7 @@
 package com.redabysslucia.dragonrise_reforge.powertrain;
 
+import com.redabysslucia.dragonrise_reforge.toolgun.Tuning;
+
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.google.common.collect.MapMaker;
 import net.minecraft.resources.ResourceLocation;
@@ -66,15 +68,21 @@ public final class VehicleGearTable {
         if (tables == null || tables.revision != revision || tables.spec != spec
                 || tables.forwardTop != forwardTop || tables.reverseTop != reverseTop) {
             ResourceLocation id = EntityType.getKey(vehicle.getType());
+            var tuning = Tuning.of(vehicle);
+            var raw = tuning == null ? spec : VehiclePowertrain.originalSpec(vehicle);
+            var forward = build(id, false, raw.forwardGears(), forwardTop, spec.maxRpm());
+            var backward = build(id, true, raw.reverseGears(), reverseTop, spec.maxRpm());
             tables = new Tables(revision, spec, forwardTop, reverseTop,
-                    build(id, false, spec.forwardGears(), forwardTop, spec.maxRpm()),
-                    build(id, true, spec.reverseGears(), reverseTop, spec.maxRpm()));
+                    tuning == null ? forward : tuning.gears(false,forward,spec.forwardGears(),forwardTop),
+                    tuning == null ? backward : tuning.gears(true,backward,spec.reverseGears(),reverseTop));
             TABLES.put(vehicle, tables);
         }
         return reverse ? tables.reverse : tables.forward;
     }
 
-    static Entry[] build(ResourceLocation id, boolean reverse, int count, double top, float maxRpm) {
+    public static void invalidate(VehicleEntity vehicle) { TABLES.remove(vehicle); }
+
+    public static Entry[] build(ResourceLocation id, boolean reverse, int count, double top, float maxRpm) {
         Entry[] table = PowertrainSpecLoader.gearTable(id, reverse);
         if (table == null) {
             int gears = Math.max(1, count);

@@ -213,7 +213,8 @@ public final class RaidPursuitGameTests {
         });
         test.runAfterDelay(215, () -> {
             System.out.println("RAID RETRY initial=60 remaining=" + npc.distanceTo(p));
-            boolean retried = npc.distanceTo(p) < 51 && npc.getTarget() == null;
+            boolean retried = npc.distanceTo(p) < 51 && (npc.getTarget() == null
+                    || npc.getTarget() == p && npc.weapons.rifle());
             npc.discard();
             field.close();
             test.assertTrue(retried, "No retry, or invalid launcher lock");

@@ -31,7 +31,8 @@ class InfantryCombatGoal extends Goal {
     RandomSource spreadRandom;
     private final CombatantState state;
     private Entity lock;
-    private int aimTicks, nextShot, nextMelee;
+    private int aimTicks, nextMelee;
+    private double nextShot;
     private boolean coverReady;
     private String selection;
     private int lostSight;
@@ -135,11 +136,12 @@ class InfantryCombatGoal extends Goal {
 
         String key = loadout.getSelection().key;
         if (target != lock || !key.equals(selection)) {
-            if (!key.equals(selection)) nextShot = 0;
+            if (!key.equals(selection) && !(mob instanceof TerroristEntity)) nextShot = 0;
             lock = target;
             selection = key;
             resetAim();
         }
+        if (mob instanceof TerroristEntity npc) nextShot = npc.weapons.readyAt;
         gun.tick(mob, true);
         if (gun.shouldStartReloading(mob)) gun.startReload();
         if (gun.shouldStartBolt()) gun.startBolt();
@@ -154,7 +156,9 @@ class InfantryCombatGoal extends Goal {
         // Request a fresh sight ray and a lane check BEFORE allowing a prepared shot.
         boolean quick = coverReady && (state.movement.peeking() || state.escort.peeking());
         boolean ready = (quick || aimTicks + 1 >= aim) && mob.tickCount >= nextShot;
-        boolean visible = state.senses.infantrySight(enemy, from, point, ready);
+        Vec3 exposed = state.senses.infantryAim(enemy, point, ready);
+        boolean visible = exposed != null;
+        if (visible) point = exposed;
         // Finish the last half-step even when the player comes into view at the landing.
         boolean climbing = player == enemy && Math.abs(player.getY() - mob.getY()) > .4;
         if (player == enemy && !visible && (climbing || !state.movement.takingCover())) {
@@ -215,12 +219,18 @@ class InfantryCombatGoal extends Goal {
             aimTicks = aim;
         if (++aimTicks < aim || mob.tickCount < nextShot || !gun.canShoot(mob)) return;
         double rpm = gun.get(GunProp.RPM) * gun.get(GunProp.RPM_MULTIPLIER);
-        if (rpm <= 0) return;
+        if (!Double.isFinite(rpm) || rpm <= 0) return;
         double interval = 1200.0 / rpm;
         if (mode == FireMode.SEMI || mode == FireMode.BURST && gun.burstAmount.get() == 0)
             interval += loadout.getSemiFireInterval() / 50.0;
         if (fire(gun, loadout, target, from, point)) {
-            nextShot = mob.tickCount + Math.max(1, (int)Math.ceil(interval));
+            if (mob instanceof TerroristEntity npc) {
+                // Carry only fractional rounding, never accumulate shots while blocked or reloading.
+                double start = nextShot > mob.tickCount - 1 ? nextShot : mob.tickCount;
+                double due = start + Math.max(1, interval);
+                // Fractional intervals (e.g. 2.4 ticks) can land one ULP above an integer.
+                npc.weapons.readyAt = Math.abs(due - Math.rint(due)) < 1e-7 ? Math.rint(due) : due;
+            } else nextShot = mob.tickCount + Math.max(1, Math.ceil(interval));
             coverReady = false;
             if (!sustain && blastRadius() == 0) {
                 if (following) state.escort.afterShot();
@@ -229,15 +239,26 @@ class InfantryCombatGoal extends Goal {
         }
     }
 
+    double spread(MobGunData loadout) {
+        return loadout.getSpread() * (mob instanceof TerroristEntity npc ? npc.spreadMultiplier() : 1);
+    }
+
     boolean fire(GunData gun, MobGunData loadout, Entity target, Vec3 from, Vec3 point) {
         Vec3 axis = point.subtract(from).normalize();
         double speed = gun.get(GunProp.VELOCITY);
         if (speed > 0) axis = RangeTool.calculateFiringSolution(from, point, Vec3.ZERO, speed,
                 gun.get(GunProp.GRAVITY)).normalize();
         // Sample once, then test the actual dispersed ray, not just the intended centre line.
-        Vec3 shot = ProjectileSpreadTool.generateDirections(spreadRandom, axis, loadout.getSpread(), 1,
+        Vec3 shot = ProjectileSpreadTool.generateDirections(spreadRandom, axis, spread(loadout), 1,
                 gun.get(GunProp.SPREAD_PATTERN)).get(0);
-        if (FireLanes.blocked(mob, from, from.add(shot.scale(from.distanceTo(point) + 2)), 0)) return false;
+        Vec3 end = from.add(shot.scale(from.distanceTo(point) + 2));
+        if (FireLanes.blocked(mob, from, end, 0)) return false;
+        if (mob instanceof TerroristEntity && target instanceof Player) {
+            // Spread must not turn a valid head shot into a shot through the slab.
+            var hit = target.getBoundingBox().clip(from, end);
+            if (hit.isPresent() && (!CombatSenses.clear(mob, from, hit.get())
+                    || state.senses.smokeBetween(from, hit.get()))) return false;
+        }
         gun.shoot(new ShootParameters(mob, mob, (ServerLevel)mob.level(), from, shot, gun, 0,
                 loadout.getZoom(), target.getUUID(), point));
         return true;
@@ -245,7 +266,8 @@ class InfantryCombatGoal extends Goal {
 
     private void melee(LivingEntity enemy) {
         mob.lookAt(enemy, 30, 30);
-        if (mob.tickCount % 12 == 0) mob.getNavigation().moveTo(enemy, 1.1);
+        if (enemy == state.senses.pursued()) pursue(state.senses.pursued());
+        else if (mob.tickCount % 12 == 0) mob.getNavigation().moveTo(enemy, 1.1);
         if (mob.tickCount >= nextMelee && mob.distanceToSqr(enemy) <= 2.25 && mob.hasLineOfSight(enemy)) {
             mob.swing(InteractionHand.MAIN_HAND);
             mob.doHurtTarget(enemy);

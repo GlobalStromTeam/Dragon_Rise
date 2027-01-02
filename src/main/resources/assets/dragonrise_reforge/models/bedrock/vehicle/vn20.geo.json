@@ -47,15 +47,7 @@
 {"name":"obb_track_right1","parent":"base","pivot":[-25.605735,13.75733,-63.621819],"cubes":[{"origin":[-31.39586,4.63944,-72.664272],"size":[11.58025,18.23578,18.084906],"uv":[0,0]}]},
 {"name":"obb_track_right2","parent":"base","pivot":[-25.605735,11.43761,-9.36112],"cubes":[{"origin":[-31.39586,0,-54.579366],"size":[11.58025,22.87522,90.436492],"uv":[0,0]}]},
 {"name":"obb_track_right3","parent":"base","pivot":[-25.605735,13.848914,50.027251],"cubes":[{"origin":[-31.39586,4.822608,35.857126],"size":[11.58025,18.052612,28.34025],"uv":[0,0]}]},
-        {
-          "name": "dismount_rear",
-          "parent": "base",
-          "pivot": [
-            0.0,
-            8.0,
-            86.0
-          ]
-        },
+        {"name":"dismount_rear","parent":"root","pivot":[-6,4,98]},
         {
           "name": "commander_seat",
           "parent": "turret",
@@ -83,4 +75,5 @@
             49.9,
             1.7
           ]
-        }]}]}
+        },
+{"name":"dismount_rear_left","parent":"root","pivot":[6,4,98]}]}]}

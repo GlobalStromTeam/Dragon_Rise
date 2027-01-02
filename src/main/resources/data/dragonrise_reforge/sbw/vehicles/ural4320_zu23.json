@@ -369,6 +369,9 @@
   ],
   "Seats": [
     {
+      "DismountInfo": {
+        "Position": "dismount_side_left"
+      },
       "HasNightVision": false,
       "HidePassenger": false,
       "Position": "dummy_dr_seat0",
@@ -385,6 +388,9 @@
       "HasThermalImaging": false
     },
     {
+      "DismountInfo": {
+        "Position": "dismount_side_right"
+      },
       "HasNightVision": false,
       "HidePassenger": false,
       "Position": "dummy_dr_seat1",
@@ -412,7 +418,7 @@
         "Cannon"
       ],
       "DismountInfo": {
-        "Position": "dummy_dr_seat2_exit"
+        "Position": "dismount_rear"
       },
       "Turrets": [
         "main"

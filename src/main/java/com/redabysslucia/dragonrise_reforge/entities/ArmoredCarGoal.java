@@ -67,9 +67,12 @@ final class ArmoredCarGoal extends Goal {
         resetMovement();
         if (driver instanceof TerroristEntity npc && npc.shelter != null) npc.shelter.reset();
         navigator.stop();
+        sheltering = false;
         weapons.forget();
         search.reset();
     }
+
+    private boolean sheltering;
 
     private void resetMovement() {
         ram = escape = 0;
@@ -89,7 +92,9 @@ final class ArmoredCarGoal extends Goal {
         else search.reset();
         if (car instanceof PatrolTankEntity tank && driver instanceof TerroristEntity npc && npc.shelter != null) {
             var cover = npc.shelter.destination(npc, tank);
-            if (cover != null) {
+            if (sheltering && cover == null) navigator.clearWaypoint();
+            sheltering = cover != null;
+            if (sheltering) {
                 resetMovement();
                 tank.reportAim(weapons.firingPoint(tank));
                 input(tank, cover.subtract(tank.position()).horizontalDistanceSqr() < 1.7

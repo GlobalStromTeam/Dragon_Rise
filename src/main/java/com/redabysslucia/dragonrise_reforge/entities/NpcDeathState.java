@@ -130,6 +130,8 @@ public final class NpcDeathState {
         if (deathEffect() != DeathEffect.NONE) return;
         DeathEffect effect;
         if (enclosed) effect = DeathEffect.HIDDEN;
+        else if (mob instanceof TerroristEntity npc && npc.role == TerroristEntity.Role.BOMBER)
+            effect = DeathEffect.SHATTER;
         else if (criticalStrike == source) effect = DeathEffect.CRITICAL;
         else if (DamageTypeTool.isHeadshotDamage(source)) {
             if (!(mob instanceof TerroristEntity) || fullHealthHeadshot == source) effect = DeathEffect.HEADSHOT;

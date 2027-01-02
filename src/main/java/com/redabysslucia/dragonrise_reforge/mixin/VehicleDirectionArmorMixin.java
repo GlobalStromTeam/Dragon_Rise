@@ -1,5 +1,8 @@
 package com.redabysslucia.dragonrise_reforge.mixin;
 
+import com.redabysslucia.dragonrise_reforge.toolgun.Tuning;
+import com.redabysslucia.dragonrise_reforge.entities.TerroristDamage;
+
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.redabysslucia.dragonrise_reforge.entities.utils.VehicleDirectionArmor;
 import net.minecraft.world.damagesource.DamageSource;
@@ -24,6 +27,15 @@ public abstract class VehicleDirectionArmorMixin {
 
     @ModifyVariable(method = "hurt", at = @At("HEAD"), argsOnly = true, ordinal = 0)
     private float dragonrise$applyDirectionArmor(float amount, DamageSource source) {
-        return VehicleDirectionArmor.apply((VehicleEntity) (Object) this, source, amount);
+        var vehicle = (VehicleEntity)(Object)this;
+        return VehicleDirectionArmor.apply(vehicle, source, Tuning.armor(vehicle,source,amount));
+    }
+
+    // SBW 5fc11614: the second float is the result of DamageModifier.compute
+    // (or the bypass amount). Both part and hull health consume this value.
+    @ModifyVariable(method = "hurt", ordinal = 1, require = 1, at = @At(value = "INVOKE",
+            target = "Lcom/atsuishio/superbwarfare/entity/vehicle/base/VehicleEntity;setCrash(Z)V", remap = false))
+    private float dragonrise$npcDamage(float adjusted, DamageSource source) {
+        return TerroristDamage.scale((VehicleEntity)(Object)this, source, adjusted);
     }
 }

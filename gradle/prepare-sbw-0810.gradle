@@ -7,8 +7,8 @@ gradle.projectsEvaluated {
     }
     if (upstream.property('mod_version') != '0.8.10-snapshot'
             || upstream.property('minecraft_version') != '1.20.1'
-            || upstream.property('spark_core_version') != '1.20.1-2.1.3') {
-        throw new GradleException('Expected SBW 0.8.10-snapshot for 1.20.1 with Spark Core 2.1.3')
+            || upstream.property('spark_core_version') != '1.20.1-2.1.6') {
+        throw new GradleException('Expected SBW 0.8.10-snapshot for 1.20.1 with Spark Core 2.1.6')
     }
     // SBW keeps the same mod version across snapshots. Use the actual checkout for the jar name.
     def revision = upstream.file('.git').exists() ? upstream.providers.exec {
@@ -22,11 +22,11 @@ gradle.projectsEvaluated {
         def devJar = upstream.tasks.named('jar', Jar)
         dependsOn devJar
         from(devJar.flatMap { it.archiveFile }) {
-            rename { "superbwarfare-${upstream.property('mod_version')}-${revision}-dev.jar" }
+            rename { "superbwarfare-${upstream.property('mod_version')}-${revision}-dr-dev.jar" }
         }
         // Keep resolution lazy until ModDevGradle has generated its mappings on a fresh checkout.
         // The JarJar copies still use SRG names.
-        ['spark-core-forge-1.20.1-2.1.3', 'lumenfx-forge-1.20.1-0.4.7', 'ApricityUI-forge-1.20.1-1.3.3-fix.1-lite'].each { module ->
+        ['spark-core-forge-1.20.1-2.1.6', 'lumenfx-forge-1.20.1-0.4.7', 'ApricityUI-forge-1.20.1-1.3.3-fix.1-lite'].each { module ->
             def devLib = upstream.configurations.compileClasspath.filter { it.name == module + '.jar' }
             from(devLib) {
                 rename { module + '-dev.jar' }
@@ -34,7 +34,7 @@ gradle.projectsEvaluated {
             // Export Spark's remapped nested jar so Forge selects it over the SRG copy inside SBW.
             if (module.startsWith('spark-core-forge-')) {
                 from({ upstream.zipTree(devLib.singleFile) }) {
-                    include 'META-INF/jarjar/voxel_carve-1.20.1-forge-1.1.2.jar'
+                    include 'META-INF/jarjar/voxel_carve-1.20.1-forge-1.4.0.jar'
                     eachFile { path = name.replace('.jar', '-dev.jar') }
                     includeEmptyDirs = false
                 }

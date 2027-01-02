@@ -79,6 +79,7 @@ public final class DrivingServer {
 
     /** 只有世界 tick 推进发动机和磨损，额外收包不能缩短计时。 */
     static void tick(VehicleEntity vehicle) {
+        AutoRighting.tick(vehicle);
         GroundDrive.sampleMotion(vehicle);
         if (!(vehicle.getActiveDriver() instanceof ServerPlayer player) || !AdvancedDriving.isDriver(vehicle, player)) {
             release(vehicle);
