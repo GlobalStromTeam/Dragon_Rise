@@ -160,6 +160,7 @@ dependencies {
 }
 
 tasks.named('processResources', ProcessResources).configure {
+    filteringCharset = 'UTF-8'
     var replaceProperties = [minecraft_version   : minecraft_version, minecraft_version_range: minecraft_version_range,
                              forge_version       : forge_version, forge_version_range: forge_version_range,
                              loader_version_range: loader_version_range,
@@ -171,6 +172,9 @@ tasks.named('processResources', ProcessResources).configure {
     exclude 'META-INF/neoforge.mods.toml'
     from(['LICENSE', 'THIRD_PARTY_NOTICES.md']) {
         into 'META-INF'
+    }
+    from(['LICENSES/DragonRise-1.0.txt', 'LICENSES/DragonRise-1.1.txt']) {
+        into 'META-INF/licenses'
     }
 
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
