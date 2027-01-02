@@ -31,6 +31,22 @@ public class ModItems {
     public static final RegistryObject<Item> HJ8_DEPLOYER = REGISTRY.register("hj8", HJ8Deployer::new);
     public static final RegistryObject<Item> R9M133_DEPLOYER = REGISTRY.register("9m133", R9M133Deployer::new);
     public static final RegistryObject<Item> MILAN_F1_DEPLOYER = REGISTRY.register("milan_f1", MilanF1Deployer::new);
+    public static final RegistryObject<Item> BOFORS_40MM_L70_DEPLOYER = REGISTRY.register("bofors_40mm_l70",
+            () -> new FixedGunDeployer(ModEntities.BOFORS_40MM_L70));
+    public static final RegistryObject<Item> DCA_BOFORS_UPGRADE_DEPLOYER = REGISTRY.register("dca_bofors_upgrade",
+            () -> new FixedGunDeployer(ModEntities.DCA_BOFORS_UPGRADE));
+    public static final RegistryObject<Item> DCA_FK20_2_20MM_DEPLOYER = REGISTRY.register("dca_fk20_2_20mm",
+            () -> new FixedGunDeployer(ModEntities.DCA_FK20_2_20MM));
+    public static final RegistryObject<Item> FAGOT_DEPLOYER = REGISTRY.register("fagot",
+            () -> new FixedGunDeployer(ModEntities.FAGOT));
+    public static final RegistryObject<Item> FH70_155MM_DEPLOYER = REGISTRY.register("fh70_155mm",
+            () -> new FixedGunDeployer(ModEntities.FH70_155MM));
+    public static final RegistryObject<Item> HOWZ_M101_105MM_L27_DEPLOYER = REGISTRY.register("howz_m101_105mm_l27",
+            () -> new FixedGunDeployer(ModEntities.HOWZ_M101_105MM_L27));
+    public static final RegistryObject<Item> HOWZ_MOD56_105MM_DEPLOYER = REGISTRY.register("howz_mod56_105mm",
+            () -> new FixedGunDeployer(ModEntities.HOWZ_MOD56_105MM));
+    public static final RegistryObject<Item> TAMPELLA_120MM_DEPLOYER = REGISTRY.register("tampella_120mm",
+            () -> new FixedGunDeployer(ModEntities.TAMPELLA_120MM));
     public static final RegistryObject<Item> IED = REGISTRY.register("ied", IedItem::new);
     public static final RegistryObject<Item> PHONE = REGISTRY.register("phone", PhoneItem::new);
     public static final RegistryObject<Item> ZU23_DEPLOYER = REGISTRY.register("zu23", ZU23Deployer::new);

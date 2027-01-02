@@ -7,7 +7,9 @@
 
 ## 安装教程
 
-和卓越前线本体同理，请使用[卓越前线0.8.9](https://www.curseforge.com/minecraft/mc-mods/superb-warfare/files/7292685)
+本分支适用于 Minecraft 1.20.1、Forge 47.4.0 和[卓越前线 0.8.9.1 热修版（文件 8689629）](https://www.curseforge.com/minecraft/mc-mods/superb-warfare/files/8689629)。请在客户端和服务端安装相同版本的龙之崛起与卓越前线。
+
+使用 Java 17 构建时执行 `gradlew.bat build forgeJar`。游戏使用 `build/libs` 下以 `-sbw0891-forge.jar` 结尾的发行包。新载具、部署器和火炮调角消息需要两端同时更新。
 
 ## 协议
 

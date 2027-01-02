@@ -1,0 +1,273 @@
+{
+  "ID": "dragonrise_reforge:tampella_120mm",
+  "Type": "Artillery",
+  "EngineType": "Fixed",
+  "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/tampella_120mm_icon.png",
+  "ContainerIcon": "superbwarfare:textures/gui/vehicle/type/defense.png",
+  "VehicleContainerType": "One",
+  "UsePassengerCreativeAmmoBox": true,
+  "MaxEnergy": 0,
+  "MaxHealth": 40,
+  "HasLowHealthWarning": false,
+  "SelfHurtPercent": 0,
+  "KeepChunkLoaded": false,
+  "OBB": [
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        0.086875,
+        -0.769375
+      ],
+      "Size": [
+        0.454375,
+        0.085938,
+        0.454375
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Turret",
+      "Rotation": "Turret",
+      "Position": [
+        0.0,
+        1.099375,
+        1.665
+      ],
+      "Size": [
+        0.267813,
+        0.084687,
+        0.123438
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Turret",
+      "Rotation": "Turret",
+      "Position": [
+        -0.478125,
+        0.522187,
+        1.829375
+      ],
+      "Size": [
+        0.058438,
+        0.052187,
+        0.766442
+      ],
+      "CustomRotate": [
+        48.786354,
+        -71.228681,
+        0.0
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Turret",
+      "Rotation": "Turret",
+      "Position": [
+        -0.95625,
+        -0.098125,
+        1.991875
+      ],
+      "Size": [
+        0.110312,
+        0.0775,
+        0.114375
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Turret",
+      "Rotation": "Turret",
+      "Position": [
+        0.478125,
+        0.522187,
+        1.829375
+      ],
+      "Size": [
+        0.058438,
+        0.052187,
+        0.766442
+      ],
+      "CustomRotate": [
+        48.786354,
+        71.228681,
+        0.0
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Turret",
+      "Rotation": "Turret",
+      "Position": [
+        0.95625,
+        -0.098125,
+        1.991875
+      ],
+      "Size": [
+        0.110312,
+        0.0775,
+        0.114375
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Barrel",
+      "Rotation": "Barrel",
+      "Position": [
+        0.0,
+        0.0,
+        1.2875
+      ],
+      "Size": [
+        0.09375,
+        0.09375,
+        1.28625
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Barrel",
+      "Rotation": "Barrel",
+      "Position": [
+        0.0,
+        0.0,
+        0.03375
+      ],
+      "Size": [
+        0.125625,
+        0.125625,
+        0.106875
+      ]
+    }
+  ],
+  "Seats": [
+    {
+      "Position": [
+        0.825,
+        -0.145,
+        0.523125
+      ],
+      "DismountInfo": {
+        "Position": [
+          2.4375,
+          0.03125,
+          -0.3125
+        ],
+        "Transform": "Vehicle"
+      },
+      "IsEnclosed": false,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "MinPitch": -35,
+      "MaxPitch": 89,
+      "MinYaw": -18,
+      "MaxYaw": 18,
+      "CameraPos": {
+        "Position": [
+          0.54375,
+          1.48,
+          0.441875
+        ],
+        "ZoomPosition": [
+          0.54375,
+          1.48,
+          0.441875
+        ],
+        "Direction": "Default",
+        "ZoomDirection": "Default",
+        "Transform": "Turret"
+      },
+      "Weapons": [
+        "Cannon"
+      ],
+      "Sensitivity": [
+        0.53,
+        0.73,
+        0.89
+      ],
+      "Transform": "Turret"
+    }
+  ],
+  "Weapons": {
+    "Cannon": {
+      "Name": "dragonrise_reforge:tampella_120mm_mortar",
+      "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/mortar_shell.png",
+      "DefaultFireMode": "Semi",
+      "AvailableFireModes": "Semi",
+      "DefaultZoom": 2,
+      "Projectile": "superbwarfare:mortar_shell",
+      "AmmoType": "superbwarfare:mortar_shell",
+      "Magazine": 1,
+      "RPM": 48,
+      "NormalReloadTime": 25,
+      "EmptyReloadTime": 25,
+      "Velocity": 10,
+      "Gravity": 0.13,
+      "Spread": 0,
+      "ProjectileLife": 1200,
+      "NoHitTicks": 1,
+      "SafeTicks": 1,
+      "Damage": 60,
+      "ExplosionDamage": 100,
+      "ExplosionRadius": 8,
+      "RecoilForce": 0,
+      "ShootShake": [
+        8,
+        6,
+        14
+      ],
+      "ShootPos": {
+        "Positions": [
+          [
+            0.0,
+            0.0,
+            2.57375
+          ]
+        ],
+        "Directions": [
+          "Barrel"
+        ],
+        "ShootDirectionForHud": "Barrel",
+        "Transform": "Barrel"
+      },
+      "Crosshair": "@NoCross",
+      "SoundInfo": {
+        "Fire3P": "superbwarfare:mortar_fire",
+        "Fire3PFar": "superbwarfare:mortar_distant",
+        "VehicleReload": "superbwarfare:mortar_load",
+        "Fire1P": "superbwarfare:mortar_fire"
+      },
+      "SoundRadius": 32
+    }
+  },
+  "TurretPos": [
+    0.0,
+    0.17625,
+    -0.835625
+  ],
+  "BarrelPos": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "TurretTurnSpeed": [
+    2.5,
+    2.5
+  ],
+  "TurretYawRange": [
+    -18,
+    18
+  ],
+  "TurretPitchRange": [
+    45,
+    85
+  ],
+  "TurretControllerIndex": 0,
+  "ThirdPersonCameraPos": [
+    0,
+    1.65,
+    4.1
+  ],
+  "Mass": 0.253
+}

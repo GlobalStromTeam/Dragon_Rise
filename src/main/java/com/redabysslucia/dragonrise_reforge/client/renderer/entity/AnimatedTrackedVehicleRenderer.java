@@ -25,6 +25,7 @@ public class AnimatedTrackedVehicleRenderer<T extends VehicleEntity> extends Geo
     public void transformCustomModelPart(T entity, VehicleModelInstance model, PoseStack poseStack,
                                          float entityYaw, float partialTicks) {
         super.transformCustomModelPart(entity, model, poseStack, entityYaw, partialTicks);
+        StationPose.apply(entity, model, partialTicks);
         if (generation != VehicleTrackAnimation.generation()) {
             rigs.clear();
             generation = VehicleTrackAnimation.generation();

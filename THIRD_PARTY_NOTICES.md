@@ -16,6 +16,10 @@
 | `gui/vehicle_assembling_table.png` | `gui/vehicle_assembling_table.png` |
 | `overlay/vehicle/hud/testcroos.png` | `overlay/vehicle/aircraft/bomb_scope.png` |
 
+## S-75 Dvina 参考模型
+
+项目参考了 manyakasia 的 [SAM S-75 “Dvina”](https://sketchfab.com/3d-models/sam-s-75-dvina-ed7d4831832d499482a6aa9620a858e4)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。原始网格和贴图未随模组打包。完整署名见模组内的 `assets/dragonrise_reforge/credits/s75_dvina.txt`。
+
 ## 历史 MIT 声明
 
 下文原样保留此前随项目提供的 MIT 许可及署名。它适用于原先按该许可授权的内容，不为本版其他内容提供可选的 MIT 授权。

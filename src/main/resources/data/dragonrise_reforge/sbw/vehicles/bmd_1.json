@@ -1,0 +1,859 @@
+{
+  "ID": "dragonrise_reforge:bmd_1",
+  "Type": "APC",
+  "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/bmd_1_icon.png",
+  "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/ussr_land.png",
+  "VehicleContainerType": "Medium",
+  "MaxHealth": 255,
+  "MaxEnergy": 5000000,
+  "PartHealth": {
+    "LeftWheel": 50,
+    "RightWheel": 50,
+    "MainEngine": 80,
+    "SubEngine": 80
+  },
+  "OBB": [
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        0.9,
+        -0.108
+      ],
+      "Size": [
+        1.32024,
+        0.354,
+        2.406
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        0.996,
+        2.664
+      ],
+      "Size": [
+        1.31052,
+        0.1896,
+        0.714
+      ],
+      "CustomRotate": [
+        -24,
+        0,
+        0
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        1.002,
+        -2.91
+      ],
+      "Size": [
+        1.31052,
+        0.192,
+        0.4062
+      ],
+      "CustomRotate": [
+        24,
+        0,
+        0
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        1.593,
+        0.243
+      ],
+      "Size": [
+        1.521,
+        0.339,
+        2.052
+      ]
+    },
+    {
+      "Part": "MainEngine",
+      "Position": [
+        0.0,
+        1.593,
+        -2.688
+      ],
+      "Size": [
+        1.458,
+        0.339,
+        0.5976
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        1.529946,
+        2.7792
+      ],
+      "Size": [
+        1.4454,
+        0.144,
+        0.792
+      ],
+      "CustomRotate": [
+        23,
+        0,
+        0
+      ]
+    },
+    {
+      "Part": "WheelLeft",
+      "Position": [
+        1.479,
+        0.888,
+        2.142
+      ],
+      "Size": [
+        0.162,
+        0.3,
+        0.244728
+      ]
+    },
+    {
+      "Part": "WheelLeft",
+      "Position": [
+        1.479,
+        0.3696,
+        1.35
+      ],
+      "Size": [
+        0.162,
+        0.36,
+        0.300348
+      ]
+    },
+    {
+      "Part": "WheelLeft",
+      "Position": [
+        1.479,
+        0.3696,
+        0.438
+      ],
+      "Size": [
+        0.162,
+        0.36,
+        0.300348
+      ]
+    },
+    {
+      "Part": "WheelLeft",
+      "Position": [
+        1.479,
+        0.3696,
+        -0.474
+      ],
+      "Size": [
+        0.162,
+        0.36,
+        0.300348
+      ]
+    },
+    {
+      "Part": "WheelLeft",
+      "Position": [
+        1.479,
+        0.3696,
+        -1.386
+      ],
+      "Size": [
+        0.162,
+        0.36,
+        0.300348
+      ]
+    },
+    {
+      "Part": "WheelLeft",
+      "Position": [
+        1.479,
+        0.3696,
+        -2.298
+      ],
+      "Size": [
+        0.162,
+        0.36,
+        0.300348
+      ]
+    },
+    {
+      "Part": "WheelLeft",
+      "Position": [
+        1.479,
+        0.822,
+        -3.042
+      ],
+      "Size": [
+        0.162,
+        0.27,
+        0.216918
+      ]
+    },
+    {
+      "Part": "WheelRight",
+      "Position": [
+        -1.479,
+        0.888,
+        2.142
+      ],
+      "Size": [
+        0.162,
+        0.3,
+        0.244728
+      ]
+    },
+    {
+      "Part": "WheelRight",
+      "Position": [
+        -1.479,
+        0.3696,
+        1.35
+      ],
+      "Size": [
+        0.162,
+        0.36,
+        0.300348
+      ]
+    },
+    {
+      "Part": "WheelRight",
+      "Position": [
+        -1.479,
+        0.3696,
+        0.438
+      ],
+      "Size": [
+        0.162,
+        0.36,
+        0.300348
+      ]
+    },
+    {
+      "Part": "WheelRight",
+      "Position": [
+        -1.479,
+        0.3696,
+        -0.474
+      ],
+      "Size": [
+        0.162,
+        0.36,
+        0.300348
+      ]
+    },
+    {
+      "Part": "WheelRight",
+      "Position": [
+        -1.479,
+        0.3696,
+        -1.386
+      ],
+      "Size": [
+        0.162,
+        0.36,
+        0.300348
+      ]
+    },
+    {
+      "Part": "WheelRight",
+      "Position": [
+        -1.479,
+        0.3696,
+        -2.298
+      ],
+      "Size": [
+        0.162,
+        0.36,
+        0.300348
+      ]
+    },
+    {
+      "Part": "WheelRight",
+      "Position": [
+        -1.479,
+        0.822,
+        -3.042
+      ],
+      "Size": [
+        0.162,
+        0.27,
+        0.216918
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Position": [
+        0.0,
+        0.231,
+        0.0
+      ],
+      "Size": [
+        0.7434,
+        0.231,
+        0.7434
+      ],
+      "Transform": "Turret",
+      "Rotation": "Turret"
+    },
+    {
+      "Part": "Turret",
+      "Position": [
+        0.0,
+        0.0,
+        1.017
+      ],
+      "Size": [
+        0.1176,
+        0.1176,
+        1.017
+      ],
+      "Transform": "Barrel",
+      "Rotation": "Barrel"
+    }
+  ],
+  "PassengerRenderScale": 0.74,
+  "Seats": [
+    {
+      "Position": [
+        0.0,
+        -0.954,
+        -0.186
+      ],
+      "DismountInfo": {
+        "Position": [
+          -2.574,
+          0.318,
+          1.37826
+        ],
+        "Transform": "Vehicle"
+      },
+      "HidePassenger": true,
+      "IsEnclosed": true,
+      "RotateWithVehicle": true,
+      "BanHand": true,
+      "CanRotateHead": false,
+      "CameraPos": {
+        "Position": [
+          -0.204,
+          0.2376,
+          0.258
+        ],
+        "ZoomPosition": [
+          -0.204,
+          0.2376,
+          0.258
+        ],
+        "Direction": "Barrel",
+        "ZoomDirection": "Barrel",
+        "Transform": "Barrel"
+      },
+      "Weapons": [
+        "Cannon",
+        "MachineGun"
+      ],
+      "MinPitch": -5,
+      "MaxPitch": 30,
+      "Sensitivity": [
+        0.43,
+        0.75,
+        0.93
+      ],
+      "Transform": "Turret"
+    },
+    {
+      "Position": [
+        0.8298,
+        0.642,
+        -0.534
+      ],
+      "DismountInfo": {
+        "Position": [
+          2.574,
+          0.318,
+          0.55626
+        ],
+        "Transform": "Vehicle"
+      },
+      "HidePassenger": true,
+      "IsEnclosed": true,
+      "RotateWithVehicle": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "CameraPos": {
+        "Position": [
+          1.6932,
+          1.6992,
+          -0.534
+        ],
+        "ZoomPosition": [
+          1.6932,
+          1.6992,
+          -0.534
+        ],
+        "Direction": "Passenger",
+        "ZoomDirection": "Passenger",
+        "Transform": "Vehicle"
+      },
+      "MinPitch": -30,
+      "MaxPitch": 30,
+      "MinYaw": -45,
+      "MaxYaw": 45,
+      "Transform": "Vehicle"
+    },
+    {
+      "Position": [
+        -0.8298,
+        0.642,
+        -0.534
+      ],
+      "DismountInfo": {
+        "Position": [
+          -2.574,
+          0.318,
+          0.55626
+        ],
+        "Transform": "Vehicle"
+      },
+      "HidePassenger": true,
+      "IsEnclosed": true,
+      "RotateWithVehicle": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "CameraPos": {
+        "Position": [
+          -1.6932,
+          1.6992,
+          -0.534
+        ],
+        "ZoomPosition": [
+          -1.6932,
+          1.6992,
+          -0.534
+        ],
+        "Direction": "Passenger",
+        "ZoomDirection": "Passenger",
+        "Transform": "Vehicle"
+      },
+      "MinPitch": -30,
+      "MaxPitch": 30,
+      "MinYaw": -45,
+      "MaxYaw": 45,
+      "Transform": "Vehicle"
+    },
+    {
+      "Position": [
+        0.8298,
+        0.642,
+        -1.176
+      ],
+      "DismountInfo": {
+        "Position": [
+          2.574,
+          0.318,
+          -0.26574
+        ],
+        "Transform": "Vehicle"
+      },
+      "HidePassenger": true,
+      "IsEnclosed": true,
+      "RotateWithVehicle": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "CameraPos": {
+        "Position": [
+          1.6932,
+          1.6992,
+          -1.176
+        ],
+        "ZoomPosition": [
+          1.6932,
+          1.6992,
+          -1.176
+        ],
+        "Direction": "Passenger",
+        "ZoomDirection": "Passenger",
+        "Transform": "Vehicle"
+      },
+      "MinPitch": -30,
+      "MaxPitch": 30,
+      "MinYaw": -45,
+      "MaxYaw": 45,
+      "Transform": "Vehicle"
+    },
+    {
+      "Position": [
+        -0.8298,
+        0.642,
+        -1.176
+      ],
+      "DismountInfo": {
+        "Position": [
+          -2.574,
+          0.318,
+          -0.26574
+        ],
+        "Transform": "Vehicle"
+      },
+      "HidePassenger": true,
+      "IsEnclosed": true,
+      "RotateWithVehicle": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "CameraPos": {
+        "Position": [
+          -1.6932,
+          1.6992,
+          -1.176
+        ],
+        "ZoomPosition": [
+          -1.6932,
+          1.6992,
+          -1.176
+        ],
+        "Direction": "Passenger",
+        "ZoomDirection": "Passenger",
+        "Transform": "Vehicle"
+      },
+      "MinPitch": -30,
+      "MaxPitch": 30,
+      "MinYaw": -45,
+      "MaxYaw": 45,
+      "Transform": "Vehicle"
+    },
+    {
+      "Position": [
+        0.8298,
+        0.642,
+        -1.818
+      ],
+      "DismountInfo": {
+        "Position": [
+          2.574,
+          0.318,
+          -1.08774
+        ],
+        "Transform": "Vehicle"
+      },
+      "HidePassenger": true,
+      "IsEnclosed": true,
+      "RotateWithVehicle": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "CameraPos": {
+        "Position": [
+          1.6932,
+          1.6992,
+          -1.818
+        ],
+        "ZoomPosition": [
+          1.6932,
+          1.6992,
+          -1.818
+        ],
+        "Direction": "Passenger",
+        "ZoomDirection": "Passenger",
+        "Transform": "Vehicle"
+      },
+      "MinPitch": -30,
+      "MaxPitch": 30,
+      "MinYaw": -45,
+      "MaxYaw": 45,
+      "Transform": "Vehicle"
+    }
+  ],
+  "Weapons": {
+    "Cannon": {
+      "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/he_shell.png",
+      "DefaultFireMode": "Semi",
+      "AvailableFireModes": "Semi",
+      "Projectile": "superbwarfare:cannon_shell",
+      "DefaultZoom": 3,
+      "Magazine": 1,
+      "EmptyReloadTime": 100,
+      "Velocity": 12,
+      "Gravity": 0.05,
+      "Damage": 150,
+      "ExplosionDamage": 75,
+      "ExplosionRadius": 6,
+      "RecoilForce": 0.85,
+      "ShootShake": [
+        8,
+        10,
+        60
+      ],
+      "Spread": 0.02,
+      "Crosshair": "dragonrise_reforge:textures/overlay/vehicle/crosshair/ru_tank_cannon_cross.png",
+      "CrosshairColor": "0x00ff66",
+      "Name": "dragonrise_reforge:2a28",
+      "AmmoType": "superbwarfare:large_shell_he",
+      "SoundInfo": {
+        "Fire1P": "dragonrise_reforge:zbd04a_100mm_cannon_fire_1p",
+        "Fire3P": "dragonrise_reforge:zbd04a_100mm_cannon_fire_3p",
+        "Fire3PFar": "dragonrise_reforge:zbd04a_100mm_cannon_fire_3p_far",
+        "Fire3PVeryFar": "dragonrise_reforge:zbd04a_100mm_cannon_fire_3p_very_far",
+        "VehicleReload": "dragonrise_reforge:breech_reload_4s",
+        "Change": "dragonrise_reforge:change_weapon",
+        "CancellableSounds": [
+          "superbwarfare:into_cannon",
+          "dragonrise_reforge:breech_reload_4s"
+        ],
+        "VehicleReload3p": "minecraft:intentionally_empty",
+        "VehicleReloadSoundTime": 0
+      },
+      "SoundRadius": 32,
+      "ShootPos": {
+        "Positions": [
+          [
+            0.0,
+            0.0,
+            2.034
+          ]
+        ],
+        "Directions": [
+          "Barrel"
+        ],
+        "Transform": "Barrel"
+      },
+      "ShellType": "HE"
+    },
+    "MachineGun": {
+      "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/gun_7_62mm.png",
+      "DefaultFireMode": "Auto",
+      "AvailableFireModes": "Auto",
+      "Spread": 0.25,
+      "CrosshairColor": "0x00ff66",
+      "Projectile": "superbwarfare:projectile",
+      "DefaultZoom": 3,
+      "Magazine": 250,
+      "RPM": 600,
+      "EmptyReloadTime": 100,
+      "Damage": 10,
+      "BypassesArmor": 0.2,
+      "Velocity": 28.3333,
+      "Gravity": 0.05,
+      "RecoilForce": 0.05,
+      "HeatPerShoot": 0.25,
+      "NaturalCooldown": 1,
+      "AmmoType": "@RifleAmmo",
+      "ShootPos": {
+        "Positions": [
+          [
+            -0.2058,
+            -0.0234,
+            0.588
+          ]
+        ],
+        "Directions": [
+          "Barrel"
+        ],
+        "Transform": "Barrel"
+      },
+      "Crosshair": "dragonrise_reforge:textures/overlay/vehicle/crosshair/ru_tank_cannon_cross.png",
+      "Name": "dragonrise_reforge:pkt",
+      "SoundInfo": {
+        "Fire1P": "dragonrise_reforge:pkt_fire_1p",
+        "Fire3P": "dragonrise_reforge:pkt_fire_3p",
+        "Fire3PFar": "dragonrise_reforge:pkt_fire_3p_far",
+        "Fire3PVeryFar": "dragonrise_reforge:pkt_fire_3p_very_far",
+        "Change": "dragonrise_reforge:change_weapon",
+        "VehicleReload": "dragonrise_reforge:coax_reload_5s",
+        "VehicleReload3p": "minecraft:intentionally_empty",
+        "VehicleReloadSoundTime": 0,
+        "CancellableSounds": [
+          "dragonrise_reforge:coax_reload_5s"
+        ]
+      },
+      "SoundRadius": 12
+    }
+  },
+  "HUDColor": "0x66FF00",
+  "HudType": "@Land",
+  "EngineType": "Track",
+  "EngineSound": "superbwarfare:lav_150_engine",
+  "EngineInfo": {
+    "EnergyCostRate": 71,
+    "EngineSoundVolume": 0.6,
+    "Buoyancy": 2.1,
+    "MaxForwardSpeedRate": 0.833333,
+    "MaxBackwardSpeedRate": 0.186667,
+    "Increment": 0.00885,
+    "Decrement": 0.025,
+    "SteeringSpeed": 0.2,
+    "WheelRotSpeed": 1.25,
+    "WheelDifferential": 0.6,
+    "TrackRotSpeed": 1.6,
+    "TrackDifferential": 0.75
+  },
+  "DamageModifiers": [
+    "All - 13",
+    "minecraft:lava + 13",
+    "minecraft:lava * 10",
+    "@minecraft:tnt * 3",
+    "@minecraft:tnt_minecart * 3",
+    "All * 0.2",
+    "minecraft:arrow * 1.5",
+    "minecraft:trident * 1.5",
+    "minecraft:mob_attack * 2.5",
+    "minecraft:mob_attack_no_aggro * 2",
+    "minecraft:mob_projectile * 1.5",
+    "minecraft:explosion * 6",
+    "minecraft:player_explosion * 6",
+    "superbwarfare:custom_explosion * 2",
+    "superbwarfare:projectile_explosion * 2",
+    "superbwarfare:mine * 0.7",
+    "superbwarfare:lunge_mine * 0.9",
+    "superbwarfare:projectile_hit * 1.35",
+    "superbwarfare:grapeshot_hit * 0.25",
+    "superbwarfare:laser * 1.25",
+    "@#superbwarfare:aerial_bomb * 3",
+    "@#superbwarfare:aa_missile * 0.5",
+    "#superbwarfare:projectile * 0.1",
+    "@superbwarfare:c4 * 1.5",
+    "#superbwarfare:projectile_absolute * 0.7",
+    "@superbwarfare:small_cannon_shell * 0.5",
+    "#superbwarfare:vehicle_strike * 13",
+    "@superbwarfare:mortar_shell * 1.1",
+    "@superbwarfare:gun_grenade * 1.5",
+    "@superbwarfare:javelin_missile * 0.8",
+    "$entity.getSourceAngle(source, 0.15) * damage"
+  ],
+  "DestroyInfo": {
+    "ExplosionDamage": 120,
+    "ExplosionRadius": 7,
+    "SympatheticDetonation": true,
+    "SympatheticDetonationChance": 0.25
+  },
+  "CollisionLevel": {
+    "Level": 3,
+    "PowerLimits": [
+      [
+        0,
+        0,
+        true
+      ],
+      [
+        0,
+        0,
+        true
+      ],
+      [
+        0.15,
+        0.09,
+        false
+      ]
+    ]
+  },
+  "TurretPos": [
+    0.0,
+    1.932,
+    0.45
+  ],
+  "BarrelPos": [
+    0.0,
+    0.246,
+    0.924
+  ],
+  "TurretTurnSpeed": [
+    1.8,
+    2.7
+  ],
+  "TurretPitchRange": [
+    -5,
+    30
+  ],
+  "TurretControllerIndex": 0,
+  "ThirdPersonCameraPos": [
+    0,
+    3.3,
+    10.8
+  ],
+  "Mass": 7.5,
+  "UpStep": 2.0,
+  "TerrainCompat": [
+    [
+      1.479,
+      0,
+      2.142
+    ],
+    [
+      -1.479,
+      0,
+      2.142
+    ],
+    [
+      1.479,
+      0,
+      1.35
+    ],
+    [
+      -1.479,
+      0,
+      1.35
+    ],
+    [
+      1.479,
+      0,
+      0.438
+    ],
+    [
+      -1.479,
+      0,
+      0.438
+    ],
+    [
+      1.479,
+      0,
+      -0.474
+    ],
+    [
+      -1.479,
+      0,
+      -0.474
+    ],
+    [
+      1.479,
+      0,
+      -1.386
+    ],
+    [
+      -1.479,
+      0,
+      -1.386
+    ],
+    [
+      1.479,
+      0,
+      -2.298
+    ],
+    [
+      -1.479,
+      0,
+      -2.298
+    ],
+    [
+      1.479,
+      0,
+      -3.042
+    ],
+    [
+      -1.479,
+      0,
+      -3.042
+    ]
+  ],
+  "EngineAudio": {
+    "sound": "superbwarfare:lav_150_engine",
+    "idle_rpm": 700,
+    "max_rpm": 2600,
+    "forward_gears": 5,
+    "reverse_gears": 1
+  }
+}
