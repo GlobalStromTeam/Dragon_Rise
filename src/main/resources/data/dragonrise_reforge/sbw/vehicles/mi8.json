@@ -1,0 +1,1010 @@
+{
+  "ID": "dragonrise_reforge:mi8",
+  "MaxHealth": 350,
+  "MaxEnergy": 10000000,
+  "DamageModifiers": [
+    "All - 10",
+    "minecraft:lava + 10",
+    "minecraft:arrow * 0.1",
+    "minecraft:trident * 0.2",
+    "minecraft:mob_attack * 0.3",
+    "minecraft:mob_attack_no_aggro * 0.3",
+    "minecraft:mob_projectile * 0.2",
+    "#superbwarfare:melee * 0.2",
+    "minecraft:lava * 2.6",
+    "@minecraft:tnt * 3",
+    "@minecraft:tnt_minecart * 3",
+    "minecraft:explosion * 3.5",
+    "minecraft:player_explosion * 3.5",
+    "superbwarfare:projectile_hit * 0.6",
+    "superbwarfare:grapeshot_hit * 0.5",
+    "#superbwarfare:projectile * 0.03",
+    "#superbwarfare:projectile_absolute * 0.3",
+    "superbwarfare:vehicle_strike * 6",
+    "superbwarfare:laser * 0.35",
+    "@superbwarfare:cannon_shell * 1.5",
+    "@superbwarfare:small_cannon_shell * 0.75",
+    "@superbwarfare:gun_grenade * 2.2",
+    "@superbwarfare:c4 * 2.5",
+    "@superbwarfare:rgo_grenade * 6",
+    "@superbwarfare:hand_grenade * 5",
+    "@superbwarfare:mortar_shell * 3",
+    "@#superbwarfare:at_rocket * 1.5",
+    "All * 0.77",
+    "@#superbwarfare:aerial_bomb * 2"
+  ],
+  "EngineType": "Helicopter",
+  "EngineInfo": {
+    "EnergyCostRate": 320,
+    "PitchSpeed": 0.64,
+    "YawSpeed": 0.7,
+    "RollSpeed": 0.62,
+    "Speed": 0.895,
+    "EngineStartSound": "superbwarfare:mi_28_engine_start",
+    "EngineSoundVolume": 1,
+    "LiftSpeed": 0.8
+  },
+  "EngineSound": "superbwarfare:mi_28_engine",
+  "Type": "Helicopter",
+  "HudType": "@Helicopter",
+  "PassengerRenderScale": 0.78,
+  "AllowFreeCam": true,
+  "HasDecoy": false,
+  "SmokeDecoy": false,
+  "HUDColor": "0xFFC700",
+  "DestroyInfo": {
+    "ExplosionDamage": 400,
+    "ExplosionRadius": 11,
+    "CrashPassengers": true
+  },
+  "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/mi8_icon.png",
+  "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/ussr_aircraft.png",
+  "Seats": [
+    {
+      "Position": [
+        0.5023481,
+        1.388,
+        3.821
+      ],
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": false,
+      "RotateWithVehicle": false,
+      "CameraPos": {
+        "Position": [
+          0.5023481,
+          2.605,
+          3.851
+        ],
+        "Transform": "Vehicle",
+        "UseAircraftCamera": true,
+        "AircraftCameraPos": [
+          0.0,
+          6.19,
+          -18.5
+        ]
+      },
+      "DismountInfo": {
+        "Position": [
+          2.67,
+          0.48,
+          1.88
+        ],
+        "CanEject": false,
+        "Transform": "Vehicle"
+      },
+      "Sensitivity": [
+        0,
+        0,
+        0
+      ],
+      "Transform": "Vehicle"
+    },
+    {
+      "Position": [
+        -0.5023481,
+        1.388,
+        3.821
+      ],
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "Position": [
+          -0.5023481,
+          2.605,
+          3.851
+        ],
+        "Transform": "Vehicle",
+        "UseAircraftCamera": true,
+        "AircraftCameraPos": [
+          0.0,
+          6.19,
+          -18.5
+        ]
+      },
+      "DismountInfo": {
+        "Position": [
+          -2.67,
+          0.48,
+          1.88
+        ],
+        "CanEject": false,
+        "Transform": "Vehicle"
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55,
+      "Transform": "Vehicle"
+    },
+    {
+      "Position": [
+        0.6784963,
+        1.04,
+        1.884
+      ],
+      "IsEnclosed": false,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "Position": [
+          0.0,
+          0.203,
+          -0.411
+        ],
+        "ZoomPosition": [
+          0.0,
+          0.154,
+          -0.297
+        ],
+        "Direction": "Barrel",
+        "ZoomDirection": "Barrel",
+        "Transform": "Barrel",
+        "UseAircraftCamera": true,
+        "AircraftCameraPos": [
+          0.0,
+          6.19,
+          -18.5
+        ]
+      },
+      "DismountInfo": {
+        "Position": [
+          2.67,
+          0.48,
+          1.88
+        ],
+        "CanEject": false,
+        "Transform": "Vehicle"
+      },
+      "Weapons": [
+        "PKM_left"
+      ],
+      "MinYaw": -56,
+      "MaxYaw": 56,
+      "MinPitch": -42,
+      "MaxPitch": 23,
+      "Sensitivity": [
+        0.7,
+        0.85,
+        1
+      ],
+      "CanRotateBody": true,
+      "Transform": "Vehicle"
+    },
+    {
+      "Position": [
+        -0.6784963,
+        1.04,
+        1.884
+      ],
+      "IsEnclosed": false,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "Position": [
+          0.0,
+          0.203,
+          -0.411
+        ],
+        "ZoomPosition": [
+          0.0,
+          0.154,
+          -0.297
+        ],
+        "Direction": "WeaponStationBarrel",
+        "ZoomDirection": "WeaponStationBarrel",
+        "Transform": "WeaponStationBarrel",
+        "UseAircraftCamera": true,
+        "AircraftCameraPos": [
+          0.0,
+          6.19,
+          -18.5
+        ]
+      },
+      "DismountInfo": {
+        "Position": [
+          -2.67,
+          0.48,
+          1.88
+        ],
+        "CanEject": false,
+        "Transform": "Vehicle"
+      },
+      "Weapons": [
+        "PKM_right"
+      ],
+      "MinYaw": -56,
+      "MaxYaw": 56,
+      "MinPitch": -42,
+      "MaxPitch": 23,
+      "Sensitivity": [
+        0.7,
+        0.85,
+        1
+      ],
+      "CanRotateBody": true,
+      "Transform": "Vehicle"
+    },
+    {
+      "Position": [
+        0.9431837,
+        1.04,
+        0.67
+      ],
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "Position": [
+          0.9431837,
+          2.3,
+          0.7
+        ],
+        "Transform": "Vehicle",
+        "UseAircraftCamera": true,
+        "AircraftCameraPos": [
+          0.0,
+          6.19,
+          -18.5
+        ]
+      },
+      "DismountInfo": {
+        "Position": [
+          2.67,
+          0.48,
+          1.88
+        ],
+        "CanEject": false,
+        "Transform": "Vehicle"
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55,
+      "Transform": "Vehicle"
+    },
+    {
+      "Position": [
+        -0.9431837,
+        1.04,
+        0.67
+      ],
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "Position": [
+          -0.9431837,
+          2.3,
+          0.7
+        ],
+        "Transform": "Vehicle",
+        "UseAircraftCamera": true,
+        "AircraftCameraPos": [
+          0.0,
+          6.19,
+          -18.5
+        ]
+      },
+      "DismountInfo": {
+        "Position": [
+          -2.67,
+          0.48,
+          1.88
+        ],
+        "CanEject": false,
+        "Transform": "Vehicle"
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55,
+      "Transform": "Vehicle"
+    },
+    {
+      "Position": [
+        0.9431837,
+        1.04,
+        -0.15
+      ],
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "Position": [
+          0.9431837,
+          2.3,
+          -0.12
+        ],
+        "Transform": "Vehicle",
+        "UseAircraftCamera": true,
+        "AircraftCameraPos": [
+          0.0,
+          6.19,
+          -18.5
+        ]
+      },
+      "DismountInfo": {
+        "Position": [
+          2.67,
+          0.48,
+          1.88
+        ],
+        "CanEject": false,
+        "Transform": "Vehicle"
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55,
+      "Transform": "Vehicle"
+    },
+    {
+      "Position": [
+        -0.9431837,
+        1.04,
+        -0.15
+      ],
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "Position": [
+          -0.9431837,
+          2.3,
+          -0.12
+        ],
+        "Transform": "Vehicle",
+        "UseAircraftCamera": true,
+        "AircraftCameraPos": [
+          0.0,
+          6.19,
+          -18.5
+        ]
+      },
+      "DismountInfo": {
+        "Position": [
+          -2.67,
+          0.48,
+          1.88
+        ],
+        "CanEject": false,
+        "Transform": "Vehicle"
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55,
+      "Transform": "Vehicle"
+    },
+    {
+      "Position": [
+        0.9431837,
+        1.04,
+        -0.97
+      ],
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "Position": [
+          0.9431837,
+          2.3,
+          -0.94
+        ],
+        "Transform": "Vehicle",
+        "UseAircraftCamera": true,
+        "AircraftCameraPos": [
+          0.0,
+          6.19,
+          -18.5
+        ]
+      },
+      "DismountInfo": {
+        "Position": [
+          2.67,
+          0.48,
+          1.88
+        ],
+        "CanEject": false,
+        "Transform": "Vehicle"
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55,
+      "Transform": "Vehicle"
+    },
+    {
+      "Position": [
+        -0.9431837,
+        1.04,
+        -0.97
+      ],
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "Position": [
+          -0.9431837,
+          2.3,
+          -0.94
+        ],
+        "Transform": "Vehicle",
+        "UseAircraftCamera": true,
+        "AircraftCameraPos": [
+          0.0,
+          6.19,
+          -18.5
+        ]
+      },
+      "DismountInfo": {
+        "Position": [
+          -2.67,
+          0.48,
+          1.88
+        ],
+        "CanEject": false,
+        "Transform": "Vehicle"
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55,
+      "Transform": "Vehicle"
+    },
+    {
+      "Position": [
+        0.9431837,
+        1.04,
+        -1.79
+      ],
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "Position": [
+          0.9431837,
+          2.3,
+          -1.76
+        ],
+        "Transform": "Vehicle",
+        "UseAircraftCamera": true,
+        "AircraftCameraPos": [
+          0.0,
+          6.19,
+          -18.5
+        ]
+      },
+      "DismountInfo": {
+        "Position": [
+          2.67,
+          0.48,
+          1.88
+        ],
+        "CanEject": false,
+        "Transform": "Vehicle"
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55,
+      "Transform": "Vehicle"
+    },
+    {
+      "Position": [
+        -0.9431837,
+        1.04,
+        -1.79
+      ],
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "Position": [
+          -0.9431837,
+          2.3,
+          -1.76
+        ],
+        "Transform": "Vehicle",
+        "UseAircraftCamera": true,
+        "AircraftCameraPos": [
+          0.0,
+          6.19,
+          -18.5
+        ]
+      },
+      "DismountInfo": {
+        "Position": [
+          -2.67,
+          0.48,
+          1.88
+        ],
+        "CanEject": false,
+        "Transform": "Vehicle"
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55,
+      "Transform": "Vehicle"
+    },
+    {
+      "Position": [
+        0.9431837,
+        1.04,
+        -2.57
+      ],
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "Position": [
+          0.9431837,
+          2.3,
+          -2.54
+        ],
+        "Transform": "Vehicle",
+        "UseAircraftCamera": true,
+        "AircraftCameraPos": [
+          0.0,
+          6.19,
+          -18.5
+        ]
+      },
+      "DismountInfo": {
+        "Position": [
+          2.67,
+          0.48,
+          1.88
+        ],
+        "CanEject": false,
+        "Transform": "Vehicle"
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55,
+      "Transform": "Vehicle"
+    },
+    {
+      "Position": [
+        -0.9431837,
+        1.04,
+        -2.57
+      ],
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "CameraPos": {
+        "Position": [
+          -0.9431837,
+          2.3,
+          -2.54
+        ],
+        "Transform": "Vehicle",
+        "UseAircraftCamera": true,
+        "AircraftCameraPos": [
+          0.0,
+          6.19,
+          -18.5
+        ]
+      },
+      "DismountInfo": {
+        "Position": [
+          -2.67,
+          0.48,
+          1.88
+        ],
+        "CanEject": false,
+        "Transform": "Vehicle"
+      },
+      "MinYaw": -95,
+      "MaxYaw": 95,
+      "MinPitch": -55,
+      "MaxPitch": 55,
+      "Transform": "Vehicle"
+    }
+  ],
+  "OBB": [
+    {
+      "Position": [
+        0,
+        2.052,
+        5.184
+      ],
+      "Size": [
+        0.726,
+        0.537,
+        0.366
+      ]
+    },
+    {
+      "Position": [
+        0,
+        2.176,
+        4.441
+      ],
+      "Size": [
+        1.071,
+        0.814,
+        0.421
+      ]
+    },
+    {
+      "Position": [
+        0,
+        2.18,
+        3.3
+      ],
+      "Size": [
+        1.225,
+        0.998,
+        0.808
+      ]
+    },
+    {
+      "Position": [
+        0,
+        1.011,
+        1.88
+      ],
+      "Size": [
+        1.321,
+        0.149,
+        0.76
+      ]
+    },
+    {
+      "Position": [
+        0,
+        3.132,
+        1.88
+      ],
+      "Size": [
+        1.339,
+        0.163,
+        0.76
+      ]
+    },
+    {
+      "Position": [
+        0,
+        2.117,
+        -0.8
+      ],
+      "Size": [
+        1.33,
+        1.133,
+        1.92
+      ]
+    },
+    {
+      "Position": [
+        0,
+        2.244,
+        -3.26
+      ],
+      "Size": [
+        1.04,
+        0.961,
+        0.579
+      ]
+    },
+    {
+      "Position": [
+        0,
+        2.617,
+        -4.174
+      ],
+      "Size": [
+        0.734,
+        0.611,
+        0.484
+      ]
+    },
+    {
+      "Position": [
+        0,
+        3.663,
+        1.187
+      ],
+      "Size": [
+        0.967,
+        0.493,
+        2.305
+      ],
+      "Part": "MainEngine"
+    },
+    {
+      "Position": [
+        1.546,
+        1.2,
+        -0.56
+      ],
+      "Size": [
+        0.258,
+        0.283,
+        1.535
+      ]
+    },
+    {
+      "Position": [
+        -1.546,
+        1.2,
+        -0.56
+      ],
+      "Size": [
+        0.258,
+        0.283,
+        1.535
+      ]
+    },
+    {
+      "Position": [
+        0,
+        2.874,
+        -5.76
+      ],
+      "Size": [
+        0.442,
+        0.467,
+        1.43
+      ]
+    },
+    {
+      "Position": [
+        0,
+        2.701,
+        -8.312
+      ],
+      "Size": [
+        0.333,
+        0.342,
+        1.141
+      ]
+    },
+    {
+      "Position": [
+        0,
+        2.582,
+        -10.595
+      ],
+      "Size": [
+        0.247,
+        0.268,
+        1.15
+      ]
+    },
+    {
+      "Position": [
+        0,
+        3.287,
+        -12.098
+      ],
+      "Size": [
+        0.172,
+        0.933,
+        0.301
+      ],
+      "CustomRotate": [
+        -36,
+        0,
+        0
+      ]
+    },
+    {
+      "Position": [
+        0,
+        0,
+        0.098
+      ],
+      "Size": [
+        0.093,
+        0.092,
+        0.528
+      ],
+      "Part": "Turret",
+      "Transform": "Barrel",
+      "Rotation": "Barrel"
+    },
+    {
+      "Position": [
+        0,
+        0,
+        0.098
+      ],
+      "Size": [
+        0.093,
+        0.092,
+        0.528
+      ],
+      "Part": "Turret",
+      "Transform": "WeaponStationBarrel",
+      "Rotation": "WeaponStationBarrel"
+    }
+  ],
+  "Weapons": {
+    "PKM_left": {
+      "DefaultFireMode": "Auto",
+      "AvailableFireModes": "Auto",
+      "Projectile": "superbwarfare:projectile",
+      "DefaultZoom": 2,
+      "RPM": 650,
+      "Damage": 9.5,
+      "Spread": 0.5,
+      "BypassesArmor": 0.3,
+      "Velocity": 20.625,
+      "Crosshair": "@VehicleCommonGun",
+      "CrosshairColor": "0xFFC700",
+      "HeatPerShoot": 2.05,
+      "NaturalCooldown": 1,
+      "SoundInfo": {
+        "Fire1P": "dragonrise_reforge:pkt_fire_1p",
+        "Fire3P": "dragonrise_reforge:pkt_fire_3p",
+        "Fire3PFar": "dragonrise_reforge:pkt_fire_3p_far",
+        "Fire3PVeryFar": "dragonrise_reforge:pkt_fire_3p_very_far",
+        "Change": "dragonrise_reforge:change_weapon",
+        "VehicleReload": "dragonrise_reforge:coax_reload_8s",
+        "VehicleReloadSoundTime": 0,
+        "CancellableSounds": [
+          "dragonrise_reforge:coax_reload_8s"
+        ],
+        "VehicleReload3p": "minecraft:intentionally_empty"
+      },
+      "SoundRadius": 12,
+      "AmmoType": "@RifleAmmo",
+      "Name": "dragonrise_reforge:pkm_left",
+      "ShootPos": {
+        "Positions": [
+          [
+            0.0,
+            0.0,
+            0.805
+          ]
+        ],
+        "Directions": [
+          "Barrel"
+        ],
+        "Transform": "Barrel"
+      },
+      "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/gun_7_62mm.png",
+      "Magazine": 100,
+      "EmptyReloadTime": 160
+    },
+    "PKM_right": {
+      "DefaultFireMode": "Auto",
+      "AvailableFireModes": "Auto",
+      "Projectile": "superbwarfare:projectile",
+      "DefaultZoom": 2,
+      "RPM": 650,
+      "Damage": 9.5,
+      "Spread": 0.5,
+      "BypassesArmor": 0.3,
+      "Velocity": 20.625,
+      "Crosshair": "@VehicleCommonGun",
+      "CrosshairColor": "0xFFC700",
+      "HeatPerShoot": 2.05,
+      "NaturalCooldown": 1,
+      "SoundInfo": {
+        "Fire1P": "dragonrise_reforge:pkt_fire_1p",
+        "Fire3P": "dragonrise_reforge:pkt_fire_3p",
+        "Fire3PFar": "dragonrise_reforge:pkt_fire_3p_far",
+        "Fire3PVeryFar": "dragonrise_reforge:pkt_fire_3p_very_far",
+        "Change": "dragonrise_reforge:change_weapon",
+        "VehicleReload": "dragonrise_reforge:coax_reload_8s",
+        "VehicleReloadSoundTime": 0,
+        "CancellableSounds": [
+          "dragonrise_reforge:coax_reload_8s"
+        ],
+        "VehicleReload3p": "minecraft:intentionally_empty"
+      },
+      "SoundRadius": 12,
+      "AmmoType": "@RifleAmmo",
+      "Name": "dragonrise_reforge:pkm_right",
+      "ShootPos": {
+        "Positions": [
+          [
+            0.0,
+            0.0,
+            0.805
+          ]
+        ],
+        "Directions": [
+          "WeaponStationBarrel"
+        ],
+        "Transform": "WeaponStationBarrel"
+      },
+      "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/gun_7_62mm.png",
+      "Magazine": 100,
+      "EmptyReloadTime": 160
+    }
+  },
+  "TurretPos": [
+    1.3989319,
+    2.074,
+    1.884
+  ],
+  "BarrelPos": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "TurretTurnSpeed": [
+    4.5,
+    4.5
+  ],
+  "TurretYawRange": [
+    -56,
+    56
+  ],
+  "TurretPitchRange": [
+    -42,
+    23
+  ],
+  "TurretControllerIndex": 2,
+  "PassengerWeaponStationPos": [
+    -2.7978638,
+    0.0,
+    0.0
+  ],
+  "PassengerWeaponStationBarrelPos": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "PassengerWeaponStationTurnSpeed": [
+    4.5,
+    4.5
+  ],
+  "PassengerWeaponStationYawRange": [
+    -56,
+    56
+  ],
+  "PassengerWeaponStationPitchRange": [
+    -42,
+    23
+  ],
+  "PassengerWeaponStationControllerIndex": 3,
+  "Mass": 11.1,
+  "Models": [
+    {
+      "Model": "dragonrise_reforge:models/bedrock/vehicle/mi8.geo.json",
+      "Texture": "dragonrise_reforge:textures/entity/mi8.png"
+    }
+  ]
+}

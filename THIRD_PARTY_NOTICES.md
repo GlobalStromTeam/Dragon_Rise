@@ -4,17 +4,29 @@
 
 ## SuperbWarfare（卓越前线）
 
-下表以 [SuperbWarfare 快照 32456d7c](https://gitee.com/atsuishio/SuperbWarfare/commit/32456d7c79cb43c694a2a70d40a12ead77857bca) 为比对依据。该版本的 README 标明代码采用 GPL-3.0，制作组保留模型、贴图等美术资源的所有权利。龙之崛起的非商用条款不改变上游许可，也不授权重新分发上游内容。
+本分支依赖 [SuperbWarfare 0.8.9.1（NeoForge 1.21.1）](https://www.curseforge.com/minecraft/mc-mods/superb-warfare/files/8689942)。该版本的 `META-INF/neoforge.mods.toml` 声明使用 GNU General Public License v3.0。龙之崛起的非商用条款不改变上游许可，也不授权重新分发上游内容。
 
-下列贴图与该快照中的文件内容相同，龙之崛起不通过本协议对这些文件另行授权。路径分别相对于两方的 `assets/dragonrise_reforge/textures/` 和 `assets/superbwarfare/textures/`。
+下列贴图与卓越前线 0.8.9.1 中的文件内容相同，龙之崛起不通过本协议对这些文件另行授权。路径分别相对于两方的 `assets/dragonrise_reforge/textures/` 和 `assets/superbwarfare/textures/`。
 
 | 龙之崛起 | 卓越前线 |
 | --- | --- |
 | `bedrock/projectile/anti_top_wire_guide_missile.png` | `bedrock/projectile/wire_guide_missile.png` |
 | `block/vehicle_assembling_table.png` | `block/vehicle_assembling_table.png` |
 | `block/vehicle_assembling_table_e.png` | `block/vehicle_assembling_table_e.png` |
+| `entity/j16.png` | `bedrock/vehicle/j_16.png` |
 | `gui/vehicle_assembling_table.png` | `gui/vehicle_assembling_table.png` |
 | `overlay/vehicle/hud/testcroos.png` | `overlay/vehicle/aircraft/bomb_scope.png` |
+
+## S-75 Dvina 参考模型
+
+项目参考了 manyakasia 的 [SAM S-75 “Dvina”](https://sketchfab.com/3d-models/sam-s-75-dvina-ed7d4831832d499482a6aa9620a858e4)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。原始网格和贴图未随模组打包。完整署名见模组内的 `assets/dragonrise_reforge/credits/s75_dvina.txt`。
+
+## 1.21.1 分支的历史声明
+
+本分支原 README 中的许可声明如下，供核对历史版本。
+
+> 本模组的代码部分使用 GPL-3.0 协议进行开源。
+> 模型、贴图等资源，除特殊标注外的，均归制作组所有，禁止在未获得制作组授权的情况下使用。
 
 ## 历史 MIT 声明
 

@@ -1,0 +1,141 @@
+{
+  "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/milan_f1_icon.png",
+  "ContainerIcon": "superbwarfare:textures/gui/vehicle/type/defense.png",
+  "MaxHealth": 60,
+  "MaxEnergy": 0,
+  "EngineType": "Fixed",
+  "Type": "Defense",
+  "VehicleContainerType": "One",
+  "Seats": [
+    {
+      "Position": [
+        -0.29107,
+        -1.255411,
+        -0.676938
+      ],
+      "Weapons": [
+        "Missile"
+      ],
+      "MinPitch": -30,
+      "MaxPitch": 45,
+      "CameraPos": {
+        "Position": [
+          -0.16607,
+          0.244589,
+          0.010562
+        ],
+        "ZoomPosition": [
+          -0.16607,
+          0.244589,
+          0.010562
+        ],
+        "Direction": "Barrel",
+        "Transform": "Turret"
+      },
+      "Transform": "Turret"
+    }
+  ],
+  "Weapons": {
+    "Missile": {
+      "DefaultFireMode": "Semi",
+      "AvailableFireModes": "Semi",
+      "DefaultZoom": 3,
+      "HeatPerShoot": 0.5,
+      "Spread": 0,
+      "RPM": 30,
+      "CrosshairColor": "0x66FF00",
+      "Name": "dragonrise_reforge:milan_f1",
+      "AmmoType": "superbwarfare:medium_anti_ground_missile",
+      "Projectile": "superbwarfare:wire_guide_missile",
+      "Magazine": 1,
+      "EmptyReloadTime": 360,
+      "Damage": 400,
+      "ExplosionDamage": 120,
+      "ExplosionRadius": 2,
+      "Velocity": 2,
+      "RecoilForce": 0.65,
+      "ShootPos": {
+        "Positions": [
+          [
+            0.15768,
+            0.161464,
+            1.072437
+          ]
+        ],
+        "Directions": [
+          "Turret"
+        ],
+        "Transform": "Turret"
+      },
+      "Crosshair": "@VehicleCommonMissile",
+      "SoundInfo": {
+        "Fire1P": "dragonrise_reforge:milan_f1_fire_1p",
+        "Fire3P": "dragonrise_reforge:milan_f1_fire_3p",
+        "VehicleReloadSoundTime": 0,
+        "Change": "dragonrise_reforge:change_weapon",
+        "VehicleReload": "minecraft:intentionally_empty",
+        "VehicleReload3p": "minecraft:intentionally_empty"
+      },
+      "SoundRadius": 12,
+      "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_hj-73c.png",
+      "ShootDelayTime": 0,
+      "CameraPos": {
+        "ZoomDirection": "Barrel",
+        "Transform": "Vehicle"
+      }
+    }
+  },
+  "OBB": [
+    {
+      "Part": "Turret",
+      "Transform": "Barrel",
+      "Rotation": "Barrel",
+      "Size": [
+        0.09,
+        0.09,
+        0.55
+      ],
+      "Position": [
+        0.0,
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "Position": [
+        0,
+        0.57,
+        0.03
+      ],
+      "Size": [
+        0.44,
+        0.57,
+        0.6
+      ]
+    }
+  ],
+  "ID": "dragonrise_reforge:milan_f1",
+  "TurretPos": [
+    -0.08393,
+    0.7554106,
+    -0.0105619
+  ],
+  "BarrelPos": [
+    -0.16607,
+    0.244589,
+    0.010562
+  ],
+  "TurretPitchRange": [
+    -30,
+    45
+  ],
+  "TurretControllerIndex": 0,
+  "Mass": 1.0,
+  "Models": [
+    {
+      "Model": "dragonrise_reforge:models/bedrock/vehicle/milan_f1.geo.json",
+      "Texture": "dragonrise_reforge:textures/entity/milan_f1.png"
+    }
+  ],
+  "Animation": "dragonrise_reforge:animations/bedrock/vehicle/milan_f1.animation.json"
+}

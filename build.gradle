@@ -149,9 +149,13 @@ tasks.named('processResources', ProcessResources).configure {
 
     inputs.properties replaceProperties
 
+    // 1.21.1 只发布 NeoForge 包，排除未展开的 Forge 模板。
     exclude 'META-INF/mods.toml'
     from(['LICENSE', 'THIRD_PARTY_NOTICES.md']) {
         into 'META-INF'
+    }
+    from('LICENSES/DragonRise-1.0.txt') {
+        into 'META-INF/licenses'
     }
 
     filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {

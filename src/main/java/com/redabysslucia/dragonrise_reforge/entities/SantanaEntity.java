@@ -118,11 +118,16 @@ public class SantanaEntity extends DragonriseVehicleBase {
 
     @Override
     public void remove(RemovalReason reason) {
-        if (this.level().isClientSide() && this.dr$loopSound != null) {
+        if (this.level().isClientSide()) dr$stopLightSound();
+        super.remove(reason);
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    private void dr$stopLightSound() {
+        if (this.dr$loopSound != null) {
             net.minecraft.client.Minecraft.getInstance().getSoundManager().stop(this.dr$loopSound);
             this.dr$loopSound = null;
         }
-        super.remove(reason);
     }
 
     @Override

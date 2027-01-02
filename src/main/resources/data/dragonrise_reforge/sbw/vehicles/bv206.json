@@ -1,0 +1,709 @@
+{
+  "ID": "dragonrise_reforge:bv206",
+  "Type": "APC",
+  "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/bv206_icon.png",
+  "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/se_land.png",
+  "VehicleContainerType": "Huge",
+  "MaxHealth": 230,
+  "MaxEnergy": 5000000,
+  "PartHealth": {
+    "LeftWheel": 50,
+    "RightWheel": 50,
+    "MainEngine": 80,
+    "SubEngine": 80
+  },
+  "OBB": [
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        0.850625,
+        2.46375
+      ],
+      "Size": [
+        0.575,
+        0.27375,
+        1.934375
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        1.344375,
+        4.030625
+      ],
+      "Size": [
+        1.2359375,
+        0.2328125,
+        0.544375
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        1.71,
+        3.898125
+      ],
+      "Size": [
+        1.221875,
+        0.13875,
+        0.453125
+      ],
+      "CustomRotate": [
+        23,
+        0,
+        0
+      ]
+    },
+    {
+      "Part": "MainEngine",
+      "Position": [
+        0.0,
+        1.58125,
+        2.4
+      ],
+      "Size": [
+        0.428125,
+        0.496875,
+        0.95625
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.81875,
+        1.5875,
+        2.25
+      ],
+      "Size": [
+        0.3828125,
+        0.5096875,
+        1.21875
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        -0.81875,
+        1.5875,
+        2.25
+      ],
+      "Size": [
+        0.3828125,
+        0.5096875,
+        1.21875
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        2.215,
+        3.400625
+      ],
+      "Size": [
+        1.215625,
+        0.3459375,
+        0.15875
+      ],
+      "CustomRotate": [
+        -25,
+        0,
+        0
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        2.35,
+        2.119375
+      ],
+      "Size": [
+        1.2121875,
+        0.2590625,
+        1.125
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        1.825625,
+        0.78875
+      ],
+      "Size": [
+        0.83375,
+        0.74375,
+        0.2421875
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        2.689375,
+        1.5
+      ],
+      "Size": [
+        0.4884375,
+        0.086875,
+        0.4
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        0.975,
+        0.14125
+      ],
+      "Size": [
+        0.2359375,
+        0.2796875,
+        0.33
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        0.936875,
+        -2.7075
+      ],
+      "Size": [
+        0.543125,
+        0.23625,
+        1.715625
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        1.19375,
+        -2.92375
+      ],
+      "Size": [
+        1.4034375,
+        0.065,
+        1.5625
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        1.854375,
+        -1.01625
+      ],
+      "Size": [
+        1.12625,
+        0.7353125,
+        0.22625
+      ],
+      "CustomRotate": [
+        -13,
+        0,
+        0
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        1.941875,
+        -2.85375
+      ],
+      "Size": [
+        1.2215625,
+        0.6825,
+        1.663125
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        0.88875,
+        -0.583125
+      ],
+      "Size": [
+        0.251875,
+        0.2365625,
+        0.389375
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.713125,
+        2.92375,
+        -2.6375
+      ],
+      "Size": [
+        0.360625,
+        0.2809375,
+        1.0684375
+      ]
+    },
+    {
+      "Part": "WheelLeft",
+      "Position": [
+        0.869875,
+        0.44375,
+        2.350125
+      ],
+      "Size": [
+        0.2856875,
+        0.44,
+        1.709125
+      ]
+    },
+    {
+      "Part": "WheelLeft",
+      "Position": [
+        0.869875,
+        0.65,
+        4.3131875
+      ],
+      "Size": [
+        0.2856875,
+        0.2596875,
+        0.2771875
+      ],
+      "CustomRotate": [
+        -26,
+        0,
+        0
+      ]
+    },
+    {
+      "Part": "WheelLeft",
+      "Position": [
+        0.869875,
+        0.44375,
+        -2.8353125
+      ],
+      "Size": [
+        0.2856875,
+        0.44,
+        1.709125
+      ]
+    },
+    {
+      "Part": "WheelLeft",
+      "Position": [
+        0.869875,
+        0.65,
+        -0.8723125
+      ],
+      "Size": [
+        0.2856875,
+        0.2596875,
+        0.2771875
+      ],
+      "CustomRotate": [
+        -26,
+        0,
+        0
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        -0.713125,
+        2.92375,
+        -2.6375
+      ],
+      "Size": [
+        0.360625,
+        0.2809375,
+        1.0684375
+      ]
+    },
+    {
+      "Part": "WheelRight",
+      "Position": [
+        -0.869875,
+        0.44375,
+        2.350125
+      ],
+      "Size": [
+        0.2856875,
+        0.44,
+        1.709125
+      ]
+    },
+    {
+      "Part": "WheelRight",
+      "Position": [
+        -0.869875,
+        0.65,
+        4.3131875
+      ],
+      "Size": [
+        0.2856875,
+        0.2596875,
+        0.2771875
+      ],
+      "CustomRotate": [
+        -26,
+        0,
+        0
+      ]
+    },
+    {
+      "Part": "WheelRight",
+      "Position": [
+        -0.869875,
+        0.44375,
+        -2.8353125
+      ],
+      "Size": [
+        0.2856875,
+        0.44,
+        1.709125
+      ]
+    },
+    {
+      "Part": "WheelRight",
+      "Position": [
+        -0.869875,
+        0.65,
+        -0.8723125
+      ],
+      "Size": [
+        0.2856875,
+        0.2596875,
+        0.2771875
+      ],
+      "CustomRotate": [
+        -26,
+        0,
+        0
+      ]
+    }
+  ],
+  "PassengerRenderScale": 0.66,
+  "Seats": [
+    {
+      "Position": [
+        0.828125,
+        1.1625,
+        2.85625
+      ],
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "MinYaw": -90,
+      "MaxYaw": 90,
+      "MinPitch": -50,
+      "MaxPitch": 55,
+      "DismountInfo": {
+        "Position": [
+          2.5,
+          0.034375,
+          2.9375
+        ],
+        "Transform": "Vehicle"
+      },
+      "Transform": "Vehicle",
+      "CameraPos": {
+        "Transform": "Vehicle"
+      }
+    },
+    {
+      "Position": [
+        -0.828125,
+        1.1625,
+        2.85625
+      ],
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "MinYaw": -90,
+      "MaxYaw": 90,
+      "MinPitch": -50,
+      "MaxPitch": 55,
+      "DismountInfo": {
+        "Position": [
+          -2.5,
+          0.034375,
+          2.9375
+        ],
+        "Transform": "Vehicle"
+      },
+      "Transform": "Vehicle",
+      "CameraPos": {
+        "Transform": "Vehicle"
+      }
+    },
+    {
+      "Position": [
+        0.825,
+        1.1625,
+        1.55
+      ],
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "MinYaw": -90,
+      "MaxYaw": 90,
+      "MinPitch": -50,
+      "MaxPitch": 55,
+      "DismountInfo": {
+        "Position": [
+          2.5,
+          0.034375,
+          1.625
+        ],
+        "Transform": "Vehicle"
+      },
+      "Transform": "Vehicle",
+      "CameraPos": {
+        "Transform": "Vehicle"
+      }
+    },
+    {
+      "Position": [
+        -0.825,
+        1.1625,
+        1.55
+      ],
+      "IsEnclosed": true,
+      "BanHand": true,
+      "CanRotateHead": true,
+      "RotateWithVehicle": true,
+      "MinYaw": -90,
+      "MaxYaw": 90,
+      "MinPitch": -50,
+      "MaxPitch": 55,
+      "DismountInfo": {
+        "Position": [
+          -2.5,
+          0.034375,
+          1.625
+        ],
+        "Transform": "Vehicle"
+      },
+      "Transform": "Vehicle",
+      "CameraPos": {
+        "Transform": "Vehicle"
+      }
+    }
+  ],
+  "HUDColor": "0x66FF00",
+  "HudType": "@Land",
+  "EngineType": "Wheel",
+  "EngineSound": "superbwarfare:lav_150_engine",
+  "HornSound": "superbwarfare:truck_horn",
+  "EngineInfo": {
+    "Buoyancy": 2.1,
+    "EnergyCostRate": 64,
+    "EngineSoundVolume": 0.6,
+    "MaxForwardSpeedRate": 0.722222,
+    "MaxBackwardSpeedRate": 0.14051,
+    "Increment": 0.006181,
+    "Decrement": 0.0205,
+    "SteeringSpeed": 0.19,
+    "WheelRotSpeed": 1.25,
+    "WheelDifferential": 0.6
+  },
+  "DamageModifiers": [
+    "All - 11",
+    "minecraft:lava + 11",
+    "minecraft:lava * 10",
+    "All * 0.2",
+    "minecraft:arrow * 1.5",
+    "minecraft:trident * 1.5",
+    "minecraft:mob_attack * 2.5",
+    "minecraft:mob_attack_no_aggro * 2",
+    "minecraft:mob_projectile * 1.5",
+    "minecraft:explosion * 6",
+    "minecraft:player_explosion * 6",
+    "superbwarfare:custom_explosion * 2.0",
+    "superbwarfare:projectile_explosion * 2",
+    "superbwarfare:mine * 0.75",
+    "superbwarfare:projectile_hit * 1.25",
+    "superbwarfare:grapeshot_hit * 0.3",
+    "superbwarfare:laser * 1.25",
+    "@#superbwarfare:aerial_bomb * 3",
+    "#superbwarfare:projectile * 0.25",
+    "#superbwarfare:projectile_absolute * 0.85",
+    "@superbwarfare:small_cannon_shell * 0.5",
+    "@superbwarfare:c4 * 1.5",
+    "superbwarfare:vehicle_strike * 4",
+    "@superbwarfare:mortar_shell * 1.25",
+    "@superbwarfare:gun_grenade * 1.5",
+    "@superbwarfare:javelin_missile * 0.8",
+    "@#superbwarfare:aa_missile * 0.75",
+    "$entity.getSourceAngle(source, 0.15) * damage"
+  ],
+  "DestroyInfo": {
+    "ExplosionDamage": 120,
+    "ExplosionRadius": 7,
+    "SympatheticDetonation": true,
+    "SympatheticDetonationChance": 0.25
+  },
+  "CollisionLevel": {
+    "Level": 3,
+    "PowerLimits": [
+      [
+        0,
+        0,
+        true
+      ],
+      [
+        0,
+        0,
+        true
+      ],
+      [
+        0.15,
+        0.09,
+        false
+      ]
+    ]
+  },
+  "ThirdPersonCameraPos": [
+    0,
+    1.85,
+    6.3
+  ],
+  "Mass": 7.0,
+  "UpStep": 2,
+  "TerrainCompat": [
+    [
+      0.869875,
+      0,
+      3.7655
+    ],
+    [
+      -0.869875,
+      0,
+      3.7655
+    ],
+    [
+      0.869875,
+      0,
+      3.2160625
+    ],
+    [
+      -0.869875,
+      0,
+      3.2160625
+    ],
+    [
+      0.869875,
+      0,
+      2.706875
+    ],
+    [
+      -0.869875,
+      0,
+      2.706875
+    ],
+    [
+      0.869875,
+      0,
+      2.191125
+    ],
+    [
+      -0.869875,
+      0,
+      2.191125
+    ],
+    [
+      0.869875,
+      0,
+      1.6270625
+    ],
+    [
+      -0.869875,
+      0,
+      1.6270625
+    ],
+    [
+      0.869875,
+      0,
+      0.942875
+    ],
+    [
+      -0.869875,
+      0,
+      0.942875
+    ],
+    [
+      0.869875,
+      0,
+      -1.4199375
+    ],
+    [
+      -0.869875,
+      0,
+      -1.4199375
+    ],
+    [
+      0.869875,
+      0,
+      -1.969375
+    ],
+    [
+      -0.869875,
+      0,
+      -1.969375
+    ],
+    [
+      0.869875,
+      0,
+      -2.4785625
+    ],
+    [
+      -0.869875,
+      0,
+      -2.4785625
+    ],
+    [
+      0.869875,
+      0,
+      -2.9943125
+    ],
+    [
+      -0.869875,
+      0,
+      -2.9943125
+    ],
+    [
+      0.869875,
+      0,
+      -3.558375
+    ],
+    [
+      -0.869875,
+      0,
+      -3.558375
+    ],
+    [
+      0.869875,
+      0,
+      -4.2425625
+    ],
+    [
+      -0.869875,
+      0,
+      -4.2425625
+    ]
+  ],
+  "Models": [
+    {
+      "Model": "dragonrise_reforge:models/bedrock/vehicle/bv206.geo.json",
+      "Texture": "dragonrise_reforge:textures/entity/bv206_flecktarn.png"
+    }
+  ]
+}

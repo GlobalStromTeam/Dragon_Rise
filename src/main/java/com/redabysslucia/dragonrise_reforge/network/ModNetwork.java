@@ -38,6 +38,7 @@ public class ModNetwork {
         final PayloadRegistrar registrar = event.registrar(PROTOCOL_VERSION);
 
         // 客户端 -> 服务端
+        registrar.playToServer(ArtilleryElevationMessage.TYPE, ArtilleryElevationMessage.STREAM_CODEC, ArtilleryElevationMessage::handle);
         registrar.playToServer(EngineChangeModeMessage.TYPE, EngineChangeModeMessage.STREAM_CODEC, EngineChangeModeMessage::handle);
         registrar.playToServer(R6DroneControlMessage.TYPE, R6DroneControlMessage.STREAM_CODEC, R6DroneControlMessage::handle);
         registrar.playToServer(RemoteSeatSwitchMessage.TYPE, RemoteSeatSwitchMessage.STREAM_CODEC, RemoteSeatSwitchMessage::handle);

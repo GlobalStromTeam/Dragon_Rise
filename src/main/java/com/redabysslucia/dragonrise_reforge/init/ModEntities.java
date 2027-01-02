@@ -1,5 +1,16 @@
 package com.redabysslucia.dragonrise_reforge.init;
 
+import com.redabysslucia.dragonrise_reforge.entities.WarbirdEntity;
+import com.redabysslucia.dragonrise_reforge.entities.Emb314Entity;
+import com.redabysslucia.dragonrise_reforge.entities.F35BEntity;
+import com.redabysslucia.dragonrise_reforge.entities.Mv22bEntity;
+import com.redabysslucia.dragonrise_reforge.entities.WheelAimedArtillery;
+import com.redabysslucia.dragonrise_reforge.entities.S75DvinaEntity;
+import com.atsuishio.superbwarfare.entity.projectile.Mk82Entity;
+import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
+import com.redabysslucia.dragonrise_reforge.entities.FixedWingJetEntity;
+import com.redabysslucia.dragonrise_reforge.entities.atmg.MilanF1Entity;
+import com.redabysslucia.dragonrise_reforge.entities.projectile.V750Entity;
 import com.redabysslucia.dragonrise_reforge.entities.Sba60k2Entity;
 
 
@@ -1942,5 +1953,349 @@ public class ModEntities {
                     .sized(4.0f, 2.9f)
     );
 
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> TYPE92B = register("92b",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.6f, 3.8f));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<WarbirdEntity>> A6M2 = register("a6m2",
+            EntityType.Builder.<WarbirdEntity>of(WarbirdEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(2.4f, 2.04f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> AMX_10P = register("amx_10p",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.432f, 3.084f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> AMX_30B = register("amx_30b",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.8f, 3.1f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<WarbirdEntity>> BF109G2 = register("bf109g2",
+            EntityType.Builder.<WarbirdEntity>of(WarbirdEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(2.4f, 2.04f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<WarbirdEntity>> BF109G6 = register("bf109g6",
+            EntityType.Builder.<WarbirdEntity>of(WarbirdEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(2.4f, 2.04f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> BMD_1 = register("bmd_1",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.336f, 2.63f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> BMD_2 = register("bmd_2",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.336f, 3.52f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> BMD_3 = register("bmd_3",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.152f, 3.62f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> BOFORS_40MM_L70 = register("bofors_40mm_l70",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.35f, 3.44f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> BTR_60 = register("btr_60",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.432f, 3.16f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> BTR_80 = register("btr_80",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.708f, 3.18f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> BTR_D = register("btr_d",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.864f, 3.01f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> BV206 = register("bv206",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(2.9f, 3.37f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> CHALLENGER_1_MK3 = register("challenger_1_mk3",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.1f, 3.2f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> CHIEFTAIN_MK10 = register("chieftain_mk10",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.1f, 3.2f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> DAIMLERBENZ_TYP1017 = register("daimlerbenz_typ1017",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.23f, 4.153f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> DCA_BOFORS_UPGRADE = register("dca_bofors_upgrade",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(5.54f, 2.88f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> DCA_FK20_2_20MM = register("dca_fk20_2_20mm",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(2.16f, 1.98f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> EITAN = register("eitan",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.7f, 3.9f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Emb314Entity>> EMB314 = register("emb314",
+            EntityType.Builder.of(Emb314Entity::new, MobCategory.MISC)
+                    .setTrackingRange(512)
+                    .setUpdateInterval(2)
+                    .fireImmune()
+                    .sized(2.0f, 1.7f)
+    );
+
+    public static final DeferredHolder<EntityType<?>, EntityType<F35BEntity>> F35B = register("f35b",
+            EntityType.Builder.of(F35BEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512)
+                    .setUpdateInterval(2)
+                    .fireImmune()
+                    .sized(4.0f, 2.7f)
+    );
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> FAGOT = register("fagot",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(0.94f, 1.38f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<WheelAimedArtillery>> FH70_155MM = register("fh70_155mm",
+            EntityType.Builder.<WheelAimedArtillery>of(WheelAimedArtillery::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.23f, 3.06f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> GTMU_1D = register("gtmu_1d",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.216f, 2.25f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<WheelAimedArtillery>> HOWZ_M101_105MM_L27 = register("howz_m101_105mm_l27",
+            EntityType.Builder.<WheelAimedArtillery>of(WheelAimedArtillery::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.92f, 2.16f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<WheelAimedArtillery>> HOWZ_MOD56_105MM = register("howz_mod56_105mm",
+            EntityType.Builder.<WheelAimedArtillery>of(WheelAimedArtillery::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(2.99f, 2.21f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<WarbirdEntity>> IL2M3 = register("il2m3",
+            EntityType.Builder.<WarbirdEntity>of(WarbirdEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(2.4f, 2.04f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> ILTIS = register("iltis",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(1.95f, 2.437f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> ILTIS_TRANS = register("iltis_trans",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(1.95f, 2.375f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<WarbirdEntity>> JU87_POD = register("ju87_pod",
+            EntityType.Builder.<WarbirdEntity>of(WarbirdEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(2.4f, 2.04f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<WarbirdEntity>> JU87B2 = register("ju87b2",
+            EntityType.Builder.<WarbirdEntity>of(WarbirdEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(2.4f, 2.04f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> KARAK_640 = register("karak_640",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(128)
+                    .setUpdateInterval(2)
+                    .sized(1.9f, 1.6f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> KARAK_640_COMMANDER = register("karak_640_commander",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(128).setUpdateInterval(2).sized(1.9f, 1.7f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> KARAK_640_MILAN_F1 = register("karak_640_milan_f1",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(128).setUpdateInterval(2).sized(1.9f, 1.7f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> LEOPARD_1 = register("leopard_1",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.0f, 3.0f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> LUCHS_A1 = register("luchs_a1",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.5f, 3.2f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<WheelAimedArtillery>> M106 = register("m106",
+            EntityType.Builder.of(WheelAimedArtillery::new, MobCategory.MISC)
+                    .setTrackingRange(512)
+                    .setUpdateInterval(2)
+                    .fireImmune()
+                    .sized(4.0f, 3.6f)
+    );
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> M109G = register("m109g",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.0f, 3.3f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> M48GA2_448_EDGE = register("m48ga2_448_edge",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.1f, 3.1f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> MAN_630_L2AE_SUPPLY = register("man_630_l2ae_supply",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.27f, 3.896f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> MAN_KAT_6X6 = register("man_kat_6x6",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.21f, 4.537f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> MAN_KAT_8X8_SUPPLY = register("man_kat_8x8_supply",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.305f, 5.226f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> MARDER_1A1_MILAN_F1 = register("marder_1a1_milan_f1",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(128).setUpdateInterval(2).sized(3.5f, 2.5f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> MARDER_1A2_MILAN_F1 = register("marder_1a2_milan_f1",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(128).setUpdateInterval(2).sized(3.5f, 2.5f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> MCV_80_WARRIOR = register("mcv_80_warrior",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.696f, 3.336f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> MERKAVA_MK1 = register("merkava_mk1",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.0f, 3.3f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> MERKAVA_MK2 = register("merkava_mk2",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.0f, 3.3f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> MERKAVA_MK3 = register("merkava_mk3",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.1f, 3.3f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> MI4 = register("mi4",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.6f, 3.8f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> MI8 = register("mi8",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.0f, 4.1f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<MilanF1Entity>> MILAN_F1 = register("milan_f1",
+            EntityType.Builder.of(MilanF1Entity::new, MobCategory.MISC)
+                    .setTrackingRange(128).setUpdateInterval(2).sized(1.0f, 1.3f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FixedWingJetEntity>> MIRAGE2000 = register("mirage2000",
+            EntityType.Builder.<FixedWingJetEntity>of(FixedWingJetEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(1).fireImmune().sized(4.5f, 2.9f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> MTLB = register("mtlb",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.624f, 2.44f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> MTLB_STRELA10 = register("mtlb_strela10",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.624f, 4.24f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Mv22bEntity>> MV22B = register("mv22b",
+            EntityType.Builder.of(Mv22bEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512)
+                    .setUpdateInterval(2)
+                    .fireImmune()
+                    .sized(2.7f, 3.4f)
+    );
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> NAMER_30 = register("namer_30",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.3f, 3.6f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<WarbirdEntity>> P51D = register("p51d",
+            EntityType.Builder.<WarbirdEntity>of(WarbirdEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(2.4f, 2.04f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> PT_76B = register("pt_76b",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.5f, 2.85f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> PUMA = register("puma",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.1f, 3.8f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<S75DvinaEntity>> S75_DVINA = register("s75_dvina",
+            EntityType.Builder.of(S75DvinaEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(1).fireImmune().sized(4.6f, 3.2f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<WarbirdEntity>> SPITFIRE_MK9 = register("spitfire_mk9",
+            EntityType.Builder.<WarbirdEntity>of(WarbirdEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(2.4f, 2.04f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> SPYDER_AIO = register("spyder_aio",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.2f, 4.2f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FixedWingJetEntity>> SU25 = register("su25",
+            EntityType.Builder.<FixedWingJetEntity>of(FixedWingJetEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(1).fireImmune().sized(4.5f, 2.9f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> T10M = register("t10m",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.524f, 3.69f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ZTZ59AEntity>> T55A = register("t55a",
+            EntityType.Builder.of(ZTZ59AEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512)
+                    .setUpdateInterval(1)
+                    .fireImmune()
+                    .sized(3.7f, 3.13f)
+    );
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> T62_OBR67 = register("t62_obr67",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.0f, 3.1f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> T62M = register("t62m",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.15f, 3.25f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<T80BEntity>> T80U = register("t80u",
+            EntityType.Builder.of(T80BEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512)
+                    .setUpdateInterval(2)
+                    .fireImmune()
+                    .sized(4.0f, 2.7f)
+    );
+
+    public static final DeferredHolder<EntityType<?>, EntityType<WheelAimedArtillery>> TAMPELLA_120MM = register("tampella_120mm",
+            EntityType.Builder.<WheelAimedArtillery>of(WheelAimedArtillery::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(2.11f, 2.45f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> TPZ1_FUCHS = register("tpz1_fuchs",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.684f, 2.952f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> UNIMOG_S_404 = register("unimog_s_404",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(2.8f, 3.373f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> VAB = register("vab",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(2.916f, 2.58f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> VN20 = register("vn20",
+            EntityType.Builder.of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(4.15f, 3.3f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> WIESEL_MK20 = register("wiesel_mk20",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(2.521f, 2.297f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> WIESEL_TOW = register("wiesel_tow",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(2.521f, 2.735f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<WarbirdEntity>> YAK3 = register("yak3",
+            EntityType.Builder.<WarbirdEntity>of(WarbirdEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(2.4f, 2.04f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VehicleEntity>> ZSL92 = register("zsl92",
+            EntityType.Builder.<VehicleEntity>of(VehicleEntity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(2).fireImmune().sized(3.6f, 3.98f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Mk82Entity>> FAB500 = register("fab500",
+            EntityType.Builder.<Mk82Entity>of(Mk82Entity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(1).fireImmune().sized(0.5f, 0.5f));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<V750Entity>> V750 = register("v750",
+            EntityType.Builder.<V750Entity>of(V750Entity::new, MobCategory.MISC)
+                    .setTrackingRange(512).setUpdateInterval(1).fireImmune().sized(0.5f, 0.5f));
 }

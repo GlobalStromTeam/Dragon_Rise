@@ -2405,5 +2405,78 @@
         "stream": true
       }
     ]
+  },
+  "engine/bradley/exterior_idle": {
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:engine/bradley/exterior_idle",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "engine/bradley/exterior_start": {
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:engine/bradley/exterior_start",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "engine/bradley/exterior_stop": {
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:engine/bradley/exterior_stop",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "engine/bradley/exterior_throttle": {
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:engine/bradley/exterior_throttle",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "gas_turbine_engine": {
+    "sounds": [
+      {
+        "attenuation_distance": 64,
+        "name": "dragonrise_reforge:vehicle/gas_turbine_engine",
+        "stream": false
+      }
+    ]
+  },
+  "milan_f1_fire_1p": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "dragonrise_reforge:hj73c_fire_1p"
+      }
+    ]
+  },
+  "milan_f1_fire_3p": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "dragonrise_reforge:hj73c_fire_3p"
+      }
+    ]
+  },
+  "missile_delay_sbw_bmp_2_missile_fire_1p_fire1p": {
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:weapons/missile_delay/missile_delay_sbw_bmp_2_missile_fire_1p_fire1p_01",
+        "stream": false
+      }
+    ]
+  },
+  "missile_delay_sbw_bmp_2_missile_fire_3p_fire3p": {
+    "sounds": [
+      {
+        "name": "dragonrise_reforge:weapons/missile_delay/missile_delay_sbw_bmp_2_missile_fire_3p_fire3p_01",
+        "stream": false
+      }
+    ]
   }
 }

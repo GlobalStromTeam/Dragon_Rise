@@ -1,0 +1,619 @@
+{
+  "ID": "dragonrise_reforge:bofors_40mm_l70",
+  "Type": "Defense",
+  "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/bofors_40mm_l70_icon.png",
+  "ContainerIcon": "superbwarfare:textures/gui/vehicle/type/defense.png",
+  "VehicleContainerType": "Mini",
+  "EngineType": "Fixed",
+  "MaxHealth": 100,
+  "MaxEnergy": 0,
+  "HasLowHealthWarning": false,
+  "SelfHurtPercent": 0,
+  "UsePassengerCreativeAmmoBox": true,
+  "OBB": [
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        0.83375,
+        0.33125
+      ],
+      "Size": [
+        0.94375,
+        0.244375,
+        0.91875
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        0.788125,
+        2.645
+      ],
+      "Size": [
+        1.128125,
+        0.134375,
+        0.142813
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        0.794063,
+        2.346875
+      ],
+      "Size": [
+        0.34125,
+        0.204687,
+        1.1025
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        -1.3,
+        0.59,
+        2.645
+      ],
+      "Size": [
+        0.140937,
+        0.589375,
+        0.589375
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        1.3,
+        0.59,
+        2.645
+      ],
+      "Size": [
+        0.140937,
+        0.589375,
+        0.589375
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        0.788125,
+        -2.25
+      ],
+      "Size": [
+        1.128125,
+        0.134375,
+        0.142813
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        0.794063,
+        -1.813125
+      ],
+      "Size": [
+        0.34125,
+        0.204687,
+        1.2375
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        -1.3,
+        0.59,
+        -2.25
+      ],
+      "Size": [
+        0.140937,
+        0.589375,
+        0.589375
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        1.3,
+        0.59,
+        -2.25
+      ],
+      "Size": [
+        0.140937,
+        0.589375,
+        0.589375
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.0,
+        1.060625,
+        -3.8825
+      ],
+      "Size": [
+        0.07375,
+        0.070625,
+        0.8375
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        -0.688125,
+        0.784375,
+        1.048125
+      ],
+      "Size": [
+        0.08875,
+        0.1475,
+        0.752188
+      ],
+      "CustomRotate": [
+        0,
+        24,
+        0
+      ]
+    },
+    {
+      "Part": "Body",
+      "Position": [
+        0.688125,
+        0.784375,
+        1.048125
+      ],
+      "Size": [
+        0.08875,
+        0.1475,
+        0.752188
+      ],
+      "CustomRotate": [
+        0,
+        -24,
+        0
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Turret",
+      "Rotation": "Turret",
+      "Position": [
+        0.0,
+        0.035625,
+        -0.163125
+      ],
+      "Size": [
+        1.17,
+        0.038125,
+        1.1875
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Turret",
+      "Rotation": "Turret",
+      "Position": [
+        0.0,
+        0.36,
+        1.024375
+      ],
+      "Size": [
+        0.934688,
+        0.255625,
+        0.055
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Turret",
+      "Rotation": "Turret",
+      "Position": [
+        -0.575625,
+        0.71,
+        1.024375
+      ],
+      "Size": [
+        0.369688,
+        0.142813,
+        0.044687
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Turret",
+      "Rotation": "Turret",
+      "Position": [
+        -0.470625,
+        1.396562,
+        0.83375
+      ],
+      "Size": [
+        0.269375,
+        0.604688,
+        0.110625
+      ],
+      "CustomRotate": [
+        -20,
+        0,
+        0
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Turret",
+      "Rotation": "Turret",
+      "Position": [
+        -1.30375,
+        0.786875,
+        0.32375
+      ],
+      "Size": [
+        0.1075,
+        0.77875,
+        0.49125
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Turret",
+      "Rotation": "Turret",
+      "Position": [
+        -0.846875,
+        0.475,
+        -0.58375
+      ],
+      "Size": [
+        0.2475,
+        0.434688,
+        0.330625
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Turret",
+      "Rotation": "Turret",
+      "Position": [
+        0.575625,
+        0.71,
+        1.024375
+      ],
+      "Size": [
+        0.369688,
+        0.142813,
+        0.044687
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Turret",
+      "Rotation": "Turret",
+      "Position": [
+        0.470625,
+        1.396562,
+        0.83375
+      ],
+      "Size": [
+        0.269375,
+        0.604688,
+        0.110625
+      ],
+      "CustomRotate": [
+        -20,
+        0,
+        0
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Turret",
+      "Rotation": "Turret",
+      "Position": [
+        1.30375,
+        0.786875,
+        0.32375
+      ],
+      "Size": [
+        0.1075,
+        0.77875,
+        0.49125
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Turret",
+      "Rotation": "Turret",
+      "Position": [
+        0.846875,
+        0.475,
+        -0.58375
+      ],
+      "Size": [
+        0.2475,
+        0.434688,
+        0.330625
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Turret",
+      "Rotation": "Turret",
+      "Position": [
+        -0.58625,
+        0.681875,
+        -1.36625
+      ],
+      "Size": [
+        0.385625,
+        0.641563,
+        0.14125
+      ],
+      "CustomRotate": [
+        -13,
+        0,
+        0
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Turret",
+      "Rotation": "Turret",
+      "Position": [
+        0.58625,
+        0.681875,
+        -1.36625
+      ],
+      "Size": [
+        0.385625,
+        0.641563,
+        0.14125
+      ],
+      "CustomRotate": [
+        -13,
+        0,
+        0
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Turret",
+      "Rotation": "Turret",
+      "Position": [
+        0.0,
+        0.573125,
+        0.0
+      ],
+      "Size": [
+        0.37375,
+        0.55625,
+        0.450625
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Barrel",
+      "Rotation": "Barrel",
+      "Position": [
+        0.0,
+        0.0,
+        -0.21375
+      ],
+      "Size": [
+        0.18625,
+        0.190938,
+        0.606563
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Barrel",
+      "Rotation": "Barrel",
+      "Position": [
+        0.0,
+        0.524375,
+        -0.2925
+      ],
+      "Size": [
+        0.119063,
+        0.380937,
+        0.350625
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Barrel",
+      "Rotation": "Barrel",
+      "Position": [
+        0.0,
+        -0.02,
+        1.025
+      ],
+      "Size": [
+        0.13625,
+        0.1575,
+        0.635
+      ]
+    },
+    {
+      "Part": "Turret",
+      "Transform": "Barrel",
+      "Rotation": "Barrel",
+      "Position": [
+        0.0,
+        0.0,
+        2.9525
+      ],
+      "Size": [
+        0.070938,
+        0.070938,
+        1.2925
+      ]
+    }
+  ],
+  "Seats": [
+    {
+      "Position": [
+        0.828125,
+        0.774375,
+        -0.678125
+      ],
+      "DismountInfo": {
+        "Position": [
+          2.875,
+          0.0425,
+          -0.425
+        ],
+        "Transform": "Vehicle"
+      },
+      "IsEnclosed": false,
+      "BanHand": true,
+      "CanRotateHead": false,
+      "MinPitch": -4,
+      "MaxPitch": 90,
+      "CameraPos": {
+        "Position": [
+          0.9625,
+          1.524375,
+          0.7125
+        ],
+        "ZoomPosition": [
+          0.9625,
+          1.524375,
+          0.7125
+        ],
+        "Direction": "Barrel",
+        "ZoomDirection": "Barrel",
+        "Transform": "Turret"
+      },
+      "Weapons": [
+        "Cannon"
+      ],
+      "Sensitivity": [
+        0.5,
+        0.7,
+        1
+      ],
+      "Transform": "Turret"
+    }
+  ],
+  "Weapons": {
+    "Cannon": {
+      "Name": "dragonrise_reforge:bofors_40mm_aa",
+      "Icon": "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_40mm_aa.png",
+      "DefaultFireMode": "Auto",
+      "AvailableFireModes": [
+        "Auto",
+        "Semi"
+      ],
+      "DefaultZoom": 3,
+      "Projectile": "superbwarfare:small_cannon_shell",
+      "ShellType": "AA",
+      "RPM": 240,
+      "Velocity": 25.75,
+      "Gravity": 0.03,
+      "Damage": 32,
+      "ExplosionDamage": 5,
+      "ExplosionRadius": 2,
+      "ProjectileLife": 30,
+      "Spread": 0.35,
+      "RecoilForce": 0.18,
+      "HeatPerShoot": 4,
+      "NaturalCooldown": 0.75,
+      "Crosshair": "@VehicleCommonGunDynamic",
+      "CrosshairColor": "0x66FF00",
+      "SoundInfo": {
+        "Fire1P": "superbwarfare:bofos_fire_1p",
+        "Fire3P": "superbwarfare:bofos_fire_3p",
+        "Fire3PFar": "superbwarfare:bofos_fire_far",
+        "Fire3PVeryFar": "superbwarfare:bofos_fire_veryfar",
+        "Change": "superbwarfare:into_cannon",
+        "VehicleReload": "superbwarfare:cannon_reload",
+        "VehicleReload3p": "superbwarfare:cannon_reload",
+        "VehicleReloadSoundTime": 22
+      },
+      "SoundRadius": 24,
+      "AmmoType": "superbwarfare:medium_shell_aa",
+      "Magazine": 26,
+      "NormalReloadTime": 60,
+      "EmptyReloadTime": 60,
+      "ShootShake": [
+        7,
+        3,
+        16
+      ],
+      "ShootPos": {
+        "Positions": [
+          [
+            0.0,
+            0.0,
+            4.245
+          ]
+        ],
+        "Directions": [
+          "Barrel"
+        ],
+        "ShootDirectionForHud": "Barrel",
+        "Transform": "Barrel"
+      }
+    }
+  },
+  "DamageModifiers": [
+    "All - 1",
+    "minecraft:lava + 1",
+    "minecraft:lava * 2",
+    "@minecraft:tnt * 3",
+    "@minecraft:tnt_minecart * 3",
+    "minecraft:arrow * 0.1",
+    "minecraft:trident * 0.2",
+    "minecraft:mob_attack * 0.2",
+    "minecraft:mob_attack_no_aggro * 0.2",
+    "minecraft:mob_projectile * 0.4",
+    "#superbwarfare:melee * 0.4",
+    "minecraft:explosion * 1.5",
+    "minecraft:player_explosion * 1.5",
+    "superbwarfare:custom_explosion * 0.5",
+    "superbwarfare:projectile_explosion * 0.5",
+    "superbwarfare:mine * 0.5",
+    "superbwarfare:lunge_mine * 0.5",
+    "superbwarfare:projectile_hit * 0.6",
+    "superbwarfare:grapeshot_hit * 0.4",
+    "#superbwarfare:projectile * 0.5",
+    "#superbwarfare:projectile_absolute * 0.8",
+    "superbwarfare:vehicle_strike * 5"
+  ],
+  "TurretPos": [
+    0.0,
+    1.069375,
+    0.4625
+  ],
+  "BarrelPos": [
+    0.0,
+    1.17,
+    0.0
+  ],
+  "TurretTurnSpeed": [
+    3.375,
+    4.5
+  ],
+  "TurretPitchRange": [
+    -4,
+    90
+  ],
+  "TurretControllerIndex": 0,
+  "ThirdPersonCameraPos": [
+    0,
+    1.65,
+    3
+  ],
+  "Mass": 4.8,
+  "Models": [
+    {
+      "Model": "dragonrise_reforge:models/bedrock/vehicle/bofors_40mm_l70.geo.json",
+      "Texture": "dragonrise_reforge:textures/entity/bofors_40mm_l70.png"
+    }
+  ],
+  "Animation": "dragonrise_reforge:animations/bedrock/vehicle/bofors_40mm_l70.animation.json"
+}

@@ -1,0 +1,293 @@
+{
+  "ID": "dragonrise_reforge:karak_640_milan_f1",
+  "VehicleIcon": "dragonrise_reforge:textures/vehicle_icon/karak_640_milan_f1_icon.png",
+  "ContainerIcon": "dragonrise_reforge:textures/gui/vehicle/type/gm_land.png",
+  "MaxHealth": 100,
+  "MaxEnergy": 1000000,
+  "Type": "APC",
+  "EngineType": "Wheel",
+  "EngineInfo": {
+    "Buoyancy": 0,
+    "WheelRotSpeed": 1.3,
+    "SteeringSpeed": 0.065,
+    "MaxForwardSpeedRate": 0.6875,
+    "MaxBackwardSpeedRate": 0.203125,
+    "EnergyCostRate": 32,
+    "Increment": 0.009,
+    "Decrement": 0.021,
+    "WheelDifferential": 0.6
+  },
+  "OBB": [
+    {
+      "Part": "Turret",
+      "Transform": "Barrel",
+      "Rotation": "Barrel",
+      "Size": [
+        0.09,
+        0.09,
+        0.55
+      ],
+      "Position": [
+        0.0,
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "Position": [
+        0,
+        0.94,
+        -0.65
+      ],
+      "Size": [
+        0.84,
+        0.15,
+        0.92
+      ]
+    },
+    {
+      "Part": "MainEngine",
+      "Position": [
+        0,
+        0.9375,
+        1.078125
+      ],
+      "Size": [
+        0.6875,
+        0.1875,
+        0.390625
+      ]
+    },
+    {
+      "Part": "WheelLeft",
+      "Position": [
+        0.7,
+        0.3753125,
+        1.34
+      ],
+      "Size": [
+        0.24,
+        0.3596875,
+        0.36
+      ]
+    },
+    {
+      "Part": "WheelRight",
+      "Position": [
+        -0.7,
+        0.3753125,
+        1.34
+      ],
+      "Size": [
+        0.24,
+        0.3596875,
+        0.36
+      ]
+    },
+    {
+      "Part": "WheelLeft",
+      "Position": [
+        0.7,
+        0.3753125,
+        -1.22
+      ],
+      "Size": [
+        0.24,
+        0.3596875,
+        0.36
+      ]
+    },
+    {
+      "Part": "WheelRight",
+      "Position": [
+        -0.7,
+        0.3753125,
+        -1.22
+      ],
+      "Size": [
+        0.24,
+        0.3596875,
+        0.36
+      ]
+    }
+  ],
+  "Seats": [
+    {
+      "DismountInfo": {
+        "Position": [
+          2.3125,
+          0.25,
+          0.5
+        ],
+        "Transform": "Vehicle"
+      },
+      "Position": [
+        0.0,
+        0.375,
+        0.484375
+      ],
+      "RotateWithVehicle": true,
+      "Transform": "Vehicle",
+      "CameraPos": {
+        "Transform": "Vehicle"
+      }
+    },
+    {
+      "DismountInfo": {
+        "Position": [
+          2.3125,
+          0.25,
+          -0.125
+        ],
+        "Transform": "Vehicle"
+      },
+      "Position": [
+        0.371847,
+        -1.586156,
+        -0.4039691
+      ],
+      "RotateWithVehicle": true,
+      "Weapons": [
+        "Missile"
+      ],
+      "MinPitch": -30,
+      "MaxPitch": 45,
+      "CameraPos": {
+        "Position": [
+          0.196897,
+          0.1568565,
+          0.6873434
+        ],
+        "ZoomPosition": [
+          0.196897,
+          0.1568565,
+          0.6873434
+        ],
+        "Direction": "Barrel",
+        "Transform": "Turret"
+      },
+      "Transform": "Turret"
+    },
+    {
+      "DismountInfo": {
+        "Position": [
+          -2.3125,
+          0.25,
+          -0.125
+        ],
+        "Transform": "Vehicle"
+      },
+      "Position": [
+        -0.34375,
+        0.375,
+        -0.078125
+      ],
+      "RotateWithVehicle": true,
+      "Transform": "Vehicle",
+      "CameraPos": {
+        "Transform": "Vehicle"
+      }
+    }
+  ],
+  "Weapons": {
+    "Missile": {
+      "DefaultFireMode": "Semi",
+      "AvailableFireModes": "Semi",
+      "DefaultZoom": 3,
+      "HeatPerShoot": 0.5,
+      "Spread": 0,
+      "RPM": 30,
+      "CrosshairColor": "0x66FF00",
+      "Name": "dragonrise_reforge:milan_f1",
+      "AmmoType": "superbwarfare:medium_anti_ground_missile",
+      "Projectile": "superbwarfare:wire_guide_missile",
+      "Magazine": 1,
+      "EmptyReloadTime": 360,
+      "Damage": 400,
+      "ExplosionDamage": 120,
+      "ExplosionRadius": 2,
+      "Velocity": 2,
+      "RecoilForce": 0.65,
+      "ShootPos": {
+        "Positions": [
+          [
+            -0.092528,
+            0.0807189,
+            0.5304059
+          ]
+        ],
+        "Directions": [
+          "Turret"
+        ],
+        "Transform": "Turret"
+      },
+      "Crosshair": "@VehicleCommonMissile",
+      "SoundInfo": {
+        "Fire1P": "dragonrise_reforge:milan_f1_fire_1p",
+        "Fire3P": "dragonrise_reforge:milan_f1_fire_3p",
+        "VehicleReloadSoundTime": 0,
+        "Change": "dragonrise_reforge:change_weapon",
+        "VehicleReload": "minecraft:intentionally_empty",
+        "VehicleReload3p": "minecraft:intentionally_empty"
+      },
+      "SoundRadius": 12,
+      "Icon": "dragonrise_reforge:textures/overlay/vehicle/weapon/icons/missile_hj-73c.png",
+      "ShootDelayTime": 0,
+      "CameraPos": {
+        "ZoomDirection": "Barrel",
+        "Transform": "Vehicle"
+      }
+    }
+  },
+  "TurretPos": [
+    -0.0656531,
+    2.2111563,
+    0.5335313
+  ],
+  "BarrelPos": [
+    0.196897,
+    0.1568565,
+    0.6873434
+  ],
+  "TurretPitchRange": [
+    -30,
+    45
+  ],
+  "TurretControllerIndex": 1,
+  "ThirdPersonCameraPos": [
+    0,
+    0.8,
+    3.5
+  ],
+  "Mass": 6.0,
+  "UpStep": 1.6,
+  "TerrainCompat": [
+    [
+      0.703125,
+      0,
+      1.34375
+    ],
+    [
+      -0.703125,
+      0,
+      1.34375
+    ],
+    [
+      0.703125,
+      0,
+      -1.21875
+    ],
+    [
+      -0.703125,
+      0,
+      -1.21875
+    ]
+  ],
+  "Models": [
+    {
+      "Model": "dragonrise_reforge:models/bedrock/vehicle/karak_640_milan_f1.geo.json",
+      "Texture": "dragonrise_reforge:textures/entity/karak_640_milan_f1.png"
+    }
+  ],
+  "Animation": "dragonrise_reforge:animations/bedrock/vehicle/karak_640_milan_f1.animation.json"
+}
